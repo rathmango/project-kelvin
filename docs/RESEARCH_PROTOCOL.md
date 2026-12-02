@@ -22,7 +22,7 @@ This document is the operational runbook for [AGENTS.md](../AGENTS.md).
 
 | Role | Agent | Model | Effort | Language | Dispatch ID | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | `ctx_fedb9cd8b8ea` (latest follow-up `ctx_f09bac7bb4a4`; prior `ctx_50f6ee675ce0`, `ctx_9cabea81d1dc`, `ctx_5c945f18663d`, `ctx_11b7810fad09`) | active (kept open, Debates D1, D2 & D3 converged) |
+| Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | `ctx_fedb9cd8b8ea` (latest follow-up `ctx_20f9acf4b4c2`; prior `ctx_50f6ee675ce0`, `ctx_9cabea81d1dc`, `ctx_5c945f18663d`, `ctx_11b7810fad09`, `ctx_f09bac7bb4a4`, `ctx_e69de016edde`) | active (kept open, Debates D1–D4 converged) |
 | Independent Verifier (Primary) | `antigravity` (`agy`) | `claude-opus-5-5-high` | `high` | English | `ctx_6c473d394ecc` | stopped (3rd-party quota exhausted at Cycle 1 init) |
 | Independent Verifier (Quota Fallback) | `claude` (Claude Code) | `opus` | `xhigh` | English | `ctx_a009fc2ea813` (latest follow-up `ctx_878fc1194a3c`; prior `ctx_6f3e054ab1a2`, `ctx_c61e8bcb247e`) | active (kept open, Audits V1, V2 & V3 complete) |
 
