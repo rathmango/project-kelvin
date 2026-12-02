@@ -22,9 +22,10 @@ This document is the operational runbook for [AGENTS.md](../AGENTS.md).
 
 | Role | Agent | Model | Effort | Language | Dispatch ID | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | `ctx_fedb9cd8b8ea` (latest follow-up `ctx_20f9acf4b4c2`; prior `ctx_50f6ee675ce0`, `ctx_9cabea81d1dc`, `ctx_5c945f18663d`, `ctx_11b7810fad09`, `ctx_f09bac7bb4a4`, `ctx_e69de016edde`) | active (kept open, Debates D1–D4 converged) |
+| Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | `ctx_d894e8932458` (latest follow-up `ctx_58b41c4484cc`; prior `ctx_20f9acf4b4c2`, `ctx_fedb9cd8b8ea`, `ctx_50f6ee675ce0`, `ctx_9cabea81d1dc`, `ctx_5c945f18663d`, `ctx_11b7810fad09`, `ctx_f09bac7bb4a4`, `ctx_e69de016edde`) | active (kept open, Debates D1–D5 converged) |
 | Independent Verifier (Primary) | `antigravity` (`agy`) | `claude-opus-5-5-high` | `high` | English | `ctx_6c473d394ecc` | stopped (3rd-party quota exhausted at Cycle 1 init) |
-| Independent Verifier (Quota Fallback) | `claude` (Claude Code) | `opus` | `xhigh` | English | `ctx_a009fc2ea813` (latest follow-up `ctx_8b56734a7e0a`; prior `ctx_6f3e054ab1a2`, `ctx_c61e8bcb247e`, `ctx_878fc1194a3c`) | active (kept open, Audits V1, V2, V3 & V4A complete) |
+| Independent Verifier (Quota Fallback 1) | `claude` (Claude Code) | `opus` | `xhigh` | English | `ctx_a009fc2ea813` (follow-ups `ctx_8b56734a7e0a`, `ctx_8fcd271b7756`; prior `ctx_6f3e054ab1a2`, `ctx_c61e8bcb247e`, `ctx_878fc1194a3c`) | stopped (weekly quota exhausted at V4B; Audits V1–V4A complete) |
+| Independent Verifier (Quota Fallback 2) | `codex` (Codex CLI) | `gpt-6.2-sol` | `xhigh` | English | `ctx_7b65f1fbf70c` (`structworker_60778d88-d95a-45ba-bcf3-81022013a85e`) | active (kept open, Audit V4B complete) |
 
 ## 3. Repository Map
 
@@ -44,7 +45,19 @@ This document is the operational runbook for [AGENTS.md](../AGENTS.md).
 | :--- | :--- | :--- |
 | **Level 1** | Independent high-precision reproduction of Kelvin (`twointor.fe`) and Weaire–Phelan (`phelanc.fe`) baselines in Surface Evolver + Opus audit | **PASS (Verified `V1_baselines_audit.md`: WP $5.28833899 \pm 10^{-8}$, Kelvin $5.30627602 \pm 10^{-8}$)** |
 | **Level 2** | Discovery of a genuinely novel equal-volume space-filling structure absent from prior literature | **PASS (`[P]` + `[V]` Certified `V2`, `V3`, `V4A`):** `s10_N12_f13_0_stressfree` ($N=12$, primitive, $P\bar{1}$ within `3e-5`, `1×Z12 + 2×Z13_iso_0 + 4×Z14(0,12,2) + 5×Z14(2,8,4)`) achieves an **independently re-proved pure-rational `[P]` PL upper bound `5.303315769628412`** (`1325828942407103/250000000000000`, exact unit volumes, gap-free/overlap-free $w\equiv 1$ a.e., `0` improper intersections over certified $\mathbb{Z}^3$ shifts) and locked `[V]` continuum **`5.3032499 ± 1e-7`** (strain gain `9.0e-9`, `r3` Ritz stable `+3.724e-3`) — strictly below our `C2/c` reconstruction of Gabbrielli (2009) `P42a` (`5.3033682 ± 5e-7`, `[P]` PL UB `5.303441032970862`) by **`-1.183e-4 ± 6e-7`**. Lowest-area known stable periodic equal-volume non-TCP foam to our knowledge (2026-12-02). |
-| **Level 3** | Candidate achieving lower surface area per unit volume than verified Weaire–Phelan baseline + independent numerical verification | Not met in Cycle 3A (`Cycle 3B` open discovery specs `S8-B` SAT & `S9-B` non-Laguerre / $N=16\dots 64$ ready to execute) |
+| **Level 3** | Candidate achieving lower surface area per unit volume than verified Weaire–Phelan baseline + independent numerical verification | Not met through Cycle 3B (`V4B` audited `S8-B`, `S9-B`, and `N56 = 5.29400`; Debate `D5` converged on Cycle 4 specs `S11`, `S12`, `S13`) |
 | **Level 4** | Rigorous proof of geometric admissibility, equal volumes, periodic compatibility, and strict upper-bound superiority over verified Weaire–Phelan | **Infrastructure `[P]` READY (`V4A` `G10.2`/`G10.3` PASS):** Pure-rational `[P]` PL partition & upper-bound certifier independently re-proved from scratch on `WP r4` (`5.28834731315`), `Kelvin r5` (`5.30628597341`), `s10_N12_f13_0_stressfree r3` (`5.30331576963`), and `s6_P42a_curvedopt r3` (`5.30344103297`) — ready to certify any Level 3 candidate immediately; strict superiority over WP remains open. |
 | **Level 5** | Proof of global optimality within a well-defined structural family | Not started |
 | **Level 6** | Full resolution of the Kelvin Problem (global optimality across all equal-volume partitions of $\mathbb{R}^3$) | Not started |
+
+## 5. Publication–Research Context Firewall (Mandatory Parallel-Work Isolation)
+
+Whenever manuscript drafting runs in parallel with ongoing discovery cycles (beginning with Paper 1 from frozen Cycle 3A commit `5a68e12` running alongside Cycle 3B):
+
+1. **Strict Agent & Workspace Separation:**
+   - **Publication Stream (`paper/`):** Executed ONLY by dedicated, isolated subagents (`paper-author`, `paper-auditor`) with read-only access to the frozen Cycle 3A verified corpus (`CLAIM_LEDGER.md` `C001–C031`, `V4A_cycle3a_audit.md`, `S8_S9_S10_amendment_log.md`, `experiments/results/S10_*`, `S8A_*`, `S9A_*`, `lean/KelvinFoam/*.lean`, `papers_local/`) and write access **strictly confined to `paper/`**.
+   - **Research Stream (`experiments/`, `lean/`, `structures/`, `docs/specs/`, `docs/debates/`, `docs/verifications/`):** Executes strictly from pre-registered specs sealed prior to manuscript drafting (`S8-B`, `S9-B` sealed at commit `087bcdc`), verified by persistent Opus (`ctx_8b56734a7e0a`) and debated with persistent Carbon High (`ctx_20f9acf4b4c2`).
+2. **Zero Reverse Leakage into Abduction or Research Verification:**
+   - **NEVER** pass any `paper/` text, narrative framing, theorem packaging, publication claims, referee anticipation, or editorial priority into Carbon High (`ctx_20f9acf4b4c2`), into any `docs/debates/` Stage 1 raw-facts file (`D5`, `D6`, ...), or into Opus research audits (`V4B`, ...).
+   - Both persistent Orca research sessions (`Carbon High` and `Opus`) remain completely blind to `paper/` so future abductive reasoning and independent scientific falsification remain 100% unanchored.
+   - Any accidental leakage of manuscript framing into an abduction prompt triggers mandatory Contamination Recovery (`AGENTS.md` Rule 1).

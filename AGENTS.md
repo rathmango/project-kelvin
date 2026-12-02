@@ -19,21 +19,23 @@ These rules are **mandatory and permanently active** for all research work on **
 - **Honest Reporting:** Never present Lead-seeded candidates as outputs of unanchored abduction; always clearly separate raw facts sent, partner-originated hypotheses, and Lead-originated critiques.
 - Log every abduction debate summary and resulting decision under `docs/debates/`.
 
-### 2. Independent Numerical, Geometric & Simulation Verification Rule (Opus 5.5)
-- Every numerical check, literature bound/constant, Surface Evolver baseline (`twointor.fe`, `phelanc.fe`), candidate foam structure, cell volume equality check, face double-counting / shared-area convention audit, periodic lattice compatibility check, zero-overlap / space-filling check, mesh-resolution convergence audit, interval-arithmetic / certified bound comparison, novelty verification, or optimization claim MUST be independently verified in the dedicated **Opus 5.5** Orca session:
+### 2. Independent Numerical, Geometric & Simulation Verification Rule (Opus 5.5 -> Claude Code Opus -> Codex GPT Sol 6.2 XHigh)
+- Every numerical check, literature bound/constant, Surface Evolver baseline (`twointor.fe`, `phelanc.fe`), candidate foam structure, cell volume equality check, face double-counting / shared-area convention audit, periodic lattice compatibility check, zero-overlap / space-filling check, mesh-resolution convergence audit, interval-arithmetic / certified bound comparison, novelty verification, or optimization claim MUST be independently verified in the dedicated independent verifier Orca session using the following strict quota-fallback chain:
   - **Primary:** `--agent antigravity --model claude-opus-5-5-high` (highest available effort in `agy`; if `xhigh` becomes available in `agy`, upgrade to `xhigh`).
-  - **Automatic Quota Fallback to Claude Code Opus:** If the `antigravity` (`agy`) Opus 5.5 session hits a third-party quota/rate limit or becomes unavailable, immediately switch independent verification to a persistent kept-open **Claude Code** Opus session (`--agent claude --model opus --effort xhigh --keep-open`) in this workspace (`--worktree current`), record its Dispatch ID in `docs/RESEARCH_PROTOCOL.md`, and reuse it seamlessly until `agy` Opus quota resets (or keep using Claude Code Opus).
-- Never treat an unverified Surface Evolver readout, single-agent script output, or coarse-mesh area estimate as ground truth or a new record until Opus (primary `agy` or Claude Code `xhigh` fallback) has independently audited it (and for certified rigorous claims / Level 4+ proofs, interval-arithmetic / Lean 4 verification compiles without `sorry`).
+  - **Quota Fallback 1 (Claude Code Opus):** If the `antigravity` (`agy`) Opus 5.5 session hits a third-party quota/rate limit or becomes unavailable, immediately switch independent verification to a persistent kept-open **Claude Code** Opus session (`--agent claude --model opus --effort xhigh --keep-open`) in this workspace (`--worktree current`), record its Dispatch ID in `docs/RESEARCH_PROTOCOL.md`, and reuse it seamlessly.
+  - **Quota Fallback 2 (Codex GPT Sol 6.2 XHigh):** If **Claude Code Opus** ALSO hits a quota/rate limit or becomes unavailable, immediately switch independent verification to a persistent kept-open **Codex** `gpt-6.2-sol` session (`--agent codex --model gpt-6.2-sol --effort xhigh --keep-open`) in this workspace (`--worktree current`), record its Dispatch ID in `docs/RESEARCH_PROTOCOL.md`, and reuse it seamlessly until Opus quota resets (or keep using Codex `gpt-6.2-sol` `xhigh`).
+- Never treat an unverified Surface Evolver readout, single-agent script output, or coarse-mesh area estimate as ground truth or a new record until the active Independent Verifier (Opus primary / Claude Code Opus fallback 1 / Codex `gpt-6.2-sol` `xhigh` fallback 2) has independently audited it (and for certified rigorous claims / Level 4+ proofs, interval-arithmetic / Lean 4 verification compiles without `sorry`).
 
 ### 3. Strict Language Split
-- **Inter-agent Abduction Debates (with Carbon High), Verification Audits (with Opus 5.5 / Claude Code Opus), code, commit messages, specs, and repository documentation:** **English only.**
+- **Inter-agent Abduction Debates (with Carbon High), Verification Audits (with Opus 5.5 / Claude Code Opus / Codex `gpt-6.2-sol` `xhigh`), code, commit messages, specs, and repository documentation:** **English only.**
 - **Reports, explanations, and summaries to the user:** **Korean.**
 
 ### 4. Session Management via Orca Orchestration
 - Open and reuse persistent kept-open Orca workers inside this repository's workspace (`--environment local --worktree current --keep-open`):
   - **Abduction Debate Partner:** `--agent antigravity --model gemini-4-carbon-high` (kept open, messaged via `orca orchestration send --to dispatch:<id>`)
   - **Independent Verifier (Primary):** `--agent antigravity --model claude-opus-5-5-high` (kept open, messaged via `orca orchestration send --to dispatch:<id>`)
-  - **Independent Verifier (Quota Fallback):** `--agent claude --model opus --effort xhigh` (kept open, launched on demand when `agy` third-party Opus quota is exhausted, messaged via `orca orchestration send --to dispatch:<id>`)
+  - **Independent Verifier (Quota Fallback 1):** `--agent claude --model opus --effort xhigh` (kept open, launched on demand when `agy` third-party Opus quota is exhausted, messaged via `orca orchestration send --to dispatch:<id>`)
+  - **Independent Verifier (Quota Fallback 2):** `--agent codex --model gpt-6.2-sol --effort xhigh` (kept open, launched on demand when Claude Code Opus quota is ALSO exhausted, messaged via `orca orchestration send --to dispatch:<id>`)
 - Record the Orchestration Run ID and active Dispatch IDs in `docs/RESEARCH_PROTOCOL.md` so sessions are reused across steps instead of spawning duplicates.
 
 ### 5. Evidence, Scientific Discipline & Reproducibility

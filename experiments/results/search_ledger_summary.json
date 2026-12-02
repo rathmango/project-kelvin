@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-02T13:18:00Z",
+  "updated_utc": "2026-12-03T00:45:00Z",
   "s2_fk_and_intergrowth_evals": 17,
   "s3_distinct_topologies_discovered": 153,
   "s3_se_evaluated_topologies": 14,
@@ -8,6 +8,9 @@
   "s5b_t1b_surgery_states": 80,
   "s9a_persisted_distinct_topologies": 153,
   "s9a_se_relaxed_basins": 22,
-  "total_evaluated_extra": 444,
-  "notes": "Audited total_evaluated_extra = 184 (Cycle 1 JSONs) + 27 (S5A) + 80 (S5B) + 153 (S9A bit-reproducible persisted distinct triangle-free topologies in N=12..16, superseding S6 conditional log per V4A C13) = 444."
+  "s9b_nonregular_se_evaluated": 52,
+  "s9b_wyckoff_converged_nominal": 152,
+  "s9b_wyckoff_dof_compliant_usable": 76,
+  "total_evaluated_extra": 648,
+  "notes": "Audited total_evaluated_extra = 444 (Cycles 1-3A audited) + 52 (S9B Part 2 SE-evaluated Tier-1 non-regular barycentric duals across N=8..16; 51 flagged unzip/collapse, 1 embedded survivor s9b_nr_014 at 5.312526) + 152 (S9B Part 3 nominal converged Wyckoff families in N=16..60; per V4B B8, 95/171 nominal attempts met the 4-DOF floor and 76 usable remained after excluding buggy #194/#131 4k entries) = 648."
 }
