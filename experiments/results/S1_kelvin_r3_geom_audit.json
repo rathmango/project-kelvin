@@ -1,0 +1,108 @@
+{
+  "dmp_file": "structures/baselines/dumps/kelvin_M1_r3.dmp",
+  "periods": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "v_torus": 1.0,
+  "n_cells": 2,
+  "v_expected_per_cell": 0.5,
+  "total_unshared_area": 3.342843736181468,
+  "total_cell_boundary_area": 6.685687472362936,
+  "shared_face_doubling_ratio": 2.0,
+  "S_cell": 5.306433663379768,
+  "S_int": 2.653216831689884,
+  "A_sphere": 1.097282909334247,
+  "Q_iso": 0.7569098470179932,
+  "checks": {
+    "shared_face_exact_2occ_opposite_orient": true,
+    "all_holonomy_zero": true,
+    "all_watertight_zero_open_edges": true,
+    "all_euler_chi_eq_2": true,
+    "max_cell_volume_rel_err": 6.661338147750939e-16,
+    "sum_volume_vs_torus_rel_err": 4.440892098500626e-16,
+    "space_filling_volume_exact": true
+  },
+  "plateau_diagnostics": {
+    "edge_valence_counts": {
+      "2": 6624,
+      "3": 192
+    },
+    "plateau_vertex_valence_counts": {
+      "2": 168,
+      "4": 12
+    },
+    "triple_junction_dihedral_deg": {
+      "count": 576,
+      "mean": 120.0,
+      "max_dev_from_120": 2.5999303703503074
+    },
+    "tetrahedral_vertex_angle_deg": {
+      "count": 72,
+      "ideal": 109.47122063449069,
+      "mean": 109.49992751320421,
+      "max_dev_from_ideal": 4.362536003668637
+    }
+  },
+  "cells": [
+    {
+      "id": 1,
+      "volume": 0.5000000000000003,
+      "volume_rel_err": 6.661338147750939e-16,
+      "surface_area": 3.3428437361834127,
+      "normalized_S_cell": 5.306433663382853,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 2306,
+      "mesh_E": 6912,
+      "mesh_F": 4608,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "4": 6,
+        "6": 8
+      },
+      "centroid": [
+        0.5000000000978347,
+        0.500000000071086,
+        0.5000000000885251
+      ]
+    },
+    {
+      "id": 2,
+      "volume": 0.5,
+      "volume_rel_err": 0.0,
+      "surface_area": 3.342843736179523,
+      "normalized_S_cell": 5.306433663376681,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 2306,
+      "mesh_E": 6912,
+      "mesh_F": 4608,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "4": 6,
+        "6": 8
+      },
+      "centroid": [
+        0.9999999998520048,
+        0.9999999999084193,
+        0.999999999833155
+      ]
+    }
+  ]
+}

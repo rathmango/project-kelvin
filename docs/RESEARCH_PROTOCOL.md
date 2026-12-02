@@ -24,7 +24,7 @@ This document is the operational runbook for [AGENTS.md](../AGENTS.md).
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | `ctx_e85879605060` | active (kept open, uncontaminated standby) |
 | Independent Verifier (Primary) | `antigravity` (`agy`) | `claude-opus-5-5-high` | `high` | English | `ctx_6c473d394ecc` | stopped (3rd-party quota exhausted at Cycle 1 init) |
-| Independent Verifier (Quota Fallback) | `claude` (Claude Code) | `opus` | `xhigh` | English | `ctx_a009fc2ea813` | active (kept open, primary verifier) |
+| Independent Verifier (Quota Fallback) | `claude` (Claude Code) | `opus` | `xhigh` | English | `ctx_a009fc2ea813` (latest follow-up `ctx_6f3e054ab1a2`) | active (kept open, primary verifier) |
 
 ## 3. Repository Map
 
@@ -42,7 +42,7 @@ This document is the operational runbook for [AGENTS.md](../AGENTS.md).
 
 | Level | Milestone | Status |
 | :--- | :--- | :--- |
-| **Level 1** | Independent high-precision reproduction of Kelvin (`twointor.fe`) and Weaire–Phelan (`phelanc.fe`) baselines in Surface Evolver + Opus audit | Not started |
+| **Level 1** | Independent high-precision reproduction of Kelvin (`twointor.fe`) and Weaire–Phelan (`phelanc.fe`) baselines in Surface Evolver + Opus audit | **PASS (Verified `V1_baselines_audit.md`: WP $5.28833899 \pm 10^{-8}$, Kelvin $5.30627602 \pm 10^{-8}$)** |
 | **Level 2** | Discovery of a genuinely novel equal-volume space-filling structure absent from prior literature | Not started |
 | **Level 3** | Candidate achieving lower surface area per unit volume than verified Weaire–Phelan baseline + independent numerical verification | Not started |
 | **Level 4** | Rigorous proof of geometric admissibility, equal volumes, periodic compatibility, and strict upper-bound superiority over verified Weaire–Phelan | Not started |

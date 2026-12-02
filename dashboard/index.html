@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT KELVIN — Interactive 3D Foam Inspector &amp; Live Record Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">K</div>
+      <div>
+        <h1>PROJECT KELVIN</h1>
+        <p class="subtitle">Equal-Volume Minimal-Area 3D Space Partitioning &middot; Autonomous Discovery Workbench</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span id="manifest-timestamp" class="pill">Loading manifest…</span>
+      <button id="btn-compare-toggle" class="btn btn-accent">Side-by-Side Compare: OFF</button>
+    </div>
+  </header>
+
+  <section class="kpi-grid" aria-label="Live Record Metrics">
+    <div class="kpi-card">
+      <div class="kpi-label">Weaire–Phelan Reference (S<sub>cell</sub>)</div>
+      <div class="kpi-value" id="kpi-wp-area">—</div>
+      <div class="kpi-sub" id="kpi-wp-sub">High-precision continuum limit &middot; Kelvin: —</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Best Candidate Record</div>
+      <div class="kpi-value" id="kpi-best-cand">—</div>
+      <div class="kpi-sub" id="kpi-best-cand-sub">No candidates beyond baselines yet</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Total Structures Explored</div>
+      <div class="kpi-value" id="kpi-explored">—</div>
+      <div class="kpi-sub" id="kpi-explored-sub">Cataloged 3D structures: —</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Independently Verified (Opus L3)</div>
+      <div class="kpi-value" id="kpi-verified">—</div>
+      <div class="kpi-sub" id="kpi-verified-sub">Audited for volume, wraps &amp; convergence</div>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <!-- Left Sidebar: Structure Catalog & Controls -->
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Structure Catalog</h2>
+          <span class="hint">Click to inspect</span>
+        </div>
+        <div id="structure-list" class="structure-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>3D Viewport Controls</h2>
+        </div>
+        <div class="control-group">
+          <label for="compare-select">Compare Viewport (Right)</label>
+          <select id="compare-select"></select>
+        </div>
+        <div class="control-group">
+          <label for="explode-slider">Explode Cells: <span id="explode-val">0.00</span></label>
+          <input id="explode-slider" type="range" min="0" max="1.2" step="0.02" value="0" />
+        </div>
+        <div class="control-group">
+          <label for="opacity-slider">Face Opacity: <span id="opacity-val">0.88</span></label>
+          <input id="opacity-slider" type="range" min="0.15" max="1.0" step="0.01" value="0.88" />
+        </div>
+        <div class="checkbox-row">
+          <label><input id="chk-wireframe" type="checkbox" /> Mesh Triangulation</label>
+          <label><input id="chk-bbox" type="checkbox" checked /> Torus Unit Cell</label>
+          <label><input id="chk-autorotate" type="checkbox" /> Auto-Rotate</label>
+          <label><input id="chk-sync-cam" type="checkbox" checked /> Sync Compare Cameras</label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-reset-cam" class="btn">Reset View</button>
+          <button id="btn-show-all-cells" class="btn">Show All Cells</button>
+        </div>
+        <div class="btn-row">
+          <button id="btn-export-stl" class="btn btn-primary">Export STL (3D Print)</button>
+          <button id="btn-export-obj" class="btn">Export OBJ</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Cell Inspector</h2>
+          <span id="cell-count-badge" class="pill">—</span>
+        </div>
+        <p class="hint">Click a cell below (or directly in 3D) to isolate it and inspect its face topology, volume, and surface area.</p>
+        <div id="cell-list" class="cell-list"></div>
+      </div>
+    </aside>
+
+    <!-- Center/Right: 3D Viewports + Analytics -->
+    <section class="main-col">
+      <div id="viewports-wrap" class="viewports single">
+        <div class="viewport-box" id="vp-primary-box">
+          <div class="vp-overlay-top">
+            <div>
+              <strong id="vp-primary-title">—</strong>
+              <span id="vp-primary-badge" class="badge">—</span>
+            </div>
+            <div class="vp-metrics" id="vp-primary-metrics"></div>
+          </div>
+          <div id="canvas-primary" class="canvas-mount"></div>
+          <div class="vp-overlay-bottom" id="vp-primary-cell-readout">
+            Orbit: Left-drag &middot; Zoom: Scroll &middot; Pan: Right-drag &middot; Click cell to isolate
+          </div>
+        </div>
+
+        <div class="viewport-box hidden" id="vp-compare-box">
+          <div class="vp-overlay-top">
+            <div>
+              <strong id="vp-compare-title">—</strong>
+              <span id="vp-compare-badge" class="badge">—</span>
+            </div>
+            <div class="vp-metrics" id="vp-compare-metrics"></div>
+          </div>
+          <div id="canvas-compare" class="canvas-mount"></div>
+          <div class="vp-overlay-bottom" id="vp-compare-delta">Side-by-side reference comparison</div>
+        </div>
+      </div>
+
+      <!-- Lower Analytics Grid -->
+      <div class="analytics-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Mesh Refinement Convergence (M1 vs M2)</h2>
+            <span class="hint">Linear upper bound vs Quadratic O(h⁴)</span>
+          </div>
+          <div id="convergence-chart" class="chart-box"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Equal-Volume Foam Benchmark Landscape</h2>
+            <span class="hint">Reproduced + Primary Literature (Reddy et al. 2018)</span>
+          </div>
+          <div id="landscape-chart" class="chart-box"></div>
+        </div>
+
+        <div class="panel span-2">
+          <div class="panel-header">
+            <h2>Geometric Admissibility &amp; Plateau Verification Ledger</h2>
+            <span id="audit-doc-link" class="hint"></span>
+          </div>
+          <div id="audit-details" class="audit-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

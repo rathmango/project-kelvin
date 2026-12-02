@@ -1,0 +1,1335 @@
+{
+  "spec_id": "S1",
+  "timestamp_utc": "2026-12-02T06:12:33Z",
+  "sphere_area_constant": 4.835975862049408,
+  "opus_v1_locked_estimates": {
+    "kelvin_continuum_S_cell": 5.30627602,
+    "kelvin_uncertainty": 1e-08,
+    "kelvin_pl_upper_bound_S_cell": 5.306285973371466,
+    "wp_continuum_S_cell": 5.288338993,
+    "wp_uncertainty": 1e-08,
+    "wp_pl_upper_bound_S_cell": 5.288347313139944,
+    "record_claim_pl_ub_threshold": 5.28833898,
+    "rigorous_lower_bound_exists": false
+  },
+  "kelvin": {
+    "name": "kelvin",
+    "fe_file": "twointor.fe",
+    "n_cells": 2,
+    "v_torus": 1.0,
+    "v_target": 0.5,
+    "runtime_sec": {
+      "M1": 6.448,
+      "M2": 5.724
+    },
+    "linear_M1": [
+      {
+        "tag": "M1_r0",
+        "vertices": 26,
+        "edges": 96,
+        "facets": 72,
+        "bodies": 2,
+        "total_area": 3.3480762113533156,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 0.0,
+        "sum_volume": 1.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.5,
+            "target": 0.5,
+            "pressure": 0.0,
+            "area": 3.3480762113533187
+          },
+          {
+            "id": 2,
+            "volume": 0.5,
+            "target": 0.5,
+            "pressure": -0.0,
+            "area": 3.3480762113533182
+          }
+        ],
+        "level": 0,
+        "metrics": {
+          "total_area": 3.3480762113533156,
+          "S_cell": 5.314739699971957,
+          "S_int": 2.6573698499859786,
+          "A_sphere": 1.0990004606267114,
+          "Q_iso": 0.753366625166157
+        }
+      },
+      {
+        "tag": "M1_r1",
+        "vertices": 122,
+        "edges": 408,
+        "facets": 288,
+        "bodies": 2,
+        "total_area": 3.3442973884609732,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 5.551e-17,
+        "sum_volume": 1.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.4999999999999999,
+            "target": 0.5,
+            "pressure": -0.0,
+            "area": 3.344297388460698
+          },
+          {
+            "id": 2,
+            "volume": 0.5,
+            "target": 0.5,
+            "pressure": -1e-12,
+            "area": 3.3442973884612432
+          }
+        ],
+        "level": 1,
+        "metrics": {
+          "total_area": 3.3442973884609732,
+          "S_cell": 5.308741192537451,
+          "S_int": 2.6543705962687256,
+          "A_sphere": 1.0977600682828248,
+          "Q_iso": 0.7559232671088407
+        }
+      },
+      {
+        "tag": "M1_r2",
+        "vertices": 530,
+        "edges": 1680,
+        "facets": 1152,
+        "bodies": 2,
+        "total_area": 3.343139061862181,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 1.11e-16,
+        "sum_volume": 1.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.5000000000000001,
+            "target": 0.5,
+            "pressure": -0.0,
+            "area": 3.343139061871697
+          },
+          {
+            "id": 2,
+            "volume": 0.4999999999999999,
+            "target": 0.5,
+            "pressure": 2.6e-11,
+            "area": 3.3431390618526655
+          }
+        ],
+        "level": 2,
+        "metrics": {
+          "total_area": 3.343139061862181,
+          "S_cell": 5.306902463676005,
+          "S_int": 2.6534512318380026,
+          "A_sphere": 1.0973798494988818,
+          "Q_iso": 0.7567092733963195
+        }
+      },
+      {
+        "tag": "M1_r3",
+        "vertices": 2210,
+        "edges": 6816,
+        "facets": 4608,
+        "bodies": 2,
+        "total_area": 3.342843736181469,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 5.551e-17,
+        "sum_volume": 1.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.4999999999999999,
+            "target": 0.5,
+            "pressure": -0.0,
+            "area": 3.342843736183415
+          },
+          {
+            "id": 2,
+            "volume": 0.5,
+            "target": 0.5,
+            "pressure": 6e-12,
+            "area": 3.342843736179524
+          }
+        ],
+        "level": 3,
+        "metrics": {
+          "total_area": 3.342843736181469,
+          "S_cell": 5.30643366337977,
+          "S_int": 2.653216831689885,
+          "A_sphere": 1.0972829093342475,
+          "Q_iso": 0.7569098470179926
+        }
+      },
+      {
+        "tag": "M1_r4",
+        "vertices": 9026,
+        "edges": 27456,
+        "facets": 18432,
+        "bodies": 2,
+        "total_area": 3.342769436276979,
+        "last_normal_hessian_dA": 4.441e-16,
+        "max_vol_err": 5.551e-17,
+        "sum_volume": 1.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.4999999999999999,
+            "target": 0.5,
+            "pressure": -0.0,
+            "area": 3.3427694362774765
+          },
+          {
+            "id": 2,
+            "volume": 0.5,
+            "target": 0.5,
+            "pressure": 2e-12,
+            "area": 3.3427694362764506
+          }
+        ],
+        "level": 4,
+        "metrics": {
+          "total_area": 3.342769436276979,
+          "S_cell": 5.306315719633222,
+          "S_int": 2.653157859816611,
+          "A_sphere": 1.097258520513891,
+          "Q_iso": 0.7569603197596227
+        }
+      },
+      {
+        "tag": "M1_r5",
+        "vertices": 36482,
+        "edges": 110208,
+        "facets": 73728,
+        "bodies": 2,
+        "total_area": 3.3427506973063084,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 2.22e-16,
+        "sum_volume": 1.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.5000000000000002,
+            "target": 0.5,
+            "pressure": -0.0,
+            "area": 3.342750697306507
+          },
+          {
+            "id": 2,
+            "volume": 0.4999999999999998,
+            "target": 0.5,
+            "pressure": 0.0,
+            "area": 3.3427506973061756
+          }
+        ],
+        "level": 5,
+        "metrics": {
+          "total_area": 3.3427506973063084,
+          "S_cell": 5.306285973371466,
+          "S_int": 2.653142986685733,
+          "A_sphere": 1.0972523694778633,
+          "Q_iso": 0.7569730500569433
+        }
+      }
+    ],
+    "quadratic_M2": [
+      {
+        "tag": "M2_r0",
+        "vertices": 122,
+        "edges": 96,
+        "facets": 72,
+        "bodies": 2,
+        "total_area": 3.3427855235510147,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 0.0,
+        "sum_volume": 1.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.5,
+            "target": 0.5,
+            "pressure": -0.0,
+            "area": 3.342785518601848
+          },
+          {
+            "id": 2,
+            "volume": 0.5,
+            "target": 0.5,
+            "pressure": -8.68e-09,
+            "area": 3.3427855285001833
+          }
+        ],
+        "level": 0,
+        "metrics": {
+          "total_area": 3.3427855235510147,
+          "S_cell": 5.306341256588949,
+          "S_int": 2.6531706282944745,
+          "A_sphere": 1.097263801134898,
+          "Q_iso": 0.7569493911169611
+        }
+      },
+      {
+        "tag": "M2_r1",
+        "vertices": 530,
+        "edges": 408,
+        "facets": 288,
+        "bodies": 2,
+        "total_area": 3.342746158950225,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 2.22e-16,
+        "sum_volume": 1.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.4999999999999998,
+            "target": 0.5,
+            "pressure": -0.0,
+            "area": 3.3427461589393945
+          },
+          {
+            "id": 2,
+            "volume": 0.5000000000000002,
+            "target": 0.5,
+            "pressure": -1.6e-11,
+            "area": 3.342746158961056
+          }
+        ],
+        "level": 1,
+        "metrics": {
+          "total_area": 3.342746158950225,
+          "S_cell": 5.3062787691802455,
+          "S_int": 2.6531393845901228,
+          "A_sphere": 1.09725087977001,
+          "Q_iso": 0.7569761332266611
+        }
+      },
+      {
+        "tag": "M2_r2",
+        "vertices": 2210,
+        "edges": 1680,
+        "facets": 1152,
+        "bodies": 2,
+        "total_area": 3.34274496791158,
+        "last_normal_hessian_dA": 8.882e-16,
+        "max_vol_err": 1.11e-16,
+        "sum_volume": 1.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.5000000000000001,
+            "target": 0.5,
+            "pressure": -0.0,
+            "area": 3.3427449679186148
+          },
+          {
+            "id": 2,
+            "volume": 0.4999999999999999,
+            "target": 0.5,
+            "pressure": 0.0,
+            "area": 3.342744967904547
+          }
+        ],
+        "level": 2,
+        "metrics": {
+          "total_area": 3.34274496791158,
+          "S_cell": 5.306276878524247,
+          "S_int": 2.6531384392621233,
+          "A_sphere": 1.097250488813551,
+          "Q_iso": 0.7569769423713835
+        }
+      },
+      {
+        "tag": "M2_r3",
+        "vertices": 9026,
+        "edges": 6816,
+        "facets": 4608,
+        "bodies": 2,
+        "total_area": 3.342744472127405,
+        "last_normal_hessian_dA": 4.441e-16,
+        "max_vol_err": 2.22e-16,
+        "sum_volume": 1.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.4999999999999998,
+            "target": 0.5,
+            "pressure": -0.0,
+            "area": 3.3427444721278627
+          },
+          {
+            "id": 2,
+            "volume": 0.5000000000000002,
+            "target": 0.5,
+            "pressure": 0.0,
+            "area": 3.3427444721269457
+          }
+        ],
+        "level": 3,
+        "metrics": {
+          "total_area": 3.342744472127405,
+          "S_cell": 5.306276091515926,
+          "S_int": 2.653138045757963,
+          "A_sphere": 1.0972503260732183,
+          "Q_iso": 0.7569772791879552
+        }
+      },
+      {
+        "tag": "M2_r4",
+        "vertices": 36482,
+        "edges": 27456,
+        "facets": 18432,
+        "bodies": 2,
+        "total_area": 3.342744432247417,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 4.441e-16,
+        "sum_volume": 1.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.5000000000000004,
+            "target": 0.5,
+            "pressure": -0.0,
+            "area": 3.3427444322474558
+          },
+          {
+            "id": 2,
+            "volume": 0.4999999999999996,
+            "target": 0.5,
+            "pressure": 0.0,
+            "area": 3.3427444322473745
+          }
+        ],
+        "level": 4,
+        "metrics": {
+          "total_area": 3.342744432247417,
+          "S_cell": 5.306276028210392,
+          "S_int": 2.653138014105196,
+          "A_sphere": 1.0972503129826785,
+          "Q_iso": 0.7569773062808833
+        }
+      }
+    ],
+    "richardson_M1_O_h2": [
+      {
+        "from_levels": [
+          0,
+          1
+        ],
+        "S_prev": 5.314739699971957,
+        "S_curr": 5.308741192537451,
+        "S_richardson": 5.306741690059282,
+        "delta": -0.0059985074345059175
+      },
+      {
+        "from_levels": [
+          1,
+          2
+        ],
+        "S_prev": 5.308741192537451,
+        "S_curr": 5.306902463676005,
+        "S_richardson": 5.306289554055524,
+        "delta": -0.0018387288614460928
+      },
+      {
+        "from_levels": [
+          2,
+          3
+        ],
+        "S_prev": 5.306902463676005,
+        "S_curr": 5.30643366337977,
+        "S_richardson": 5.306277396614358,
+        "delta": -0.0004688002962351945
+      },
+      {
+        "from_levels": [
+          3,
+          4
+        ],
+        "S_prev": 5.30643366337977,
+        "S_curr": 5.306315719633222,
+        "S_richardson": 5.306276405051039,
+        "delta": -0.00011794374654794382
+      },
+      {
+        "from_levels": [
+          4,
+          5
+        ],
+        "S_prev": 5.306315719633222,
+        "S_curr": 5.306285973371466,
+        "S_richardson": 5.306276057950881,
+        "delta": -2.9746261756002923e-05
+      }
+    ],
+    "richardson_M2_O_h4": [
+      {
+        "from_levels": [
+          0,
+          1
+        ],
+        "S_prev": 5.306341256588949,
+        "S_curr": 5.3062787691802455,
+        "S_richardson": 5.306274603352999,
+        "delta": -6.248740870340441e-05
+      },
+      {
+        "from_levels": [
+          1,
+          2
+        ],
+        "S_prev": 5.3062787691802455,
+        "S_curr": 5.306276878524247,
+        "S_richardson": 5.306276752480513,
+        "delta": -1.8906559988707272e-06
+      },
+      {
+        "from_levels": [
+          2,
+          3
+        ],
+        "S_prev": 5.306276878524247,
+        "S_curr": 5.306276091515926,
+        "S_richardson": 5.306276039048705,
+        "delta": -7.870083207350831e-07
+      },
+      {
+        "from_levels": [
+          3,
+          4
+        ],
+        "S_prev": 5.306276091515926,
+        "S_curr": 5.306276028210392,
+        "S_richardson": 5.306276023990023,
+        "delta": -6.330553414812812e-08
+      }
+    ],
+    "best_linear_pl_upper_bound_S_cell": 5.306285973371466,
+    "best_quadratic_nonbound_S_cell": 5.306276028210392,
+    "extrapolated_M1_S_cell": 5.306276057950881,
+    "extrapolated_M2_S_cell": 5.306276023990023,
+    "dumps": {
+      "2": {
+        "path": "structures/baselines/dumps/kelvin_M1_r2.dmp",
+        "sha256": "0f31d3b2fe109da525691902e0ae77d2bafeda25989a2f35e5b04a1e6fea5818"
+      },
+      "3": {
+        "path": "structures/baselines/dumps/kelvin_M1_r3.dmp",
+        "sha256": "412116ce674ac125124c80849f0494ae6f93d4a3c477dc1dc2fa1b52985b3715"
+      },
+      "5": {
+        "path": "structures/baselines/dumps/kelvin_M1_r5.dmp",
+        "sha256": "6db6570c0dec62942d9f65c21709cc4ea5e323e06e7b4b4bb211b8c8e41f5612"
+      }
+    }
+  },
+  "weaire_phelan": {
+    "name": "weaire_phelan",
+    "fe_file": "phelanc.fe",
+    "n_cells": 8,
+    "v_torus": 8.0,
+    "v_target": 1.0,
+    "runtime_sec": {
+      "M1": 9.685,
+      "M2": 9.728
+    },
+    "linear_M1": [
+      {
+        "tag": "M1_r0",
+        "vertices": 100,
+        "edges": 368,
+        "facets": 276,
+        "bodies": 8,
+        "total_area": 21.162032951465353,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 1.776e-15,
+        "sum_volume": 8.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 1.0000000000000018,
+            "target": 1.0,
+            "pressure": -0.0,
+            "area": 5.273059702913094
+          },
+          {
+            "id": 2,
+            "volume": 1.0000000000000002,
+            "target": 1.0,
+            "pressure": 6.181e-09,
+            "area": 5.273059694404349
+          },
+          {
+            "id": 3,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.166944626249,
+            "area": 5.296324418688705
+          },
+          {
+            "id": 4,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.166944630127,
+            "area": 5.296324373820264
+          },
+          {
+            "id": 5,
+            "volume": 0.9999999999999991,
+            "target": 1.0,
+            "pressure": -0.166944643333,
+            "area": 5.296324419226199
+          },
+          {
+            "id": 6,
+            "volume": 1.0000000000000002,
+            "target": 1.0,
+            "pressure": -0.166944652902,
+            "area": 5.296324571621419
+          },
+          {
+            "id": 7,
+            "volume": 0.9999999999999999,
+            "target": 1.0,
+            "pressure": -0.166944624156,
+            "area": 5.2963244215605245
+          },
+          {
+            "id": 8,
+            "volume": 0.9999999999999998,
+            "target": 1.0,
+            "pressure": -0.166944630075,
+            "area": 5.2963243006961465
+          }
+        ],
+        "level": 0,
+        "metrics": {
+          "total_area": 21.162032951465353,
+          "S_cell": 5.290508237866338,
+          "S_int": 2.645254118933169,
+          "A_sphere": 1.0939897941559011,
+          "Q_iso": 0.7637657665617147
+        }
+      },
+      {
+        "tag": "M1_r1",
+        "vertices": 468,
+        "edges": 1564,
+        "facets": 1104,
+        "bodies": 8,
+        "total_area": 21.15544360419327,
+        "last_normal_hessian_dA": 3.553e-15,
+        "max_vol_err": 1.776e-15,
+        "sum_volume": 7.999999999999998,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.9999999999999982,
+            "target": 1.0,
+            "pressure": -0.0,
+            "area": 5.260445865654177
+          },
+          {
+            "id": 2,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": 2.299e-09,
+            "area": 5.260445876018522
+          },
+          {
+            "id": 3,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.166312054086,
+            "area": 5.298332646755094
+          },
+          {
+            "id": 4,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.166312040185,
+            "area": 5.29833253464614
+          },
+          {
+            "id": 5,
+            "volume": 0.9999999999999992,
+            "target": 1.0,
+            "pressure": -0.16631204604,
+            "area": 5.298332546265695
+          },
+          {
+            "id": 6,
+            "volume": 1.0000000000000004,
+            "target": 1.0,
+            "pressure": -0.166312050217,
+            "area": 5.29833258988727
+          },
+          {
+            "id": 7,
+            "volume": 1.0000000000000004,
+            "target": 1.0,
+            "pressure": -0.166312050613,
+            "area": 5.298332619477178
+          },
+          {
+            "id": 8,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.166312040447,
+            "area": 5.2983325296824555
+          }
+        ],
+        "level": 1,
+        "metrics": {
+          "total_area": 21.15544360419327,
+          "S_cell": 5.288860901048317,
+          "S_int": 2.6444304505241587,
+          "A_sphere": 1.0936491520879892,
+          "Q_iso": 0.7644796658799067
+        }
+      },
+      {
+        "tag": "M1_r2",
+        "vertices": 2032,
+        "edges": 6440,
+        "facets": 4416,
+        "bodies": 8,
+        "total_area": 21.15388008490868,
+        "last_normal_hessian_dA": 3.553e-15,
+        "max_vol_err": 1.776e-15,
+        "sum_volume": 7.999999999999999,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.9999999999999982,
+            "target": 1.0,
+            "pressure": -0.0,
+            "area": 5.257227736904768
+          },
+          {
+            "id": 2,
+            "volume": 0.9999999999999998,
+            "target": 1.0,
+            "pressure": 9.57e-10,
+            "area": 5.257227740120899
+          },
+          {
+            "id": 3,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.166249971749,
+            "area": 5.298884140367849
+          },
+          {
+            "id": 4,
+            "volume": 0.9999999999999998,
+            "target": 1.0,
+            "pressure": -0.166249964217,
+            "area": 5.298884099116544
+          },
+          {
+            "id": 5,
+            "volume": 1.000000000000001,
+            "target": 1.0,
+            "pressure": -0.166249965424,
+            "area": 5.298884104947403
+          },
+          {
+            "id": 6,
+            "volume": 1.0000000000000002,
+            "target": 1.0,
+            "pressure": -0.166249967229,
+            "area": 5.29888411799023
+          },
+          {
+            "id": 7,
+            "volume": 0.9999999999999997,
+            "target": 1.0,
+            "pressure": -0.166249969532,
+            "area": 5.298884130723848
+          },
+          {
+            "id": 8,
+            "volume": 1.0000000000000002,
+            "target": 1.0,
+            "pressure": -0.166249964091,
+            "area": 5.298884099645833
+          }
+        ],
+        "level": 2,
+        "metrics": {
+          "total_area": 21.15388008490868,
+          "S_cell": 5.28847002122717,
+          "S_int": 2.644235010613585,
+          "A_sphere": 1.0935683245916785,
+          "Q_iso": 0.7646491903892746
+        }
+      },
+      {
+        "tag": "M1_r3",
+        "vertices": 8472,
+        "edges": 26128,
+        "facets": 17664,
+        "bodies": 8,
+        "total_area": 21.153488351977035,
+        "last_normal_hessian_dA": 3.553e-15,
+        "max_vol_err": 4.441e-16,
+        "sum_volume": 8.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.0,
+            "area": 5.256425549915969
+          },
+          {
+            "id": 2,
+            "volume": 1.0000000000000002,
+            "target": 1.0,
+            "pressure": 3.27e-10,
+            "area": 5.2564255507331765
+          },
+          {
+            "id": 3,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.166218593697,
+            "area": 5.299020940467601
+          },
+          {
+            "id": 4,
+            "volume": 0.9999999999999999,
+            "target": 1.0,
+            "pressure": -0.166218590618,
+            "area": 5.299020929488551
+          },
+          {
+            "id": 5,
+            "volume": 1.0000000000000002,
+            "target": 1.0,
+            "pressure": -0.166218591388,
+            "area": 5.299020931217113
+          },
+          {
+            "id": 6,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.166218592035,
+            "area": 5.299020934450574
+          },
+          {
+            "id": 7,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.166218592904,
+            "area": 5.299020937889361
+          },
+          {
+            "id": 8,
+            "volume": 0.9999999999999996,
+            "target": 1.0,
+            "pressure": -0.166218590765,
+            "area": 5.299020929791742
+          }
+        ],
+        "level": 3,
+        "metrics": {
+          "total_area": 21.153488351977035,
+          "S_cell": 5.288372087994259,
+          "S_int": 2.6441860439971294,
+          "A_sphere": 1.093548073615308,
+          "Q_iso": 0.7646916718671909
+        }
+      },
+      {
+        "tag": "M1_r4",
+        "vertices": 34600,
+        "edges": 105248,
+        "facets": 70656,
+        "bodies": 8,
+        "total_area": 21.153389252559776,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 8.882e-16,
+        "sum_volume": 7.999999999999999,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 1.0000000000000009,
+            "target": 1.0,
+            "pressure": -0.0,
+            "area": 5.256224841223831
+          },
+          {
+            "id": 2,
+            "volume": 0.9999999999999999,
+            "target": 1.0,
+            "pressure": 9.8e-11,
+            "area": 5.256224841422838
+          },
+          {
+            "id": 3,
+            "volume": 0.9999999999999999,
+            "target": 1.0,
+            "pressure": -0.166207041078,
+            "area": 5.299054805433835
+          },
+          {
+            "id": 4,
+            "volume": 1.0000000000000002,
+            "target": 1.0,
+            "pressure": -0.166207040069,
+            "area": 5.299054802594265
+          },
+          {
+            "id": 5,
+            "volume": 0.9999999999999996,
+            "target": 1.0,
+            "pressure": -0.166207040366,
+            "area": 5.299054803086451
+          },
+          {
+            "id": 6,
+            "volume": 0.9999999999999992,
+            "target": 1.0,
+            "pressure": -0.16620704057,
+            "area": 5.299054803889129
+          },
+          {
+            "id": 7,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.166207040837,
+            "area": 5.299054804769124
+          },
+          {
+            "id": 8,
+            "volume": 0.9999999999999998,
+            "target": 1.0,
+            "pressure": -0.166207040145,
+            "area": 5.299054802699956
+          }
+        ],
+        "level": 4,
+        "metrics": {
+          "total_area": 21.153389252559776,
+          "S_cell": 5.288347313139944,
+          "S_int": 2.644173656569972,
+          "A_sphere": 1.093542950584296,
+          "Q_iso": 0.7647024192022648
+        }
+      }
+    ],
+    "quadratic_M2": [
+      {
+        "tag": "M2_r0",
+        "vertices": 468,
+        "edges": 368,
+        "facets": 276,
+        "bodies": 8,
+        "total_area": 21.153390707261902,
+        "last_normal_hessian_dA": 3.553e-15,
+        "max_vol_err": 5.329e-15,
+        "sum_volume": 8.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.9999999999999947,
+            "target": 1.0,
+            "pressure": -0.0,
+            "area": 5.256373208933081
+          },
+          {
+            "id": 2,
+            "volume": 1.0000000000000018,
+            "target": 1.0,
+            "pressure": 1.56e-10,
+            "area": 5.256373206855878
+          },
+          {
+            "id": 3,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.166225668662,
+            "area": 5.299005864759097
+          },
+          {
+            "id": 4,
+            "volume": 1.0000000000000024,
+            "target": 1.0,
+            "pressure": -0.166225674033,
+            "area": 5.299005832683831
+          },
+          {
+            "id": 5,
+            "volume": 0.9999999999999984,
+            "target": 1.0,
+            "pressure": -0.16622566176,
+            "area": 5.2990057925131415
+          },
+          {
+            "id": 6,
+            "volume": 1.0000000000000009,
+            "target": 1.0,
+            "pressure": -0.166225681245,
+            "area": 5.299005863679848
+          },
+          {
+            "id": 7,
+            "volume": 1.0000000000000027,
+            "target": 1.0,
+            "pressure": -0.166225675959,
+            "area": 5.2990058585689965
+          },
+          {
+            "id": 8,
+            "volume": 0.9999999999999994,
+            "target": 1.0,
+            "pressure": -0.166225663668,
+            "area": 5.299005786529938
+          }
+        ],
+        "level": 0,
+        "metrics": {
+          "total_area": 21.153390707261902,
+          "S_cell": 5.288347676815476,
+          "S_int": 2.644173838407738,
+          "A_sphere": 1.093543025786394,
+          "Q_iso": 0.7647022614383149
+        }
+      },
+      {
+        "tag": "M2_r1",
+        "vertices": 2032,
+        "edges": 1564,
+        "facets": 1104,
+        "bodies": 8,
+        "total_area": 21.153358263355745,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 7.105e-15,
+        "sum_volume": 8.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 1.0000000000000018,
+            "target": 1.0,
+            "pressure": -0.0,
+            "area": 5.256171440647199
+          },
+          {
+            "id": 2,
+            "volume": 0.9999999999999982,
+            "target": 1.0,
+            "pressure": 4.4e-11,
+            "area": 5.256171440543178
+          },
+          {
+            "id": 3,
+            "volume": 1.0,
+            "target": 1.0,
+            "pressure": -0.16620411085,
+            "area": 5.299062274287648
+          },
+          {
+            "id": 4,
+            "volume": 1.000000000000007,
+            "target": 1.0,
+            "pressure": -0.166204113348,
+            "area": 5.299062275558504
+          },
+          {
+            "id": 5,
+            "volume": 0.9999999999999993,
+            "target": 1.0,
+            "pressure": -0.166204111439,
+            "area": 5.299062272439222
+          },
+          {
+            "id": 6,
+            "volume": 0.9999999999999943,
+            "target": 1.0,
+            "pressure": -0.166204114329,
+            "area": 5.299062276186295
+          },
+          {
+            "id": 7,
+            "volume": 1.0000000000000056,
+            "target": 1.0,
+            "pressure": -0.166204112187,
+            "area": 5.299062274461449
+          },
+          {
+            "id": 8,
+            "volume": 0.9999999999999938,
+            "target": 1.0,
+            "pressure": -0.166204111722,
+            "area": 5.299062272587987
+          }
+        ],
+        "level": 1,
+        "metrics": {
+          "total_area": 21.153358263355745,
+          "S_cell": 5.288339565838936,
+          "S_int": 2.644169782919468,
+          "A_sphere": 1.0935413485703016,
+          "Q_iso": 0.7647057800238015
+        }
+      },
+      {
+        "tag": "M2_r2",
+        "vertices": 8472,
+        "edges": 6440,
+        "facets": 4416,
+        "bodies": 8,
+        "total_area": 21.15335613453022,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 2.243e-14,
+        "sum_volume": 8.0,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.9999999999999911,
+            "target": 1.0,
+            "pressure": -0.0,
+            "area": 5.256158860391305
+          },
+          {
+            "id": 2,
+            "volume": 0.999999999999996,
+            "target": 1.0,
+            "pressure": 1.3e-11,
+            "area": 5.25615886038026
+          },
+          {
+            "id": 3,
+            "volume": 0.9999999999999993,
+            "target": 1.0,
+            "pressure": -0.166202078835,
+            "area": 5.2990657579633345
+          },
+          {
+            "id": 4,
+            "volume": 1.0000000000000224,
+            "target": 1.0,
+            "pressure": -0.166202078985,
+            "area": 5.2990657582009675
+          },
+          {
+            "id": 5,
+            "volume": 0.9999999999999956,
+            "target": 1.0,
+            "pressure": -0.166202078713,
+            "area": 5.299065757991838
+          },
+          {
+            "id": 6,
+            "volume": 0.9999999999999987,
+            "target": 1.0,
+            "pressure": -0.166202079429,
+            "area": 5.299065758155337
+          },
+          {
+            "id": 7,
+            "volume": 1.0000000000000047,
+            "target": 1.0,
+            "pressure": -0.166202079109,
+            "area": 5.299065757991441
+          },
+          {
+            "id": 8,
+            "volume": 0.9999999999999921,
+            "target": 1.0,
+            "pressure": -0.166202078605,
+            "area": 5.299065757985987
+          }
+        ],
+        "level": 2,
+        "metrics": {
+          "total_area": 21.15335613453022,
+          "S_cell": 5.288339033632555,
+          "S_int": 2.6441695168162775,
+          "A_sphere": 1.0935412385188048,
+          "Q_iso": 0.7647060108985625
+        }
+      },
+      {
+        "tag": "M2_r3",
+        "vertices": 34600,
+        "edges": 26128,
+        "facets": 17664,
+        "bodies": 8,
+        "total_area": 21.1533559956655,
+        "last_normal_hessian_dA": 0.0,
+        "max_vol_err": 3.375e-14,
+        "sum_volume": 7.999999999999999,
+        "bodies_detail": [
+          {
+            "id": 1,
+            "volume": 0.9999999999999662,
+            "target": 1.0,
+            "pressure": -0.0,
+            "area": 5.256158104811862
+          },
+          {
+            "id": 2,
+            "volume": 0.9999999999999846,
+            "target": 1.0,
+            "pressure": 4e-12,
+            "area": 5.256158104809656
+          },
+          {
+            "id": 3,
+            "volume": 1.0000000000000115,
+            "target": 1.0,
+            "pressure": -0.166202074902,
+            "area": 5.299065963592354
+          },
+          {
+            "id": 4,
+            "volume": 0.9999999999999909,
+            "target": 1.0,
+            "pressure": -0.166202074872,
+            "area": 5.299065963644078
+          },
+          {
+            "id": 5,
+            "volume": 1.000000000000012,
+            "target": 1.0,
+            "pressure": -0.166202074814,
+            "area": 5.299065963615402
+          },
+          {
+            "id": 6,
+            "volume": 0.9999999999999931,
+            "target": 1.0,
+            "pressure": -0.166202075042,
+            "area": 5.29906596363266
+          },
+          {
+            "id": 7,
+            "volume": 1.0000000000000133,
+            "target": 1.0,
+            "pressure": -0.166202074977,
+            "area": 5.299065963603236
+          },
+          {
+            "id": 8,
+            "volume": 1.0000000000000284,
+            "target": 1.0,
+            "pressure": -0.166202074792,
+            "area": 5.299065963621744
+          }
+        ],
+        "level": 3,
+        "metrics": {
+          "total_area": 21.1533559956655,
+          "S_cell": 5.288338998916375,
+          "S_int": 2.6441694994581875,
+          "A_sphere": 1.0935412313400719,
+          "Q_iso": 0.7647060259586816
+        }
+      }
+    ],
+    "richardson_M1_O_h2": [
+      {
+        "from_levels": [
+          0,
+          1
+        ],
+        "S_prev": 5.290508237866338,
+        "S_curr": 5.288860901048317,
+        "S_richardson": 5.288311788775644,
+        "delta": -0.0016473368180207615
+      },
+      {
+        "from_levels": [
+          1,
+          2
+        ],
+        "S_prev": 5.288860901048317,
+        "S_curr": 5.28847002122717,
+        "S_richardson": 5.288339727953454,
+        "delta": -0.00039087982114782704
+      },
+      {
+        "from_levels": [
+          2,
+          3
+        ],
+        "S_prev": 5.28847002122717,
+        "S_curr": 5.288372087994259,
+        "S_richardson": 5.288339443583289,
+        "delta": -9.793323291074074e-05
+      },
+      {
+        "from_levels": [
+          3,
+          4
+        ],
+        "S_prev": 5.288372087994259,
+        "S_curr": 5.288347313139944,
+        "S_richardson": 5.2883390548551725,
+        "delta": -2.477485431473525e-05
+      }
+    ],
+    "richardson_M2_O_h4": [
+      {
+        "from_levels": [
+          0,
+          1
+        ],
+        "S_prev": 5.288347676815476,
+        "S_curr": 5.288339565838936,
+        "S_richardson": 5.288339025107167,
+        "delta": -8.110976539299486e-06
+      },
+      {
+        "from_levels": [
+          1,
+          2
+        ],
+        "S_prev": 5.288339565838936,
+        "S_curr": 5.288339033632555,
+        "S_richardson": 5.288338998152129,
+        "delta": -5.3220638118745e-07
+      },
+      {
+        "from_levels": [
+          2,
+          3
+        ],
+        "S_prev": 5.288339033632555,
+        "S_curr": 5.288338998916375,
+        "S_richardson": 5.288338996601963,
+        "delta": -3.471618015282729e-08
+      }
+    ],
+    "best_linear_pl_upper_bound_S_cell": 5.288347313139944,
+    "best_quadratic_nonbound_S_cell": 5.288338998916375,
+    "extrapolated_M1_S_cell": 5.2883390548551725,
+    "extrapolated_M2_S_cell": 5.288338996601963,
+    "dumps": {
+      "2": {
+        "path": "structures/baselines/dumps/weaire_phelan_M1_r2.dmp",
+        "sha256": "a5cd3e7c0d35e1e2533e50db987cf8be9ea2e235f975a609dbaf620fda67bbba"
+      },
+      "3": {
+        "path": "structures/baselines/dumps/weaire_phelan_M1_r3.dmp",
+        "sha256": "3e6ca3f3daa4dd41ef9a67dc8b4b9f32c7025ffb753b053026987f734d6a6636"
+      },
+      "4": {
+        "path": "structures/baselines/dumps/weaire_phelan_M1_r4.dmp",
+        "sha256": "4027cfdfff536f2f5720416a049d9fa4d77f8b652e275b7f042cf23af0125617"
+      }
+    }
+  },
+  "comparison": {
+    "wp_vs_kelvin_S_cell_diff": -0.01793702738805969,
+    "wp_vs_kelvin_relative_reduction_pct": 0.33803419398020773,
+    "reddy2018_BCC_A_sphere": 1.097251,
+    "reddy2018_A15_A_sphere": 1.093541,
+    "kelvin_vs_reddy_A_diff": -6.878900240536723e-07,
+    "wp_vs_reddy_A_diff": 2.3086148948081586e-07
+  }
+}

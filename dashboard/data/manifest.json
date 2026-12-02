@@ -1,0 +1,569 @@
+{
+  "generated_utc": "2026-12-02T06:12:36Z",
+  "kpi": {
+    "wp_baseline_S_cell": 5.288338993,
+    "wp_baseline_linear_ub": 5.288347313139944,
+    "wp_verified": true,
+    "kelvin_baseline_S_cell": 5.30627602,
+    "best_candidate": null,
+    "total_explored": 2,
+    "total_cataloged": 2,
+    "total_verified": 2
+  },
+  "structures": [
+    {
+      "id": "weaire_phelan",
+      "name": "Weaire\u2013Phelan (A15)",
+      "family": "Frank\u2013Kasper A15",
+      "category": "baseline",
+      "space_group": "Pm-3n",
+      "n_cells": 8,
+      "S_cell": 5.288338993,
+      "S_cell_linear_ub": 5.288347313139944,
+      "A_sphere": 1.0935412301166632,
+      "Q_iso": 0.7647060285252462,
+      "mean_faces": 13.5,
+      "cell_types_summary": "2 \u00d7 Z12 (12 pent) + 6 \u00d7 Z14 (12 pent, 2 hex)",
+      "opus_verified": true,
+      "verification_doc": "docs/verifications/V1_baselines_audit.md",
+      "mesh_url": "data/meshes/weaire_phelan.json",
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 2.2204460492503135e-15,
+        "sum_volume_vs_torus_rel_err": 0.0,
+        "space_filling_volume_exact": true
+      },
+      "plateau_diagnostics": {
+        "edge_valence_counts": {
+          "2": 25392,
+          "3": 736
+        },
+        "plateau_vertex_valence_counts": {
+          "2": 644,
+          "4": 46
+        },
+        "triple_junction_dihedral_deg": {
+          "count": 2208,
+          "mean": 120.0,
+          "max_dev_from_120": 1.43380510625191
+        },
+        "tetrahedral_vertex_angle_deg": {
+          "count": 276,
+          "ideal": 109.47122063449069,
+          "mean": 109.47464834139492,
+          "max_dev_from_ideal": 2.3084193636458963
+        }
+      },
+      "cells_summary": [
+        {
+          "id": 1,
+          "volume": 1.0000000000000002,
+          "volume_rel_err": 4.440892098500627e-16,
+          "surface_area": 5.256425549915979,
+          "normalized_S_cell": 5.256425549915978,
+          "euler_chi": 2,
+          "holonomy_errors": 0,
+          "open_edges": 0,
+          "mesh_V": 1922,
+          "mesh_E": 5760,
+          "mesh_F": 3840,
+          "foam_face_count": 12,
+          "foam_face_gon_hist": {
+            "5": 12
+          },
+          "centroid": [
+            1.999643499020521,
+            0.00047451840112813537,
+            0.00019191460773762127
+          ]
+        },
+        {
+          "id": 2,
+          "volume": 0.9999999999999996,
+          "volume_rel_err": 2.2204460492503136e-16,
+          "surface_area": 5.256425550733173,
+          "normalized_S_cell": 5.256425550733175,
+          "euler_chi": 2,
+          "holonomy_errors": 0,
+          "open_edges": 0,
+          "mesh_V": 1922,
+          "mesh_E": 5760,
+          "mesh_F": 3840,
+          "foam_face_count": 12,
+          "foam_face_gon_hist": {
+            "5": 12
+          },
+          "centroid": [
+            0.9996547405640673,
+            1.0004841907733544,
+            1.0001868322254863
+          ]
+        },
+        {
+          "id": 3,
+          "volume": 1.0000000000000007,
+          "volume_rel_err": 8.881784197001254e-16,
+          "surface_area": 5.299020940467593,
+          "normalized_S_cell": 5.2990209404675905,
+          "euler_chi": 2,
+          "holonomy_errors": 0,
+          "open_edges": 0,
+          "mesh_V": 2306,
+          "mesh_E": 6912,
+          "mesh_F": 4608,
+          "foam_face_count": 14,
+          "foam_face_gon_hist": {
+            "5": 12,
+            "6": 2
+          },
+          "centroid": [
+            0.49964754449213705,
+            0.00047868985513547987,
+            1.0001973556746673
+          ]
+        },
+        {
+          "id": 4,
+          "volume": 0.9999999999999999,
+          "volume_rel_err": 1.1102230246251568e-16,
+          "surface_area": 5.299020929488554,
+          "normalized_S_cell": 5.299020929488555,
+          "euler_chi": 2,
+          "holonomy_errors": 0,
+          "open_edges": 0,
+          "mesh_V": 2306,
+          "mesh_E": 6912,
+          "mesh_F": 4608,
+          "foam_face_count": 14,
+          "foam_face_gon_hist": {
+            "5": 12,
+            "6": 2
+          },
+          "centroid": [
+            1.4996505045356108,
+            0.0004808274483157724,
+            1.000193217809924
+          ]
+        },
+        {
+          "id": 5,
+          "volume": 1.000000000000002,
+          "volume_rel_err": 2.2204460492503135e-15,
+          "surface_area": 5.299020931217099,
+          "normalized_S_cell": 5.2990209312170915,
+          "euler_chi": 2,
+          "holonomy_errors": 0,
+          "open_edges": 0,
+          "mesh_V": 2306,
+          "mesh_E": 6912,
+          "mesh_F": 4608,
+          "foam_face_count": 14,
+          "foam_face_gon_hist": {
+            "5": 12,
+            "6": 2
+          },
+          "centroid": [
+            1.999656156581554,
+            1.0004673439071512,
+            0.5001819817312558
+          ]
+        },
+        {
+          "id": 6,
+          "volume": 0.9999999999999981,
+          "volume_rel_err": 1.6653345369377352e-15,
+          "surface_area": 5.299020934450585,
+          "normalized_S_cell": 5.299020934450591,
+          "euler_chi": 2,
+          "holonomy_errors": 0,
+          "open_edges": 0,
+          "mesh_V": 2306,
+          "mesh_E": 6912,
+          "mesh_F": 4608,
+          "foam_face_count": 14,
+          "foam_face_gon_hist": {
+            "5": 12,
+            "6": 2
+          },
+          "centroid": [
+            1.999651873030153,
+            1.000469320414878,
+            1.5001850096157672
+          ]
+        },
+        {
+          "id": 7,
+          "volume": 1.000000000000001,
+          "volume_rel_err": 1.3322676295501882e-15,
+          "surface_area": 5.299020937889357,
+          "normalized_S_cell": 5.299020937889353,
+          "euler_chi": 2,
+          "holonomy_errors": 0,
+          "open_edges": 0,
+          "mesh_V": 2306,
+          "mesh_E": 6912,
+          "mesh_F": 4608,
+          "foam_face_count": 14,
+          "foam_face_gon_hist": {
+            "5": 12,
+            "6": 2
+          },
+          "centroid": [
+            0.999652623712494,
+            0.5004832285800455,
+            0.0001803026325380151
+          ]
+        },
+        {
+          "id": 8,
+          "volume": 0.9999999999999977,
+          "volume_rel_err": 2.109423746787798e-15,
+          "surface_area": 5.299020929791744,
+          "normalized_S_cell": 5.299020929791752,
+          "euler_chi": 2,
+          "holonomy_errors": 0,
+          "open_edges": 0,
+          "mesh_V": 2306,
+          "mesh_E": 6912,
+          "mesh_F": 4608,
+          "foam_face_count": 14,
+          "foam_face_gon_hist": {
+            "5": 12,
+            "6": 2
+          },
+          "centroid": [
+            0.9996546481660222,
+            1.500478028090026,
+            0.00018109950547590313
+          ]
+        }
+      ],
+      "convergence_m1": [
+        {
+          "level": 0,
+          "facets": 276,
+          "S_cell": 5.290508237866338,
+          "max_vol_err": 1.776e-15
+        },
+        {
+          "level": 1,
+          "facets": 1104,
+          "S_cell": 5.288860901048317,
+          "max_vol_err": 1.776e-15
+        },
+        {
+          "level": 2,
+          "facets": 4416,
+          "S_cell": 5.28847002122717,
+          "max_vol_err": 1.776e-15
+        },
+        {
+          "level": 3,
+          "facets": 17664,
+          "S_cell": 5.288372087994259,
+          "max_vol_err": 4.441e-16
+        },
+        {
+          "level": 4,
+          "facets": 70656,
+          "S_cell": 5.288347313139944,
+          "max_vol_err": 8.882e-16
+        }
+      ],
+      "convergence_m2": [
+        {
+          "level": 0,
+          "facets": 276,
+          "S_cell": 5.288347676815476,
+          "max_vol_err": 5.329e-15
+        },
+        {
+          "level": 1,
+          "facets": 1104,
+          "S_cell": 5.288339565838936,
+          "max_vol_err": 7.105e-15
+        },
+        {
+          "level": 2,
+          "facets": 4416,
+          "S_cell": 5.288339033632555,
+          "max_vol_err": 2.243e-14
+        },
+        {
+          "level": 3,
+          "facets": 17664,
+          "S_cell": 5.288338998916375,
+          "max_vol_err": 3.375e-14
+        }
+      ],
+      "notes": "Official Ken Brakke phelanc.fe. Opus L3 locked continuum estimate: 5.28833899 \u00b1 1e-8; verified embedded PL upper bound: 5.288347313140 (M1 r4, 70,656 facets)."
+    },
+    {
+      "id": "kelvin",
+      "name": "Kelvin (BCC)",
+      "family": "BCC Bitruncated",
+      "category": "baseline",
+      "space_group": "Im-3m",
+      "n_cells": 2,
+      "S_cell": 5.30627602,
+      "S_cell_linear_ub": 5.306285973371466,
+      "A_sphere": 1.097250311284905,
+      "Q_iso": 0.7569773097946922,
+      "mean_faces": 14.0,
+      "cell_types_summary": "2 \u00d7 Z14 (6 quad, 8 saddle hex)",
+      "opus_verified": true,
+      "verification_doc": "docs/verifications/V1_baselines_audit.md",
+      "mesh_url": "data/meshes/kelvin.json",
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 6.661338147750939e-16,
+        "sum_volume_vs_torus_rel_err": 4.440892098500626e-16,
+        "space_filling_volume_exact": true
+      },
+      "plateau_diagnostics": {
+        "edge_valence_counts": {
+          "2": 6624,
+          "3": 192
+        },
+        "plateau_vertex_valence_counts": {
+          "2": 168,
+          "4": 12
+        },
+        "triple_junction_dihedral_deg": {
+          "count": 576,
+          "mean": 120.0,
+          "max_dev_from_120": 2.5999303703503074
+        },
+        "tetrahedral_vertex_angle_deg": {
+          "count": 72,
+          "ideal": 109.47122063449069,
+          "mean": 109.49992751320421,
+          "max_dev_from_ideal": 4.362536003668637
+        }
+      },
+      "cells_summary": [
+        {
+          "id": 1,
+          "volume": 0.5000000000000003,
+          "volume_rel_err": 6.661338147750939e-16,
+          "surface_area": 3.3428437361834127,
+          "normalized_S_cell": 5.306433663382853,
+          "euler_chi": 2,
+          "holonomy_errors": 0,
+          "open_edges": 0,
+          "mesh_V": 2306,
+          "mesh_E": 6912,
+          "mesh_F": 4608,
+          "foam_face_count": 14,
+          "foam_face_gon_hist": {
+            "4": 6,
+            "6": 8
+          },
+          "centroid": [
+            0.5000000000978347,
+            0.500000000071086,
+            0.5000000000885251
+          ]
+        },
+        {
+          "id": 2,
+          "volume": 0.5,
+          "volume_rel_err": 0.0,
+          "surface_area": 3.342843736179523,
+          "normalized_S_cell": 5.306433663376681,
+          "euler_chi": 2,
+          "holonomy_errors": 0,
+          "open_edges": 0,
+          "mesh_V": 2306,
+          "mesh_E": 6912,
+          "mesh_F": 4608,
+          "foam_face_count": 14,
+          "foam_face_gon_hist": {
+            "4": 6,
+            "6": 8
+          },
+          "centroid": [
+            0.9999999998520048,
+            0.9999999999084193,
+            0.999999999833155
+          ]
+        }
+      ],
+      "convergence_m1": [
+        {
+          "level": 0,
+          "facets": 72,
+          "S_cell": 5.314739699971957,
+          "max_vol_err": 0.0
+        },
+        {
+          "level": 1,
+          "facets": 288,
+          "S_cell": 5.308741192537451,
+          "max_vol_err": 5.551e-17
+        },
+        {
+          "level": 2,
+          "facets": 1152,
+          "S_cell": 5.306902463676005,
+          "max_vol_err": 1.11e-16
+        },
+        {
+          "level": 3,
+          "facets": 4608,
+          "S_cell": 5.30643366337977,
+          "max_vol_err": 5.551e-17
+        },
+        {
+          "level": 4,
+          "facets": 18432,
+          "S_cell": 5.306315719633222,
+          "max_vol_err": 5.551e-17
+        },
+        {
+          "level": 5,
+          "facets": 73728,
+          "S_cell": 5.306285973371466,
+          "max_vol_err": 2.22e-16
+        }
+      ],
+      "convergence_m2": [
+        {
+          "level": 0,
+          "facets": 72,
+          "S_cell": 5.306341256588949,
+          "max_vol_err": 0.0
+        },
+        {
+          "level": 1,
+          "facets": 288,
+          "S_cell": 5.3062787691802455,
+          "max_vol_err": 2.22e-16
+        },
+        {
+          "level": 2,
+          "facets": 1152,
+          "S_cell": 5.306276878524247,
+          "max_vol_err": 1.11e-16
+        },
+        {
+          "level": 3,
+          "facets": 4608,
+          "S_cell": 5.306276091515926,
+          "max_vol_err": 2.22e-16
+        },
+        {
+          "level": 4,
+          "facets": 18432,
+          "S_cell": 5.306276028210392,
+          "max_vol_err": 4.441e-16
+        }
+      ],
+      "notes": "Official Ken Brakke twointor.fe. Opus L3 locked continuum estimate: 5.30627602 \u00b1 1e-8; verified embedded PL upper bound: 5.306285973371 (M1 r5, 73,728 facets)."
+    }
+  ],
+  "literature_refs": [
+    {
+      "name": "A15 (WP)",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.093541,
+      "S_cell": 5.2883378801613725,
+      "n_cells": 8,
+      "mean_Z": 13.5
+    },
+    {
+      "name": "sigma",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.094759,
+      "S_cell": 5.294228098761348,
+      "n_cells": 30,
+      "mean_Z": 13.467
+    },
+    {
+      "name": "H",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.095271,
+      "S_cell": 5.296704118402718,
+      "n_cells": 30,
+      "mean_Z": 13.467
+    },
+    {
+      "name": "P",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.096795,
+      "S_cell": 5.304074145616481,
+      "n_cells": 56,
+      "mean_Z": 13.429
+    },
+    {
+      "name": "BCC (Kelvin)",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.097251,
+      "S_cell": 5.306279350609575,
+      "n_cells": 2,
+      "mean_Z": 14.0
+    },
+    {
+      "name": "Z",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.097376,
+      "S_cell": 5.306883847592331,
+      "n_cells": 7,
+      "mean_Z": 13.429
+    },
+    {
+      "name": "delta",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.09771,
+      "S_cell": 5.308499063530256,
+      "n_cells": 56,
+      "mean_Z": 13.429
+    },
+    {
+      "name": "M",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.099034,
+      "S_cell": 5.31490189557161,
+      "n_cells": 52,
+      "mean_Z": 13.385
+    },
+    {
+      "name": "mu",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.099231,
+      "S_cell": 5.315854582816433,
+      "n_cells": 39,
+      "mean_Z": 13.385
+    },
+    {
+      "name": "p-sigma",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.099258,
+      "S_cell": 5.315985154164709,
+      "n_cells": 26,
+      "mean_Z": 13.385
+    },
+    {
+      "name": "C14",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.100958,
+      "S_cell": 5.324206313130193,
+      "n_cells": 12,
+      "mean_Z": 13.333
+    },
+    {
+      "name": "C15",
+      "source": "Reddy et al. 2018 [V]",
+      "A_sphere": 1.100958,
+      "S_cell": 5.324206313130193,
+      "n_cells": 24,
+      "mean_Z": 13.333
+    }
+  ]
+}
