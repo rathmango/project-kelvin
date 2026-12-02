@@ -1,0 +1,31 @@
+# Lean 4 / Lake
+/.lake/
+/build/
+*.olean
+*.ilean
+*.trace
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Surface Evolver / C build artifacts
+*.o
+*.dmp
+*.ps
+*.eps
+
+# Dashboard / Node
+node_modules/
+dashboard/dist/
+
+# Local third-party PDFs & large vendor tarballs (keep out of git)
+papers_local/
+vendor/
+
+# OS / Editor
+.DS_Store
+.vscode/.ropeproject

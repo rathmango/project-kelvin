@@ -1,0 +1,50 @@
+# Project Kelvin — Research Operating Protocol & Active Orca Sessions
+
+This document is the operational runbook for [AGENTS.md](../AGENTS.md).
+
+## 1. Per-Step Workflow Loop (Strict Order)
+
+1. **Observe / Gather Raw Evidence:** Collect primary-source literature, Surface Evolver reproductions (`twointor.fe`, `phelanc.fe`), geometric invariants, or candidate space-filling structures without prematurely locking in a conclusion.
+2. **Independent Numerical & Geometric Audit (Opus — English):** Send raw Surface Evolver outputs, mesh geometries, cell volumes, face-area accounting (shared-face convention), periodic boundary checks, convergence curves, or literature constants to the persistent Opus Orca worker for independent adversarial double-checking.
+3. **Two-Stage Zero-Anchoring Abduction Debate (Carbon High — English):**
+   - **Stage 1 (Raw-Facts-Only):** Send ONLY raw verified observations, reproduced baseline measurements, exact mathematical constraints, and killed dead-ends to Carbon High — **NEVER** list candidate directions ("Track A/B/C", "Options A–D") or inject Lead Researcher hypotheses in Turn 1. Let Carbon High independently generate competing explanatory hypotheses and discovery directions (including null/artifact/skeptical hypotheses).
+   - **Stage 2 (Cross-Challenge):** Only AFTER receiving Carbon High's unanchored Stage 1 response may the Lead Researcher introduce additional competing ideas, critiques, or counter-checks so all candidates compete on equal footing BEFORE deciding.
+   - If an anchored prompt is ever sent accidentally, stop/discard that dispatch immediately and launch a fresh uncontaminated Carbon High session.
+4. **Seal Spec & Execute:** Record every debate summary and decision in `docs/debates/`. For computational discovery or verification runs, seal a pre-registered spec in `docs/specs/` before executing scripts in `experiments/scripts/` and storing raw outputs in `experiments/results/` and `structures/`. Update the interactive 3D viewer and live record dashboard (`dashboard/`) whenever verified milestones or notable candidates arrive.
+5. **Report to User (Korean):** Present verified facts, debate summary, Opus verification verdict, 3D dashboard updates, and decided next action in Korean.
+
+## 2. Active Persistent Orca Sessions
+
+- **Orca Project / Worktree:** `c2b10acb-5d11-48f8-a637-a3b9c4d6921f::/Users/mingyu/project-kelvin` (`repo:c2b10acb-5d11-48f8-a637-a3b9c4d6921f`)
+- **Repository Path:** `/Users/mingyu/project-kelvin`
+- **Active Research Branch:** `research/cycle1`
+- **Orchestration Run ID:** *(To be initialized by Lead Researcher in Cycle 1)*
+
+| Role | Agent | Model | Effort | Language | Dispatch ID | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | *(spawn in Cycle 1)* | pending |
+| Independent Verifier (Primary) | `antigravity` (`agy`) | `claude-opus-5-5-high` | `high` | English | *(spawn in Cycle 1)* | pending |
+| Independent Verifier (Quota Fallback) | `claude` (Claude Code) | `opus` | `xhigh` | English | *(on-demand fallback)* | standby |
+
+## 3. Repository Map
+
+- `AGENTS.md` — Mandatory research operating rules (identical protocol to Projects 103 & 1066)
+- `docs/PROJECT_BRIEF.md` — Complete Project Kelvin scientific problem statement, targets, tools, success levels, and 3D dashboard specification
+- `docs/debates/` — Logged Two-Stage Abduction debates and convergence decisions
+- `docs/verifications/` — Independent Opus adversarial verification audits (baseline checks, candidate falsification, convergence & volume audits)
+- `docs/specs/` — Sealed pre-registered experimental & verification specifications
+- `experiments/scripts/` — Reproducible simulation, tessellation, search, and verification scripts
+- `experiments/results/` — Raw structured JSON/CSV outputs of executed experiments
+- `structures/` — Reproducible 3D foam files (`.fe`, coordinates, topology, periodic lattice vectors, printable/viewable 3D exports)
+- `dashboard/` — Interactive 3D structure viewer & live record comparison dashboard
+
+## 4. Success Ladder Tracker
+
+| Level | Milestone | Status |
+| :--- | :--- | :--- |
+| **Level 1** | Independent high-precision reproduction of Kelvin (`twointor.fe`) and Weaire–Phelan (`phelanc.fe`) baselines in Surface Evolver + Opus audit | Not started |
+| **Level 2** | Discovery of a genuinely novel equal-volume space-filling structure absent from prior literature | Not started |
+| **Level 3** | Candidate achieving lower surface area per unit volume than verified Weaire–Phelan baseline + independent numerical verification | Not started |
+| **Level 4** | Rigorous proof of geometric admissibility, equal volumes, periodic compatibility, and strict upper-bound superiority over verified Weaire–Phelan | Not started |
+| **Level 5** | Proof of global optimality within a well-defined structural family | Not started |
+| **Level 6** | Full resolution of the Kelvin Problem (global optimality across all equal-volume partitions of $\mathbb{R}^3$) | Not started |
