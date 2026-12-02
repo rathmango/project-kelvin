@@ -18,13 +18,13 @@ This document is the operational runbook for [AGENTS.md](../AGENTS.md).
 - **Orca Project / Worktree:** `c2b10acb-5d11-48f8-a637-a3b9c4d6921f::/Users/mingyu/project-kelvin` (`repo:c2b10acb-5d11-48f8-a637-a3b9c4d6921f`)
 - **Repository Path:** `/Users/mingyu/project-kelvin`
 - **Active Research Branch:** `research/cycle1`
-- **Orchestration Run ID:** *(To be initialized by Lead Researcher in Cycle 1)*
+- **Orchestration Run ID:** `run_4a2574d28cf5`
 
 | Role | Agent | Model | Effort | Language | Dispatch ID | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | *(spawn in Cycle 1)* | pending |
-| Independent Verifier (Primary) | `antigravity` (`agy`) | `claude-opus-5-5-high` | `high` | English | *(spawn in Cycle 1)* | pending |
-| Independent Verifier (Quota Fallback) | `claude` (Claude Code) | `opus` | `xhigh` | English | *(on-demand fallback)* | standby |
+| Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | `ctx_e85879605060` | active (kept open, uncontaminated standby) |
+| Independent Verifier (Primary) | `antigravity` (`agy`) | `claude-opus-5-5-high` | `high` | English | `ctx_6c473d394ecc` | stopped (3rd-party quota exhausted at Cycle 1 init) |
+| Independent Verifier (Quota Fallback) | `claude` (Claude Code) | `opus` | `xhigh` | English | `ctx_a009fc2ea813` | active (kept open, primary verifier) |
 
 ## 3. Repository Map
 

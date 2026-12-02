@@ -1,0 +1,23 @@
+# Project Kelvin — Evidence-Tagged Claim Ledger (`assay` I1)
+
+Every decision-relevant claim is tagged once per `assay` I1:
+- `[V]` Verified first-hand this cycle against a primary source, exact computation, or independent audit (`as_of` UTC + `scope`).
+- `[L]` Reported by a peer/verifier, not independently re-checked by Lead.
+- `[S]` Secondary source (search snippet, summary, uncited secondary claim).
+- `[E]` Estimate, derived conversion, or heuristic judgment.
+- `[U]` Unknown / unverified.
+
+| ID | Tag | Claim | `as_of` (UTC) | Scope / Evidence |
+| :--- | :---: | :--- | :---: | :--- |
+| **C001** | `[V]` | Surface Evolver 2.70a (64-bit) builds and runs natively on Apple Silicon arm64 using headless `nulgraph.c` (+1-line `set_graphics_title` stub). | 2026-12-02T05:25Z | Official `evolver-2.70.tar.gz` from `kenbrakke.com`; smoke-tested on `twointor.fe` and `phelanc.fe`. |
+| **C002** | `[V]` | Official upstream `twointor.fe` (SHA-256 `47c50c68...`) and `phelanc.fe` (SHA-256 `37ea6f5d...`) are preserved verbatim in `structures/baselines/`. | 2026-12-02T05:26Z | Extracted directly from official `evolver-2.70.tar.gz` `fe/` directory. |
+| **C003** | `[V]` | Exact flat BCC Voronoi cell (truncated octahedron) unit-volume surface area is $S_{\text{cell}} = 3(1+2\sqrt{3})/4^{2/3} \approx 5.31473806844...$ ($\mathcal{A} \approx 1.09900012$). | 2026-12-02T05:25Z | Verified from `arXiv:2603.27221` Thm. 3.1 and `twointor.fe` initial `total_area = 3.348076211353` $\times 2^{2/3}$. |
+| **C004** | `[V]` | Exact flat-faced equal-volume Weaire–Phelan polyhedron area (Kusner & Sullivan 1996, $c = 2^{1/3}$) is $S_{\text{flat-WP}} = \frac{3}{2} + \frac{3\sqrt{6}}{2} + \frac{1}{8}(6\sqrt{5}-4\sqrt{6}-3)2^{2/3} \approx 5.2969504$. | 2026-12-02T05:26Z | Verified from `arXiv:1806.01726` Eq. (A14) citing Kusner & Sullivan (1996). |
+| **C005** | `[V]` | Reddy et al. (2018) `arXiv:1806.01726` Figs. 7–18 report equal-volume SE minimal areas $\mathcal{A}(X)$ for BCC (`1.097251`) and 11 FK phases: A15 (`1.093541`), $\sigma$ (`1.094759`), H (`1.095271`), P (`1.096795`), Z (`1.097376`), $\delta$ (`1.097710`), M (`1.099034`), $\mu$ (`1.099231`), $p\sigma$ (`1.099258`), C14 (`1.100958`), C15 (`1.100958`). | 2026-12-02T05:27Z | Read directly from rendered primary PDF pages 23–30 of `arXiv:1806.01726`. |
+| **C006** | `[V]` | In `arXiv:1806.01726` Figs. 7–18, unequal-volume CVP for C15 yields $\mathcal{A}_{\text{CVP}} = 1.093382$ (below equal-volume A15's `1.093541`), whereas equal-volume C15 jumps to `1.100958`. | 2026-12-02T05:27Z | Read directly from Fig. 18 (`1806_page-30.png`) and Fig. 8 (`1806_page-23.png`). |
+| **C007** | `[V]` | Cox, Graner, Mosseri & Sadoc (2017) `arXiv:1610.09286` tested 3 dodecagonal quasicrystalline FK foams (DQ-A, DQ-B1, DQ-B2) up to ~2000 bubbles; DQ-A beat Kelvin and approached but did not beat Weaire–Phelan; across FK phases area followed empirical fit $S_{\text{cell}} \approx 5.274 + 0.02 F_{\text{rms}}$. | 2026-12-02T05:24Z | Read directly from `arXiv:1610.09286` §§4–5, Figs. 6–8. |
+| **C008** | `[V]` | Cesaroni & Novaga (2023–2026) proved existence/regularity of minimal lattice-periodic foams (`arXiv:2302.07112`), non-optimality of Kelvin/RD for fixed inradius (`arXiv:2407.07534`), and strict local minimality of BCC among parallelohedra (`arXiv:2603.27221`), confirming the Kelvin problem remains open. | 2026-12-02T05:25Z | Read directly from `arXiv:2302.07112`, `arXiv:2407.07534`, `arXiv:2603.27221`. |
+| **C009** | `[V]` | Domokos, Goriely, Horváth & Regős (2024–2025) `arXiv:2412.04491` embedded Kelvin's foam in a 1-parameter family of soft tilings linking Schwarz P/D TPMS to BCC; no lower-area foam than Weaire–Phelan was constructed. | 2026-12-02T05:24Z | Read directly from `arXiv:2412.04491`. |
+| **C010** | `[S]` | Gabbrielli (2009) *Phil. Mag. Lett.* 89(8):483–491 found a non-FK periodic counterexample to Kelvin (with 4-, 5-, 6-sided faces from Swift–Hohenberg) that does not beat Weaire–Phelan; exact 6-digit area is `[U]`. | 2026-12-02T05:26Z | Secondary web summaries only; primary PDF behind publisher paywall. |
+| **C011** | `[S]` | Dutour Sikirić, Delgado-Friedrichs & Deza (2010) *Acta Cryst. A* 66:602–615 enumerated 84 Frank–Kasper space-fullerene structures (vs. 27 known alloy structures). | 2026-12-02T05:26Z | Secondary web summary + citation in `arXiv:1610.09286` Ref. [38]. |
+| **C012** | `[U]` | High-precision independently reproduced Surface Evolver brackets for Kelvin (`twointor.fe`) and Weaire–Phelan (`phelanc.fe`) (Level 1 target). | 2026-12-02T05:27Z | Pending Spec S1 execution and independent Claude Code Opus xhigh audit. |
