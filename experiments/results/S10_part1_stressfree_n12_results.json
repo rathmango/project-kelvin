@@ -1,0 +1,128 @@
+{
+  "spec_id": "S10_part1_stressfree_n12",
+  "elapsed_sec": 447.17,
+  "id": "s10_N12_f13_0_stressfree",
+  "base_id": "s3_uncon_N12_f13_0_curvedopt",
+  "fe_file": "structures/candidates/s10_N12_f13_0_stressfree.fe",
+  "cells_json": "structures/candidates/s10_N12_f13_0_stressfree_cells.json",
+  "stl_file": "structures/candidates/stl/s10_N12_f13_0_stressfree_r2.stl",
+  "stl_triangles": 13440,
+  "geom_audit_r3_json": "experiments/results/S10_N12_f13_0_stressfree_r3_geom_audit.json",
+  "preserved_local_dumps": [
+    "structures/candidates/dumps/s10_N12_f13_0_stressfree_r2.dmp",
+    "structures/candidates/dumps/s10_N12_f13_0_stressfree_r3.dmp"
+  ],
+  "n_cells": 12,
+  "periods_opt": [
+    [
+      2.030672384907748,
+      -0.0251583223686429,
+      -0.1091046408945721
+    ],
+    [
+      0.0001022269147305,
+      1.9488985916883785,
+      0.2154974320289552
+    ],
+    [
+      -0.0023121013415053,
+      -0.0010351583158786,
+      3.032164812286811
+    ]
+  ],
+  "det_P_opt": 11.999999999999995,
+  "cell_type_hist": {
+    "Z12(0,0,12,0,0)": 1,
+    "Z13(0,1,10,2,0)": 2,
+    "Z14(0,0,12,2,0)": 4,
+    "Z14(0,2,8,4,0)": 5
+  },
+  "z13_isomers": [
+    {
+      "body_id": 6,
+      "isomer_id": "Z13_iso_0",
+      "gon_hist": {
+        "5": 10,
+        "4": 1,
+        "6": 2
+      }
+    },
+    {
+      "body_id": 10,
+      "isomer_id": "Z13_iso_0",
+      "gon_hist": {
+        "6": 2,
+        "5": 10,
+        "4": 1
+      }
+    }
+  ],
+  "symmetry_ops_count": 2,
+  "symmetry_has_inversion": true,
+  "symmetry_max_err": 2.0548177827314713e-05,
+  "S_M1_r2": 5.303512654164333,
+  "S_M1_r3_se_print": 5.30331576962618,
+  "S_M1_r3_dumped_pl_ub": 5.303315769626151,
+  "S_M1_r2_r3_richardson": 5.303250141446796,
+  "S_Lag_p4_r2_seek3": 5.3032513251820035,
+  "S_Lag_p4_r2_seek5": 5.303251325028196,
+  "p4_r2_seek3_vs_5_diff": 1.5380763329631009e-10,
+  "p4_r2_q16_vs_22_diff": 1.7763568394002505e-15,
+  "S_Lag_p4_r3_seek3": 5.303250086193373,
+  "S_Lag_p4_r3_seek5": 5.3032500859294425,
+  "p4_r3_seek3_vs_5_diff": 2.639302110196695e-10,
+  "p4_r3_q16_vs_22_diff": 2.6645352591003757e-15,
+  "smooth_p2_r1_S": 5.303264831136584,
+  "smooth_p2_r1_grad_5d": [
+    -4.181808943570786e-05,
+    8.751195856859795e-05,
+    -0.0004497651193702268,
+    -9.217420604556992e-05,
+    0.00032013267770025777
+  ],
+  "smooth_p2_r1_grad_norm": 0.0005680464538137242,
+  "est_remaining_strain_gain_upper_bound": 6.807526871104378e-08,
+  "delta_vs_stored_N12": -2.65e-05,
+  "delta_vs_P42a_rec": -0.0001183,
+  "delta_vs_kelvin": -0.0030259340705578452,
+  "r2_min_edge": 0.03343,
+  "r3_min_edge": 0.01617,
+  "ritz_eigs_r3": [
+    1.57826864e-05,
+    1.60804421e-05,
+    1.71378386e-05,
+    0.0037237323705,
+    0.0041771376718,
+    0.0045548373163,
+    0.0045802210009,
+    0.0061032373171
+  ],
+  "se_not_a_saddle_r3": true,
+  "geom_r3_checks": {
+    "shared_face_exact_2occ_opposite_orient": true,
+    "all_holonomy_zero": true,
+    "all_watertight_zero_open_edges": true,
+    "all_euler_chi_eq_2": true,
+    "max_cell_volume_rel_err": 6.106226635438353e-15,
+    "sum_volume_vs_torus_rel_err": 8.88178419700124e-16,
+    "space_filling_volume_exact": true
+  },
+  "geom_r3_all_ok": true,
+  "S_Lag_p4_r2_stalled_lead_retracted": 5.303251325028196,
+  "S_Lag_p4_r3_stalled_lead_retracted": 5.3032500859294425,
+  "S_Lag_p4_r2_converged_opus_v4a": 5.3032498977,
+  "S_Lag_p4_r3_converged_opus_v4a": 5.3032498972,
+  "opus_v4a_locked_continuum": 5.3032499,
+  "opus_v4a_continuum_err": 1e-07,
+  "delta_vs_P42a_rec_err": 6e-07,
+  "opus_v4a_r2_pl_grad_norm": 0.000171,
+  "opus_v4a_r2_pl_strain_gain": 9e-09,
+  "opus_v4a_strain_hessian_eigs": [
+    1.49,
+    1.54,
+    1.68,
+    1.72,
+    1.8
+  ],
+  "G10_1_verdict_v4a": "CONDITIONAL (strain gain criterion met at 9.0e-9 << 1e-6; gradient sub-criterion |gradS|<1e-4 not met [1.71e-4 at PL/r2 discretization floor]; stalled Lead p4 replaced by Opus converged p4/r3 = 5.3032499 +- 1e-7; Richardson downgraded to [E]; P-1 within 3e-5)"
+}

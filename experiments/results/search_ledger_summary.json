@@ -1,13 +1,13 @@
 {
-  "updated_utc": "2026-12-02T11:20:00Z",
+  "updated_utc": "2026-12-02T13:18:00Z",
   "s2_fk_and_intergrowth_evals": 17,
   "s3_distinct_topologies_discovered": 153,
   "s3_se_evaluated_topologies": 14,
   "s4_evolver_t1_surgery_cases": 14,
   "s5a_z16_split_states": 27,
   "s5b_t1b_surgery_states": 80,
-  "s6_se_relaxed_logged_topologies": 15,
-  "s6_distinct_topologies_conditional_log_not_in_audited_total": 165,
-  "total_evaluated_extra": 306,
-  "notes": "Audited total_evaluated_extra = 184 (Cycle 1 JSONs) + 27 (S5A JSON) + 80 (S5B JSON) + 15 (S6 logged SE table) = 306; excludes the 165 conditional S6 raw-search topologies whose raw JSON was overwritten prior to V3 R7."
+  "s9a_persisted_distinct_topologies": 153,
+  "s9a_se_relaxed_basins": 22,
+  "total_evaluated_extra": 444,
+  "notes": "Audited total_evaluated_extra = 184 (Cycle 1 JSONs) + 27 (S5A) + 80 (S5B) + 153 (S9A bit-reproducible persisted distinct triangle-free topologies in N=12..16, superseding S6 conditional log per V4A C13) = 444."
 }

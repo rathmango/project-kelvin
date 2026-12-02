@@ -534,7 +534,42 @@ def evaluate_plateau_surrogate(mesh: dict[str, Any]) -> dict[str, Any]:
     delta_exact_quad, dx_exact, _ = solve_kkt(hf_rows, hf_cols, hf_vals)
     delta_gn_quad, dx_gn, _ = solve_kkt(h1_rows, h1_cols, h1_vals)
 
-    # Also compute exact nonlinear area drop at x0 + dx_exact (and x0 + dx_gn) as a sanity check!
+    # S9-L3: Volume-nullspace-only PSD regularization on Z^T H_full Z (+ trust-region step cap)!
+    # Leaves every Z^T H Z >= tau_floor prediction BIT-IDENTICAL to delta_exact_quad while
+    # eliminating indefinite-Hessian blowups (e.g. P21c_b01 err 0.0256).
+    H_full_dense = sparse.csc_matrix((hf_vals, (hf_rows, hf_cols)), shape=(n_dof, n_dof)).toarray()
+    H_full_dense = 0.5 * (H_full_dense + H_full_dense.T)
+    J_con = jv_dense[:n_con, :]
+    # Orthonormal basis Z for ker(J_con) via QR of J_con.T
+    Q_j, _ = np.linalg.qr(J_con.T, mode="complete")
+    Z_null = Q_j[:, n_con:]
+    H_Z = Z_null.T @ H_full_dense @ Z_null
+    H_Z = 0.5 * (H_Z + H_Z.T)
+    g_Z = Z_null.T @ g_red
+    evals_Z, evecs_Z = np.linalg.eigh(H_Z)
+    hz_min_eig = float(evals_Z[0])
+    tau_floor = 1e-4
+    is_hz_indefinite = hz_min_eig < tau_floor
+    if is_hz_indefinite:
+        # S9-L3: Modified-Newton nullspace regularization ONLY on negative/near-zero modes of Z^T H Z,
+        # leaving every positive mode (evals_Z >= tau_floor) completely untouched!
+        evals_reg = np.where(evals_Z >= tau_floor, evals_Z, np.maximum(np.abs(evals_Z), 0.1))
+        dy_Z = -(evecs_Z @ ((evecs_Z.T @ g_Z) / evals_reg))
+        dx_ns = Z_null @ dy_Z
+        max_disp = float(np.max(np.abs(dx_ns))) if len(dx_ns) else 0.0
+        delta_max = 0.08
+        if max_disp > delta_max:
+            dx_ns = dx_ns * (delta_max / max_disp)
+        dy_capped = Z_null.T @ dx_ns
+        # Exact quadratic drop under PSD regularized operator H_Z_reg
+        c_reg = evecs_Z.T @ dy_capped
+        d_area_ns = float(-(np.dot(g_Z, dy_capped) + 0.5 * np.sum(evals_reg * (c_reg ** 2))))
+        delta_ns_psd_quad = max(0.0, d_area_ns) * norm_factor
+    else:
+        dx_ns = dx_exact
+        delta_ns_psd_quad = delta_exact_quad
+
+    # Also compute exact nonlinear area drop at x0 + dx_exact, dx_gn, dx_ns as sanity check!
     def eval_nonlinear_drop(dx: np.ndarray) -> float:
         a_new = 0.0
         for p0, p1, p2, i0, B0, i1, B1, i2, B2, _, _ in triangles_geom:
@@ -546,6 +581,7 @@ def evaluate_plateau_surrogate(mesh: dict[str, Any]) -> dict[str, Any]:
 
     delta_exact_nl = eval_nonlinear_drop(dx_exact)
     delta_gn_nl = eval_nonlinear_drop(dx_gn)
+    delta_ns_psd_nl = eval_nonlinear_drop(dx_ns)
 
     S_Lag = total_flat_area * norm_factor
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
@@ -553,11 +589,17 @@ def evaluate_plateau_surrogate(mesh: dict[str, Any]) -> dict[str, Any]:
         "S_Lag_mesh": S_Lag,
         "delta_exact_quad": delta_exact_quad,
         "delta_gn_quad": delta_gn_quad,
+        "delta_ns_psd_quad": delta_ns_psd_quad,
         "delta_exact_nl": delta_exact_nl,
         "delta_gn_nl": delta_gn_nl,
+        "delta_ns_psd_nl": delta_ns_psd_nl,
         "S_hat_exact_quad": S_Lag - delta_exact_quad,
         "S_hat_gn_quad": S_Lag - delta_gn_quad,
+        "S_hat_ns_psd_quad": S_Lag - delta_ns_psd_quad,
+        "S_hat_ns_psd_nl": S_Lag - delta_ns_psd_nl,
         "S_hat_exact_nl": S_Lag - delta_exact_nl,
+        "hz_min_eig": hz_min_eig,
+        "is_hz_indefinite": is_hz_indefinite,
         "n_dof": n_dof,
         "n_bodies": n_bodies,
         "elapsed_ms": elapsed_ms,
@@ -666,7 +708,9 @@ def run_gate_g60_calibration() -> dict[str, Any]:
     metrics = {}
     for key_d, key_s, label in [
         ("delta_exact_quad", "S_hat_exact_quad", "exact_quad"),
+        ("delta_ns_psd_quad", "S_hat_ns_psd_quad", "ns_psd_quad"),
         ("delta_gn_quad", "S_hat_gn_quad", "gn_quad"),
+        ("delta_ns_psd_nl", "S_hat_ns_psd_nl", "ns_psd_nl"),
         ("delta_exact_nl", "S_hat_exact_nl", "exact_nl"),
     ]:
         d_pred = np.array([r[key_d] for r in rows])

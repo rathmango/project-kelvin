@@ -16,6 +16,16 @@
       "N12_f13_0_minus_BCC": -0.005224407324257996,
       "G6_0_PASS": true
     },
+    "ns_psd_quad": {
+      "spearman_delta": 0.9285714285714285,
+      "pearson_delta": 0.9611211384395579,
+      "spearman_S_SE": 0.9725274725274725,
+      "mae_S_SE": 0.0014411347843981469,
+      "C15_delta_pred": 0.0030622559290812206,
+      "N12_f13_0_beats_BCC": true,
+      "N12_f13_0_minus_BCC": -0.005224407324257996,
+      "G6_0_PASS": true
+    },
     "gn_quad": {
       "spearman_delta": 0.9230769230769231,
       "pearson_delta": 0.9445603855911904,
@@ -24,6 +34,16 @@
       "C15_delta_pred": 0.0030669650826855087,
       "N12_f13_0_beats_BCC": true,
       "N12_f13_0_minus_BCC": -0.004959176266439158,
+      "G6_0_PASS": true
+    },
+    "ns_psd_nl": {
+      "spearman_delta": 0.9065934065934067,
+      "pearson_delta": 0.9088356946814279,
+      "spearman_S_SE": 0.945054945054945,
+      "mae_S_SE": 0.0018449180368891487,
+      "C15_delta_pred": 0.003090935645662541,
+      "N12_f13_0_beats_BCC": true,
+      "N12_f13_0_minus_BCC": -0.004495054729242831,
       "G6_0_PASS": true
     },
     "exact_nl": {
@@ -46,14 +66,20 @@
       "S_Lag_mesh": 5.314739699971949,
       "delta_exact_quad": 0.0046266162741103855,
       "delta_gn_quad": 0.004626616274110386,
+      "delta_ns_psd_quad": 0.0046266162741103855,
       "delta_exact_nl": 0.004550542315034711,
       "delta_gn_nl": 0.0045505423150355995,
+      "delta_ns_psd_nl": 0.004550542315034711,
       "S_hat_exact_quad": 5.310113083697839,
       "S_hat_gn_quad": 5.310113083697839,
+      "S_hat_ns_psd_quad": 5.310113083697839,
+      "S_hat_ns_psd_nl": 5.3101891576569145,
       "S_hat_exact_nl": 5.3101891576569145,
+      "hz_min_eig": 0.04804895002849242,
+      "is_hz_indefinite": false,
       "n_dof": 95,
       "n_bodies": 2,
-      "elapsed_ms": 12.214916991069913
+      "elapsed_ms": 13.503875001333654
     },
     {
       "name": "A15",
@@ -63,14 +89,20 @@
       "S_Lag_mesh": 5.29695041847415,
       "delta_exact_quad": 0.007520779272763484,
       "delta_gn_quad": 0.007643067572985161,
+      "delta_ns_psd_quad": 0.007520779272763484,
       "delta_exact_nl": 0.007646010680123718,
       "delta_gn_nl": 0.007657816711413192,
+      "delta_ns_psd_nl": 0.007646010680123718,
       "S_hat_exact_quad": 5.289429639201387,
       "S_hat_gn_quad": 5.289307350901165,
+      "S_hat_ns_psd_quad": 5.289429639201387,
+      "S_hat_ns_psd_nl": 5.2893044077940266,
       "S_hat_exact_nl": 5.2893044077940266,
+      "hz_min_eig": 0.010295081584455966,
+      "is_hz_indefinite": false,
       "n_dof": 373,
       "n_bodies": 8,
-      "elapsed_ms": 42.981165926903486
+      "elapsed_ms": 57.46975005604327
     },
     {
       "name": "sigma_opt",
@@ -80,14 +112,20 @@
       "S_Lag_mesh": 5.301443436840283,
       "delta_exact_quad": 0.006295089042403113,
       "delta_gn_quad": 0.006354517924782724,
+      "delta_ns_psd_quad": 0.006295089042403113,
       "delta_exact_nl": 0.0063834865298825145,
       "delta_gn_nl": 0.00639410865071947,
+      "delta_ns_psd_nl": 0.0063834865298825145,
       "S_hat_exact_quad": 5.29514834779788,
       "S_hat_gn_quad": 5.2950889189155,
+      "S_hat_ns_psd_quad": 5.29514834779788,
+      "S_hat_ns_psd_nl": 5.2950599503104,
       "S_hat_exact_nl": 5.2950599503104,
+      "hz_min_eig": 0.001856047630480975,
+      "is_hz_indefinite": false,
       "n_dof": 1403,
       "n_bodies": 30,
-      "elapsed_ms": 196.22649997472763
+      "elapsed_ms": 379.8884589923546
     },
     {
       "name": "H_opt",
@@ -97,14 +135,20 @@
       "S_Lag_mesh": 5.3027900007989635,
       "delta_exact_quad": 0.006312273138748405,
       "delta_gn_quad": 0.006384697727170233,
+      "delta_ns_psd_quad": 0.006312273138748405,
       "delta_exact_nl": 0.006422538232872436,
       "delta_gn_nl": 0.006427501756073184,
+      "delta_ns_psd_nl": 0.006422538232872436,
       "S_hat_exact_quad": 5.296477727660215,
       "S_hat_gn_quad": 5.2964053030717935,
+      "S_hat_ns_psd_quad": 5.296477727660215,
+      "S_hat_ns_psd_nl": 5.296367462566091,
       "S_hat_exact_nl": 5.296367462566091,
+      "hz_min_eig": 0.004806680358452636,
+      "is_hz_indefinite": false,
       "n_dof": 700,
       "n_bodies": 15,
-      "elapsed_ms": 82.90270797442645
+      "elapsed_ms": 129.6433749375865
     },
     {
       "name": "Z_opt",
@@ -114,14 +158,20 @@
       "S_Lag_mesh": 5.312332943178664,
       "delta_exact_quad": 0.004746774820083126,
       "delta_gn_quad": 0.004772907293026591,
+      "delta_ns_psd_quad": 0.004746774820083126,
       "delta_exact_nl": 0.004809100752877627,
       "delta_gn_nl": 0.00481129304844582,
+      "delta_ns_psd_nl": 0.004809100752877627,
       "S_hat_exact_quad": 5.30758616835858,
       "S_hat_gn_quad": 5.307560035885637,
+      "S_hat_ns_psd_quad": 5.30758616835858,
+      "S_hat_ns_psd_nl": 5.307523842425786,
       "S_hat_exact_nl": 5.307523842425786,
+      "hz_min_eig": 0.013130663256696505,
+      "is_hz_indefinite": false,
       "n_dof": 324,
       "n_bodies": 7,
-      "elapsed_ms": 36.42229095567018
+      "elapsed_ms": 53.560165921226144
     },
     {
       "name": "C14_opt",
@@ -131,14 +181,20 @@
       "S_Lag_mesh": 5.3278987388956605,
       "delta_exact_quad": 0.0030591177340818934,
       "delta_gn_quad": 0.0030627130134460857,
+      "delta_ns_psd_quad": 0.0030591177340818934,
       "delta_exact_nl": 0.0030878383014609776,
       "delta_gn_nl": 0.0030824681713260333,
+      "delta_ns_psd_nl": 0.0030878383014609776,
       "S_hat_exact_quad": 5.324839621161579,
       "S_hat_gn_quad": 5.324836025882214,
+      "S_hat_ns_psd_quad": 5.324839621161579,
+      "S_hat_ns_psd_nl": 5.3248109005941995,
       "S_hat_exact_nl": 5.3248109005941995,
+      "hz_min_eig": 0.00540423911708142,
+      "is_hz_indefinite": false,
       "n_dof": 553,
       "n_bodies": 12,
-      "elapsed_ms": 64.14345907978714
+      "elapsed_ms": 100.98037496209145
     },
     {
       "name": "C15",
@@ -148,14 +204,20 @@
       "S_Lag_mesh": 5.32790388632196,
       "delta_exact_quad": 0.0030622559290812206,
       "delta_gn_quad": 0.0030669650826855087,
+      "delta_ns_psd_quad": 0.0030622559290812206,
       "delta_exact_nl": 0.003090935645662541,
       "delta_gn_nl": 0.0030890161059401095,
+      "delta_ns_psd_nl": 0.003090935645662541,
       "S_hat_exact_quad": 5.3248416303928785,
       "S_hat_gn_quad": 5.3248369212392745,
+      "S_hat_ns_psd_quad": 5.3248416303928785,
+      "S_hat_ns_psd_nl": 5.324812950676297,
       "S_hat_exact_nl": 5.324812950676297,
+      "hz_min_eig": 0.002113342087881665,
+      "is_hz_indefinite": false,
       "n_dof": 1109,
       "n_bodies": 24,
-      "elapsed_ms": 147.44958304800093
+      "elapsed_ms": 257.1224169805646
     },
     {
       "name": "s2t",
@@ -165,14 +227,20 @@
       "S_Lag_mesh": 5.300786567578982,
       "delta_exact_quad": 0.006762084308755289,
       "delta_gn_quad": 0.006849537677578673,
+      "delta_ns_psd_quad": 0.006762084308755289,
       "delta_exact_nl": 0.006858026055449103,
       "delta_gn_nl": 0.006874697849279635,
+      "delta_ns_psd_nl": 0.006858026055449103,
       "S_hat_exact_quad": 5.294024483270226,
       "S_hat_gn_quad": 5.293937029901403,
+      "S_hat_ns_psd_quad": 5.294024483270226,
+      "S_hat_ns_psd_nl": 5.293928541523533,
       "S_hat_exact_nl": 5.293928541523533,
+      "hz_min_eig": 0.00231275052185056,
+      "is_hz_indefinite": false,
       "n_dof": 1076,
       "n_bodies": 23,
-      "elapsed_ms": 127.96091695781797
+      "elapsed_ms": 226.2477499898523
     },
     {
       "name": "beta-Mn",
@@ -182,14 +250,20 @@
       "S_Lag_mesh": 5.332527036260423,
       "delta_exact_quad": 0.010244539753397683,
       "delta_gn_quad": 0.009023988480599088,
+      "delta_ns_psd_quad": 0.010244539753397683,
       "delta_exact_nl": 0.008923560385489538,
       "delta_gn_nl": 0.00926381139474728,
+      "delta_ns_psd_nl": 0.008923560385489538,
       "S_hat_exact_quad": 5.322282496507025,
       "S_hat_gn_quad": 5.323503047779824,
+      "S_hat_ns_psd_quad": 5.322282496507025,
+      "S_hat_ns_psd_nl": 5.3236034758749335,
       "S_hat_exact_nl": 5.3236034758749335,
+      "hz_min_eig": 0.003623286787353256,
+      "is_hz_indefinite": false,
       "n_dof": 873,
       "n_bodies": 20,
-      "elapsed_ms": 113.56850003357977
+      "elapsed_ms": 175.49591697752476
     },
     {
       "name": "N10_f13_0",
@@ -199,14 +273,20 @@
       "S_Lag_mesh": 5.325888834196646,
       "delta_exact_quad": 0.008943909281874433,
       "delta_gn_quad": 0.008787525871066272,
+      "delta_ns_psd_quad": 0.008943909281874433,
       "delta_exact_nl": 0.008659873344296186,
       "delta_gn_nl": 0.00871351893992056,
+      "delta_ns_psd_nl": 0.008659873344296186,
       "S_hat_exact_quad": 5.316944924914772,
       "S_hat_gn_quad": 5.317101308325579,
+      "S_hat_ns_psd_quad": 5.316944924914772,
+      "S_hat_ns_psd_nl": 5.31722896085235,
       "S_hat_exact_nl": 5.31722896085235,
+      "hz_min_eig": 0.006374835474979718,
+      "is_hz_indefinite": false,
       "n_dof": 471,
       "n_bodies": 10,
-      "elapsed_ms": 55.127874948084354
+      "elapsed_ms": 76.78749994374812
     },
     {
       "name": "N10_f13_1",
@@ -216,14 +296,20 @@
       "S_Lag_mesh": 5.33411898405417,
       "delta_exact_quad": 0.010174450755343198,
       "delta_gn_quad": 0.008688208614660999,
+      "delta_ns_psd_quad": 0.010174450755343198,
       "delta_exact_nl": 0.007365464558981215,
       "delta_gn_nl": 0.008813344744382333,
+      "delta_ns_psd_nl": 0.007365464558981215,
       "S_hat_exact_quad": 5.323944533298826,
       "S_hat_gn_quad": 5.325430775439509,
+      "S_hat_ns_psd_quad": 5.323944533298826,
+      "S_hat_ns_psd_nl": 5.326753519495188,
       "S_hat_exact_nl": 5.326753519495188,
+      "hz_min_eig": 0.005272907239855607,
+      "is_hz_indefinite": false,
       "n_dof": 487,
       "n_bodies": 10,
-      "elapsed_ms": 55.66183303017169
+      "elapsed_ms": 80.62299992889166
     },
     {
       "name": "N12_f13_0",
@@ -233,14 +319,20 @@
       "S_Lag_mesh": 5.317620888239491,
       "delta_exact_quad": 0.012732211865909832,
       "delta_gn_quad": 0.012466980808090842,
+      "delta_ns_psd_quad": 0.012732211865909832,
       "delta_exact_nl": 0.011926785311818717,
       "delta_gn_nl": 0.012248576438112247,
+      "delta_ns_psd_nl": 0.011926785311818717,
       "S_hat_exact_quad": 5.304888676373581,
       "S_hat_gn_quad": 5.3051539074314,
+      "S_hat_ns_psd_quad": 5.304888676373581,
+      "S_hat_ns_psd_nl": 5.305694102927672,
       "S_hat_exact_nl": 5.305694102927672,
+      "hz_min_eig": 0.0049631116569666825,
+      "is_hz_indefinite": false,
       "n_dof": 569,
       "n_bodies": 12,
-      "elapsed_ms": 68.99129098746926
+      "elapsed_ms": 103.31320797558874
     },
     {
       "name": "N12_f13_1",
@@ -250,14 +342,20 @@
       "S_Lag_mesh": 5.320202951642376,
       "delta_exact_quad": 0.01181334646046213,
       "delta_gn_quad": 0.011703027540086959,
+      "delta_ns_psd_quad": 0.011849326576597404,
       "delta_exact_nl": -0.032960204517852525,
       "delta_gn_nl": 0.011505389167345705,
+      "delta_ns_psd_nl": 0.011356084356816488,
       "S_hat_exact_quad": 5.3083896051819135,
       "S_hat_gn_quad": 5.308499924102288,
+      "S_hat_ns_psd_quad": 5.308353625065778,
+      "S_hat_ns_psd_nl": 5.308846867285559,
       "S_hat_exact_nl": 5.353163156160228,
+      "hz_min_eig": -0.01610110873822943,
+      "is_hz_indefinite": true,
       "n_dof": 569,
       "n_bodies": 12,
-      "elapsed_ms": 68.32837499678135
+      "elapsed_ms": 100.50862503703684
     }
   ]
 }

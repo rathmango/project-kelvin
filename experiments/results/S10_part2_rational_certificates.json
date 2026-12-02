@@ -1,0 +1,853 @@
+{
+  "spec_id": "S10_part2_pure_rational_certificates",
+  "elapsed_sec": 542.31,
+  "all_benchmarks_PASS": true,
+  "S10_C_proposition_separation_note": "Proposition I ([P] Theorem): exact unit-volume, gap-free, overlap-free periodic PL partition of R^3 with total area strictly <= S_PL_upper_bound_rational proved in pure fractions.Fraction integer arithmetic. Proposition II ([V]): continuum p4/r3 limits and Ritz local stability. Proposition III ([V]): comparative rankings (e.g. N12 < P42a) remain [V] because no rigorous continuum lower bound exists for P42a or WP.",
+  "certificates": {
+    "kelvin_r3": {
+      "dmp_file": "structures/baselines/dumps/kelvin_M1_r3.dmp",
+      "cert_bundle_gz": "structures/certificates/kelvin_r3_exact_rational_cert.json.gz",
+      "n_cells": 2,
+      "n_unshared_triangles": 4608,
+      "quant_den": 1000000000,
+      "exact_rational_certificate_PASS": true,
+      "S10_A_certified_shift_box": {
+        "global_unshared_shift_ranges": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "total_certified_global_shifts": 27,
+        "cell_max_shift_radius": [
+          1,
+          1,
+          1
+        ],
+        "exhaustive_over_all_Z3": true
+      },
+      "S10_B_space_partition_proof": {
+        "det_P_Q_exact": "2/1",
+        "all_cells_single_connected_component_bfs": true,
+        "all_cells_closed_chi_eq_2": true,
+        "all_faces_exact_opposite_2_incidence": true,
+        "periodic_edge_deg_hist": {
+          "2": 6624,
+          "3": 192
+        },
+        "all_periodic_edges_deg_2_or_3": true,
+        "all_cells_exact_unit_volume_1": true,
+        "init_max_vol_err_before_exact_projection": 2.844924296141471e-11,
+        "max_projection_vertex_shift": 1.010283222686562e-08,
+        "exact_rational_pairs_tested": 31046,
+        "exact_improper_intersections": 0,
+        "intersection_witnesses": [],
+        "covering_multiplicity_w_eq_1_ae_proved": true,
+        "all_verts_distinct_mod_Z3_v4a_verified": true
+      },
+      "S10_L1_pure_rational_upper_bound": {
+        "S_PL_upper_bound_exact_float15": "5.306433663382056",
+        "S_PL_upper_bound_rational": "663304207922757/125000000000000",
+        "min_triangle_area": 0.0006584841628509642,
+        "mpmath_iv_50dps_crosscheck": {
+          "S_PL_iv_lo": "5.30643366337975109",
+          "S_PL_iv_hi": "5.30643366337975109",
+          "rational_ub_ge_iv_hi": true,
+          "rational_ub_minus_iv_hi": 2.30491e-12
+        }
+      },
+      "tree_volume_projections": [
+        {
+          "edge": [
+            2,
+            1
+          ],
+          "vid": 891,
+          "dV_needed": -2.8449141823959947e-11,
+          "cart_shift_norm": 1.010283222686562e-08
+        }
+      ],
+      "timing_sec": {
+        "unwrap_and_topo": 0.57,
+        "exact_vol_proj": 2.21,
+        "exact_Z3_non_intersection": 7.96,
+        "rational_area_witness": 0.53,
+        "total": 11.27
+      },
+      "benchmark_label": "kelvin_r3",
+      "certified_cell_inventory_v4a_verified": {
+        "Z14(0,6,0,8,0)": 2
+      },
+      "G10_2_threshold_check": {
+        "threshold": 5.30638,
+        "met": false,
+        "note": "r3 misses <5.30638; met at kelvin_r5 per C4"
+      }
+    },
+    "kelvin_r5": {
+      "dmp_file": "structures/baselines/dumps/kelvin_M1_r5.dmp",
+      "cert_bundle_gz": "structures/certificates/kelvin_r5_exact_rational_cert.json.gz",
+      "n_cells": 2,
+      "n_unshared_triangles": 73728,
+      "quant_den": 1000000000,
+      "exact_rational_certificate_PASS": true,
+      "S10_A_certified_shift_box": {
+        "global_unshared_shift_ranges": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "total_certified_global_shifts": 27,
+        "cell_max_shift_radius": [
+          1,
+          1,
+          1
+        ],
+        "exhaustive_over_all_Z3": true
+      },
+      "S10_B_space_partition_proof": {
+        "det_P_Q_exact": "2/1",
+        "all_cells_single_connected_component_bfs": true,
+        "all_cells_closed_chi_eq_2": true,
+        "all_faces_exact_opposite_2_incidence": true,
+        "periodic_edge_deg_hist": {
+          "2": 109440,
+          "3": 768
+        },
+        "all_periodic_edges_deg_2_or_3": true,
+        "all_cells_exact_unit_volume_1": true,
+        "init_max_vol_err_before_exact_projection": 1.6487811116405737e-11,
+        "max_projection_vertex_shift": 8.566537031749197e-08,
+        "exact_rational_pairs_tested": 461787,
+        "exact_improper_intersections": 0,
+        "intersection_witnesses": [],
+        "covering_multiplicity_w_eq_1_ae_proved": true,
+        "all_verts_distinct_mod_Z3_v4a_verified": true
+      },
+      "S10_L1_pure_rational_upper_bound": {
+        "S_PL_upper_bound_exact_float15": "5.306285973407985",
+        "S_PL_upper_bound_rational": "1061257194681597/200000000000000",
+        "min_triangle_area": 4.1155257311020637e-05,
+        "mpmath_iv_50dps_crosscheck": {
+          "S_PL_iv_lo": "5.30628597337148648",
+          "S_PL_iv_hi": "5.30628597337148648",
+          "rational_ub_ge_iv_hi": true,
+          "rational_ub_minus_iv_hi": 3.649852e-11
+        }
+      },
+      "tree_volume_projections": [
+        {
+          "edge": [
+            2,
+            1
+          ],
+          "vid": 32057,
+          "dV_needed": -1.6487775386659478e-11,
+          "cart_shift_norm": 8.566537031749197e-08
+        }
+      ],
+      "timing_sec": {
+        "unwrap_and_topo": 9.7,
+        "exact_vol_proj": 398.69,
+        "exact_Z3_non_intersection": 127.05,
+        "rational_area_witness": 6.62,
+        "total": 542.06
+      },
+      "benchmark_label": "kelvin_r5",
+      "certified_cell_inventory_v4a_verified": {
+        "Z14(0,6,0,8,0)": 2
+      },
+      "G10_2_threshold_check": {
+        "threshold": 5.30638,
+        "met": true,
+        "note": "PASS (r5 meets <5.30638)"
+      }
+    },
+    "weaire_phelan_r3": {
+      "dmp_file": "structures/baselines/dumps/weaire_phelan_M1_r3.dmp",
+      "cert_bundle_gz": "structures/certificates/weaire_phelan_r3_exact_rational_cert.json.gz",
+      "n_cells": 8,
+      "n_unshared_triangles": 17664,
+      "quant_den": 1000000000,
+      "exact_rational_certificate_PASS": true,
+      "S10_A_certified_shift_box": {
+        "global_unshared_shift_ranges": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "total_certified_global_shifts": 27,
+        "cell_max_shift_radius": [
+          1,
+          1,
+          1
+        ],
+        "exhaustive_over_all_Z3": true
+      },
+      "S10_B_space_partition_proof": {
+        "det_P_Q_exact": "8/1",
+        "all_cells_single_connected_component_bfs": true,
+        "all_cells_closed_chi_eq_2": true,
+        "all_faces_exact_opposite_2_incidence": true,
+        "periodic_edge_deg_hist": {
+          "2": 25392,
+          "3": 736
+        },
+        "all_periodic_edges_deg_2_or_3": true,
+        "all_cells_exact_unit_volume_1": true,
+        "init_max_vol_err_before_exact_projection": 2.1146384643344618e-10,
+        "max_projection_vertex_shift": 5.47693780683695e-08,
+        "exact_rational_pairs_tested": 118207,
+        "exact_improper_intersections": 0,
+        "intersection_witnesses": [],
+        "covering_multiplicity_w_eq_1_ae_proved": true,
+        "all_verts_distinct_mod_Z3_v4a_verified": true
+      },
+      "S10_L1_pure_rational_upper_bound": {
+        "S_PL_upper_bound_exact_float15": "5.288372087996470",
+        "S_PL_upper_bound_rational": "21153488351985877/4000000000000000",
+        "min_triangle_area": 0.0006246649780096815,
+        "mpmath_iv_50dps_crosscheck": {
+          "S_PL_iv_lo": "5.28837208799425881",
+          "S_PL_iv_hi": "5.28837208799425881",
+          "rational_ub_ge_iv_hi": true,
+          "rational_ub_minus_iv_hi": 2.21044e-12
+        }
+      },
+      "tree_volume_projections": [
+        {
+          "edge": [
+            2,
+            3
+          ],
+          "vid": 7181,
+          "dV_needed": -5.5570550062134547e-11,
+          "cart_shift_norm": 1.439360837356047e-08
+        },
+        {
+          "edge": [
+            8,
+            1
+          ],
+          "vid": 6911,
+          "dV_needed": 8.68994715969023e-12,
+          "cart_shift_norm": 2.2507218722782205e-09
+        },
+        {
+          "edge": [
+            7,
+            1
+          ],
+          "vid": 6952,
+          "dV_needed": -1.8386586707789343e-10,
+          "cart_shift_norm": 4.7620624313206545e-08
+        },
+        {
+          "edge": [
+            6,
+            1
+          ],
+          "vid": 6245,
+          "dV_needed": 1.1473994430623582e-10,
+          "cart_shift_norm": 2.9718819426558227e-08
+        },
+        {
+          "edge": [
+            5,
+            1
+          ],
+          "vid": 6628,
+          "dV_needed": -2.7836756051066253e-11,
+          "cart_shift_norm": 7.209693073666875e-09
+        },
+        {
+          "edge": [
+            4,
+            1
+          ],
+          "vid": 7105,
+          "dV_needed": 2.1146389610825864e-10,
+          "cart_shift_norm": 5.47693780683695e-08
+        },
+        {
+          "edge": [
+            3,
+            1
+          ],
+          "vid": 7483,
+          "dV_needed": -1.8532747932890966e-11,
+          "cart_shift_norm": 4.80015507493294e-09
+        }
+      ],
+      "timing_sec": {
+        "unwrap_and_topo": 2.26,
+        "exact_vol_proj": 4.96,
+        "exact_Z3_non_intersection": 16.01,
+        "rational_area_witness": 1.77,
+        "total": 25.0
+      },
+      "benchmark_label": "weaire_phelan_r3",
+      "certified_cell_inventory_v4a_verified": {
+        "Z12(0,0,12,0,0)": 2,
+        "Z14(0,0,12,2,0)": 6
+      },
+      "G10_2_threshold_check": {
+        "threshold": 5.28865,
+        "met": true,
+        "note": "PASS"
+      }
+    },
+    "s10_N12_f13_0_stressfree_r3": {
+      "dmp_file": "structures/candidates/dumps/s10_N12_f13_0_stressfree_r3.dmp",
+      "cert_bundle_gz": "structures/certificates/s10_N12_f13_0_stressfree_r3_exact_rational_cert.json.gz",
+      "n_cells": 12,
+      "n_unshared_triangles": 26880,
+      "quant_den": 1000000000,
+      "exact_rational_certificate_PASS": true,
+      "S10_A_certified_shift_box": {
+        "global_unshared_shift_ranges": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "total_certified_global_shifts": 27,
+        "cell_max_shift_radius": [
+          1,
+          1,
+          1
+        ],
+        "exhaustive_over_all_Z3": true
+      },
+      "S10_B_space_partition_proof": {
+        "det_P_Q_exact": "12/1",
+        "all_cells_single_connected_component_bfs": true,
+        "all_cells_closed_chi_eq_2": true,
+        "all_faces_exact_opposite_2_incidence": true,
+        "periodic_edge_deg_hist": {
+          "2": 38640,
+          "3": 1120
+        },
+        "all_periodic_edges_deg_2_or_3": true,
+        "all_cells_exact_unit_volume_1": true,
+        "init_max_vol_err_before_exact_projection": 1.0377076975487398e-10,
+        "max_projection_vertex_shift": 7.580252226613875e-08,
+        "exact_rational_pairs_tested": 178467,
+        "exact_improper_intersections": 0,
+        "intersection_witnesses": [],
+        "covering_multiplicity_w_eq_1_ae_proved": true,
+        "all_verts_distinct_mod_Z3_v4a_verified": true
+      },
+      "S10_L1_pure_rational_upper_bound": {
+        "S_PL_upper_bound_exact_float15": "5.303315769628412",
+        "S_PL_upper_bound_rational": "1325828942407103/250000000000000",
+        "min_triangle_area": 0.0001745330861734219,
+        "mpmath_iv_50dps_crosscheck": {
+          "S_PL_iv_lo": "5.30331576962617641",
+          "S_PL_iv_hi": "5.30331576962617641",
+          "rational_ub_ge_iv_hi": true,
+          "rational_ub_minus_iv_hi": 2.23559e-12
+        }
+      },
+      "tree_volume_projections": [
+        {
+          "edge": [
+            10,
+            3
+          ],
+          "vid": 11070,
+          "dV_needed": -2.4484405789407393e-11,
+          "cart_shift_norm": 7.772207546549774e-09
+        },
+        {
+          "edge": [
+            5,
+            3
+          ],
+          "vid": 11192,
+          "dV_needed": -1.0201984846881296e-10,
+          "cart_shift_norm": 4.253093482432787e-08
+        },
+        {
+          "edge": [
+            2,
+            3
+          ],
+          "vid": 10673,
+          "dV_needed": 3.132316018613039e-11,
+          "cart_shift_norm": 1.2197709482815038e-08
+        },
+        {
+          "edge": [
+            12,
+            1
+          ],
+          "vid": 10301,
+          "dV_needed": -1.870575465197698e-11,
+          "cart_shift_norm": 7.456211312098537e-09
+        },
+        {
+          "edge": [
+            11,
+            1
+          ],
+          "vid": 9990,
+          "dV_needed": 9.639413994392323e-11,
+          "cart_shift_norm": 2.7741643788290173e-08
+        },
+        {
+          "edge": [
+            9,
+            1
+          ],
+          "vid": 9201,
+          "dV_needed": 1.0261544431160986e-11,
+          "cart_shift_norm": 4.130420824261334e-09
+        },
+        {
+          "edge": [
+            8,
+            1
+          ],
+          "vid": 6924,
+          "dV_needed": 8.219554006620204e-11,
+          "cart_shift_norm": 2.9056855768861455e-08
+        },
+        {
+          "edge": [
+            7,
+            1
+          ],
+          "vid": 2088,
+          "dV_needed": 6.633713409931576e-11,
+          "cart_shift_norm": 1.7997542020302347e-08
+        },
+        {
+          "edge": [
+            6,
+            1
+          ],
+          "vid": 10017,
+          "dV_needed": -4.6147796834609345e-11,
+          "cart_shift_norm": 1.2872531323541137e-08
+        },
+        {
+          "edge": [
+            4,
+            1
+          ],
+          "vid": 300,
+          "dV_needed": -1.037708004028805e-10,
+          "cart_shift_norm": 2.609506316966895e-08
+        },
+        {
+          "edge": [
+            3,
+            1
+          ],
+          "vid": 10275,
+          "dV_needed": -1.8290088191758005e-10,
+          "cart_shift_norm": 7.580252226613875e-08
+        }
+      ],
+      "timing_sec": {
+        "unwrap_and_topo": 3.46,
+        "exact_vol_proj": 12.1,
+        "exact_Z3_non_intersection": 42.82,
+        "rational_area_witness": 4.5,
+        "total": 62.89
+      },
+      "benchmark_label": "s10_N12_f13_0_stressfree_r3",
+      "certified_cell_inventory_v4a_verified": {
+        "Z12(0,0,12,0,0)": 1,
+        "Z13(0,1,10,2,0)": 2,
+        "Z14(0,0,12,2,0)": 4,
+        "Z14(0,2,8,4,0)": 5
+      },
+      "G10_2_threshold_check": {
+        "threshold": 5.303325,
+        "met": true,
+        "note": "PASS"
+      }
+    },
+    "s6_P42a_curvedopt_r3": {
+      "dmp_file": "structures/candidates/dumps/s6_P42a_curvedopt_r3.dmp",
+      "cert_bundle_gz": "structures/certificates/s6_P42a_curvedopt_r3_exact_rational_cert.json.gz",
+      "n_cells": 14,
+      "n_unshared_triangles": 31488,
+      "quant_den": 1000000000,
+      "exact_rational_certificate_PASS": true,
+      "S10_A_certified_shift_box": {
+        "global_unshared_shift_ranges": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "total_certified_global_shifts": 27,
+        "cell_max_shift_radius": [
+          1,
+          1,
+          1
+        ],
+        "exhaustive_over_all_Z3": true
+      },
+      "S10_B_space_partition_proof": {
+        "det_P_Q_exact": "14/1",
+        "all_cells_single_connected_component_bfs": true,
+        "all_cells_closed_chi_eq_2": true,
+        "all_faces_exact_opposite_2_incidence": true,
+        "periodic_edge_deg_hist": {
+          "2": 45264,
+          "3": 1312
+        },
+        "all_periodic_edges_deg_2_or_3": true,
+        "all_cells_exact_unit_volume_1": true,
+        "init_max_vol_err_before_exact_projection": 1.4941270443102894e-10,
+        "max_projection_vertex_shift": 7.631616412748827e-08,
+        "exact_rational_pairs_tested": 209252,
+        "exact_improper_intersections": 0,
+        "intersection_witnesses": [],
+        "covering_multiplicity_w_eq_1_ae_proved": true,
+        "all_verts_distinct_mod_Z3_v4a_verified": true
+      },
+      "S10_L1_pure_rational_upper_bound": {
+        "S_PL_upper_bound_exact_float15": "5.303441032970862",
+        "S_PL_upper_bound_rational": "37124087230796033/7000000000000000",
+        "min_triangle_area": 0.00018576470738450974,
+        "mpmath_iv_50dps_crosscheck": {
+          "S_PL_iv_lo": "5.30344103296859846",
+          "S_PL_iv_hi": "5.30344103296859846",
+          "rational_ub_ge_iv_hi": true,
+          "rational_ub_minus_iv_hi": 2.263397142857143e-12
+        }
+      },
+      "tree_volume_projections": [
+        {
+          "edge": [
+            11,
+            2
+          ],
+          "vid": 2765,
+          "dV_needed": 4.678192677644192e-11,
+          "cart_shift_norm": 5.166420048451422e-08
+        },
+        {
+          "edge": [
+            7,
+            2
+          ],
+          "vid": 10890,
+          "dV_needed": -8.980077146317839e-11,
+          "cart_shift_norm": 3.097865593677622e-08
+        },
+        {
+          "edge": [
+            14,
+            1
+          ],
+          "vid": 12001,
+          "dV_needed": 1.5823680432098283e-11,
+          "cart_shift_norm": 6.563272005595017e-09
+        },
+        {
+          "edge": [
+            13,
+            1
+          ],
+          "vid": 355,
+          "dV_needed": -9.543255095335246e-11,
+          "cart_shift_norm": 2.3262488424554863e-08
+        },
+        {
+          "edge": [
+            12,
+            1
+          ],
+          "vid": 1024,
+          "dV_needed": 2.341819034693491e-11,
+          "cart_shift_norm": 5.8187113080462435e-09
+        },
+        {
+          "edge": [
+            10,
+            1
+          ],
+          "vid": 3818,
+          "dV_needed": 9.504119861001119e-11,
+          "cart_shift_norm": 2.2682046749148664e-08
+        },
+        {
+          "edge": [
+            9,
+            1
+          ],
+          "vid": 3836,
+          "dV_needed": 1.2274347952829408e-10,
+          "cart_shift_norm": 3.301447768100491e-08
+        },
+        {
+          "edge": [
+            8,
+            1
+          ],
+          "vid": 2604,
+          "dV_needed": -6.916531588157201e-11,
+          "cart_shift_norm": 7.631616412748827e-08
+        },
+        {
+          "edge": [
+            6,
+            1
+          ],
+          "vid": 3794,
+          "dV_needed": -1.4941264113353013e-10,
+          "cart_shift_norm": 3.050411785452012e-08
+        },
+        {
+          "edge": [
+            5,
+            1
+          ],
+          "vid": 3790,
+          "dV_needed": 8.161058511556079e-11,
+          "cart_shift_norm": 1.9759798477937085e-08
+        },
+        {
+          "edge": [
+            4,
+            1
+          ],
+          "vid": 10770,
+          "dV_needed": -1.4743709851010337e-12,
+          "cart_shift_norm": 5.681229869804513e-10
+        },
+        {
+          "edge": [
+            3,
+            1
+          ],
+          "vid": 389,
+          "dV_needed": 3.879667008954208e-11,
+          "cart_shift_norm": 1.152790279991102e-08
+        },
+        {
+          "edge": [
+            2,
+            1
+          ],
+          "vid": 1034,
+          "dV_needed": 2.5234292306960737e-11,
+          "cart_shift_norm": 6.270306705281967e-09
+        }
+      ],
+      "timing_sec": {
+        "unwrap_and_topo": 4.01,
+        "exact_vol_proj": 13.38,
+        "exact_Z3_non_intersection": 50.4,
+        "rational_area_witness": 4.87,
+        "total": 72.65
+      },
+      "benchmark_label": "s6_P42a_curvedopt_r3",
+      "certified_cell_inventory_v4a_verified": {
+        "Z13(0,1,10,2,0)": 4,
+        "Z14(0,0,12,2,0)": 2,
+        "Z14(0,1,10,3,0)": 4,
+        "Z14(0,2,8,4,0)": 4
+      },
+      "G10_2_threshold_check": {
+        "threshold": 5.30345,
+        "met": true,
+        "note": "PASS"
+      }
+    },
+    "weaire_phelan_r4": {
+      "dmp_file": "structures/baselines/dumps/weaire_phelan_M1_r4.dmp",
+      "cert_bundle_gz": "structures/certificates/weaire_phelan_r4_exact_rational_cert.json.gz",
+      "n_cells": 8,
+      "n_unshared_triangles": 70656,
+      "quant_den": 1000000000,
+      "exact_rational_certificate_PASS": true,
+      "S10_A_certified_shift_box": {
+        "global_unshared_shift_ranges": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "total_certified_global_shifts": 27,
+        "cell_max_shift_radius": [
+          1,
+          1,
+          1
+        ],
+        "exhaustive_over_all_Z3": true
+      },
+      "S10_B_space_partition_proof": {
+        "det_P_Q_exact": "8/1",
+        "all_cells_single_connected_component_bfs": true,
+        "all_cells_closed_chi_eq_2": true,
+        "all_faces_exact_opposite_2_incidence": true,
+        "periodic_edge_deg_hist": {
+          "2": 103776,
+          "3": 1472
+        },
+        "all_periodic_edges_deg_2_or_3": true,
+        "all_cells_exact_unit_volume_1": true,
+        "init_max_vol_err_before_exact_projection": 6.214184722352911e-11,
+        "max_projection_vertex_shift": 7.138975766270386e-08,
+        "exact_rational_pairs_tested": 452225,
+        "exact_improper_intersections": 0,
+        "intersection_witnesses": [],
+        "covering_multiplicity_w_eq_1_ae_proved": true,
+        "all_verts_distinct_mod_Z3_v4a_verified": true
+      },
+      "S10_L1_pure_rational_upper_bound": {
+        "S_PL_upper_bound_exact_float15": "5.288347313148799",
+        "S_PL_upper_bound_rational": "10576694626297599/2000000000000000",
+        "min_triangle_area": 0.00015616647882674478,
+        "mpmath_iv_50dps_crosscheck": {
+          "S_PL_iv_lo": "5.28834731313995618",
+          "S_PL_iv_hi": "5.28834731313995618",
+          "rational_ub_ge_iv_hi": true,
+          "rational_ub_minus_iv_hi": 8.84332e-12
+        }
+      },
+      "tree_volume_projections": [
+        {
+          "edge": [
+            2,
+            3
+          ],
+          "vid": 30690,
+          "dV_needed": 4.491710247362136e-11,
+          "cart_shift_norm": 4.5523252627381936e-08
+        },
+        {
+          "edge": [
+            8,
+            1
+          ],
+          "vid": 27306,
+          "dV_needed": -4.401767753540376e-11,
+          "cart_shift_norm": 4.460709441941662e-08
+        },
+        {
+          "edge": [
+            7,
+            1
+          ],
+          "vid": 30074,
+          "dV_needed": 3.76202550795613e-11,
+          "cart_shift_norm": 3.8127352087653816e-08
+        },
+        {
+          "edge": [
+            6,
+            1
+          ],
+          "vid": 31748,
+          "dV_needed": 4.301132030644019e-11,
+          "cart_shift_norm": 4.3594848739055165e-08
+        },
+        {
+          "edge": [
+            5,
+            1
+          ],
+          "vid": 29102,
+          "dV_needed": -2.014581843702269e-11,
+          "cart_shift_norm": 2.0414918764824705e-08
+        },
+        {
+          "edge": [
+            4,
+            1
+          ],
+          "vid": 30533,
+          "dV_needed": -6.214180161067828e-11,
+          "cart_shift_norm": 6.297000795487082e-08
+        },
+        {
+          "edge": [
+            3,
+            1
+          ],
+          "vid": 31667,
+          "dV_needed": 7.044308422582465e-11,
+          "cart_shift_norm": 7.138975766270386e-08
+        }
+      ],
+      "timing_sec": {
+        "unwrap_and_topo": 9.26,
+        "exact_vol_proj": 47.02,
+        "exact_Z3_non_intersection": 64.22,
+        "rational_area_witness": 5.96,
+        "total": 126.46
+      },
+      "benchmark_label": "weaire_phelan_r4",
+      "certified_cell_inventory_v4a_verified": {
+        "Z12(0,0,12,0,0)": 2,
+        "Z14(0,0,12,2,0)": 6
+      },
+      "G10_2_threshold_check": {
+        "threshold": 5.28842,
+        "met": true,
+        "note": "PASS"
+      }
+    }
+  },
+  "bound_mechanism_note_C5": "Exact [P] upper bound is proved strictly by library-free pure fractions.Fraction ceiling witness sum (4*r_t^2 >= ||(p1-p0)x(p2-p0)||^2); mpmath.iv 50-digit interval arithmetic serves solely as an independent cross-check.",
+  "G10_2_verdict_v4a": "PASS (all 6 bundles independently re-proved from scratch in Opus V4A my_cert_verify.py; 5/5 negative controls fail; Kelvin meets <5.30638 at r5, not r3 per C4)",
+  "G10_3_verdict_v4a": "V4A PASS"
+}

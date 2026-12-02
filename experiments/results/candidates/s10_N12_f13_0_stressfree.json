@@ -1,0 +1,33 @@
+{
+  "id": "s10_N12_f13_0_stressfree",
+  "name": "Stress-Free N12_f13_0 Non-TCP Record (Level 2, [P]+[V])",
+  "family": "Non-FK Sparse-Quad F=13 (Spec S10 Stress-Free & [P] Certified)",
+  "category": "candidate",
+  "space_group": "P-1 (#2, within 3e-5 discretization tolerance)",
+  "n_cells": 12,
+  "S_cell": 5.3032499,
+  "S_cell_linear_ub": 5.303315769628412,
+  "A_sphere": 1.096624559609065,
+  "Q_iso": 0.7582738797742344,
+  "mean_faces": 13.666666666666666,
+  "cell_types_summary": "1 \u00d7 Z12(0,12,0), 2 \u00d7 Z13_iso_0(1,10,2), 4 \u00d7 Z14(0,12,2), 5 \u00d7 Z14(2,8,4)",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V4A_cycle3a_audit.md",
+  "mesh_cells_json": "structures/candidates/s10_N12_f13_0_stressfree_cells.json",
+  "geom_audit_json": "experiments/results/S10_N12_f13_0_stressfree_r3_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 2,
+      "facets": 6720,
+      "S_cell": 5.3035126542,
+      "max_vol_err": 1e-14
+    },
+    {
+      "level": 3,
+      "facets": 26880,
+      "S_cell": 5.303315769628412,
+      "max_vol_err": 0.0
+    }
+  ],
+  "notes": "Opus V4A VERIFIED ([P] rational PL UB + [V] continuum/stability): Stress-free 5D lattice optimum of N12_f13_0 (residual strain gain 9.0e-9, positive-definite strain Hessian 1.49-1.80). Proposition I [P]: exact pure-rational unit-volume gap-free overlap-free periodic PL partition of R^3 with S_PL <= 1325828942407103/250000000000000 = 5.303315769628412 (0 improper intersections across 178,914 certified Z^3 pairs, independently re-proved from scratch in V4A). Proposition II [V]: converged Lagrange p=4 continuum = 5.3032499 +- 1e-7, r3 Ritz stable (+3.724e-3 above 3 translations; SE Not a saddle point). Proposition III [V]: strictly below our C2/c reconstruction of Gabbrielli (2009) P42a (5.3033682 +- 5e-7) by -1.183e-4 +- 6e-7 (~200 sigma). Lowest-area known stable periodic equal-volume non-TCP foam to our knowledge (2026-12-02); does NOT beat Weaire-Phelan or numerous TCP foams."
+}

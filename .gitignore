@@ -1,6 +1,7 @@
 # Lean 4 / Lake
-/.lake/
+.lake/
 /build/
+lean/build/
 *.olean
 *.ilean
 *.trace

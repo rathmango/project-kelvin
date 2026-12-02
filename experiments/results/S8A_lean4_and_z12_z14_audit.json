@@ -1,0 +1,81 @@
+{
+  "spec_id": "S8A_lean4_and_z12_z14_catalog_audit",
+  "timestamp_utc": "2026-12-02T12:16:00Z",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "lean_modules": [
+    "lean/KelvinFoam/Z13Unique.lean",
+    "lean/KelvinFoam/Z13Halo.lean",
+    "lean/KelvinFoam.lean"
+  ],
+  "build_status": "PASS (5 jobs, 0 errors, 0 warnings, 0 sorry, 0 native_decide)",
+  "axioms_verified": {
+    "z13_iso_0_valid": [
+      "propext"
+    ],
+    "z13_iso_0_quad_ring": [],
+    "z13_iso_0_aut_order": [
+      "propext"
+    ],
+    "z13_disk_peeling_unique": [
+      "propext"
+    ],
+    "no_12v_41_510_61": [
+      "propext"
+    ],
+    "no_11v_41_510": [
+      "propext"
+    ],
+    "z13_quad_glues_to_z13": [
+      "propext"
+    ],
+    "foam_z13_dimer_twisted_and_forbids_z12": [
+      "propext",
+      "Quot.sound"
+    ],
+    "z13_quad_bordering_pents_avoid_z12": [
+      "propext",
+      "Quot.sound"
+    ],
+    "exact_hexagon_balance": [
+      "propext",
+      "Quot.sound"
+    ],
+    "strict_ring_n14_ge_n13": [
+      "propext",
+      "Quot.sound"
+    ],
+    "global_z12_pentagon_discharging_unconditional": [
+      "propext",
+      "Quot.sound"
+    ],
+    "global_z12_pentagon_discharging_strict_ring": [
+      "propext",
+      "Quot.sound"
+    ],
+    "strict_ring_zero_z12_mean_faces": [
+      "propext",
+      "Quot.sound"
+    ],
+    "z13_cell_z12_pents_le_8": [
+      "propext",
+      "Quot.sound"
+    ],
+    "foam_z13_halo_pent_cap_derived": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "fuel_exhaustion_guard": "Option sentinel proves zero branches hit fuel=0 inside pure Lean 4 kernel",
+  "z12_z14_catalog_audit_S8_L4": {
+    "source": "HyukdongKim/tcp-foam-catalog/data/tcp_foam_catalog.csv (136 TCP entries incorporating all 84 Dutour Sikiric, Delgado-Friedrichs & Deza 2010 Acta Cryst. A 66:602-615 space fullerenes with <=20 cells per reduced fundamental domain)",
+    "total_tcp_entries_checked": 136,
+    "pure_z12_z14_entries_found": 2,
+    "unique_pure_z12_z14_topology": "A15 (Pm-3n, 2xZ12 + 6xZ14, n20:Phys27 & alloy:Cr3Si_A15 duplicate)",
+    "scope_caveat": "Bounded-domain catalog verification (<=20 reduced fundamental domain cells); universal arbitrary-N uniqueness is NOT claimed without a local proof."
+  },
+  "v4a_C7_bridge_upgrade": "Added pentNbr fields to PureCellSimpleFoam and proved z13_cell_z12_pents_le_8 & foam_z13_halo_pent_cap_derived (F.totalZ13toZ12Pents <= 8 * F.countZ13) directly from foam_z13_dimer_twisted_and_forbids_z12 with 0 sorry and axioms [propext, Quot.sound].",
+  "v4a_C7_exact_claim_scope": {
+    "theorem_1_Z13Unique": "Kernel-checked exhaustive run of disk-peeling enumerator with zero fuel exhaustion (Option sentinel); completeness argued informally and cross-validated [V] against plantri 5.5 for n=11..16 (0, 0, 1, 1, 3, 5).",
+    "theorems_2_3_Z13Halo": "Formalized relative to PureCellSimpleFoam incidence interface and PureFoamFaceAccounting conservation sums, scoped strictly to pure alphabet {Z12(0,12,0), Z13_iso_0, Z14(0,12,2)} (does NOT apply to foams with Z14(2,8,4) or Z14(1,10,3) such as N12_f13_0 or P42a)."
+  }
+}
