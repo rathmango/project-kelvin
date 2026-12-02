@@ -28,7 +28,7 @@ This work investigates the classical three-dimensional Kelvin problem (equal-vol
 **Declarations:**
 - **Originality & Exclusivity:** This manuscript is original and is not under simultaneous consideration at any other peer-reviewed journal (preprint versions are archived on Zenodo / Hexagon / arXiv as linked in the manuscript).
 - **AI Assistance Disclosure:** As detailed in Section 7, multi-agent AI tools assisted with numerical exploration, proof engineering, and drafting under my direct supervision; every exact proof claim `[P]` is mechanically verified independently of any LLM, and I assume full responsibility for all contents and citations.
-- **Data & Code Availability:** All rational witness bundles, Surface Evolver inputs, Lean 4 formalization files, verification scripts, and independent audit logs are openly available under the Apache-2.0 license at `https://github.com/rathmango/project-kelvin` (DOI: `PENDING_ZENODO_DOI`).
+- **Data & Code Availability:** All rational witness bundles, Surface Evolver inputs, Lean 4 formalization files, verification scripts, and independent audit logs are openly available under the Apache-2.0 license at `https://github.com/rathmango/project-kelvin` (DOI: `10.5281/zenodo.24756008`).
 - **Competing Interests:** The author declares no competing financial or non-financial interests.
 
 Thank you for your time and consideration.

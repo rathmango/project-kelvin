@@ -43,6 +43,7 @@ sources:
   - title: "Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial Z13 Halo Obstructions"
     authors:
       - "Mingyu Jeong"
+    id: "doi:10.5281/zenodo.24756008"
     type: "original-proof"
     location: "https://github.com/rathmango/project-kelvin/blob/main/paper/main.tex"
     relationship: "other"
