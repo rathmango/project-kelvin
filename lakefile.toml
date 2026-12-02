@@ -1,0 +1,19 @@
+name = "KelvinFoam"
+version = "1.0.0"
+keywords = ["math", "kelvin-problem", "polyhedra", "combinatorics", "foams"]
+defaultTargets = ["KelvinFoam", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "KelvinFoam"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

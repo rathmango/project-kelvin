@@ -1,8 +1,37 @@
-/-
-  Spec S8-A (G8-A) — Module 1: Pure-Lean-4 Certification of the Pure Cell Alphabet
-  {Z12(0,12,0), Z13_iso_0(1,10,2), Z14(0,12,2)} & Internal Exhaustive Uniqueness of Z13_iso_0.
+module
 
-  Zero external dependencies, zero `sorry`, zero `native_decide` (pure kernel `decide` only!).
+@[expose] public section
+
+/-!
+# Project Kelvin — Pure-Alphabet `Z13` Uniqueness Run and 3D Foam Halo Obstructions
+
+This file is the minimal, self-contained, human-auditable Palomar `Challenge.lean` specification
+for the **Lean 4 formalization component only** of Project Kelvin (Paper 1). It has zero external
+library dependencies (pure Lean 4 core `Init` only).
+
+## Scope of Formalized Claims
+
+Strictly scoped to combinatorial results proved inside Lean 4's kernel over the pure three-cell
+alphabet `A_pure = {Z12(0,12,0), Z13_iso_0(1,10,2), Z14(0,12,2)}`:
+1. **Planar triangulation validation & exhaustive 4-wheel disk-peeling run (`Z13Unique`):**
+   `Z13_iso_0` is a valid simple 3-connected planar triangulation with degree multiset
+   `(4^1, 5^10, 6^2)`, quad neighbor ring `[5, 6, 5, 6]`, and automorphism order `4`; the
+   explicit disk-peeling enumerator `enumerateDeg4Codes` terminates with zero fuel exhaustion
+   returning uniquely `Z13_iso_0` for `(13v: 4^1, 5^10, 6^2)` and empty for `(12v: 4^1, 5^10, 6^1)`
+   and `(11v: 4^1, 5^10)`. (External completeness cross-validation against `plantri 5.5` is
+   outside Lean.)
+2. **3D Pure-Alphabet Halo, Pentagon Cap & Global Discharging (`Z13Halo`):**
+   Relative to the explicit finite cell-simple incidence structure `PureCellSimpleFoam N` and
+   half-face accounting interface `PureFoamFaceAccounting` over `A_pure`, every `Z13` quad glues
+   to a distinct `Z13` cell in a `90°`-twisted dimer excluding `Z12` from all four equatorial
+   positions, forcing at most `8` `Z12`-touching pentagons per `Z13` cell (and `≤ 8 * countZ13`
+   globally), exact hexagon balance `n14 + e13_13_hex = n13 + e14_14_hex`, strict-ring `n13 ≤ n14`,
+   and global `Z12` discharging bounds.
+
+**Explicitly excluded from this Lean/Palomar scope:** Python exact-rational periodic PL upper
+bounds, Surface Evolver continuum area/Ritz/strain computations, and Laguerre optimization runs
+reported in the companion manuscript (`paper/main.tex`) are verified outside Lean and are NOT
+claimed here.
 -/
 
 namespace KelvinFoam
@@ -31,8 +60,7 @@ def indexOf? (xs : List Nat) (x : Nat) : Option Nat :=
     | y :: rest => if y == x then some i else go (i + 1) rest
   go 0 xs
 
-/-- In a CCW planar embedding, the dart following `(u -> v)` around the left face is `(v -> w)`
-    where `w` immediately precedes `u` in `rot[v]`. -/
+/-- Next CCW dart around the left face following `(u -> v)`. -/
 def nextDart (r : RotSys) (u v : Nat) : Option (Nat × Nat) :=
   let nb := r.getD v []
   let len := nb.length
@@ -46,9 +74,7 @@ def nextDart (r : RotSys) (u v : Nat) : Option (Nat × Nat) :=
       | none => none
       | some w => some (v, w)
 
-/-- Check that every directed edge `(u -> v)` closes a CCW triangle `(u -> v -> w -> u)` in 3 steps!
-    For a simple connected graph on `n` vertices with `3n - 6` edges, having every dart lie on a
-    3-cycle implies `F = 2E/3 = 2n - 4` and Euler characteristic `n - E + F = 2` (exact planar triangulation!). -/
+/-- Every directed edge closes a CCW 3-cycle. -/
 def allDartsInTriangles (r : RotSys) : Bool :=
   let n := r.size
   (List.range n).all fun u =>
@@ -67,7 +93,7 @@ def allDartsInTriangles (r : RotSys) : Bool :=
               | none => false
               | some (u3, v3) => u3 == u && v3 == v
 
-/-- Check that removing vertices `a` and `b` leaves the remaining `n - 2` vertices connected (3-connectivity). -/
+/-- Connectivity after removing vertices `a` and `b`. -/
 def connectedWithout2 (r : RotSys) (a b : Nat) : Bool :=
   let n := r.size
   let rem := (List.range n).filter fun x => x != a && x != b
@@ -84,6 +110,7 @@ def connectedWithout2 (r : RotSys) (a b : Nat) : Bool :=
         bfs fuel' (visited ++ nbrs) (qs ++ nbrs)
     (bfs (n * n) [start] [start]).length == n - 2
 
+/-- Check 3-connectivity of `r`. -/
 def is3Connected (r : RotSys) : Bool :=
   let n := r.size
   (List.range n).all fun a =>
@@ -109,20 +136,17 @@ def validSimpleTriangulation (r : RotSys) (n n4 n5 n6 : Nat) : Bool :=
       && allDartsInTriangles r
       && is3Connected r
 
-/-- Check whether ANY two degree-6 vertices (hexagons in dual polyhedron) are adjacent. -/
+/-- Check whether any two degree-6 vertices are adjacent. -/
 def hasAdjacentHexagons (r : RotSys) : Bool :=
   let n := r.size
   (List.range n).any fun u =>
     vDeg r u == 6 && (r.getD u []).any fun v => vDeg r v == 6
 
-/-- Cyclic degree sequence of the neighbors of the unique degree-4 vertex `q`. -/
+/-- Cyclic degree sequence of the neighbors of vertex `q`. -/
 def quadRingDegrees (r : RotSys) (q : Nat) : List Nat :=
   (r.getD q []).map (vDeg r)
 
-/-- Exact planar triangulation duals of the three pure cell-alphabet polyhedra:
-    1. `Z12_dual` (icosahedron, 12v, degrees 5^12)
-    2. `Z13_iso_0` (unique (1,10,2) tridecahedron dual, 13v, degrees 4^1 5^10 6^2)
-    3. `Z14_dual` (hexagonal barrel dual, 14v, degrees 5^12 6^2) -/
+/-- Exact planar triangulation dual of `Z12(0,12,0)`. -/
 def Z12_dual : RotSys := #[
   [1,2,3,4,5],
   [0,5,10,6,2],
@@ -138,6 +162,7 @@ def Z12_dual : RotSys := #[
   [6,10,9,8,7]
 ]
 
+/-- Exact planar triangulation dual of `Z13_iso_0(1,10,2)`. -/
 def Z13_iso_0 : RotSys := #[
   [1,2,3,4],
   [2,0,4,5,6],
@@ -154,6 +179,7 @@ def Z13_iso_0 : RotSys := #[
   [8,7,9,10,11]
 ]
 
+/-- Exact planar triangulation dual of `Z14(0,12,2)`. -/
 def Z14_dual : RotSys := #[
   [1,2,3,4,5,6],
   [0,6,12,7,2],
@@ -171,24 +197,13 @@ def Z14_dual : RotSys := #[
   [7,12,11,10,9,8]
 ]
 
-theorem z12_dual_valid : validSimpleTriangulation Z12_dual 12 0 12 0 = true := by decide
-theorem z13_iso_0_valid : validSimpleTriangulation Z13_iso_0 13 1 10 2 = true := by decide
-theorem z14_dual_valid : validSimpleTriangulation Z14_dual 14 0 12 2 = true := by decide
-
-theorem z12_no_adj_hex : hasAdjacentHexagons Z12_dual = false := by decide
-theorem z13_no_adj_hex : hasAdjacentHexagons Z13_iso_0 = false := by decide
-theorem z14_no_adj_hex : hasAdjacentHexagons Z14_dual = false := by decide
-
-theorem z13_iso_0_quad_ring : quadRingDegrees Z13_iso_0 0 = [5, 6, 5, 6] := by decide
-
-/-- Pure structurally-recursive list lookup & update (reduces cleanly in the Lean 4 kernel!). -/
+/-- Pure structurally-recursive list update. -/
 def listSet {α : Type} : List α → Nat → α → List α
   | [], _, _ => []
   | _ :: xs, 0, v => v :: xs
   | x :: xs, i + 1, v => x :: listSet xs i v
 
-/-- Exact planar-map BFS Weinberg code starting from directed edge `(u0 -> v0)`
-    under orientation `rev` (`false` = CCW, `true` = CW). Pure List-based for kernel `decide`! -/
+/-- Planar-map BFS Weinberg code starting from directed edge `(u0 -> v0)`. -/
 def weinbergFrom (r : RotSys) (rev : Bool) (u0 v0 : Nat) : List (List Nat) :=
   let n := r.size
   let cyc (u : Nat) : List Nat :=
@@ -213,7 +228,6 @@ def weinbergFrom (r : RotSys) (rev : Bool) (u0 v0 : Nat) : List (List Nat) :=
             (l, nl, q, (cur - 1) :: rrow))
         (lbl, nextLbl, qs, [])
       go fuel' lbl' nextLbl' qs' (rowRev.reverse :: acc)
-  -- Store `label + 1` so `0` means unlabeled (avoids `Int` inside kernel reduction!)
   let initLbl := listSet (listSet (List.replicate n 0) u0 1) v0 2
   go (n + 2) initLbl 2 [(u0, v0)] []
 
@@ -231,9 +245,7 @@ def codeLt (a b : List (List Nat)) : Bool :=
     | x :: xs, y :: ys => if x == y then go xs ys else listLt x y
   go a b
 
-/-- Canonical isomorphism code over all directed edges incident to the unique degree-4 vertex `q`
-    (since any isomorphism between `(4^1, ...)` triangulations MUST fix the unique degree-4 vertex `q`,
-    minimizing over the 8 oriented darts at `q` is a complete isomorphism invariant!). -/
+/-- Canonical isomorphism code over the 8 oriented darts incident to unique degree-4 vertex `q`. -/
 def canonCodeAtQuad (r : RotSys) (q : Nat) : List (List Nat) :=
   let nbrs := r.getD q []
   let cands :=
@@ -243,8 +255,7 @@ def canonCodeAtQuad (r : RotSys) (q : Nat) : List (List Nat) :=
   | [] => []
   | c0 :: cs => cs.foldl (fun best c => if codeLt c best then c else best) c0
 
-/-- Exact automorphism group order of `Z13_iso_0`: count oriented darts at unique quad vertex `0`
-    yielding the identical Weinberg code as `(false, 0 -> 1)`. -/
+/-- Automorphism group order at unique degree-4 vertex `q`. -/
 def autCountAtQuad (r : RotSys) (q : Nat) : Nat :=
   let nbrs := r.getD q []
   match nbrs with
@@ -256,18 +267,11 @@ def autCountAtQuad (r : RotSys) (q : Nat) : Nat :=
       (nbrs.map fun v => weinbergFrom r true q v)
     cands.countP (fun c => c == refCode)
 
-theorem z13_iso_0_aut_order : autCountAtQuad Z13_iso_0 0 = 4 := by decide
-
--- ---------------------------------------------------------------------------
--- Internal Pure-Lean-4 Exhaustive Disk-Peeling Enumeration (S8-L2, Zero `plantri` Trust!)
--- ---------------------------------------------------------------------------
-
 /-- Canonical undirected edge pair `(min u v, max u v)`. -/
 def mkEdge (u v : Nat) : Nat × Nat :=
   if u < v then (u, v) else (v, u)
 
-/-- Build cyclic CCW neighbor lists from an explicit list of oriented triangles `(a, b, c)`
-    on `n` vertices. Pure structurally recursive for kernel `decide`! -/
+/-- Build cyclic CCW neighbor lists from oriented triangles `(a, b, c)`. -/
 def buildRotFromTris (n : Nat) (tris : List (Nat × Nat × Nat)) : Option RotSys :=
   let buildVertex (u : Nat) : Option (List Nat) :=
     let pairs := tris.filterMap fun (a, b, c) =>
@@ -299,21 +303,18 @@ def buildRotFromTris (n : Nat) (tris : List (Nat × Nat × Nat)) : Option RotSys
   | none => none
   | some rows => some rows.toArray
 
-/-- Helper: combine two `Option (List α)` results, propagating `none` (fuel exhaustion) strictly! -/
+/-- Combine two `Option (List α)` results, propagating `none` (fuel exhaustion) strictly. -/
 def optAppend {α : Type} : Option (List α) → Option (List α) → Option (List α)
   | some a, some b => some (a ++ b)
   | _, _ => none
 
-/-- Exhaustive disk-peeling enumerator for ALL simple 3-connected planar triangulations on `nVerts`
-    vertices with exact degree multiset `{4:1, 5:(nVerts - 1 - nDeg6), 6:nDeg6}` rooted at the
-    unique degree-4 vertex `0` with 4-wheel `[1, 2, 3, 4]` (exterior disk boundary `[1, 4, 3, 2]`).
-    Returns `none` if ANY branch ever exhausts `fuel`, so `some [...]` proves complete exploration! -/
+/-- Exhaustive 4-wheel disk-peeling enumerator with explicit fuel-exhaustion sentinel. -/
 def enumerateDeg4Codes (nVerts nDeg6 : Nat) : Option (List (List (List Nat))) :=
   let rec solve (fuel : Nat) (disks : List (List Nat)) (nextV : Nat)
       (curDeg maxDeg : List Nat) (rem6 : Nat)
       (edges : List (Nat × Nat)) (tris : List (Nat × Nat × Nat)) : Option (List (List (List Nat))) :=
     match fuel with
-    | 0 => none  -- Explicit fuel-exhaustion sentinel!
+    | 0 => none
     | fuel' + 1 =>
       match disks with
       | [] =>
@@ -445,21 +446,144 @@ def enumerateDeg4Codes (nVerts nDeg6 : Nat) : Option (List (List (List Nat))) :=
   | some allCodes =>
     some (allCodes.foldl (fun acc c => if acc.contains c then acc else c :: acc) [])
 
-/-- Pure-kernel Lean 4 theorems (NO `plantri` trust, NO `native_decide`, NO `sorry`, ZERO fuel exhaustion!):
-    1. Exhaustive 4-wheel disk-peeling for `(13v: 4^1, 5^10, 6^2)` terminates with ZERO fuel exhaustion
-       and finds ONLY `Z13_iso_0`!
-    2. Zero `(12v: 4^1, 5^10, 6^1)` triangulations exist!
-    3. Zero `(11v: 4^1, 5^10)` triangulations exist! -/
+/-- Pure three-cell alphabet `{Z12(0,12,0), Z13_iso_0(1,10,2), Z14(0,12,2)}`. -/
+inductive CellType where
+  | Z12
+  | Z13
+  | Z14
+  deriving DecidableEq, Repr
+
+def CellType.dualRot : CellType → RotSys
+  | .Z12 => Z12_dual
+  | .Z13 => Z13_iso_0
+  | .Z14 => Z14_dual
+
+def CellType.quadCount : CellType → Nat
+  | .Z12 => 0
+  | .Z13 => 1
+  | .Z14 => 0
+
+def CellType.pentCount : CellType → Nat
+  | .Z12 => 12
+  | .Z13 => 10
+  | .Z14 => 12
+
+def CellType.hexCount : CellType → Nat
+  | .Z12 => 0
+  | .Z13 => 2
+  | .Z14 => 2
+
+theorem has_quad_eq_z13 {t : CellType} (h : t.quadCount > 0) : t = .Z13 := by
+  cases t <;> simp [CellType.quadCount] at h ⊢
+
+def z13QuadSideDeg (k : Fin 4) : Nat :=
+  (quadRingDegrees Z13_iso_0 0).getD k.val 0
+
+def dimerEdgePair (rot k : Fin 4) : Nat × Nat :=
+  let kb : Fin 4 := ⟨(rot.val + 4 - k.val) % 4, Nat.mod_lt _ (by decide)⟩
+  (z13QuadSideDeg k, z13QuadSideDeg kb)
+
+/-- Finite cell-simple pure-alphabet 3D periodic foam cover over `{Z12, Z13_iso_0, Z14(0,12,2)}`. -/
+structure PureCellSimpleFoam (N : Nat) where
+  ctype : Fin N → CellType
+  quadPartner : (c : Fin N) → ctype c = .Z13 → Fin N
+  quadPartner_ne : ∀ c h, quadPartner c h ≠ c
+  quadPartner_has_quad : ∀ c h, (ctype (quadPartner c h)).quadCount > 0
+  quadPartner_invol : ∀ c h,
+    let p := quadPartner c h
+    let hp : ctype p = .Z13 := has_quad_eq_z13 (quadPartner_has_quad c h)
+    quadPartner p hp = c
+  dimerTwist : (c : Fin N) → ctype c = .Z13 → Fin 4
+  eqNbr : (c : Fin N) → ctype c = .Z13 → Fin 4 → Fin N
+  eqNbr_no_66 : ∀ c h k, dimerEdgePair (dimerTwist c h) k = (6, 6) →
+    hasAdjacentHexagons (ctype (eqNbr c h k)).dualRot = true
+  eqNbr_has_hex : ∀ c h k,
+    (dimerEdgePair (dimerTwist c h) k = (5, 6) ∨ dimerEdgePair (dimerTwist c h) k = (6, 5)) →
+    (ctype (eqNbr c h k)).hexCount > 0
+  pentNbr : (c : Fin N) → ctype c = .Z13 → Fin 10 → Fin N
+  pentNbr_eq0 : ∀ c h, pentNbr c h 0 = eqNbr c h 0
+  pentNbr_eq1 : ∀ c h, pentNbr c h 1 = eqNbr c h 2
+
+def PureCellSimpleFoam.z13CellZ12Pents {N : Nat} (F : PureCellSimpleFoam N)
+    (c : Fin N) (h : F.ctype c = .Z13) : Nat :=
+  (List.finRange 10).countP (fun p => F.ctype (F.pentNbr c h p) == .Z12)
+
+def PureCellSimpleFoam.countZ13 {N : Nat} (F : PureCellSimpleFoam N) : Nat :=
+  (List.finRange N).countP (fun c => F.ctype c == .Z13)
+
+def PureCellSimpleFoam.totalZ13toZ12Pents {N : Nat} (F : PureCellSimpleFoam N) : Nat :=
+  ((List.finRange N).map fun c =>
+    if h : F.ctype c = .Z13 then F.z13CellZ12Pents c h else 0).sum
+
+/-- Exact undirected half-face accounting interface for a finite pure `{Z12, Z13_iso_0, Z14}` foam. -/
+structure PureFoamFaceAccounting where
+  n12 : Nat
+  n13 : Nat
+  n14 : Nat
+  e13_13_hex : Nat
+  e13_14_hex : Nat
+  e14_14_hex : Nat
+  hex_sum_13 : 2 * n13 = e13_14_hex + 2 * e13_13_hex
+  hex_sum_14 : 2 * n14 = e13_14_hex + 2 * e14_14_hex
+  e12_12_pent : Nat
+  e12_13_pent : Nat
+  e12_14_pent : Nat
+  e13_13_pent : Nat
+  e13_14_pent : Nat
+  e14_14_pent : Nat
+  pent_sum_12 : 12 * n12 = 2 * e12_12_pent + e12_13_pent + e12_14_pent
+  pent_sum_13 : 10 * n13 = e12_13_pent + 2 * e13_13_pent + e13_14_pent
+  pent_sum_14 : 12 * n14 = e12_14_pent + e13_14_pent + 2 * e14_14_pent
+  z13_halo_pent_cap : e12_13_pent ≤ 8 * n13
+
+-- ===========================================================================
+-- 15 Compared Flagship Theorems (Strictly Scoped to Pure-Alphabet Lean Proofs)
+-- ===========================================================================
+
+theorem z13_iso_0_valid : validSimpleTriangulation Z13_iso_0 13 1 10 2 = true := by sorry
+
+theorem z13_iso_0_quad_ring : quadRingDegrees Z13_iso_0 0 = [5, 6, 5, 6] := by sorry
+
+theorem z13_iso_0_aut_order : autCountAtQuad Z13_iso_0 0 = 4 := by sorry
+
 theorem z13_disk_peeling_unique :
-    enumerateDeg4Codes 13 2 = some [canonCodeAtQuad Z13_iso_0 0] := by
-  decide
+    enumerateDeg4Codes 13 2 = some [canonCodeAtQuad Z13_iso_0 0] := by sorry
 
 theorem no_12v_41_510_61 :
-    enumerateDeg4Codes 12 1 = some [] := by
-  decide
+    enumerateDeg4Codes 12 1 = some [] := by sorry
 
 theorem no_11v_41_510 :
-    enumerateDeg4Codes 11 0 = some [] := by
-  decide
+    enumerateDeg4Codes 11 0 = some [] := by sorry
+
+theorem z13_quad_glues_to_z13 {N : Nat} (F : PureCellSimpleFoam N) (c : Fin N) (h : F.ctype c = .Z13) :
+    F.ctype (F.quadPartner c h) = .Z13 ∧ F.quadPartner c h ≠ c := by sorry
+
+theorem foam_z13_dimer_twisted_and_forbids_z12 {N : Nat} (F : PureCellSimpleFoam N)
+    (c : Fin N) (h : F.ctype c = .Z13) :
+    (F.dimerTwist c h).val % 2 = 1 ∧ ∀ k : Fin 4, F.ctype (F.eqNbr c h k) ≠ .Z12 := by sorry
+
+theorem z13_cell_z12_pents_le_8 {N : Nat} (F : PureCellSimpleFoam N)
+    (c : Fin N) (h : F.ctype c = .Z13) :
+    F.z13CellZ12Pents c h ≤ 8 := by sorry
+
+theorem foam_z13_halo_pent_cap_derived {N : Nat} (F : PureCellSimpleFoam N) :
+    F.totalZ13toZ12Pents ≤ 8 * F.countZ13 := by sorry
+
+theorem exact_hexagon_balance (A : PureFoamFaceAccounting) :
+    A.n14 + A.e13_13_hex = A.n13 + A.e14_14_hex := by sorry
+
+theorem strict_ring_n14_ge_n13 (A : PureFoamFaceAccounting) (hStrict : A.e13_13_hex = 0) :
+    A.n13 ≤ A.n14 := by sorry
+
+theorem global_z12_pentagon_discharging_unconditional (A : PureFoamFaceAccounting) :
+    12 * A.n12 ≤ 2 * A.e12_12_pent + 8 * A.n13 + 12 * A.n14 := by sorry
+
+theorem global_z12_pentagon_discharging_strict_ring (A : PureFoamFaceAccounting)
+    (hStrictPent : 2 * A.n13 ≤ A.e13_14_pent) :
+    12 * A.n12 ≤ 2 * A.e12_12_pent + 6 * A.n13 + 12 * A.n14 := by sorry
+
+theorem strict_ring_zero_z12_mean_faces (A : PureFoamFaceAccounting)
+    (hStrict : A.e13_13_hex = 0) :
+    27 * (A.n13 + A.n14) ≤ 2 * (13 * A.n13 + 14 * A.n14) := by sorry
 
 end KelvinFoam

@@ -1,0 +1,546 @@
+\ifx\XeTeXversion\undefined\ifdefined\pdfoutput\pdfoutput=1\fi\fi
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2em
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\allowbreak}
+\newcommand{\code}[1]{\textup{\texttt{#1}}}
+
+\graphicspath{{figures/}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{protocol}[theorem]{Protocol}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Convenience macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Scell}{S_{\mathrm{cell}}}
+\newcommand{\Sint}{S_{\mathrm{int}}}
+\newcommand{\SLag}{S_{\mathrm{Lag}}}
+\newcommand{\SSE}{S_{\mathrm{SE}}}
+\newcommand{\SPL}{S_{\mathrm{PL}}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Apure}{\mathcal{A}_{\mathrm{pure}}}
+\newcommand{\Drelax}{\Delta_{\mathrm{relax}}}
+\newcommand{\Ziso}{Z_{13,\mathrm{iso}_0}}
+\newcommand{\tagP}{\textnormal{\texttt{[P]}}}
+\newcommand{\tagV}{\textnormal{\texttt{[V]}}}
+\newcommand{\tagE}{\textnormal{\texttt{[E]}}}
+\newcommand{\tagSp}{\textnormal{\texttt{[S+]}}}
+\newcommand{\tagS}{\textnormal{\texttt{[S]}}}
+
+\title[Certified Periodic PL Foams, a 12-Cell Non-TCP Counterexample, and \texorpdfstring{$Z_{13}$}{Z13} Obstructions]{%
+  Certified Periodic Piecewise-Linear Foam Upper Bounds,\\
+  a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample,\\
+  and Kernel-Checked Combinatorial \texorpdfstring{$Z_{13}$}{Z13} Halo Obstructions}
+
+\author{Mingyu Jeong}
+\address{Independent Researcher, Seoul, South Korea (ORCID: \href{https://orcid.org/0009-0004-7781-2004}{0009-0004-7781-2004})}
+\email{mingyu@enhanz.io}
+\date{December 2026}
+
+\subjclass[2020]{Primary 52C17, 49Q05; Secondary 52B10, 65G20, 68V20}
+\keywords{Kelvin problem, Weaire--Phelan foam, equal-volume space partition, Plateau equilibrium, exact rational certification, non-TCP foam, Lean~4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We study the three-dimensional Kelvin problem---minimizing total interfacial area per unit volume among partitions of $\R^3$ into equal-volume cells---under a strict epistemic separation between exact-arithmetic or kernel-checked proofs $\tagP$ and independently verified high-precision numerical equilibria $\tagV$. Our contributions are fourfold.
+
+First, we introduce a library-free exact-rational certifier operating solely in $\Q$ arithmetic (\texttt{fractions.Fraction}) that constructs and certifies exact unit-volume ($V(C_i) \equiv 1$), gap-free, overlap-free periodic piecewise-linear (PL) partitions of $\R^3$ (covering multiplicity $w \equiv 1$ a.e.), derives exhaustive $\Z^3$ shift bounding boxes, certifies zero improper intersections, extracts cell inventories directly from the witness bundles, and proves exact rational area upper bounds via integer-verified ceiling witnesses $4r_t^2 \ge \|(p_1-p_0)\times(p_2-p_0)\|^2$. Across six certified bundles---independently re-proved from scratch with $5/5$ adversarial negative-control rejections---we obtain exact $\tagP$ upper bounds $\Scell \le 5.288347313148799$ for Weaire--Phelan ($r{=}4$), $\Scell \le 5.306285973407985$ for Kelvin ($r{=}5$), $\Scell \le 5.303315769628412$ ($1325828942407103/250000000000000$) for our primitive 12-cell non-TCP foam \texttt{s10\_N12\_f13\_0\_stressfree} ($r{=}3$), and $\Scell \le 5.303441032970862$ ($37124087230796033/7000000000000000$) for our independent $C2/c$ reconstruction \texttt{s6\_P42a\_curvedopt} ($r{=}3$) consistent with all published invariants of Gabbrielli's (2009) \texttt{P42a}.
+
+Second, we characterize \texttt{s10\_N12\_f13\_0\_stressfree}, a primitive 12-cell centrosymmetric ($P\bar{1}$ within $3\times 10^{-5}$) equal-volume foam with inventory $1{\times}Z_{12}(0,12,0) + 2{\times}\Ziso(1,10,2) + 4{\times}Z_{14}(0,12,2) + 5{\times}Z_{14}(2,8,4)$. Converged Surface Evolver \texttt{Lagrange} $p{=}4$ relaxation yields a locked continuum area $\Scell = 5.3032499 \pm 1{\times}10^{-7}$ $\tagV$ ($-3.0261\times 10^{-3}$, or $-0.0570\%$, below Kelvin's $5.30627602 \pm 10^{-8}$), strict local stability modulo three translations (Ritz gap $+3.724\times 10^{-3}$ at $r{=}3$), and a positive-definite 5D strain Hessian with negligible remaining strain gain $9.0\times 10^{-9}$ (while honestly disclosing that the PL/$r{=}2$ strain gradient $1.71\times 10^{-4}$ sits at the discretization floor above our pre-registered $10^{-4}$ threshold). Against our $C2/c$ reconstruction of \texttt{P42a} ($\Scell = 5.3033682 \pm 5{\times}10^{-7}$ $\tagV$), \texttt{s10\_N12\_f13\_0\_stressfree} lies lower by $-1.183\times 10^{-4} \pm 6\times 10^{-7}$ ($\approx 200\sigma$ $\tagV$), making it, to our knowledge, the lowest-area verified stable non-TCP periodic equal-volume foam, though it does not beat Weaire--Phelan or numerous TCP foams.
+
+Third, we present a \texttt{sorry}-free, \texttt{native\_decide}-free Lean~4 (\texttt{v4.36.0}; originally developed on \texttt{v4.33.1}) formalization (constructive axioms $\subseteq \{\text{\texttt{propext}}, \text{\texttt{Quot.sound}}\}$, checked across six independent Lean kernels via \texttt{lake comparator}) establishing (i) a kernel-checked zero-fuel-exhaustion disk-peeling run yielding uniquely $\Ziso$ for $(13\text{v}: 4^1,5^{10},6^2)$ (cross-validated $\tagV$ against \texttt{plantri~5.5} for $n=11\dots 16$), and (ii) relative to pure-alphabet incidence and face-accounting interfaces strictly on $\Apure = \{Z_{12}(0,12,0), \Ziso, Z_{14}(0,12,2)\}$, forced $90^\circ$-twisted $Z_{13}$ dimerization, equatorial $Z_{12}$-exclusion, a derived global pentagon cap ($\le 8\,n_{13}$), exact hexagon conservation, and global $Z_{12}$ discharging bounds, accompanied by an audit confirming \texttt{A15} uniqueness on $\{Z_{12}, Z_{14}(0,12,2)\}$ within a 136-entry bounded-domain TCP catalog.
+
+Fourth, we report an audited, bit-reproducible 936-start Laguerre search across $N=12\dots 16$ ($2{,}281$ local minima, $153$ persisted deduplicated triangle-free topologies $\le 5.342$, $22$ Surface Evolver relaxations) screened by a zero-parameter nullspace-PSD modified-Newton curved-relaxation surrogate ($\rho_{\Delta} = 0.9286$, $\mathrm{MAE} = 1.44\times 10^{-3}$), finding zero non-FK Laguerre-seeded basins below $5.3000$ while documenting all surrogate and search-scope limitations.
+\end{abstract}
+
+\maketitle
+
+% ============================================================================
+\section{Introduction and Literature Context}\label{sec:intro}
+% ============================================================================
+
+In 1887, Lord Kelvin (William Thomson) posed the classical three-dimensional partition problem~\cite{kelvin1887}: how to divide $\R^3$ into cells of equal volume with minimum total interfacial area per unit volume. Guided by Plateau's equilibrium rules~\cite{plateau1873}---later given rigorous geometric-measure-theoretic foundations by Almgren~\cite{almgren1976} and Taylor~\cite{taylor1976}, who proved that area-minimizing soap films consist of smooth constant-mean-curvature faces meeting in threes at $120^\circ$ along smooth triple curves and in fours at tetrahedral junctions with angle $\theta_t = \arccos(-1/3) \approx 109.47122^\circ$---Kelvin proposed a slightly curved deformation of the body-centered cubic (BCC) Voronoi cell (the truncated octahedron, $F=14$ with $6$ planar curved-edge quadrilaterals and $8$ zero-mean-curvature saddle hexagons).
+
+Kelvin's foam stood unchallenged for more than a century until Weaire and Phelan~\cite{weaire_phelan1994} discovered an $N=8$ periodic foam dual to the cubic Frank--Kasper (tetrahedrally close-packed, TCP) \texttt{A15} structure ($Pm\bar{3}n$, composed of $2$ irregular pentagonal dodecahedra $Z_{12}(0,12,0)$ and $6$ tetrakaidecahedra $Z_{14}(0,12,2)$ with $12$ pentagons and $2$ hexagons, $\langle F \rangle = 13.5$). Computed with Brakke's Surface Evolver~\cite{brakke1992}, the Weaire--Phelan partition achieves approximately $0.338\%$ lower unit-volume surface area than Kelvin's structure. Soon thereafter, Kusner and Sullivan~\cite{kusner_sullivan1996} derived an exact closed-form expression for the flat-faced equal-volume power (Laguerre) realization of \texttt{A15} ($S_{\text{flat-WP}} = \frac{3}{2} + \frac{3\sqrt{6}}{2} + \frac{1}{8}(6\sqrt{5}-4\sqrt{6}-3)2^{2/3} \approx 5.29695042$; verified via~\cite{reddy2018}, Eq.~(A14)), beating the flat BCC truncated octahedron ($3(1+2\sqrt{3})/4^{2/3} \approx 5.31473970$) and, as reported via Brakke's summary of~\cite{kusner_sullivan1996} $\tagS$, analytically beating any foam with the Kelvin topology.
+
+Whereas the two-dimensional honeycomb conjecture was proved by Hales~\cite{hales2001}, the three-dimensional Kelvin problem remains completely open~\cite{sullivan_morgan1996,weaire1996,cesaroni_novaga2023}. No non-trivial rigorous global lower bound approaching the Weaire--Phelan value ($\Scell \approx 5.288339$) exists; the elementary spherical lower bound is $(36\pi)^{1/3} \approx 4.83597586$, while Coxeter's statistical honeycomb~\cite{coxeter1958} and the ideal-bubble interpolation of Hilgenfeldt, Kraynik, Reinelt, and Sullivan~\cite{hilgenfeldt2004} suggest only a conjectural heuristic benchmark near $5.254$ (with ideal mean face count $F^* \approx 13.397$). Recent mathematical breakthroughs have sharpened the boundary between solved convex subproblems and the open curved/multi-cell regime:
+\begin{itemize}[leftmargin=1.6em]
+  \item Cesaroni and Novaga proved existence and regularity of minimal equal-cell lattice-periodic foams~\cite{cesaroni_novaga2023}, showed that neither the rhombic dodecahedron nor the Kelvin cell solves the fixed-inradius periodic problem~\cite{cesaroni_novaga2024}, and proved strict local minimality of the BCC truncated octahedron among 3D lattice Voronoi cells using Selling parameters~\cite{cesaroni_novaga2026a}.
+  \item Domokos, Goriely, Horv\'ath, and Reg\H{o}s~\cite{domokos2025} embedded Kelvin's foam in a one-parameter family of corner-free ``soft tilings'' interpolating between Schwarz~P and Schwarz~D triply periodic minimal surfaces (without producing a lower-area equal-volume foam than Weaire--Phelan).
+  \item Most recently, Hales and Song~\cite{hales_song2026} resolved K.~Bezdek's 2006 Truncated Octahedral Conjecture~\cite{bezdek2006,langi2022} globally: among all three-dimensional convex parallelohedra (single-cell translational space-fillers) of fixed volume, the Archimedean truncated octahedron uniquely minimizes the isoperimetric quotient $\iota_3(Z) \ge 3(1+2\sqrt{3})/4^{2/3} \approx 5.3147397$ (Theorem~1.1 of~\cite{hales_song2026}), combining arbitrary-dimension simplex, balanced-frame, and graphical-zonotope inequalities with an exact computer-assisted Bernstein certificate developed in partnership with AI (with local quadratic stability proved by Song~\cite{song2026} and an independent global proof announced by Cesaroni and Novaga~\cite{cesaroni_novaga2026b}). Critically, Theorem~1.1 of~\cite{hales_song2026} applies strictly to single-cell convex translational parallelohedra; both the curved single-cell lattice Kelvin problem and the general multi-cell Kelvin problem remain open.
+\end{itemize}
+
+On the constructive and computational side, nearly all known periodic counterexamples to Kelvin belong to the Frank--Kasper / TCP family~\cite{frank_kasper1959,sadoc_mosseri1999}---duals of tetrahedrally close-packed sphere arrangements built exclusively from $Z_{12}(0,12,0)$, $Z_{14}(0,12,2)$, $Z_{15}(0,12,3)$, and $Z_{16}(0,12,4)$ cells (pentagons and hexagons only, no quadrilaterals or $13$-hedra). Reddy et~al.~\cite{reddy2018} evaluated Surface Evolver equal-volume minimal areas across BCC and $11$ canonical FK phases, confirming that \texttt{A15}, $\sigma$, $H$, and $P$ beat Kelvin while demonstrating that unequal-volume centroidal Voronoi partitions of \texttt{C15} beat equal-volume \texttt{A15} only when the equal-volume constraint is relaxed. Dutour Sikiri\'c, Delgado-Friedrichs, and Deza~\cite{dutour_sikiric2010} enumerated $84$ Frank--Kasper space-fullerenes with at most $20$ cells per reduced fundamental domain; an unrefereed public TCP catalog by Kim~\cite{kim2026_tcp} compiles $131$--$136$ TCP entries with at least $15$ topologies below Kelvin (including \texttt{N56} at $5.294032 < \sigma$), none below Weaire--Phelan. Sadoc and Mosseri~\cite{sadoc_mosseri2016} and Cox, Graner, Mosseri, and Sadoc~\cite{cox2017} (building on Kraynik, Reinelt, and van~Swol~\cite{kraynik2003} and Phelan~\cite{phelan1996}) studied dodecagonal quasicrystalline FK foams (with \texttt{DQ-A} beating Kelvin and approaching Weaire--Phelan) and proposed periodic square-triangle row intergrowths $s^k t$ ($N = 8k+7$, $x_{15} = 2/(8k+7)$) approaching \texttt{A15} by planar-defect dilution. In our preliminary Cycle~1 verification (summarized in Section~\ref{sec:n12} for context), we computed the first verified equal-volume areas of $s^2t$, $s^3t$, and $s^4t$ ($5.2930128$, $5.2918131$, $5.2911035$), confirming strictly positive defect-insertion slope $+0.0537$ to $+0.0539\,x_{15}$ as $x_{15} \to 0^+$, and resolved an internal inequality typo in~\cite{reddy2018} Footnote~7 by showing that metric-unlocked $\sigma$ ($5.2941954$) strictly beats metric-unlocked $H$ ($5.2955041$, matching~\cite{kim2026_tcp}).
+
+Outside the TCP family, genuine Kelvin counterexamples are remarkably rare. Prior to the present study, the only published non-TCP periodic Kelvin counterexample family was discovered by Gabbrielli~\cite{gabbrielli2009}, who modified Voronoi cells of a 3D Swift--Hohenberg point pattern named \texttt{P42} (not a space group) to obtain a monoclinic $C12/c1$ ($C2/c$) $14$-cell quadrilateral-bearing foam \texttt{P42a} with inventory $4{\times}Z_{13}(1,10,2) + 4{\times}Z_{14}(1,10,3) + 4{\times}Z_{14}(2,8,4) + 2{\times}Z_{14}(0,12,2)$ (explicitly zero $Z_{12}$ cells), mean face count $\langle F \rangle = 13.71$, and reported cost $5.303$ to three decimal places (note: accessed via a full-text mirror $\tagSp$, pending publisher PDF verification for exact Table~3 coordinates).
+
+\subsection*{Overview of Contributions}
+This paper combines exact-arithmetic geometric certification, high-precision continuum variational optimization, pure-kernel formal verification in Lean~4, and audited Laguerre global search, enforcing strict separation between proved claims $\tagP$ and verified numerics $\tagV$:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Epistemic Separation Framework (Section~\ref{sec:formulation}):} We formalize a three-proposition framework separating exact rational PL space-partition upper bounds (Proposition~I $\tagP$) from converged high-order continuum equilibria and Ritz stability (Proposition~II $\tagV$) and comparative continuum rankings (Proposition~III $\tagV$), anchored to independently locked Kelvin and Weaire--Phelan baselines.
+  \item \textbf{Stress-Free Primitive $N{=}12$ Non-TCP Foam and Comparison to \texttt{P42a-rec} (Section~\ref{sec:n12}):} We present \texttt{s10\_N12\_f13\_0\_stressfree}, a primitive $12$-cell, approximately $P\bar{1}$ ($3\times 10^{-5}$) non-TCP Kelvin counterexample containing a single $Z_{12}$, two $\Ziso$ cells, four $Z_{14}(0,12,2)$ cells, and five $Z_{14}(2,8,4)$ cells. We lock its converged \texttt{Lagrange} $p{=}4$ continuum area at $5.3032499 \pm 1{\times}10^{-7}$ $\tagV$ ($-3.0261\times 10^{-3}$ below Kelvin; $-1.183\times 10^{-4} \pm 6{\times}10^{-7}$ below our $C2/c$ reconstruction of \texttt{P42a}), resolve a subtle \texttt{hessian\_seek} stalling mode in Surface Evolver, verify local stability via Ritz eigenvalues (excluding unreliable \texttt{eigenprobe} inertia counts), and verify positive-definite 5D strain stability with remaining strain gain $9.0\times 10^{-9}$.
+  \item \textbf{Pure-Rational Periodic PL Space-Partition Certifier (Section~\ref{sec:certifier}):} We formulate and execute a library-free $\Q$-arithmetic certifier proving Proposition~I $\tagP$ for six meshes (Weaire--Phelan $r{=}3,4$, Kelvin $r{=}3,5$, \texttt{s10\_N12\_f13\_0\_stressfree} $r{=}3$, and \texttt{s6\_P42a\_curvedopt} $r{=}3$), independently re-proved from scratch with $5/5$ adversarial corruption rejections.
+  \item \textbf{Pure-Kernel Lean~4 Combinatorial $Z_{13}$ Halo Theorems (Section~\ref{sec:lean}):} We report a \texttt{sorry}-free, \texttt{native\_decide}-free Lean~4 (\texttt{v4.36.0}) formalization proving the kernel-checked exhaustive disk-peeling uniqueness run for $\Ziso$ (cross-validated $\tagV$ against \texttt{plantri~5.5} for $n=11\dots 16$) and, strictly within the pure cell alphabet $\Apure = \{Z_{12}(0,12,0), \Ziso, Z_{14}(0,12,2)\}$, forced $90^\circ$-twisted dimerization, equatorial $Z_{12}$-exclusion, a derived $\le 8\,n_{13}$ pentagon cap, exact hexagon balance, and global $Z_{12}$ discharging bounds, together with a bounded-domain catalog audit of $\{Z_{12}, Z_{14}(0,12,2)\}$.
+  \item \textbf{Audited $N{=}12\dots 16$ Laguerre Landscape and Nullspace-PSD Surrogate (Section~\ref{sec:s9a}):} We present a zero-parameter $r{=}0.5$ triangulated KKT curved-relaxation surrogate stabilized via nullspace-only modified-Newton eigenvalue clamping and apply it across a bit-reproducible 936-start $N=12\dots 16$ Laguerre campaign ($2{,}281$ local minima, $153$ persisted deduplicated triangle-free topologies $\le 5.342$, $22$ Surface Evolver relaxations), finding zero non-FK Laguerre-seeded basins below $5.3000$ while transparently reporting all calibration outliers and scoping limits.
+\end{enumerate}
+
+% ============================================================================
+\section{Periodic Foam Formulation and Epistemic Separation}\label{sec:formulation}
+% ============================================================================
+
+\subsection{Periodic Equal-Volume Partitions and Normalizations}
+Let $P \in \mathrm{GL}_3(\R)$ with $\det(P) > 0$ be a lattice basis matrix whose rows $\mathbf{a}_1, \mathbf{a}_2, \mathbf{a}_3 \in \R^3$ generate a full-rank lattice $\Lambda = \Z^3 P$, defining the flat $3$-torus $\T^3 = \R^3 / \Lambda$ of volume $V_{\mathrm{torus}} = \det(P)$. A periodic equal-volume $N$-cell foam on $\T^3$ is a measurable partition $\{C_1, \dots, C_N\}$ of $\T^3$ into $N$ open connected regions of equal volume $V(C_i) = V_0 = V_{\mathrm{torus}} / N$ separated by a finite-area interface $\Sigma = \bigcup_{i=1}^N \partial C_i$.
+
+Every two-sided interfacial patch separates two cell occurrences with opposite outward orientations; note that in low-$N$ periodic foams such as Kelvin ($N=2$), a cell can be adjacent to a periodic translate of itself across a face (all $6$ quadrilateral faces of Kelvin's cell separate a cell from its own lattice image). Accordingly, the exact accounting invariant is that every unshared interface element occurs \emph{twice with opposite orientation} in $\sum_{i=1}^N [\partial C_i]$, giving the exact shared-face doubling identity
+\begin{equation}\label{eq:doubling}
+  \sum_{i=1}^N \mathcal{H}^2(\partial C_i) = 2 A_{\mathrm{int}},
+\end{equation}
+where $A_{\mathrm{int}} = \mathcal{H}^2(\Sigma)$ is the unshared interfacial area in one fundamental domain. Because the Kelvin literature uses four equivalent dimensionless normalizations, we standardize on the mean unit-volume cell boundary area $\Scell$ and record all four:
+\begin{align}
+  \Scell &= \frac{2 A_{\mathrm{int}}}{N V_0^{2/3}} = \frac{2 A_{\mathrm{int}}}{N^{1/3} V_{\mathrm{torus}}^{2/3}},
+  & \Sint &= \frac{A_{\mathrm{int}}}{N V_0^{2/3}} = \frac{1}{2}\Scell, \label{eq:norm1}\\
+  \Acal &= \frac{\Scell}{(36\pi)^{1/3}},
+  & Q &= \frac{36\pi}{\Scell^3} = \Acal^{-3}, \label{eq:norm2}
+\end{align}
+where $(36\pi)^{1/3} \approx 4.835975862049409$ is the surface area of a unit-volume Euclidean ball. When $\det(P) = N$ identically (so $V_0 = 1$), equation~\eqref{eq:norm1} simplifies to $\Scell = (2/N) A_{\mathrm{int}}$, completely eliminating irrational cube-root scaling factors.
+
+For a simple foam cell with $F = \sum_{n \ge 3} f_n$ faces (where $f_n$ counts $n$-gonal faces), Euler's formula and $3$-valent cell-boundary vertices give $\sum_{n \ge 3} (6 - n) f_n = 12$. We denote a combinatorial cell type by $Z_F(f_4, f_5, f_6)$ when $f_3 = f_{\ge 7} = 0$ (or $Z_F(f_3, f_4, f_5, f_6, f_7)$ when needed), and measure face-count dispersion around Coxeter's ideal value via $F_{\mathrm{rms}} = \sqrt{\frac{1}{N}\sum_{i=1}^N (F_i - 13.397)^2}$ (using $F^* \approx 13.397$, matching our numerical code, versus the rounded $13.39$ in~\cite{cox2017}).
+
+\subsection{Independently Locked Baselines}
+Before evaluating new candidates, we independently reproduced the upstream Surface Evolver~2.70a~\cite{brakke1992} files \texttt{twointor.fe} (Kelvin, $N=2$) and \texttt{phelanc.fe} (Weaire--Phelan, $N=8$) across linear ($M_1$), quadratic ($M_2$), and high-order \texttt{Lagrange} ($p=2\dots 6$) discretizations, with full independent geometry, volume, quadrature, and self-intersection audits (\texttt{V1}, Claim~\texttt{C012}):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Kelvin (\texttt{twointor.fe}, $N=2$):} Locked continuum $\Scell = 5.30627602 \pm 10^{-8}$ $\tagV$ (central $5.306276020$, $\Acal = 1.0972503113$, $Q = 0.7569773097$; \texttt{Lagrange} $p{=}6$ on $r{=}3$ yields $5.306276020266$; floating-point $M_1$ $r{=}5$ PL area $5.306285973371$ on $73{,}728$ facets).
+  \item \textbf{Weaire--Phelan (\texttt{phelanc.fe}, $N=8$):} Locked continuum $\Scell = 5.28833899 \pm 10^{-8}$ $\tagV$ (central $5.288338993$, $\Acal = 1.0935412301$, $Q = 0.7647060285$; \texttt{Lagrange} $p{=}5$ on $r{=}3$ yields $5.288338993177$; floating-point $M_1$ $r{=}4$ PL area $5.288347313140$ on $70{,}656$ facets).
+\end{itemize}
+The relative reduction of Weaire--Phelan over Kelvin is $0.338034\%$, agreeing with Reddy et~al.~\cite{reddy2018} Figs.~7--8 to within $6.9\times 10^{-7}$ in $\Acal$ (Kelvin) and $2.3\times 10^{-7}$ in $\Acal$ (Weaire--Phelan). Crucially, \emph{no rigorous mathematical lower bound exists for either baseline}, and quadratic $M_2$ quadrature energies are non-bounds of either sign (since $M_2$ quadrature can under-integrate curved facets on distorted meshes).
+
+\subsection{Strict Three-Proposition Epistemic Separation (\texttt{S10-C})}
+To prevent conflation of exact geometric upper bounds with numerical continuum extrapolations or unproven rankings, we enforce an explicit epistemic tag on every result---$\tagP$ for exact-arithmetic or proof-assistant certificates, $\tagV$ for independently re-verified floating-point numerics, $\tagE$ for heuristic/unconverged estimates, and $\tagSp$/$\tagS$ for mirror/secondary literature---and separate our foam claims into three distinct propositions:
+\begin{description}[leftmargin=1.4em,style=nextline]
+  \item[Proposition I $\tagP$ (Exact Periodic PL Partition and Upper Bound)] There exists an explicit rational lattice $P_{\Q} \in \Q^{3\times 3}$ with $\det(P_{\Q}) = N$ and an explicit rational triangulated periodic complex in $\T^3 = \R^3 / (\Z^3 P_{\Q})$ partitioning $\R^3$ with covering multiplicity $w(x) = 1$ almost everywhere into $N$ connected, closed, orientable ($\chi = 2$) PL cells of exact rational unit volume $V(C_i) \equiv 1 \in \Q$, realizing a certified combinatorial cell inventory, whose exact area satisfies $\SPL \le U \in \Q$.
+  \item[Proposition II $\tagV$ (Continuum Equilibrium, Local Stability, and Strain Stationarity)] Starting from the same periodic foam topology and lattice, converged high-order Surface Evolver \texttt{Lagrange} $p{=}4$ relaxation (verified across mesh refinement $r{=}2,3$, quadrature order $q$ vs.\ $q+6$, and consecutive multi-round convergence $<10^{-9}$) defines a continuum area estimate $\Scell \pm \delta$ $\tagV$ with positive-definite normal Hessian modulo three translations (via Ritz eigenvalues and \texttt{saddle}, never \texttt{eigenprobe} inertia counts), topology preservation under long relaxation drift, and quantified 5D lattice-strain stationarity.
+  \item[Proposition III $\tagV$ (Comparative Continuum Ranking)] Comparative area orderings between distinct foams---specifically \texttt{s10\_N12\_f13\_0\_stressfree} versus our $C2/c$ reconstruction of Gabbrielli's \texttt{P42a}---are $\tagV$ numerical conclusions based on continuum intervals separated by $\approx 200\sigma$. Even when one foam's $\tagP$ PL upper bound lies below another foam's $\tagV$ continuum value, a rigorous $\tagP$ ranking proof cannot be claimed without a rigorous continuum lower bound on the competing foam (and, for \texttt{P42a}, verification against Gabbrielli's original coordinates).
+\end{description}
+
+% ============================================================================
+\section{Stress-Free Primitive \texorpdfstring{$N{=}12$}{N=12} Non-TCP Foam and Comparison to \texorpdfstring{\texttt{P42a-rec}}{P42a-rec}}\label{sec:n12}
+% ============================================================================
+
+\subsection{Discovery, 5D Stress Relaxation, and Structural Geometry}
+Our unconstrained triclinic equal-volume Laguerre basin-hopping search (Cycle~1, using a C-accelerated periodic Laguerre kernel verified to $2.66\times 10^{-15}$ parity against Python and $\le 1.8\times 10^{-15}$ parity on exact flat BCC and \texttt{A15}) discovered a primitive $12$-cell quadrilateral-bearing foam \texttt{s3\_uncon\_N12\_f13\_0\_curvedopt} ($S_{\mathrm{Lag}} = 5.3176209$) whose curved Surface Evolver relaxation dropped by $\Drelax = 0.0143445$ to a verified continuum area of $5.3032764 \pm 5{\times}10^{-7}$ $\tagV$ (\texttt{V2}, Claim~\texttt{C016}), beating Kelvin by $-0.0029996$.
+
+Independent 5D volume-preserving lattice-strain audits in Cycle~2 (\texttt{V3}) revealed that the initial Cycle~1 lattice still carried measurable residual stress ($|\nabla_\varepsilon S| = 9.6\times 10^{-3}$ per unit strain, with a verified Newton strain gain of $-2.66\times 10^{-5}$). In Cycle~3A (Spec~\texttt{S10} Part~1), we performed full 5D traceless strain optimization of the curved foam lattice to obtain the stress-free equilibrium \texttt{s10\_N12\_f13\_0\_stressfree} (\texttt{structures/candidates/s10\_N12\_f13\_0\_stressfree.fe}), whose optimized triclinic period matrix ($\det P_{\mathrm{opt}} = 12.000000000000$) is
+\begin{equation}\label{eq:Popt}
+  P_{\mathrm{opt}} =
+  \begin{pmatrix}
+     2.030672384908 & -0.025158322369 & -0.109104640895 \\
+     0.000102226915 &  1.948898591688 &  0.215497432029 \\
+    -0.002312101342 & -0.001035158316 &  3.032164812287
+  \end{pmatrix},
+\end{equation}
+corresponding to lattice lengths $(a, b, c) = (2.033757, 1.960777, 3.032166)$ and interaxial angles $(\alpha, \beta, \gamma) = (83.7098^\circ, 93.1187^\circ, 91.0394^\circ)$. Interestingly, shifting from the Laguerre-optimal lattice to $P_{\mathrm{opt}}$ slightly \emph{increases} the flat Laguerre area from $5.3176209$ to $\SLag = 5.3176642$ ($+4.33\times 10^{-5}$) while lowering the curved continuum Plateau area by $-2.65\times 10^{-5}$, increasing the curved relaxation drop to $\Drelax = 0.0144143$.
+
+Across all five independently audited meshes (flat Laguerre, $r{=}2$, $r{=}3$, independent pure-refinement $r{=}3$, and a $4{,}000$-step drift mesh), the combinatorial topology is strictly invariant:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Cell inventory ($N=12$, primitive):} $1{\times}Z_{12}(0,12,0) + 2{\times}\Ziso(1,10,2) + 4{\times}Z_{14}(0,12,2) + 5{\times}Z_{14}(2,8,4)$, with $\gcd(1,2,4,5)=1$ ruling out any smaller translational subcell (numerical minimum non-trivial translation residual $\approx 1.01$).
+  \item \textbf{Face statistics:} $82$ unique periodic foam faces ($6$ quadrilaterals, $60$ pentagons, $16$ hexagons; $\sum F_i = 164 = 2\times 82$), mean face count $\langle F \rangle = 164/12 = 13.6667$, and $F_{\mathrm{rms}} = 0.6794$. Both $Z_{13}(1,10,2)$ cells are isomorphic to the unique isomer $\Ziso$ (Section~\ref{sec:lean}).
+  \item \textbf{Approximate centrosymmetry ($P\bar{1}$ within $3\times 10^{-5}$):} Applying \texttt{spglib} to the $r{=}3$ cell volume centroids identifies triclinic space group $P\bar{1}$ (\texttt{\#2}) across tolerances $\texttt{symprec} \in [10^{-4}, 10^{-1}]$ and $P1$ at $10^{-5}$. The best inversion residual shrinks under mesh refinement from $1.24\times 10^{-4}$ ($r{=}2$) to $2.66\times 10^{-5}$ ($r{=}3$; Lead script $2.05\times 10^{-5}$), consistent with a centrosymmetric equilibrium carrying non-symmetric mesh noise; accordingly we state its symmetry strictly as ``$P\bar{1}$ within $3\times 10^{-5}$'' (\texttt{C3}). Inversion fixes two distinct occupied inversion centers---Cell~11 ($Z_{12}(0,12,0)$, $S_{r3} = 5.2574$) and Cell~4 ($Z_{14}(2,8,4)$, $S_{r3} = 5.3358$)---and partitions the remaining ten cells into five inversion-related pairs: $(6,10)$ of $\Ziso$ ($S_{r3} = 5.2908$), $(1,7)$ and $(3,9)$ of $Z_{14}(0,12,2)$ ($5.2954$ and $5.2979$), and $(5,8)$ and $(2,12)$ of $Z_{14}(2,8,4)$ ($5.3164$ and $5.3227$--$5.3228$).
+  \item \textbf{Geometric health at $r{=}3$:} Minimum triple-line segment length $0.319$, minimum foam-face area $0.139$ (far from any T1 degeneracy), maximum relative volume error $7.2\times 10^{-15}$ (Lead parser $6.1\times 10^{-15}$), exact opposite $2$-incidence across all $26{,}880$ unshared triangles, $0$ periodic self-intersections over $187{,}118$ candidate pairs, and PL Plateau dihedral residual $1.24^\circ$ rms ($4.0^\circ$ max).
+\end{itemize}
+Figure~\ref{fig:n12_cells} renders the curved 3D unit-cell packing, isolated cells from each of the four combinatorial classes, and the $r{=}3$ per-cell surface-area distribution grouped by $P\bar{1}$ orbits.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_n12_structure_and_cells.pdf}
+  \caption{Curved 3D geometry of the primitive $N{=}12$ non-TCP equilibrium \texttt{s10\_N12\_f13\_0\_stressfree} rendered directly from \texttt{s10\_N12\_f13\_0\_stressfree\_cells.json} and its $r{=}3$ geometric audit. (a)~Complete 12-cell periodic packing inside the triclinic fundamental domain $P_{\mathrm{opt}}$ (dashed frame). (b)--(e)~Isolated curved unit-volume cells representing each of the four combinatorial types with their $r{=}3$ boundary areas. (f)~Per-cell $r{=}3$ surface areas grouped by approximate $P\bar{1}$ inversion orbits (inversion residual $2.66\times 10^{-5}$), illustrating how the low-area $Z_{12}$ ($5.2574$), $\Ziso$ pair ($5.2908$), and four $Z_{14}(0,12,2)$ cells ($5.2954$--$5.2979$) balance the five higher-area $Z_{14}(2,8,4)$ cells ($5.3164$--$5.3358$) to yield a mean below Kelvin.}
+  \label{fig:n12_cells}
+\end{figure}
+
+\subsection{Proposition II \texorpdfstring{$\tagV$}{[V]}: Converged \texorpdfstring{\texttt{Lagrange} $p{=}4$}{Lagrange p=4} Continuum, Stall Resolution, Strain Hessian, and Ritz Stability}
+
+\subsubsection*{Resolving \texttt{hessian\_seek} Stalling in High-Order \texttt{Lagrange} Relaxation}
+A critical methodological finding of our independent adversarial audit (\texttt{V4A} Finding~F1, recurring from \texttt{V3} \texttt{R3}) concerns convergence testing for high-order \texttt{Lagrange} elements in Surface Evolver. Entering \texttt{lagrange 4} directly from a linear $M_1$ dump via \texttt{g 10} followed by five \texttt{hessian\_seek} steps produced consecutive seek differences of only $1.54\times 10^{-10}$ ($r{=}2$) and $2.64\times 10^{-10}$ ($r{=}3$)---passing a literal $\texttt{seek3}-\texttt{seek5} < 10^{-8}$ test---yet stalled at a non-minimum (indefinite Hessian index $60$ with negative step scales): $5.3032513250$ at $r{=}2$ and $5.3032500859$ at $r{=}3$.
+
+Switching to a $p{=}3 \to p{=}4$ ladder and interleaving repeated rounds of \texttt{g 100} plus $3{\times}\texttt{hessian\_seek}$ until consecutive rounds change $\Scell$ by $<10^{-9}$ breaks the stall cleanly (Figure~\ref{fig:cert_conv}(b)):
+\begin{itemize}[leftmargin=1.6em]
+  \item At $r{=}2$, both the direct $M_1 \to p{=}4$ path and the $p{=}3 \to p{=}4$ ladder converge to the same limit after six extra rounds: $5.3032498977$ versus $5.3032498976$ (dropping $1.43\times 10^{-6}$ below the stalled Lead value, with final round steps shrinking geometrically to $7\times 10^{-10}$ and $3\times 10^{-10}$).
+  \item At $r{=}3$, the $p{=}3 \to p{=}4$ ladder reaches $5.3032498989$ at five seeks and $5.3032498972$ after one additional round (dropping $1.89\times 10^{-7}$ below the stalled Lead value), agreeing with converged $r{=}2$ to $5\times 10^{-10}$. Quadrature checks (\texttt{integral\_order\_2d} $q{=}22$ vs.\ $q{=}16$) agree to $\le 3\times 10^{-15}$.
+\end{itemize}
+We therefore lock the continuum area of \texttt{s10\_N12\_f13\_0\_stressfree} at
+\begin{equation}\label{eq:n12_cont}
+  \Scell(\texttt{s10\_N12\_f13\_0\_stressfree}) = 5.3032499 \pm 1{\times}10^{-7} \quad \tagV,
+\end{equation}
+corresponding to $\Acal = 1.09662456$, $Q = 0.75827388$, and a margin of $-3.0261\times 10^{-3}$ ($-0.0570\%$) below Kelvin ($5.30627602 \pm 10^{-8}$). Conversely, the naive $r{=}2 \to r{=}3$ Richardson extrapolation ($5.303250141$) is explicitly downgraded to $\tagE$ (\texttt{C3}): the $r{=}2$ PL dump ($5.3035126542$) was not fully tangentially converged (4,000 additional \texttt{g} steps lower it by $-2.29\times 10^{-5}$ to $5.3034898015$, shifting the Richardson value by $8\times 10^{-6}$ to $5.3032578$).
+
+\subsubsection*{5D Lattice-Strain Stationarity and Discretization-Floor Disclosure}
+To audit residual lattice stress independently, we applied exact volume-preserving deformations $F = \exp(\varepsilon E)$ across an orthonormal basis of five traceless symmetric strain generators ($\varepsilon = 0.004$; $21$ strained copies covering all axial $\pm\varepsilon$ and pairwise $++\varepsilon$ combinations) to the drift-relaxed $r{=}2$ mesh, relaxing each with \texttt{g 1500} plus $3{\times}\texttt{hessian\_seek}$ (volume error $\le 9\times 10^{-12}$). Central differences yield a strictly positive-definite $5\times 5$ strain Hessian with eigenvalues
+\begin{equation}
+  \lambda(H_{\mathrm{strain}}) = \{1.49,\; 1.54,\; 1.68,\; 1.72,\; 1.80\} > 0,
+\end{equation}
+a Newton step norm $|\varepsilon^*| = 1.05\times 10^{-4}$, and a remaining available strain change $\Delta S_{\mathrm{strain}} = -\frac{1}{2} g^T H_{\mathrm{strain}}^{-1} g = -9.0\times 10^{-9}$ $\tagV$ (magnitude $9.0\times 10^{-9}$, consistent with the Lead smooth $p{=}2/r{=}1$ upper bound $\le 6.81\times 10^{-8}$), roughly $1.3\times 10^4$ times smaller than the continuum gap to \texttt{P42a-rec}.
+
+\emph{Pre-registration disclosure (\texttt{C2}):} Our pre-registered gate \texttt{G10.1} stipulated both remaining strain gain $<10^{-6}$ \emph{and} $|\nabla_\varepsilon S| < 10^{-4}$. While the strain-gain criterion is comfortably satisfied ($9.0\times 10^{-9} \ll 10^{-6}$), the measured gradient norm is $1.71\times 10^{-4}$ in the independent $r{=}2$ PL audit ($5.68\times 10^{-4}$ in the Lead $p{=}2/r{=}1$ model), failing the $<10^{-4}$ sub-criterion because $10^{-4}$ sits at the PL/$r{=}2$ finite-difference discretization floor. We therefore report \texttt{G10.1} transparently as \emph{conditional}: strict strain-space local minimality with negligible remaining gain ($9.0\times 10^{-9}$), gradient sub-criterion not met at PL/$r{=}2$ resolution.
+
+\subsubsection*{Second-Order Local Stability (Ritz Spectrum and Drift Test)}
+At $r{=}3$ (with \texttt{hessian\_normal on}), Surface Evolver's \texttt{ritz(-0.01,10)} reproduces bit-identically across Lead and independent audits: three near-zero torus translation modes $\{1.578, 1.608, 1.714\} \times 10^{-5}$, followed by a clean spectral gap of more than two orders of magnitude to the lowest nontrivial deformation eigenvalue $+3.724\times 10^{-3}$ (next modes: $4.177, 4.555, 4.580, 6.103 \times 10^{-3}$; Figure~\ref{fig:cert_conv}(c)). Running \texttt{saddle} in a separate process (strictly \emph{after} all area measurements, preventing surface mutation per \texttt{V3} \texttt{R4}) reports \texttt{"Lowest eigenvalue 1.5965e-05. Not a saddle point"} with $\Delta A = 0$. A $4{,}000$-step conjugate-gradient drift test on $r{=}2$ preserves the full combinatorial inventory, minimum triple segment ($0.3187$), and embeddedness ($0$ self-intersections).
+
+\emph{Exclusion of \texttt{eigenprobe} inertia counts (\texttt{C15}):} On this periodic mesh, \texttt{eigenprobe 0} and \texttt{eigenprobe -1e-5} report \texttt{"1 <"} (and \texttt{eigenprobe +1e-4} reports $4$ where Ritz finds $3$), contradicting both Ritz and \texttt{saddle} by one---an established off-by-one factorization artifact likely linked to linear dependence among the $12$ volume constraints on $\T^3$. Consistent with our audit protocol, \texttt{eigenprobe} inertia counts are never cited as stability evidence.
+
+\subsection{Independent \texorpdfstring{$C2/c$}{C2/c} Reconstruction of Gabbrielli (2009) \texorpdfstring{\texttt{P42a}}{P42a} and Proposition III \texorpdfstring{$\tagV$}{[V]} Ranking}
+During our Cycle~2 search (Spec~\texttt{S6}), an unconstrained random triclinic $N{=}14$ start (\texttt{Tri\_N14}, seed \texttt{202622861}) rediscovered a $14$-cell foam that, after curved lattice relaxation (\texttt{s6\_P42a\_curvedopt}), matches every published invariant of Gabbrielli's (2009) \texttt{P42a}~\cite{gabbrielli2009} $\tagSp$:
+\begin{itemize}[leftmargin=1.6em]
+  \item $N = 14$ equal-volume cells ($\det P = 14.000000000$), monoclinic space group $C2/c$ ($C12/c1$, \texttt{\#15} via \texttt{spglib} down to $\texttt{symprec} = 10^{-4}$), $4$ symmetry operations per primitive cell, Wyckoff orbits $2{\times}4e + 12{\times}8f$ (sizes $[2,4,4,4]$);
+  \item Exact cell inventory $4{\times}\Ziso(1,10,2) + 4{\times}Z_{14}(1,10,3) + 4{\times}Z_{14}(2,8,4) + 2{\times}Z_{14}(0,12,2)$ with \emph{zero} $Z_{12}$ cells ($96$ faces $= 8{\times}4 + 68{\times}5 + 20{\times}6$; $\langle F \rangle = 192/14 = 13.7143$);
+  \item Flat Laguerre area $\SLag = 5.3161302$, verified embedded ($0/224{,}895$ periodic self-intersections at $r{=}3$), equal-volume ($\le 3.85\times 10^{-14}$), already stress-free (5D Newton remaining strain change $\Delta S_{\mathrm{strain}} = -7.4\times 10^{-7}$, magnitude $7.4\times 10^{-7}$, positive-definite strain Hessian eigenvalues $\{1.31, 1.61, 1.73, 1.75, 1.87\}$), and strictly locally stable at $r{=}3$ (Ritz translations $\{1.40, 1.68, 2.33\}\times 10^{-5}$, lowest nontrivial $+4.20\times 10^{-3}$; \texttt{saddle}: ``Not a saddle point'');
+  \item Converged \texttt{Lagrange} $p{=}4$ on $r{=}3$ equal to $5.3033683037$ ($q$ vs.\ $q+6$ difference $\le 1.4\times 10^{-14}$), locking the continuum value at $\Scell(\texttt{P42a-rec}) = 5.3033682 \pm 5{\times}10^{-7}$ $\tagV$ ($-0.002908$ below Kelvin; $\Drelax = 0.01276$; matching Gabbrielli's 3-decimal $5.303$).
+\end{itemize}
+Because Gabbrielli's Table~3 coordinates are garbled in the only available mirror text and we have not yet compared against the author's original coordinate file, we explicitly refer to \texttt{s6\_P42a\_curvedopt} as an \emph{independent $C2/c$ reconstruction consistent with every published invariant of \texttt{P42a}} (\texttt{P42a-rec}), not a certified exact identity (\texttt{V3} \texttt{R2}).
+
+Comparing the two stress-free continuum locks yields our headline Proposition~III $\tagV$ comparison (Table~\ref{tab:comparison} and Figure~\ref{fig:area_comp}):
+\begin{equation}\label{eq:gap}
+  \Scell(\texttt{s10\_N12\_f13\_0\_stressfree}) - \Scell(\texttt{P42a-rec})
+  = -1.183{\times}10^{-4} \pm 6{\times}10^{-7}\; (\approx 200\sigma,\; \tagV).
+\end{equation}
+Even the certified $r{=}3$ PL upper bound of \texttt{s10\_N12\_f13\_0\_stressfree} ($5.3033158$ $\tagP$) lies $-5.24\times 10^{-5}$ below the continuum estimate of \texttt{P42a-rec} ($5.3033682$ $\tagV$), while the difference of their two $r{=}3$ rational upper bounds is $-1.253\times 10^{-4}$ (which, as a difference of upper bounds, does not constitute a $\tagP$ proof of ranking).
+
+\emph{Headline scope (\texttt{V3} \texttt{R11}, Claim~\texttt{C024}/\texttt{C028}):} To our knowledge (literature searched through December~2026), \texttt{s10\_N12\_f13\_0\_stressfree} is the lowest-area known periodic equal-volume foam that is not a Frank--Kasper/TCP structure and that is a verified stable Plateau equilibrium. It does \emph{not} beat Weaire--Phelan ($5.28833899$) or numerous TCP structures---including our verified Sadoc--Mosseri intergrowths $s^4t$ ($5.2911035$), $s^3t$ ($5.2918131$), $s^2t$ ($5.2930128$), metric-unlocked $\sigma$ ($5.2941954$) and $H$ ($5.2955041$), and the cataloged TCP phases \texttt{N56}, $K$, $F$, \texttt{E11}, $J$, $\nu$, \texttt{N53}, and \texttt{N54}~\cite{kim2026_tcp}.
+
+\begin{table}[t]
+  \centering
+  \caption{Independently audited equal-volume periodic foams across TCP/Frank--Kasper and non-TCP classes (Cycle~1--3A frozen corpus). All values use the shared-face unit-volume convention $\Scell$. Tags: $\tagP$ exact pure-rational PL upper bound; $\tagV$ independently verified Surface Evolver continuum or PL bound.}
+  \label{tab:comparison}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}l c l r r r c@{}}
+    \toprule
+    Structure & $N$ & Class / Sym. & Flat $\SLag$ & PL Upper Bound & Continuum $\Scell$ $\tagV$ & $\Scell - S_{\mathrm{Kelvin}}$ \\
+    \midrule
+    Weaire--Phelan (\texttt{A15}) & 8 & TCP ($Pm\bar{3}n$) & $5.2969504$ & $5.2883473131\;\tagP$ ($r4$) & $5.28833899 \pm 10^{-8}$ & $-0.0179370$ \\
+    Sadoc--Mosseri $s^4t$ & 39 & TCP intergrowth & $5.2992288$ & $5.2912261\;\tagV$ ($r2$) & $5.2911035 \pm 10^{-6}$ & $-0.0151725$ \\
+    Sadoc--Mosseri $s^3t$ & 31 & TCP intergrowth & $5.2998094$ & $5.2919342\;\tagV$ ($r2$) & $5.2918131 \pm 10^{-6}$ & $-0.0144629$ \\
+    Sadoc--Mosseri $s^2t$ & 23 & TCP intergrowth & $5.3007866$ & $5.2931324\;\tagV$ ($r2$) & $5.2930128 \pm 10^{-6}$ & $-0.0132632$ \\
+    FK $\sigma$ (unlocked) & 30 & TCP ($P4_2/mnm$) & $5.3014434$ & $5.2943113\;\tagV$ ($r2$) & $5.2941954 \pm 10^{-6}$ & $-0.0120806$ \\
+    FK $H$ (unlocked) & 15 & TCP ($Cmmm$) & $5.3027900$ & $5.2956205\;\tagV$ ($r2$) & $5.2955041 \pm 10^{-6}$ & $-0.0107719$ \\
+    FK $H$ (alloy XRD) & 15 & TCP ($1{:}3.88{:}1$) & $5.3046336$ & $5.2967939\;\tagV$ ($r2$) & $5.2966763 \pm 10^{-6}$ & $-0.0095997$ \\
+    \midrule
+    \textbf{\texttt{s10\_N12\_f13\_0\_stressfree}} & \textbf{12} & \textbf{Non-TCP ($P\bar{1}$)} & \textbf{5.3176642} & $\mathbf{5.3033157696\;\tagP}$ ($r3$) & $\mathbf{5.3032499 \pm 10^{-7}}$ & $\mathbf{-0.0030261}$ \\
+    \texttt{s3\_uncon\_N12\_f13\_0} (stored) & 12 & Non-TCP ($P\bar{1}$) & $5.3176209$ & $5.3033423\;\tagV$ ($r3$) & $5.3032764 \pm 5{\times}10^{-7}$ & $-0.0029996$ \\
+    \texttt{s6\_P42a\_curvedopt} (\texttt{P42a-rec}) & 14 & Non-TCP ($C2/c$) & $5.3161302$ & $5.3034410330\;\tagP$ ($r3$) & $5.3033682 \pm 5{\times}10^{-7}$ & $-0.0029078$ \\
+    \midrule
+    Kelvin (BCC) & 2 & Non-TCP ($Im\bar{3}m$) & $5.3147397$ & $5.3062859734\;\tagP$ ($r5$) & $5.30627602 \pm 10^{-8}$ & $0.0000000$ \\
+    \texttt{N12\_f13\_1} (4--4 flip) & 12 & Non-TCP & $5.3202030$ & --- & $5.3064076\;\tagV$ ($p4/r2$) & $+0.0001316$ \\
+    FK $Z$ (unlocked) & 7 & TCP ($P6/mmm$) & $5.3123329$ & $5.3068304\;\tagV$ ($r2$) & $5.3067285\;\tagV$ ($p3/r2$) & $+0.0004525$ \\
+    Chiral $\beta$-Mn & 20 & Non-TCP ($P4_132$) & $5.3325270$ & --- & $5.321865\;\tagV$ ($p3/r2$) & $+0.0155890$ \\
+    FK $C14$ / $C15$ & 12/24 & TCP Laves & $5.32790$ & $5.324284\;\tagV$ ($r2$) & $5.3242036\text{--}5.3242037\;\tagV$ ($p3/r2$) & $+0.0179276$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_area_comparison.pdf}
+  \caption{(a)~Independently audited equal-volume continuum area spectrum $\Scell$ separating TCP/Frank--Kasper foams from quadrilateral-bearing non-TCP foams, with vertical benchmarks for Weaire--Phelan ($5.28834$) and Kelvin ($5.30628$). The inset resolves the $-1.183\times 10^{-4}$ ($\approx 200\sigma$ $\tagV$) continuum separation between \texttt{s10\_N12\_f13\_0\_stressfree} and \texttt{P42a-rec} alongside their exact $\tagP$ $r{=}3$ rational PL upper bounds ($\triangleright$). (b)~Measured curved relaxation drop $\Drelax = \SLag - \SSE$ across $14$ audited foams, showing a $\sim 3.9\times$ span from Laves $C14/C15$ ($3.70\times 10^{-3}$) to quadrilateral-bearing non-TCP foams ($12.76$--$14.41\times 10^{-3}$).}
+  \label{fig:area_comp}
+\end{figure}
+
+% ============================================================================
+\section{Pure-Rational Periodic PL Space-Partition Certification (Proposition~I \texorpdfstring{$\tagP$}{[P]})}\label{sec:certifier}
+% ============================================================================
+
+Floating-point mesh evaluations (even at double precision with volume errors $\sim 10^{-15}$) leave uncertified rounding gaps in cell volume equality, lattice determinant normalization, periodic self-intersection detection, and square-root area summations (\texttt{V1} \S3.4). To promote our PL foam upper bounds from $\tagV$ to mathematically rigorous $\tagP$ theorems with zero floating-point or external numerical-library trust, we developed a pure-rational certifier (\texttt{certify\_rational\_pl\_foam.py}) executing every proof predicate in Python's arbitrary-precision \texttt{fractions.Fraction} and integer arithmetic.
+
+\subsection{Exact-Arithmetic Pipeline and Space-Partition Proof (\texttt{S10-A}, \texttt{S10-B}, \texttt{S10-L1})}
+Given a triangulated Surface Evolver $M_1$ torus dump on $N$ cells, the certifier constructs a self-contained rational witness bundle (\texttt{structures/certificates/*.json.gz}) and proves Proposition~I $\tagP$ in six exact stages:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Exact-Determinant Rational Lattice $P_{\Q}$ and Quantized Vertices:} The floating-point lattice rows are rounded to denominator $D = 10^9$ (ensuring $\det P_{\mathrm{raw}} > 0$). To preserve aspect ratios when the input dump has $V_0 \neq 1$ (e.g., upstream \texttt{twointor.fe} has $V_0 = 1/2$), all three rows are first scaled isotropically by a rational approximation $s_{\mathrm{iso}} \in 10^{-12}\Z$ to $(N/\det P_{\mathrm{raw}})^{1/3}$, and only the $O(10^{-12})$ determinant residual is absorbed into the third row:
+  \begin{equation}
+    P_{\Q} = \bigl(\mathbf{p}_0^{\mathrm{iso}},\; \mathbf{p}_1^{\mathrm{iso}},\; \tfrac{N}{\det P_{\mathrm{iso}}}\,\mathbf{p}_2^{\mathrm{iso}}\bigr) \in \Q^{3\times 3},
+    \qquad \det(P_{\Q}) \equiv N \in \Q.
+  \end{equation}
+  Every vertex is quantized in fractional coordinates to $u_v \in 10^{-9}\Z^3$, yielding exact Cartesian coordinates $p_v = u_v P_{\Q} \in \Q^3$. We explicitly assert that all distinct vertex IDs map to distinct points modulo $\Z^3$ (\texttt{C5}).
+
+  \item \textbf{Dihedral-Wedge Cell Unwrapping and Closed $2$-Chain Topology:} Each periodic cell $C_i$ is unwrapped in $\R^3$ by BFS across canonical dihedral-wedge face adjacencies around every edge (handling self-adjacent periodic cells such as Kelvin cleanly). Every face loop is verified to have zero integer wrap holonomy, every cell is verified to be a single connected component with zero open or non-manifold edges and Euler characteristic $\chi(C_i) = V_i - E_i + F_i = 2$, and every unshared periodic triangle is verified to appear exactly twice with opposite orientation across the cell boundaries---establishing algebraically that $\partial\!\left(\sum_{i=1}^N [C_i]\right) = 0$ as a $2$-chain in $\T^3$.
+
+  \item \textbf{Spanning-Tree Interior-Vertex Projection to Exact Unit Volume $V(C_i) \equiv 1$:} Quantizing vertices introduces tiny initial volume discrepancies ($\max_i |V_i - 1| \sim 10^{-11}$--$2\times 10^{-10}$) while preserving $\sum_{i=1}^N V_i \equiv \det(P_{\Q}) = N$ exactly. We construct a BFS spanning tree $T$ of the $N$-cell adjacency graph. For each of the $N-1$ tree edges $(c, p)$, we pick a strictly interior face vertex $v_{c,p}$ shared exclusively by cells $c$ and $p$ (never a triple-junction vertex) such that no two chosen vertices share any mesh triangle. Because chosen vertices are pairwise non-adjacent, the exact divergence-theorem cell volume
+  \begin{equation}
+    V(C_i) = \frac{1}{6}\sum_{(p_0,p_1,p_2) \in \partial C_i} p_0 \cdot (p_1 \times p_2) \in \Q
+  \end{equation}
+  is \emph{strictly affine-linear} in each vertex displacement $\Delta p_v = t_v \mathbf{d}_v$, with exact rational normal gradient $\nabla_{p_v} V(C_c) = \frac{1}{6}\sum_{(v,b,c) \in \mathrm{star}(v)} (p_b \times p_c) \in \Q^3$. Solving the tree volume fluxes from leaves to root in exact $\Q$ arithmetic requires shifts of only $1.0\times 10^{-8}$ to $8.6\times 10^{-8}$ in Cartesian length, after which $V(C_i) = \text{\texttt{Fraction}}(1,1)$ is verified from scratch for every $i = 1,\dots,N$.
+
+  \item \textbf{Exhaustive $\Z^3$ Shift Bounding Box (\texttt{S10-A}) and Exact Non-Intersection:} Shifting each unshared periodic triangle so its first vertex lies in $[0,1)^3$ in fractional coordinates, we compute the exact rational global fractional extent $[U_{\min,k}, U_{\max,k}] \subset \Q$ ($k \in \{1,2,3\}$) over all unshared triangles. Any two periodic triangle images $t_1$ and $t_2 + \mathbf{s} P_{\Q}$ ($\mathbf{s} \in \Z^3$) can intersect only if
+  \begin{equation}
+    s_k \in \bigl[\,\lceil U_{\min,k} - U_{\max,k} \rceil,\; \lfloor U_{\max,k} - U_{\min,k} \rfloor\,\bigr] \quad (k=1,2,3).
+  \end{equation}
+  For all six bundles, this exact bound evaluates to $\{-1,0,1\}^3$ ($27$ shifts), \emph{derived exhaustively over all $\Z^3$} rather than assumed. Candidate triangle pairs are hashed on an exact integer Cartesian grid (pure exact floor/ceil, zero floating-point AABBs) and tested with exact rational \texttt{orient3d}, $2\text{D}$ coplanar, and $1\text{D}$ intersection-line interval predicates. All six bundles certify \textbf{zero improper intersections}.
+
+  \item \textbf{Space-Partition Deduction (\texttt{S10-B}):} By the Jordan--Brouwer separation theorem, each embedded closed connected orientable PL surface $\partial C_i$ bounds a unique bounded open region $C_i \subset \R^3$ of exact volume $V(C_i) = 1$. Since periodic translates of the unshared interface have zero improper intersections and satisfy exact opposite-orientation $2$-incidence ($\partial \sum_i [C_i] = 0$), the integer covering multiplicity $w(x) = \sum_{i=1}^N \sum_{\mathbf{s}\in\Z^3} \mathbf{1}_{C_i + \mathbf{s} P_{\Q}}(x)$ suffers zero jump across every interface point and is therefore constant almost everywhere on $\T^3$. Integrating over $\T^3$ gives
+  \begin{equation}
+    \int_{\T^3} w(x)\,dx = \sum_{i=1}^N V(C_i) = N = \det(P_{\Q}) = \mathrm{vol}(\T^3)
+    \implies w(x) \equiv 1 \text{ a.e.},
+  \end{equation}
+  proving that $\{C_i + \mathbf{s} P_{\Q}\}$ is an exact unit-volume, gap-free, overlap-free periodic PL partition of $\R^3$. Exact cell inventories are extracted directly from the certified bundle by grouping cell triangles into $(j, \mathbf{s})$ neighbor classes and counting distinct adjacent face classes around each face boundary (\texttt{C6}).
+
+  \item \textbf{Pure-Rational Ceiling Area Witness (\texttt{S10-L1}):} For each unshared triangle $t = (p_0, p_1, p_2)$, let $Q_t = \|(p_1 - p_0) \times (p_2 - p_0)\|^2 \in \Q_{>0}$. Using integer square root (\texttt{math.isqrt}), the certifier emits a rational witness $r_t = k_t / 10^{15} \in \Q_{>0}$ and asserts the exact rational inequality
+  \begin{equation}\label{eq:witness}
+    4 r_t^2 \ge Q_t \iff r_t \ge \frac{1}{2}\|(p_1 - p_0) \times (p_2 - p_0)\| = \mathrm{Area}(t)
+  \end{equation}
+  in pure \texttt{Fraction} arithmetic. Summing over all unshared triangles yields the library-free exact rational upper bound
+  \begin{equation}
+    \SPL = \frac{2}{N} \sum_t \mathrm{Area}(t) \le \frac{2}{N} \sum_t r_t \in \Q.
+  \end{equation}
+  Independent $50$-digit interval arithmetic (\texttt{mpmath.iv}) serves strictly as a secondary cross-check (\texttt{C5}), agreeing below the rational ceiling witness by $2.2\times 10^{-12}$ to $3.65\times 10^{-11}$.
+\end{enumerate}
+
+\subsection{Certified Benchmark Results and Independent From-Scratch Verification}
+Table~\ref{tab:certificates} reports the exact rational upper bounds, triangle counts, exact pairs tested, and \texttt{G10.2} threshold checks for all six witness bundles (also plotted in Figure~\ref{fig:cert_conv}(a)); spanning-tree projection shifts ($\le 8.6\times 10^{-8}$) and certified cell inventories are detailed in Sections~\ref{sec:n12}--\ref{sec:certifier} and stored directly in the certificate bundles and \texttt{S10\_part2\_rational\_certificates.json}.
+
+\begin{table}[t]
+  \centering
+  \caption{Pure-rational Proposition~I $\tagP$ periodic PL space-partition certificates (\texttt{S10\_part2\_rational\_certificates.json}). Every bundle satisfies $\det P_{\Q} \equiv N$, $V(C_i) \equiv 1$ for all $i$, $\chi = 2$, exact opposite $2$-incidence, $0$ improper intersections across the certified $\{-1,0,1\}^3$ shift box, and independent from-scratch re-verification (\texttt{V4A}, $0$ shared code).}
+  \label{tab:certificates}
+  \scriptsize
+  \setlength{\tabcolsep}{3.6pt}
+  {\renewcommand{\arraystretch}{1.65}%
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}l c r r l l c@{}}
+    \toprule
+    Bundle & $N$ & $N_{\mathrm{tri}}$ & Pairs tested & Exact rational UB $\in \Q$ & Decimal view & Threshold (\texttt{G10.2}) \\
+    \midrule
+    \texttt{weaire\_phelan\_r4} & 8 & 70,656 & 452,225 & $\frac{10576694626297599}{2000000000000000}$ & $5.288347313148799$ & $<5.28842$ (PASS) \\
+    \texttt{weaire\_phelan\_r3} & 8 & 17,664 & 118,207 & $\frac{21153488351985877}{4000000000000000}$ & $5.288372087996470$ & $<5.28865$ (PASS) \\
+    \texttt{s10\_N12\_f13\_0\_stressfree\_r3} & 12 & 26,880 & 178,467 & $\frac{1325828942407103}{250000000000000}$ & $5.303315769628412$ & $<5.303325$ (PASS) \\
+    \texttt{s6\_P42a\_curvedopt\_r3} & 14 & 31,488 & 209,252 & $\frac{37124087230796033}{7000000000000000}$ & $5.303441032970862$ & $<5.303450$ (PASS) \\
+    \texttt{kelvin\_r5} & 2 & 73,728 & 461,787 & $\frac{1061257194681597}{200000000000000}$ & $5.306285973407985$ & $<5.30638$ (PASS) \\
+    \texttt{kelvin\_r3} & 2 & 4,608 & 31,046 & $\frac{663304207922757}{125000000000000}$ & $5.306433663382056$ & $<5.30638$ (not met; \texttt{C4}) \\
+    \bottomrule
+  \end{tabular}}}
+\end{table}
+
+\emph{Gate-threshold disclosure (\texttt{C4}):} While Spec~\texttt{S10}~\S1 designated Kelvin $r{=}3/r{=}5$, gate \texttt{G10.2} wrote ``Kelvin ($r3/r4$): $<5.30638$.'' As Table~\ref{tab:certificates} records honestly, \texttt{kelvin\_r3} ($5.3064336634$) does not meet $<5.30638$; the threshold is met at \texttt{kelvin\_r5} ($5.3062859734$ $\tagP$).
+
+\emph{Independent from-scratch re-verification and adversarial negative controls (\texttt{G10.3}, \texttt{V4A} \S3.2--\S3.5):} An independent verifier (\texttt{my\_cert\_verify.py}, $227$ lines, zero shared code with the Lead certifier) read only the serialized \texttt{.json.gz} witness bundles and re-proved every exact rational invariant---$\det P_{\Q} = N$, vertex distinctness mod $\Z^3$, BFS connectivity and $\chi = 2$, exact divergence-theorem $V(C_i) \equiv 1$, geometric opposite $2$-incidence, exact rational ceiling witnesses matching the reported fractions to the last digit, cell inventories matching all four benchmark topologies, and $0$ improper intersections across an independently derived shift box. Furthermore, the independent verifier rejected $5/5$ adversarial corruptions of \texttt{kelvin\_r3}:
+\begin{enumerate}[label=(\alph*),leftmargin=2.0em]
+  \item shifting one vertex by $+1/4$ in $u_x$: caught by $V \neq 1$ and witness failure;
+  \item reducing one area witness by $1\%$: caught by $4r_t^2 < Q_t$ and UB mismatch;
+  \item reversing one triangle orientation: caught by closure/$\chi$ and $2$-incidence;
+  \item shifting one vertex by $+(3/5, 3/5, 3/5)$: caught by $V \neq 1$, witness, and $24$ improper intersections;
+  \item shifting a vertex orthogonally to its volume gradient by $+(2/5, 2/5, 2/5)$: \emph{all cell volumes remain identically $1$}, yet the corruption is caught cleanly by $12$ improper intersections and witness failure---demonstrating that the exact non-intersection certificate carries essential geometric content beyond volume conservation.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_rational_cert_and_convergence.pdf}
+  \caption{(a)~Log-log convergence of linear $M_1$ PL excess $\SPL - S_{\mathrm{cont}}$ versus unshared triangle count $N_{\mathrm{tri}}$, confirming $O(h^2) \propto N_{\mathrm{tri}}^{-1}$ scaling for Kelvin, Weaire--Phelan, \texttt{P42a-rec}, and \texttt{s10\_N12\_f13\_0\_stressfree}; starred markers highlight the six exact pure-rational $\tagP$ certified bundles. (b)~Resolution of the \texttt{Lagrange} $p{=}4$ \texttt{hessian\_seek} stall on \texttt{s10\_N12\_f13\_0\_stressfree} (\texttt{V4A} Finding~F1): direct $M_1 \to p{=}4$ stalls between \texttt{seek3} and \texttt{seek5}, whereas $p{=}3 \to p{=}4$ and repeated \texttt{g 100 + 3 hessian\_seek} rounds converge smoothly to $5.3032498972$ ($r{=}3$) and $5.3032498977$ ($r{=}2$). (c)~Ritz normal-Hessian eigenvalue spectrum of \texttt{s10\_N12\_f13\_0\_stressfree} at $r{=}3$, displaying three translation modes ($\approx 1.6\times 10^{-5}$) separated by a $>200\times$ gap from the lowest nontrivial deformation mode ($+3.724\times 10^{-3}$).}
+  \label{fig:cert_conv}
+\end{figure}
+
+% ============================================================================
+\section{Pure-Kernel Lean~4 Formalization of Combinatorial \texorpdfstring{$Z_{13}$}{Z13} Halo Obstructions}\label{sec:lean}
+% ============================================================================
+
+Both \texttt{s10\_N12\_f13\_0\_stressfree} and \texttt{P42a-rec} gain large curved relaxation drops while incorporating $Z_{13}(1,10,2)$ tridecahedra alongside quadrilateral-bearing $Z_{14}(2,8,4)$ (and in \texttt{P42a}, $Z_{14}(1,10,3)$) cells. A natural combinatorial question is whether $Z_{13}(1,10,2)$ cells can be embedded cleanly into a \emph{pure} Weaire--Phelan-like alphabet $\Apure = \{Z_{12}(0,12,0), Z_{13}(1,10,2), Z_{14}(0,12,2)\}$ without introducing high-cost $Z_{14}(2,8,4)$ or $Z_{15}$/$Z_{16}$ cells.
+
+To place the combinatorial foundations of this question on a machine-checked footing, we implemented a standalone Lean~4 (\texttt{v4.36.0}; originally developed and audited on \texttt{v4.33.1}) formalization (\texttt{KelvinFoam/Z13Unique.lean} and \texttt{KelvinFoam/Z13Halo.lean}, packaged with Palomar-compatible \texttt{Challenge.lean}, \texttt{Solution.lean}, and \texttt{comparator.json}) with zero external dependencies (no Mathlib), zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, and verified constructive axioms strictly contained in $\{\text{\texttt{propext}}, \text{\texttt{Quot.sound}}\}$ (not even \texttt{Classical.choice} is invoked; \texttt{V4A} \S4.1, Claim~\texttt{C030}). All $15$ compared declarations pass \texttt{lake comparator --paranoid} across Lean's default and paranoid kernels plus four independent re-implementations (\texttt{lean4lean}, \texttt{nanoda}, \texttt{con-leche}, and \texttt{con-ron}). Note strictly that only these Section~\ref{sec:lean} combinatorial theorems are formalized in Lean~4; the exact-rational Python PL upper bounds (Section~\ref{sec:certifier}), Surface Evolver continuum equilibria (Section~\ref{sec:n12}), and Laguerre search (Section~\ref{sec:s9a}) are verified outside Lean.
+
+\subsection{Theorem 1: Kernel-Checked Disk-Peeling Run for \texorpdfstring{$\Ziso$}{Z13\_iso\_0} (\texttt{Z13Unique.lean})}
+In \texttt{Z13Unique.lean}, we represent the planar dual of a simple $3$-connected polyhedron as a rotation system \texttt{RotSys := Array (List Nat)} and define decidable checkers for simplicity, Euler edge count $6n-12$, degree counts $(n_4, n_5, n_6)$, triangular left-face closure (\texttt{allDartsInTriangles}), $3$-connectivity (\texttt{is3Connected}), adjacent degree-$6$ vertices (\texttt{hasAdjacentHexagons}), and canonical BFS Weinberg isomorphism codes rooted at the unique degree-$4$ vertex (\texttt{canonCodeAtQuad}).
+
+We then implement a structurally recursive $4$-wheel disk-peeling enumerator \texttt{enumerateDeg4Codes (nVerts nDeg6 : Nat)} returning an \texttt{Option} list of canonical codes: any branch reaching \texttt{fuel = 0} returns \texttt{none}, which propagates strictly through \texttt{optAppend}, so a result of \texttt{some [...]} is a kernel-checked proof of zero fuel exhaustion across the entire search tree. Evaluating by pure kernel \texttt{decide} establishes:
+
+\begin{theorem}[Kernel-Checked Exhaustive Disk-Peeling Run, \code{Z13Unique.lean} $\tagP$/$\tagV$]\label{thm:z13_unique}
+In Lean~4 (\code{v4.36.0}; axioms $\subseteq \{\code{propext}\}$), the explicit $13$-vertex dual triangulation \code{Z13\_iso\_0} satisfies
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.0em]
+  \item \code{z13\_iso\_0\_valid}: \code{validSimpleTriangulation Z13\_iso\_0 13 1 10 2 = true};
+  \item \code{z13\_iso\_0\_quad\_ring}: the cyclic neighbor degrees around the unique degree-$4$ vertex are $[5, 6, 5, 6]$ (so the two hexagons border opposite edges of the quadrilateral at dual distance $2$ and are non-adjacent);
+  \item \code{z13\_iso\_0\_aut\_order}: $|\mathrm{Aut}(\Ziso)| = 4$ (achiral, $C_{2v}$-type);
+  \item \code{z13\_disk\_peeling\_unique}: \code{enumerateDeg4Codes 13 2 = some [canonCodeAtQuad Z13\_iso\_0 0]};
+  \item \code{no\_12v\_41\_510\_61} and \code{no\_11v\_41\_510}: \code{enumerateDeg4Codes 12 1 = some []} and \code{enumerateDeg4Codes 11 0 = some []}.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Exact Scope and \texttt{plantri~5.5} Cross-Validation (\texttt{C7})]\label{rem:z13_scope}
+What the Lean~4 kernel certifies in Theorem~\ref{thm:z13_unique}(iv)--(v) is the exact output and zero-fuel-exhaustion termination of \texttt{enumerateDeg4Codes}. Formalizing mathematical completeness of the disk-peeling recursion over an abstract definition of all $3$-connected planar triangulations with degree sequence $4^1 5^{10} 6^k$ inside Lean~4 remains open (in particular, separating-triangle pruning is not formally proved lossless in general). To validate completeness externally, an independent Python port of \texttt{enumerateDeg4Codes} was cross-checked $\tagV$ against Brinkmann and McKay's \texttt{plantri~5.5} (\texttt{-m4 -a}) across $n = 11, 12, 13, 14, 15, 16$ ($34 / 130 / 525 / 2{,}472 / 12{,}400 / 65{,}619$ minimum-degree-$4$ triangulations): both yield exact mirror-merged counts \textbf{$0, 0, 1, 1, 3, 5$}, confirming empirical completeness well beyond $n=13$. Consequently, every $Z_{13}(1,10,2)$ cell in \texttt{N12\_f13\_0} ($2$), \texttt{N12\_f13\_1} ($2$), and \texttt{P42a-rec} ($4$) is isomorphic to $\Ziso$.
+\end{remark}
+
+\subsection{Theorems 2 and 3: Pure-Alphabet Halo Exclusion, Derived Pentagon Cap, and Discharging (\texttt{Z13Halo.lean})}
+Define the pure three-cell alphabet $\Apure = \{Z_{12}(0,12,0),\allowbreak\, \Ziso(1,10,2),\allowbreak\, Z_{14}(0,12,2)\}$. Kernel \texttt{decide} first verifies \texttt{alphabet\_valid\_triangulations} and \texttt{alphabet\_no\_adjacent\_hexagons}: \emph{no cell in $\Apure$ possesses two adjacent hexagonal faces}. Since $\Ziso$ is the sole quadrilateral-bearing cell in $\Apure$ (\texttt{has\_quad\_eq\_z13}), in any cell-simple pure-$\Apure$ foam (passing to a $2\Z^3$ cover to rule out self-adjacency), every $\Ziso$ cell must glue across its unique quadrilateral face to a distinct $\Ziso$ partner, forming a dimer $A \equiv B$ characterized by a relative dihedral twist $\mathrm{rot} \in \mathrm{Fin}\,4$ where quad edge $k$ of $A$ meets edge $(\mathrm{rot} - k) \bmod 4$ of $B$.
+
+To formalize 3D incidence consequences cleanly, \texttt{Z13Halo.lean} introduces two explicit structures:
+\begin{itemize}[leftmargin=1.6em]
+  \item \texttt{PureCellSimpleFoam N}: encodes an $N$-cell cover with cell types \texttt{ctype : Fin N -> CellType}, quad-gluing involution \texttt{quadPartner}, dimer twist \texttt{dimerTwist}, four equatorial triple-edge neighbors \texttt{eqNbr : Fin 4 -> Fin N} inheriting the dimer's side-face pairs (carrying the geometric Plateau triple-edge premises \texttt{eqNbr\_no\_66} and \texttt{eqNbr\_has\_hex} as explicit structure fields), and ten pentagonal neighbor pointers \texttt{pentNbr : Fin 10 -> Fin N} identifying the two quad-bordering pentagons with \texttt{eqNbr 0} and \texttt{eqNbr 2} (\texttt{pentNbr\_eq0}, \texttt{pentNbr\_eq1}).
+  \item \texttt{PureFoamFaceAccounting}: encodes cell counts $(n_{12}, n_{13}, n_{14})$ and undirected inter-type hexagonal ($e^{\mathrm{hex}}_{ij}$) and pentagonal ($e^{\mathrm{pent}}_{ij}$) face counts satisfying exact double-counting-free half-face conservation sums ($2n_{13} = e^{\mathrm{hex}}_{13,14} + 2e^{\mathrm{hex}}_{13,13}$, $2n_{14} = e^{\mathrm{hex}}_{13,14} + 2e^{\mathrm{hex}}_{14,14}$, and analogously for pentagons with $12, 10, 12$ faces) together with the halo pentagon cap \texttt{z13\_halo\_pent\_cap : e12\_13\_pent <= 8 * n13}.
+\end{itemize}
+Crucially, in a post-\texttt{V4A} bridge upgrade (\texttt{C7}), we proved the per-cell and global $\le 8$ pentagon cap (\texttt{z13\_cell\_z12\_pents\_le\_8} and \texttt{foam\_z13\_halo\_pent\_cap\_derived}) \emph{directly} inside \texttt{PureCellSimpleFoam N}; note that \texttt{PureFoamFaceAccounting} retains \texttt{z13\_halo\_pent\_cap} as a structure interface field without a separate functor mapping \texttt{PureCellSimpleFoam N -> PureFoamFaceAccounting}.
+
+\begin{theorem}[Pure-Alphabet $Z_{13}$ Dimer Twist, Halo Exclusion, and Derived Pentagon Cap, \code{Z13Halo.lean} $\tagP$]\label{thm:z13_halo}
+Relative to \code{PureCellSimpleFoam N} over $\Apure = \{Z_{12}(0,12,0),\allowbreak\, \Ziso,\allowbreak\, Z_{14}(0,12,2)\}$ (Lean~4 \code{v4.36.0}, axioms $\subseteq \{\code{propext}, \code{Quot.sound}\}$):
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.0em]
+  \item \textbf{Forced $90^\circ$ twist and equatorial $Z_{12}$-exclusion} (\code{foam\_z13\_dimer\_twisted\_and\_forbids\_z12}): Every even twist ($\mathrm{rot} \in \{0,2\}$, $0^\circ$-aligned) presents $(6,6)$ on some quad edge (\code{aligned\_dimer\_forces\_adj\_hex}), contradicting \code{alphabet\_no\_adjacent\_hexagons}. Hence every $\Ziso$ dimer is $90^\circ$-twisted ($\mathrm{rot} \in \{1,3\}$), presenting $(5,6)$ or $(6,5)$ at every equatorial edge (\code{twisted\_dimer\_every\_edge\_has\_hex}), so none of the four equatorial neighbors of any $\Ziso$ cell can be $Z_{12}$.
+  \item \textbf{Derived per-cell and global halo pentagon cap} (\code{z13\_cell\_z12\_pents\_le\_8}, \code{foam\_z13\_halo\_pent\_cap\_derived}): Because quad edges $k=0$ and $k=2$ border two distinct pentagons of $\Ziso$, every $\Ziso$ cell has at most $10 - 2 = 8$ pentagonal faces adjacent to $Z_{12}$ cells, and summing over all $N$ cells proves unconditionally
+  \begin{equation}
+    \code{F.totalZ13toZ12Pents} \le 8 \cdot \code{F.countZ13}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Hexagon Conservation and Global $Z_{12}$ Discharging, \code{Z13Halo.lean} $\tagP$]\label{thm:z13_discharging}
+Relative to \code{PureFoamFaceAccounting} over $\Apure$ (Lean~4 \code{v4.36.0}, axioms $\subseteq \{\code{propext}, \code{Quot.sound}\}$):
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.0em]
+  \item \textbf{Exact hexagon balance} (\code{exact\_hexagon\_balance}): $n_{14} + e^{\mathrm{hex}}_{13,13} = n_{13} + e^{\mathrm{hex}}_{14,14}$.
+  \item \textbf{Strict-ring inequality} (\code{strict\_ring\_n14\_ge\_n13}): Whenever no two $\Ziso$ cells share a hexagon ($e^{\mathrm{hex}}_{13,13} = 0$), we have $n_{13} \le n_{14}$, and any zero-$Z_{12}$ strict-ring core satisfies $2(13 n_{13} + 14 n_{14}) \ge 27(n_{13} + n_{14})$, i.e.\ $\langle F \rangle \ge 13.5$ (\code{strict\_ring\_zero\_z12\_mean\_faces}).
+  \item \textbf{Unconditional and strict-ring $Z_{12}$ discharging} (\code{global\_z12\_pentagon\_discharging\_unconditional}, \code{global\_z12\_pentagon\_discharging\_strict\_ring}):
+  \begin{equation}
+    12 n_{12} \le 2 e^{\mathrm{pent}}_{12,12} + 8 n_{13} + 12 n_{14},
+  \end{equation}
+  sharpening to $12 n_{12} \le 2 e^{\mathrm{pent}}_{12,12} + 6 n_{13} + 12 n_{14}$ whenever all $2 n_{13}$ quad-bordering $Z_{13}$-pentagons meet $Z_{14}$ cells ($e^{\mathrm{pent}}_{13,14} \ge 2 n_{13}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Strict Alphabet Scope and Open Global Existence (\texttt{C7}, \texttt{C020})]\label{rem:halo_scope}
+Theorems~\ref{thm:z13_halo} and~\ref{thm:z13_discharging} are formalized relative to the stated incidence/accounting interfaces and apply \emph{strictly} to $\Apure = \{Z_{12}(0,12,0), \Ziso, Z_{14}(0,12,2)\}$. They do \emph{not} apply to foams containing $Z_{14}(2,8,4)$ or $Z_{14}(1,10,3)$---such as \texttt{s10\_N12\_f13\_0\_stressfree} or \texttt{P42a}---where extra quadrilaterals and adjacent hexagons bypass \texttt{has\_quad\_eq\_z13} and \texttt{alphabet\_no\_adjacent\_hexagons}. Moreover, Cycle~2 link-closure enumerations (\texttt{S5}, Claim~\texttt{C020}) found a unique strict $1$-shell around a $90^\circ$-twisted dimer ($4{\times}Z_{14}(0,12,2)$, core $\langle F \rangle = 82/6 = 13.6667$, plus $34$ extended patterns permitting $\Ziso$ in the equatorial ring) and detected no local obstruction on $A$'s cap through shell~2; global existence or non-existence of a periodic pure-$\Apure$ foam with $n_{13} > 0$ therefore remains open.
+\end{remark}
+
+\subsection{Bounded-Domain \texorpdfstring{$\{Z_{12}, Z_{14}(0,12,2)\}$}{\{Z12, Z14(0,12,2)\}} Catalog Audit (\texttt{S8-L4})}
+Setting $n_{13} = 0$ in $\Apure$ reduces to pure $\{Z_{12}(0,12,0), Z_{14}(0,12,2)\}$ foams. Independently scanning all $136$ entries of the TCP foam catalog~\cite{kim2026_tcp}---which incorporates all $84$ Frank--Kasper space fullerenes with $\le 20$ cells per reduced fundamental domain enumerated by Dutour Sikiri\'c, Delgado-Friedrichs, and Deza~\cite{dutour_sikiric2010}---finds exactly $2$ rows in $\{Z_{12}(0,12,0), Z_{14}(0,12,2)\}$, both corresponding to \texttt{A15} ($Pm\bar{3}n$, $2{\times}Z_{12} + 6{\times}Z_{14}$; entries \texttt{n20:Phys27} and the \texttt{Cr3Si} alloy duplicate; Claim~\texttt{C031}). We explicitly refrain from claiming universal arbitrary-$N$ uniqueness of \texttt{A15} on $\{Z_{12}, Z_{14}(0,12,2)\}$ without a local proof.
+
+% ============================================================================
+\section{Audited \texorpdfstring{$N{=}12\dots 16$}{N=12..16} Laguerre Landscape and Nullspace-Damped Surrogate}\label{sec:s9a}
+% ============================================================================
+
+Because Figure~\ref{fig:area_comp}(b) reveals a nearly fourfold spread in curved relaxation drop $\Drelax = \SLag - \SSE$ across equal-volume foams ($3.70\times 10^{-3}$ for Laves $C14/C15$ versus $14.41\times 10^{-3}$ for \texttt{s10\_N12\_f13\_0\_stressfree}), ranking flat Laguerre local minima by $\SLag$ alone can invert the true curved ordering: for instance, \texttt{s10\_N12\_f13\_0\_stressfree} has higher flat area ($\SLag = 5.31766$) than flat Kelvin ($\SLag = 5.31474$) yet beats curved Kelvin by $-3.03\times 10^{-3}$. To test whether any hidden high-$\Drelax$ non-FK Laguerre basin in $N \in \{12,\dots,16\}$ drops below $\Scell = 5.3000$, we developed a zero-parameter physics-based curved-relaxation surrogate and executed an audited, bit-reproducible global Laguerre campaign (\texttt{S9-A}, Claim~\texttt{C025}).
+
+\subsection{Zero-Parameter \texorpdfstring{$r{=}0.5$}{r=0.5} Triangulated KKT Surrogate with Nullspace-PSD Regularization}
+Starting directly from the in-memory flat equal-volume Laguerre polyhedral mesh, we subdivide every $m$-gonal foam face into $2m$ triangles around its centroid and edge midpoints ($r{=}0.5$ scheme) and introduce a reduced displacement vector $x \in \R^{d}$ with $d = 3(n_v - 1) + 2 n_e + n_f$: full 3D displacements for all foam vertices except one pinned vertex (removing $3$ global translations), $2\text{D}$ transverse displacements for each foam-edge midpoint (capturing triple-line bowing essential even for BCC), and $1\text{D}$ normal displacements for each face centroid (capturing face doming).
+
+For every triangle $(p_0, p_1, p_2)$ we assemble exact analytical area gradients $g \in \R^d$, exact full area Hessians $H = H_1 + H_2 \in \R^{d\times d}$ (where $H_1$ is the positive-semidefinite Gauss--Newton part and $H_2$ is the geometric curvature term; finite-difference parity $\le 1.7\times 10^{-10}$), and exact divergence-theorem volume Jacobians $J \in \R^{(N-1)\times d}$ (dropping the redundant $N$-th row since $\sum_i dV_i \equiv 0$). Let $Z \in \R^{d\times (d-N+1)}$ be an orthonormal basis for $\ker(J)$ computed via full QR factorization of $J^T$, and let $H_Z = Z^T H Z$ and $g_Z = Z^T g$ denote the volume-preserving reduced Hessian and gradient.
+
+In Cycle~2 (\texttt{V3} \texttt{R8}), we discovered that while the unregularized KKT quadratic drop $\hat{\Delta}_{\mathrm{exact}} = -\frac{1}{2} g^T \Delta x$ achieved strong calibration accuracy across $13$ positive-definite benchmarks, an indefinite reduced Hessian ($\lambda_{\min}(H_Z) < 0$) on the out-of-calibration $N{=}16$ basin \texttt{s6\_P21c\_4x4e\_N16\_b01} caused a catastrophic false sub-$5.300$ prediction ($\hat{S}_{\mathrm{exact}} = 5.297077$ vs.\ true SE $5.322626$, error $-0.02555$). To eliminate indefinite-Hessian blowups without perturbing any well-posed PSD foam, Spec~\texttt{S9-L3} applies a modified-Newton spectral clamp strictly on negative/near-zero eigenvalues of $H_Z$ ($\tau_{\mathrm{floor}} = 10^{-4}$):
+\begin{equation}\label{eq:ns_psd}
+  \tilde{\lambda}_k =
+  \begin{cases}
+    \lambda_k, & \lambda_k \ge \tau_{\mathrm{floor}},\\
+    \max(|\lambda_k|,\, 0.1), & \lambda_k < \tau_{\mathrm{floor}},
+  \end{cases}
+  \qquad
+  \Delta x_{\mathrm{ns}} = \alpha\, Z V \tilde{\Lambda}^{-1} V^T (-g_Z),
+\end{equation}
+where $H_Z = V \Lambda V^T$ and $\alpha = \min(1, \Delta_{\max} / \|\Delta x_{\mathrm{ns}}\|_\infty)$ enforces a trust-region cap $\Delta_{\max} = 0.08$ (logged as amendment \texttt{C10} relative to a uniform eigenvalue shift). The predicted curved area is $\hat{S}_{\mathrm{ns\text{-}psd}} = \SLag - \hat{\Delta}_{\mathrm{ns\text{-}psd}}$, where $\hat{\Delta}_{\mathrm{ns\text{-}psd}}$ is the normalized quadratic decrease under the regularized operator $\tilde{H}_Z = V \tilde{\Lambda} V^T$.
+
+\subsubsection*{Calibration Metrics and Honest \texttt{P21c\_b01} Stress Test (\texttt{C9}, \texttt{C12})}
+Across the $13$-foam calibration suite (\texttt{S6\_surrogate\_calibration.json}: \texttt{BCC}, \texttt{A15}, $\sigma_{\mathrm{opt}}$, $H_{\mathrm{opt}}$, $Z_{\mathrm{opt}}$, $C14_{\mathrm{opt}}$, $C15$, $s^2t$, $\beta$-Mn, \texttt{N10\_f13\_0/1}, \texttt{N12\_f13\_0/1}), \texttt{ns\_psd\_quad} is bit-identical to \texttt{exact\_quad} on all $12$ PSD benchmarks and modifies only the single indefinite calibration foam (\texttt{N12\_f13\_1}, $\lambda_{\min}(H_Z) = -0.01610$). Table~\ref{tab:surrogate} compares all five surrogate variants: \texttt{ns\_psd\_quad} preserves $\mathrm{Spearman}(\Delta) = 0.9286$ (leave-one-out minimum $0.909$), $\mathrm{Spearman}(\SSE) = 0.9725$, $\mathrm{MAE}(\hat{S}) = 1.44\times 10^{-3}$ (maximum $3.84\times 10^{-3}$ on \texttt{BCC}), $C15$ drop $0.00306$, and correctly ranks \texttt{N12\_f13\_0} below \texttt{BCC} by $-0.00522$. By contrast, evaluating the exact nonlinear area at the regularized step (\texttt{ns\_psd\_nl}) drops to $\mathrm{Spearman}(\Delta) = 0.9066 < 0.92$ (\texttt{C12}) and is not used for screening.
+
+On the direct regenerated test of \texttt{s6\_P21c\_4x4e\_N16\_b01} (seed \texttt{202622511}, hop~$2$, $\SLag = 5.337698$, true SE \texttt{Lagrange} $p{=}3$ $= 5.322626$, $\lambda_{\min}(H_Z) = -0.013043$), \texttt{ns\_psd\_quad} shifts the prediction from the false sub-$5.300$ value $5.297077$ (error $-0.02555$) to $5.333729$ (error $+0.01110$, a $2.3\times$ error reduction; \texttt{gn\_quad} gives $5.328688$, error $+0.00606$). While this completely eliminates the catastrophic sub-$5.300$ false positive (Figure~\ref{fig:s9a}(b)), we explicitly disclose (\texttt{C9}) that the $+0.01110$ error on \texttt{P21c\_b01} does not meet our pre-registered $<0.005$ target; hence the surrogate is used strictly as one prong of a dual screen paired with a flat $\SLag$ handoff.
+
+\begin{table}[t]
+  \centering
+  \caption{Zero-parameter $r{=}0.5$ KKT curved-relaxation surrogate comparison across the $13$-foam calibration set (\texttt{S6\_surrogate\_calibration.json}) and the direct out-of-calibration \texttt{P21c\_b01} indefinite-Hessian test (\texttt{S9A\_audited\_N12\_to\_16\_results.json}, \texttt{C9}/\texttt{C12}).}
+  \label{tab:surrogate}
+  \scriptsize
+  \begin{tabular}{@{}l c c c c c c@{}}
+    \toprule
+    Variant & $\rho_{\mathrm{Spearman}}(\Delta)$ & $\rho_{\mathrm{Spearman}}(\SSE)$ & $\mathrm{MAE}(\hat{S})$ & \texttt{N12}$-$\texttt{BCC} & \texttt{P21c\_b01} err & Cal.\ Gate ($\ge 0.92$) \\
+    \midrule
+    \texttt{ns\_psd\_quad} (used) & \textbf{0.9286} & \textbf{0.9725} & $\mathbf{1.44\times 10^{-3}}$ & $-0.00522$ & $+0.01110$ & PASS (\texttt{C9}: $>0.005$) \\
+    \texttt{exact\_quad} (old) & $0.9286$ & $0.9725$ & $1.44\times 10^{-3}$ & $-0.00522$ & $-0.02555$ & PASS (unsafe blowup) \\
+    \texttt{gn\_quad} (PSD $H_1$) & $0.9231$ & $0.9451$ & $1.66\times 10^{-3}$ & $-0.00496$ & $+0.00606$ & PASS \\
+    \texttt{ns\_psd\_nl} & $0.9066$ & $0.9451$ & $1.84\times 10^{-3}$ & $-0.00450$ & --- & FAIL ($<0.92$; \texttt{C12}) \\
+    \texttt{exact\_nl} & $0.5440$ & $0.8407$ & $5.25\times 10^{-3}$ & $-0.00450$ & --- & FAIL \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Audited 936-Start Laguerre Campaign (\texorpdfstring{$N{=}12\dots 16$}{N=12..16}) and Scoped \texorpdfstring{\texttt{C2-H3}}{C2-H3} Kill}
+To replace an irreproducible Cycle~2 campaign log (\texttt{2,256 / 165}, \texttt{V3} \texttt{R7}), we re-executed the entire deterministic $936$-start \texttt{L-BFGS-B + basin-hopping} equal-volume Laguerre sweep across unconstrained triclinic ($N=12\dots 16$) and low-symmetry Wyckoff families ($P\bar{1}$, $C2/c$, $P2_1/c$; \texttt{S9A\_persisted\_N12\_to\_16\_basins.json}, \texttt{S9A\_audited\_N12\_to\_16\_results.json}):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Harvested basins and bit-reproducibility:} The $936$ starts harvested $2{,}281$ local minima, from which all $153$ deduplicated triangle-free ($f_3 = 0$) topologies with $\SLag \le 5.342$ were persisted with full fractional coordinates, lattice periods, inventories, and surrogate scores ($N{=}12$: $47$; $N{=}13$: $6$; $N{=}14$: $38$; $N{=}15$: $15$; $N{=}16$: $47$; $48/153$ exhibit indefinite $H_Z$, $82/153$ contain $F{=}13$ cells, $19$ are BCC supercells, $1$ is an \texttt{A15} supercell, and $1$ matches \texttt{P42a}). Re-running $3/3$ seeds independently in \texttt{V4A} reproduced $\SLag$ to $10^{-15}$ and fractional coordinates bit-exactly (max difference $0$). We log transparently (\texttt{C8}) that the $2{,}128$ filtered/duplicate hops ($f_3 > 0$ or $\SLag > 5.342$ or duplicate keys) were not persisted individually.
+  \item \textbf{Dual Surface Evolver handoff and spot checks:} We relaxed $22$ non-trivial basins in Surface Evolver ($M_1$ $r{=}0\to 2$ + \texttt{Lagrange} $p{=}3$): \texttt{P42a} matches ($\le 2$), the top $18$ non-trivial basins by $\hat{S}_{\mathrm{ns\text{-}psd}}$, and up to $15$ basins with $\SLag \le 5.325$ (disclosing \texttt{C11}: $15$ non-trivial basins with $\SLag \le 5.330$ were skipped relative to the uncapped $5.330$ spec threshold---$14$ in $(5.325, 5.330]$ plus $1$ basin, \texttt{P21c\_4x4e\_N16} seed \texttt{202622494} at $\SLag = 5.324506$, dropped by the $15$-basin cap on $\SLag \le 5.325$---and all $15$ have $\hat{S}_{\mathrm{ns\text{-}psd}} \in [5.3150, 5.3255]$). Independent SE regenerations and relaxations of $3$ representative basins in \texttt{V4A} agreed within $\le 2.5\times 10^{-7}$ at $p{=}3$ with preserved cell inventories.
+  \item \textbf{Result and strict scoping (\texttt{C13}, \texttt{V3} \texttt{R10}):} Across all $22$ relaxed basins (Figure~\ref{fig:s9a}(a)), \textbf{zero non-FK basins fall below $5.3000$}. Only four non-FK basins beat Kelvin: three independent realizations of the \texttt{N12\_f13\_0} inventory (best \texttt{Tri\_N12} at $p{=}3/r{=}2 = 5.3032800$, followed by two $P\bar{1}$ basins at $5.303325$ and $5.303547$) and the pre-lattice-opt \texttt{P42a} precursor ($5.304030$). Because the largest SE-set surrogate over-prediction is $+0.00361$, a skipped basin with $\hat{S}_{\mathrm{ns\text{-}psd}} \ge 5.3150$ would require an over-prediction error $>0.015$ ($>4\times$ the worst observed) to reach $5.3000$. Thus the hypothesis of a hidden sub-$5.3000$ non-FK Laguerre basin in $N=12\dots 16$ (\texttt{C2-H3}) is \textbf{killed $\tagV$}, \emph{strictly scoped to this 936-start Laguerre-seeded campaign}. As emphasized by our Cycle~2 inverse-Laguerre audit (\texttt{V3} \texttt{R10}, Claim~\texttt{C026})---where Aurenhammer lifting LP feasibility on flat exports of Laguerre-born foams is tautological by construction---this campaign provides \emph{no evidence} against competitive non-Laguerre foam topologies that cannot be generated by power diagrams.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_s9a_laguerre_landscape.pdf}
+  \caption{(a)~Audited $N{=}12\dots 16$ Laguerre landscape showing all $153$ bit-reproducibly persisted deduplicated triangle-free topologies ($\SLag \le 5.342$) plotted as flat $\SLag$ versus nullspace-PSD surrogate $\hat{S}_{\mathrm{ns\text{-}psd}}$. The $22$ SE-relaxed basins, $48$ indefinite-$H_Z$ basins, \texttt{A15}/\texttt{BCC} rediscoveries, \texttt{P42a} match, \texttt{N12\_f13\_0}, and the $15$ skipped non-trivial basins with $\SLag \le 5.330$ ($14$ in the shaded $(5.325, 5.330]$ band plus $1$ at $\SLag = 5.324506$ dropped by the $15$-basin cap, all $\ge 5.3150$) are distinguished; zero non-FK basins approach the $5.3000$ threshold. (b)~Surrogate accuracy $\hat{S}_{\mathrm{ns\text{-}psd}}$ versus true $\SSE$ across the $13$ calibration foams ($\rho_{\Delta} = 0.9286$, $\mathrm{MAE} = 1.44\times 10^{-3}$), the $22$ \texttt{S9-A} SE-relaxed basins, and the direct \texttt{P21c\_b01} stress test showing removal of the old $-0.02555$ sub-$5.300$ blowup ($\times \to \triangle$, remaining error $+0.01110$).}
+  \label{fig:s9a}
+\end{figure}
+
+% ============================================================================
+\section{Discussion, Limitations, Open Problems, and Reproducibility}\label{sec:discussion}
+% ============================================================================
+
+\subsection{Geometric Mechanism Behind \texttt{N12\_f13\_0} and Relation to Parallelohedra and TCP Foams}
+The cell-area decomposition in Figure~\ref{fig:n12_cells}(f) clarifies how a quadrilateral-bearing, non-TCP $12$-cell foam beats Kelvin by $-3.0261\times 10^{-3}$ despite containing five $Z_{14}(2,8,4)$ cells whose individual areas ($5.3164$--$5.3358$) exceed Kelvin's $5.3063$. First, unlike Gabbrielli's \texttt{P42a} (which has zero $Z_{12}$ cells), \texttt{s10\_N12\_f13\_0\_stressfree} accommodates a single $Z_{12}(0,12,0)$ dodecahedron at an inversion center with remarkably low unit-volume area ($S_{r3} = 5.2574$, even lower than the $Z_{12}$ cells in some high-$Z_{15}$/Laves environments). Second, its two $\Ziso(1,10,2)$ cells achieve $S_{r3} = 5.2908$, outperforming even the four Weaire--Phelan-type $Z_{14}(0,12,2)$ barrels ($5.2954$--$5.2979$). Third, quadrilateral-bearing faces drive strong curvature relaxation from flat Laguerre polyhedra ($\Drelax = 0.01441$, nearly double $\sigma$'s $0.00725$ and $1.7\times$ Kelvin's $0.00846$).
+
+Viewed alongside Hales and Song's proof of the Truncated Octahedral Conjecture~\cite{hales_song2026} (and Cesaroni and Novaga's parallelohedral work~\cite{cesaroni_novaga2026a,cesaroni_novaga2026b}), our results underscore two sharp regimes in three-dimensional equal-volume partitioning:
+\begin{enumerate}[leftmargin=1.8em]
+  \item For \emph{single-cell convex translational} tilings, the truncated octahedron is now proved globally optimal at $5.3147397$~\cite{hales_song2026}.
+  \item Once \emph{curvature and multiple cell types} are permitted, both TCP pentagon-hexagon networks (headed by Weaire--Phelan at $5.28833899$ and its $s^kt$ planar-defect dilution ladder with positive slope $+0.0537$ to $+0.0539\,x_{15}$) and non-TCP quadrilateral-bearing foams (\texttt{s10\_N12\_f13\_0\_stressfree} at $5.3032499$ and \texttt{P42a-rec} at $5.3033682$) strictly undercut Kelvin's curved foam ($5.30627602$), yet all currently known non-TCP foams remain $\approx 0.0149$ above Weaire--Phelan because avoiding $Z_{15}$/$Z_{16}$ while balancing $Z_{13}$ quadrilaterals still forces high-area $Z_{14}(2,8,4)$ or $Z_{14}(1,10,3)$ compensators.
+\end{enumerate}
+
+\subsection{Consolidated Limitations and Pre-Registration Disclosures}
+Following strict pre-registration and adversarial audit discipline (\texttt{V1}--\texttt{V4A}, \texttt{C1}--\texttt{C15}), we consolidate every limitation of the present study:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{No rigorous continuum lower bounds:} Proposition~I $\tagP$ certifies exact periodic PL \emph{upper} bounds only; continuum rankings (Proposition~III) remain $\tagV$.
+  \item \textbf{\texttt{P42a} original coordinates pending:} \texttt{s6\_P42a\_curvedopt} matches every published invariant of Gabbrielli (2009) \texttt{P42a}~\cite{gabbrielli2009}, but exact topological identity requires comparison against Gabbrielli's original coordinate file (a courteous inquiry draft accompanies this package).
+  \item \textbf{PL/$r{=}2$ strain gradient floor (\texttt{C2}) and $P\bar{1}$ tolerance (\texttt{C3}):} On \texttt{s10\_N12\_f13\_0\_stressfree}, remaining strain gain is $9.0\times 10^{-9} \ll 10^{-6}$, but $|\nabla_\varepsilon S| = 1.71\times 10^{-4}$ does not clear the pre-registered $10^{-4}$ gradient sub-criterion at PL/$r{=}2$ resolution; centrosymmetry is $P\bar{1}$ within $3\times 10^{-5}$ ($r{=}3$ residual $2.66\times 10^{-5}$).
+  \item \textbf{Lean~4 theorem scope (\texttt{C7}):} Theorem~\ref{thm:z13_unique} kernel-checks the disk-peeling execution rather than an abstract completeness lemma (completeness validated $\tagV$ against \texttt{plantri~5.5} for $n=11\dots 16$); Theorems~\ref{thm:z13_halo}--\ref{thm:z13_discharging} hold relative to the explicit incidence/accounting interfaces and strictly on $\Apure$ (excluding $Z_{14}(2,8,4)$ and $Z_{14}(1,10,3)$ foams).
+  \item \textbf{Surrogate error and Laguerre-only search scope (\texttt{C8}--\texttt{C11}, \texttt{V3} \texttt{R10}):} \texttt{ns\_psd\_quad} eliminates \texttt{P21c\_b01}'s false sub-$5.300$ blowup but still has $+0.01110$ error ($>0.005$ target); \texttt{S9-A} persisted the $153$ deduplicated triangle-free topologies $\le 5.342$ rather than all $2{,}281$ raw hops, skipped $15$ non-trivial basins with $\SLag \le 5.330$ ($14$ in $(5.325, 5.330]$ plus $1$ at $\SLag = 5.324506$ dropped by the $15$-basin cap; all $\hat{S} \ge 5.3150$), and searched only Laguerre-realizable periodic power diagrams.
+  \item \textbf{Kelvin $r{=}3$ threshold (\texttt{C4}) and \texttt{eigenprobe} exclusion (\texttt{C15}):} Kelvin meets the $<5.30638$ rational-certificate gate at $r{=}5$ ($5.3062860$ $\tagP$), not $r{=}3$ ($5.3064337$ $\tagP$); \texttt{eigenprobe} inertia counts are excluded throughout due to off-by-one torus-constraint artifacts.
+\end{itemize}
+
+\subsection{Open Problems}
+Within the scope of our Cycle~3A findings, five concrete open problems stand out:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Global existence on $\Apure = \{Z_{12}(0,12,0), \Ziso, Z_{14}(0,12,2)\}$:} Does there exist \emph{any} periodic cell-simple foam over $\Apure$ with $n_{13} > 0$, or does a shell-3+ combinatorial or SAT obstruction forbid all global closures? Similarly, can \texttt{A15} uniqueness on $\{Z_{12}(0,12,0), Z_{14}(0,12,2)\}$ be proved locally for arbitrary $N$ rather than only within bounded fundamental-domain catalogs?
+  \item \textbf{Formal completeness in Lean~4:} Formalize the completeness proof of the $4$-wheel disk-peeling recursion (including separating-triangle handling) inside Lean~4 to upgrade Theorem~\ref{thm:z13_unique} from a kernel-checked exhaustive run to a fully internalized classification theorem.
+  \item \textbf{Beyond Laguerre power diagrams:} Develop direct combinatorial-topology or dual-complex foam generators capable of exploring non-Laguerre periodic equal-volume foams outside the Aurenhammer lifting cone.
+  \item \textbf{Higher-order certified upper bounds and continuum lower bounds:} Extend pure-rational certification to piecewise-quadratic or spline-surface upper bounds (closing the $\sim 6.6\times 10^{-5}$ gap between $r{=}3$ PL and continuum for \texttt{N12\_f13\_0}), and investigate whether dual-calibration or geometric-measure techniques can produce non-trivial rigorous lower bounds for fixed periodic foam topologies.
+  \item \textbf{Coordinate verification of \texttt{P42a}:} Directly compare \texttt{s6\_P42a\_curvedopt} against Dr.~Gabbrielli's original \texttt{P42a} coordinates to resolve exact topological identity.
+\end{enumerate}
+
+\subsection{AI Assistance, Independent Verification, and Provenance}
+This research was directed, curated, and verified by the author (Mingyu Jeong, ORCID \href{https://orcid.org/0009-0004-7781-2004}{0009-0004-7781-2004}) using a structured human-directed, multi-agent AI research workflow (\texttt{AGENTS.md} and \texttt{docs\slash RESEARCH\_PROTOCOL.md}). Specifically, large language model agents (Gemini~4 Neon XHigh for lead coding, optimization, and Lean drafting; Gemini~4 Carbon High for unanchored abductive strategy debates; and Claude Opus for independent adversarial numerical, rational-certificate, and formalization audits \texttt{V1}--\texttt{V4A}) assisted with exploratory computation, proof engineering, and manuscript drafting. No AI system is listed as an author; the human author bears full scholarly responsibility for all mathematical statements, proofs, computations, and bibliographic citations. Every exact proof claim $\tagP$ is mechanically verified independently of any LLM output---either by zero-shared-code exact-rational Python arithmetic (\texttt{fractions.Fraction} with $5/5$ adversarial corruption rejections) or by six independent Lean~4 kernels via \texttt{lake comparator --paranoid}---and every primary citation in the bibliography was verified directly against primary sources.
+
+\subsection{Reproducibility and Durable Artifacts}
+All results in this manuscript correspond to the frozen Paper~1 release of the public repository \url{https://github.com/rathmango/project-kelvin} (anchored to verified Cycle~3A commit \texttt{5a68e12}, with the Lean~4 modules promoted to the repository root on \texttt{v4.36.0} for Palomar compatibility).
+%% DOI_LINE_START %%
+% Archival Zenodo DOI will be stamped here via paper/scripts/stamp_doi.py upon reservation.
+%% DOI_LINE_END %%
+Permanent git-tracked artifacts include: the six self-contained pure-rational witness bundles in \texttt{structures\slash certificates\slash *.json.gz} (\texttt{C14}), the Surface Evolver input files \texttt{structures\slash candidates\slash s10\_N12\_f13\_0\_stressfree.fe} and \texttt{s6\_P42a\_curvedopt.fe}, the zero-dependency Lean~4 (\texttt{v4.36.0}) Palomar formalization (\texttt{Challenge.lean}, \texttt{Solution.lean}, \texttt{KelvinFoam\slash}, \texttt{comparator.json}, \texttt{formalization.yaml}), all verified JSON outputs in \texttt{experiments\slash results\slash}, independent audit reports \texttt{docs\slash verifications\slash V1}--\texttt{V4A}, and the figure-generation script \texttt{paper\slash scripts\slash generate\_figures.py}. A complete theorem-to-artifact reproducibility map and command list is provided in \texttt{README.md} and \texttt{paper\slash README.md}.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

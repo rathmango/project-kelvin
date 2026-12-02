@@ -1,0 +1,36 @@
+{
+  "title": "Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial Z13 Halo Obstructions (Project Kelvin — Paper 1 Release v1.0.0)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Frozen Paper 1 archival release for <strong>Project Kelvin</strong> (the three-dimensional Kelvin problem: minimizing total interfacial area per unit volume among equal-volume partitions of R<sup>3</sup>), maintaining a strict epistemic separation between exact-arithmetic or Lean 4 kernel proofs <code>[P]</code> and independently verified numerical equilibria <code>[V]</code>.</p><ul><li><strong>Exact-Rational Periodic PL Upper Bounds [P]:</strong> Library-free Python <code>fractions.Fraction</code> certifier independently re-proved from scratch (5/5 adversarial corruption rejections) across six git-tracked witness bundles: Weaire–Phelan (r=4: &le; 5.288347313148799), Kelvin (r=5: &le; 5.306285973407985), <code>s10_N12_f13_0_stressfree</code> (r=3: &le; 5.303315769628412), and <code>s6_P42a_curvedopt</code> (r=3: &le; 5.303441032970862).</li><li><strong>Stress-Free Primitive 12-Cell Non-TCP Foam [V]:</strong> <code>s10_N12_f13_0_stressfree</code> (<em>P</em>-1 within 3&times;10<sup>&minus;5</sup>) achieves converged Lagrange <em>p</em>=4 continuum area 5.3032499 &plusmn; 10<sup>&minus;7</sup>, strict Ritz stability (+3.724&times;10<sup>&minus;3</sup>), positive-definite 5D strain Hessian (remaining gain 9.0&times;10<sup>&minus;9</sup>), lying 1.183&times;10<sup>&minus;4</sup> below our <em>C</em>2/<em>c</em> reconstruction of Gabbrielli (2009) <code>P42a</code> (5.3033682 &plusmn; 5&times;10<sup>&minus;7</sup>).</li><li><strong>Lean 4 Formalization [P]:</strong> Zero-dependency Lean 4 (v4.36.0) formalization of 15 compared combinatorial theorems strictly over the pure alphabet {Z12(0,12,0), Z13_iso_0(1,10,2), Z14(0,12,2)} (zero <code>sorry</code>, zero <code>native_decide</code>, constructive axioms <code>[propext, Quot.sound]</code> only, verified across six independent Lean kernels via <code>lake comparator --paranoid</code>).</li><li><strong>Audited N=12..16 Laguerre Search [V]:</strong> Bit-reproducible 936-start campaign (153 persisted triangle-free topologies, 22 Surface Evolver relaxations) screened by a zero-parameter nullspace-PSD KKT surrogate, finding zero non-FK Laguerre-seeded basins below 5.3000.</li></ul><p><strong>AI Assistance Disclosure:</strong> Human-directed by Mingyu Jeong using multi-agent AI assistance (Gemini 4 Neon XHigh, Gemini 4 Carbon High, Claude Opus adversarial audits). All proof claims [P] are independently verified mechanically outside any LLM.</p>",
+  "creators": [
+    {
+      "name": "Jeong, Mingyu",
+      "affiliation": "Independent Researcher, Seoul, South Korea",
+      "orcid": "0009-0004-7781-2004"
+    }
+  ],
+  "access_right": "open",
+  "license": "apache-2.0",
+  "keywords": [
+    "Kelvin problem",
+    "Weaire-Phelan foam",
+    "equal-volume space partition",
+    "Plateau equilibrium",
+    "exact rational certification",
+    "non-TCP foam",
+    "Lean 4 formalization",
+    "discrete geometry"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/rathmango/project-kelvin",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ],
+  "language": "eng",
+  "version": "1.0.0",
+  "notes": "Frozen Paper 1 archival release (anchored to verified Cycle 3A state commit 5a68e12 with root Lean v4.36.0 Palomar formalization). The 3D Kelvin problem itself remains open."
+}

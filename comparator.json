@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KelvinFoam.z13_iso_0_valid",
+    "KelvinFoam.z13_iso_0_quad_ring",
+    "KelvinFoam.z13_iso_0_aut_order",
+    "KelvinFoam.z13_disk_peeling_unique",
+    "KelvinFoam.no_12v_41_510_61",
+    "KelvinFoam.no_11v_41_510",
+    "KelvinFoam.z13_quad_glues_to_z13",
+    "KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12",
+    "KelvinFoam.z13_cell_z12_pents_le_8",
+    "KelvinFoam.foam_z13_halo_pent_cap_derived",
+    "KelvinFoam.exact_hexagon_balance",
+    "KelvinFoam.strict_ring_n14_ge_n13",
+    "KelvinFoam.global_z12_pentagon_discharging_unconditional",
+    "KelvinFoam.global_z12_pentagon_discharging_strict_ring",
+    "KelvinFoam.strict_ring_zero_z12_mean_faces"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,273 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Project Kelvin: Kernel-Checked Combinatorial Z13 Uniqueness Run and Pure-Alphabet 3D Foam Halo Obstructions"
+  description: >-
+    Zero-dependency Lean 4 (v4.36.0) formalization of the purely combinatorial theorems in
+    Project Kelvin (Paper 1) over the pure three-cell alphabet A_pure = {Z12(0,12,0),
+    Z13_iso_0(1,10,2), Z14(0,12,2)} relevant to equal-volume three-dimensional foams (the Kelvin
+    problem). Across 15 compared theorems in Challenge.lean (zero sorry in Solution, zero
+    native_decide, constructive standard axioms [propext, Quot.sound] only), this formalization
+    proves: (1) planar 3-connected triangulation validation, quad neighbor ring [5,6,5,6],
+    automorphism order 4, and a kernel-checked zero-fuel-exhaustion 4-wheel disk-peeling
+    enumeration run returning uniquely Z13_iso_0 for (13v: 4^1, 5^10, 6^2) and empty for
+    (12v: 4^1, 5^10, 6^1) and (11v: 4^1, 5^10); and (2) relative to explicit cell-simple
+    incidence (PureCellSimpleFoam) and half-face accounting (PureFoamFaceAccounting) interfaces
+    strictly on A_pure, forced 90-degree-twisted quad-to-quad Z13 dimerization, equatorial
+    Z12-exclusion, derived per-cell (<= 8) and global (<= 8 * countZ13) Z13-to-Z12 pentagon
+    caps, exact hexagon balance n14 + e13_13_hex = n13 + e14_14_hex, strict-ring n13 <= n14,
+    global Z12 pentagon discharging bounds, and strict-ring zero-Z12 mean-face bound >= 13.5.
+    Scope boundary: companion exact-rational periodic PL upper bounds (Python fractions.Fraction),
+    Surface Evolver continuum equilibria, and Laguerre searches in paper/main.tex are outside
+    this Lean 4 formalization and are NOT claimed as Palomar-verified results.
+  authors:
+    - "Mingyu Jeong"
+  responsible_maintainers:
+    - "Mingyu Jeong"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.CO"
+    - "cs.LO"
+  msc2020:
+    - "52B10"
+    - "52B05"
+    - "52C17"
+    - "05C10"
+    - "68V20"
+
+sources:
+  - title: "Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial Z13 Halo Obstructions"
+    authors:
+      - "Mingyu Jeong"
+    type: "original-proof"
+    location: "https://github.com/rathmango/project-kelvin/blob/main/paper/main.tex"
+    relationship: "other"
+    note: >-
+      Companion manuscript (Section 5 presents the Lean 4 combinatorial theorems formalized here).
+      This Palomar submission covers strictly Section 5's Lean 4 theorems (KelvinFoam.Z13Unique
+      and KelvinFoam.Z13Halo); the exact-rational Python PL upper bounds (Section 4), Surface
+      Evolver continuum computations (Section 3), and Laguerre search (Section 6) of paper/main.tex
+      are verified outside Lean and are intentionally excluded from Challenge.lean.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "On the division of space with minimum partitional area"
+    authors:
+      - "William Thomson (Lord Kelvin)"
+    type: "paper"
+    id: "doi:10.1080/14786448708628135"
+    location: "Philosophical Magazine 24(151), 503-514 (1887)"
+    relationship: "background"
+    note: "Poses the 3D Kelvin problem of equal-volume minimal-area space partitioning."
+  - title: "A counter-example to Kelvin's conjecture on minimal surfaces"
+    authors:
+      - "Denis Weaire"
+      - "Robert Phelan"
+    type: "paper"
+    id: "doi:10.1080/09500839408241577"
+    location: "Philosophical Magazine Letters 69(2), 107-110 (1994)"
+    relationship: "background"
+    note: "Introduces the A15 (2 x Z12 + 6 x Z14) equal-volume foam counterexample to Kelvin."
+  - title: "A new counter-example to Kelvin's conjecture on minimal surfaces"
+    authors:
+      - "Ruggero Gabbrielli"
+    type: "paper"
+    id: "doi:10.1080/09500830903022651"
+    location: "Philosophical Magazine Letters 89(8), 483-491 (2009)"
+    relationship: "background"
+    note: "Constructs the first non-TCP Z13(1,10,2)-bearing Kelvin counterexample (P42a)."
+  - title: "Space fullerenes: a computer search for new Frank-Kasper structures"
+    authors:
+      - "Mathieu Dutour Sikirić"
+      - "Olaf Delgado-Friedrichs"
+      - "Michel Deza"
+    type: "paper"
+    id: "doi:10.1107/S0108767310022932"
+    location: "Acta Crystallographica Section A 66(5), 602-615 (2010)"
+    relationship: "background"
+    note: "Background taxonomy of Frank-Kasper space fullerenes."
+
+status:
+  scope: >-
+    All 15 compared theorems in Challenge.lean are proved unconditionally relative to their stated
+    combinatorial definitions and interfaces in KelvinFoam/Z13Unique.lean and KelvinFoam/Z13Halo.lean
+    (zero sorry, zero native_decide, constructive axioms [propext, Quot.sound] only, zero external
+    package dependencies). Challenge.lean intentionally contains 15 sorry placeholders for the
+    compared theorem statements. Explicitly NOT formalized in Lean 4: (a) an abstract mathematical
+    completeness proof of the 4-wheel disk-peeling recursion (completeness was cross-validated
+    outside Lean against plantri 5.5 for n = 11..16); (b) the Python exact-rational periodic PL
+    space-partition upper bounds of Proposition I in paper/main.tex; (c) Surface Evolver continuum
+    area, Ritz stability, and lattice-strain equilibria of Propositions II-III; and (d) the S9-A
+    Laguerre search campaign. The Kelvin problem itself remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  main_results:
+    - declaration: "KelvinFoam.z13_iso_0_valid"
+      file: "KelvinFoam/Z13Unique.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.z13_iso_0_quad_ring"
+      file: "KelvinFoam/Z13Unique.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.z13_iso_0_aut_order"
+      file: "KelvinFoam/Z13Unique.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.z13_disk_peeling_unique"
+      file: "KelvinFoam/Z13Unique.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.no_12v_41_510_61"
+      file: "KelvinFoam/Z13Unique.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.no_11v_41_510"
+      file: "KelvinFoam/Z13Unique.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.z13_quad_glues_to_z13"
+      file: "KelvinFoam/Z13Halo.lean"
+      sorry_count: 0
+      axioms: ["propext"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12"
+      file: "KelvinFoam/Z13Halo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.z13_cell_z12_pents_le_8"
+      file: "KelvinFoam/Z13Halo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.foam_z13_halo_pent_cap_derived"
+      file: "KelvinFoam/Z13Halo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.exact_hexagon_balance"
+      file: "KelvinFoam/Z13Halo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.strict_ring_n14_ge_n13"
+      file: "KelvinFoam/Z13Halo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.global_z12_pentagon_discharging_unconditional"
+      file: "KelvinFoam/Z13Halo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.global_z12_pentagon_discharging_strict_ring"
+      file: "KelvinFoam/Z13Halo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinFoam.strict_ring_zero_z12_mean_faces"
+      file: "KelvinFoam/Z13Halo.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Human research direction, mathematical scoping, release governance, and final audit review (Mingyu Jeong, ORCID 0009-0004-7781-2004)."
+      cost:
+        wall_time: "multi-cycle iterative research campaign"
+        spend_usd: "not tracked"
+        hardware: "local Apple Silicon macOS workstation"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+        - "gemini-4-carbon-high"
+        - "claude-opus"
+      framework: "Antigravity + Orca multi-agent research workflow (AGENTS.md)"
+      tool_setup: >-
+        Lean 4 v4.36.0 (zero external dependencies; originally developed on v4.33.1), Lake,
+        built-in lake comparator (--paranoid across Lean kernel, leanchecker-paranoid, lean4lean,
+        nanoda, con-leche, and con-ron), and independent adversarial verification (V4A).
+      cost:
+        wall_time: "iterative development and independent audit"
+        spend_usd: "subscription-based"
+        hardware: "local Apple Silicon macOS workstation + cloud model APIs"
+      prompting_notes: "All formal proofs checked mechanically by Lean 4's kernel and six independent checkers via lake comparator --paranoid; audit report archived in docs/verifications/V4A_cycle3a_audit.md."
+  spend_usd: "subscription-based"
+  notes: >-
+    Human-directed, AI-assisted mathematical formalization. Every declared Lean theorem uses pure
+    kernel decide/omega/tactic proofs (zero sorry in Solution, zero native_decide, constructive
+    axioms [propext, Quot.sound] only).
+
+fidelity:
+  divergences: >-
+    1. z13_disk_peeling_unique, no_12v_41_510_61, and no_11v_41_510 prove inside Lean's kernel
+    that the explicit 4-wheel disk-peeling enumerator enumerateDeg4Codes terminates without fuel
+    exhaustion and yields the stated canonical code lists; a formal proof inside Lean that every
+    abstract 3-connected planar triangulation with degree multiset (4^1, 5^10, 6^2) is reached
+    by enumerateDeg4Codes is not formalized (completeness was independently cross-validated
+    outside Lean against plantri 5.5 for n = 11..16).
+    2. PureCellSimpleFoam and PureFoamFaceAccounting model finite cell-simple foams strictly over
+    the pure three-cell alphabet {Z12(0,12,0), Z13_iso_0(1,10,2), Z14(0,12,2)}; they do NOT apply
+    to foams containing Z14(2,8,4) or Z14(1,10,3) cells (such as s10_N12_f13_0_stressfree or P42a).
+    While foam_z13_halo_pent_cap_derived proves totalZ13toZ12Pents <= 8 * countZ13 directly from
+    PureCellSimpleFoam, PureFoamFaceAccounting carries z13_halo_pent_cap as an explicit field
+    separating global half-face arithmetic from the cell-indexed incidence structure.
+    3. Companion Python exact-rational PL upper bounds, Surface Evolver continuum results, and
+    Laguerre search campaigns in paper/main.tex are outside this Lean formalization.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus (independent adversarial formalization audit in docs/verifications/V4A_cycle3a_audit.md)"
+  notes: >-
+    Independently audited in V4A (zero sorry, zero native_decide, constructive axioms only,
+    plantri 5.5 cross-validation of enumerator completeness for n = 11..16, and explicit V4A C7
+    bridge theorem foam_z13_halo_pent_cap_derived) and locally verified on Lean v4.36.0 with
+    lake comparator --config comparator.json --paranoid across six kernels. Not yet human
+    journal peer-reviewed.
+
+alignment:
+  namespace: "KelvinFoam"
+  statements:
+    - source: "Theorem 5.1 (paper/main.tex): Valid Z13_iso_0 triangulation, quad ring [5,6,5,6], |Aut|=4, and kernel-checked exhaustive disk-peeling uniqueness run"
+      lean: "KelvinFoam.z13_disk_peeling_unique"
+      module: "KelvinFoam.Z13Unique"
+      status: "proved"
+      note: "Accompanied by z13_iso_0_valid, z13_iso_0_quad_ring, z13_iso_0_aut_order, no_12v_41_510_61, and no_11v_41_510."
+    - source: "Theorem 5.2 (paper/main.tex): Forced 90-degree-twisted quad-to-quad Z13 dimerization and equatorial Z12 exclusion on A_pure"
+      lean: "KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12"
+      module: "KelvinFoam.Z13Halo"
+      status: "proved"
+      note: "Accompanied by z13_quad_glues_to_z13."
+    - source: "Theorem 5.3 (paper/main.tex): Derived per-cell (<= 8) and global (<= 8 * countZ13) Z13-to-Z12 pentagon cap"
+      lean: "KelvinFoam.foam_z13_halo_pent_cap_derived"
+      module: "KelvinFoam.Z13Halo"
+      status: "proved"
+      note: "Derived directly from PureCellSimpleFoam via z13_cell_z12_pents_le_8."
+    - source: "Theorem 5.4 (paper/main.tex): Exact hexagon conservation, strict-ring n13 <= n14, and global Z12 pentagon discharging bounds on PureFoamFaceAccounting"
+      lean: "KelvinFoam.global_z12_pentagon_discharging_unconditional"
+      module: "KelvinFoam.Z13Halo"
+      status: "proved"
+      note: "Accompanied by exact_hexagon_balance, strict_ring_n14_ge_n13, global_z12_pentagon_discharging_strict_ring, and strict_ring_zero_z12_mean_faces."
+
+acknowledgements: >-
+  Lean FRO, Palomar Registry team, and the plantri 5.5 authors (Gunnar Brinkmann and Brendan
+  McKay) used for external cross-validation of the disk-peeling enumerator.
