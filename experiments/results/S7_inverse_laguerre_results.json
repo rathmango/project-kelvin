@@ -1,0 +1,540 @@
+{
+  "spec_id": "S7_inverse_laguerre_gate",
+  "elapsed_sec": 35.19616389274597,
+  "G7_0_PASS": true,
+  "positive_controls": [
+    {
+      "name": "BCC_N2",
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.7937005259841019,
+        "n_eq": 72,
+        "n_ub": 528
+      },
+      "verify": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 1.998401444325282e-15,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 2.1094237467877974e-15,
+        "equal_vol_S_Lag": 5.314739699971957,
+        "equal_vol_iso_match": true
+      }
+    },
+    {
+      "name": "A15_N8",
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.4801174038626863,
+        "n_eq": 276,
+        "n_ub": 1944
+      },
+      "verify": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 1.6209256159527285e-14,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 1.643130076445232e-14,
+        "equal_vol_S_Lag": 5.2969504184741565,
+        "equal_vol_iso_match": true
+      }
+    },
+    {
+      "name": "sigma_N30",
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.42938273972567015,
+        "n_eq": 1032,
+        "n_ub": 7272
+      },
+      "verify": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 2.04281036531029e-13,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 2.0494717034580397e-13,
+        "equal_vol_S_Lag": 5.301443436840261,
+        "equal_vol_iso_match": true
+      }
+    }
+  ],
+  "negative_control": {
+    "feasible": false,
+    "status": 2,
+    "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+    "eps_margin": 0.0,
+    "n_eq": 276,
+    "n_ub": 1944
+  },
+  "G7_1_verdict": "CONDITIONAL_FAST_EXIT_KILL_C2_H5 (scoping decision; LP on flat exports of Laguerre-born foams is tautological by construction; full face-inventory preservation flat->r3 independently confirmed by Opus V3 for N12_f13_0 and P42a; provides no evidence against non-Laguerre competitive foams)",
+  "G7_1_audited_foams": [
+    {
+      "name": "s3_uncon_N12_f13_0_curvedopt",
+      "fe_file": "structures/candidates/s3_uncon_N12_f13_0_curvedopt.fe",
+      "n_cells": 12,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.39950561147269514,
+        "n_eq": 420,
+        "n_ub": 2996
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 6.284528453193161e-12,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 8.881784197001256e-16,
+        "equal_vol_S_Lag": 5.317620888239498,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.303539430930272,
+        "n_orig_body_pairs": 55,
+        "n_se_r2_body_pairs": 55,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "s3_uncon_N12_f13_1_curvedopt",
+      "fe_file": "structures/candidates/s3_uncon_N12_f13_1_curvedopt.fe",
+      "n_cells": 12,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.06619071767624218,
+        "n_eq": 420,
+        "n_ub": 3004
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 4.7427617388962054e-12,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 6.661338147750936e-16,
+        "equal_vol_S_Lag": 5.320202951642368,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.306686295152585,
+        "n_orig_body_pairs": 54,
+        "n_se_r2_body_pairs": 54,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "skt_s2t",
+      "fe_file": "structures/candidates/skt_s2t.fe",
+      "n_cells": 23,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.45617723891343526,
+        "n_eq": 792,
+        "n_ub": 5580
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 6.687983500342007e-13,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 6.588063428125676e-13,
+        "equal_vol_S_Lag": 5.3007865675789425,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.29313236635697,
+        "n_orig_body_pairs": 104,
+        "n_se_r2_body_pairs": 104,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "fk_H_opt",
+      "fe_file": "structures/candidates/fk_H_opt.fe",
+      "n_cells": 15,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.45677883134933334,
+        "n_eq": 516,
+        "n_ub": 3636
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 3.947953075567032e-13,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 4.0101255649460654e-13,
+        "equal_vol_S_Lag": 5.302790000798992,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.295620427386217,
+        "n_orig_body_pairs": 68,
+        "n_se_r2_body_pairs": 68,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "5B_comp_A15_2x1x1_N16_f1_a36",
+      "fe_file": "structures/candidates/5B_comp_A15_2x1x1_N16_f1_a36.fe",
+      "n_cells": 16,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.30421407971263403,
+        "n_eq": 552,
+        "n_ub": 3888
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 9.64117674584486e-13,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 9.640066522820236e-13,
+        "equal_vol_S_Lag": 5.314029032820057,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.28848920255154,
+        "n_orig_body_pairs": 72,
+        "n_se_r2_body_pairs": 72,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "5B_comp_A15_2x1x1_N16_f9_a36",
+      "fe_file": "structures/candidates/5B_comp_A15_2x1x1_N16_f9_a36.fe",
+      "n_cells": 16,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.23452079389794742,
+        "n_eq": 552,
+        "n_ub": 3888
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 4.656941499092682e-12,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 3.33066907387547e-16,
+        "equal_vol_S_Lag": 5.317081195915602,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.288510062658132,
+        "n_orig_body_pairs": 72,
+        "n_se_r2_body_pairs": 72,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "5B_comp_A15_2x1x1_N16_f0_a36",
+      "fe_file": "structures/candidates/5B_comp_A15_2x1x1_N16_f0_a36.fe",
+      "n_cells": 16,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.31790116748228847,
+        "n_eq": 552,
+        "n_ub": 3888
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 1.45106149318508e-13,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 1.4532819392343307e-13,
+        "equal_vol_S_Lag": 5.32327985186804,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.288517463603081,
+        "n_orig_body_pairs": 72,
+        "n_se_r2_body_pairs": 72,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "5B_comp_A15_2x1x1_N16_f4_a36",
+      "fe_file": "structures/candidates/5B_comp_A15_2x1x1_N16_f4_a36.fe",
+      "n_cells": 16,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.2564601397216415,
+        "n_eq": 552,
+        "n_ub": 3888
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 9.037215420448778e-13,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 9.038325643473404e-13,
+        "equal_vol_S_Lag": 5.324745357564278,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.288511641610003,
+        "n_orig_body_pairs": 72,
+        "n_se_r2_body_pairs": 72,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "5B_44_s3_uncon_N12_f13_1_curvedopt_q1_d13_a16",
+      "fe_file": "structures/candidates/5B_44_s3_uncon_N12_f13_1_curvedopt_q1_d13_a16.fe",
+      "n_cells": 12,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.09802585449011138,
+        "n_eq": 420,
+        "n_ub": 2996
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 6.252776074688881e-13,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 6.254996520738132e-13,
+        "equal_vol_S_Lag": 5.32242303090736,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.303664173308766,
+        "n_orig_body_pairs": 55,
+        "n_se_r2_body_pairs": 55,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "5B_comp_A15_2x1x1_N16_f11_a22",
+      "fe_file": "structures/candidates/5B_comp_A15_2x1x1_N16_f11_a22.fe",
+      "n_cells": 16,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.009188648364219544,
+        "n_eq": 558,
+        "n_ub": 3972
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 1.0373923942097465e-12,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 5.551115123125784e-16,
+        "equal_vol_S_Lag": 5.323607813177678,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.301165778011168,
+        "n_orig_body_pairs": 74,
+        "n_se_r2_body_pairs": 74,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "5B_comp_A15_2x1x1_N16_f17_a22",
+      "fe_file": "structures/candidates/5B_comp_A15_2x1x1_N16_f17_a22.fe",
+      "n_cells": 16,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 1.5440870116798733e-05,
+        "n_eq": 558,
+        "n_ub": 3972
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 9.069411888162907e-13,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 9.067191442113659e-13,
+        "equal_vol_S_Lag": 5.324693485861626,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.301107458066586,
+        "n_orig_body_pairs": 73,
+        "n_se_r2_body_pairs": 73,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "5B_comp_A15_2x1x1_N16_f12_a22",
+      "fe_file": "structures/candidates/5B_comp_A15_2x1x1_N16_f12_a22.fe",
+      "n_cells": 16,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.01897840762213017,
+        "n_eq": 558,
+        "n_ub": 3972
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 4.973799150320701e-14,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 4.9626969200744504e-14,
+        "equal_vol_S_Lag": 5.325315978635973,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.301133409542079,
+        "n_orig_body_pairs": 73,
+        "n_se_r2_body_pairs": 73,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "5B_44_s3_uncon_N12_f13_1_curvedopt_q2_d13_a16",
+      "fe_file": "structures/candidates/5B_44_s3_uncon_N12_f13_1_curvedopt_q2_d13_a16.fe",
+      "n_cells": 12,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.23476015187977728,
+        "n_eq": 420,
+        "n_ub": 2996
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 5.507816425165404e-13,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 5.504485756091526e-13,
+        "equal_vol_S_Lag": 5.32597935811011,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.303612690550625,
+        "n_orig_body_pairs": 55,
+        "n_se_r2_body_pairs": 55,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "5B_comp_s3_uncon_N12_f13_1_curvedopt_f8_a22",
+      "fe_file": "structures/candidates/5B_comp_s3_uncon_N12_f13_1_curvedopt_f8_a22.fe",
+      "n_cells": 12,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.33494273074337055,
+        "n_eq": 420,
+        "n_ub": 2996
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 5.900835375882708e-13,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 5.899725152858082e-13,
+        "equal_vol_S_Lag": 5.326688013688872,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.303607872001834,
+        "n_orig_body_pairs": 55,
+        "n_se_r2_body_pairs": 55,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    },
+    {
+      "name": "s6_P42a_curvedopt",
+      "fe_file": "structures/candidates/s6_P42a_curvedopt.fe",
+      "n_cells": 14,
+      "lp": {
+        "feasible": true,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "eps_margin": 0.12563247110347753,
+        "n_eq": 492,
+        "n_ub": 3520
+      },
+      "verify_laguerre": {
+        "exact_power_match": true,
+        "lp_max_vol_rel_err": 2.268185639309196e-13,
+        "equal_vol_converged": true,
+        "equal_vol_max_vol_rel_err": 2.2692958623338215e-13,
+        "equal_vol_S_Lag": 5.316130217674968,
+        "equal_vol_iso_match": true
+      },
+      "seed_vs_se_r2_topology": {
+        "se_ok": true,
+        "S_M1_r2": 5.3036590436099225,
+        "n_orig_body_pairs": 77,
+        "n_se_r2_body_pairs": 77,
+        "lost_contacts": 0,
+        "gained_contacts": 0,
+        "topology_preserved": true
+      },
+      "equal_volume_laguerre_realizable": true
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "spec_id": "S6_complete",
+  "elapsed_sec": 225.76217985153198,
+  "campaign_summary": {
+    "total_lbfgsb_starts": 936,
+    "total_local_minima_harvested": 2256,
+    "triangle_free_below_5_335": 830,
+    "distinct_triangle_free_topologies_scored": 165,
+    "exact_p42a_matches": 1,
+    "G6_0_surrogate_calibration": "PASS (Spearman delta=0.9286, S_SE=0.9725, C15=0.00306, N12_f13_0<BCC)",
+    "G6_1_p42a_audit": "PASS (independent C2/c reconstruction consistent with every published invariant of Gabbrielli 2009 P42a; continuum 5.3033682 +- 5e-7; ranking N12_f13_0 < P42a by -9.19e-5 robust)",
+    "G6_2_verdict": "CONDITIONAL_KILL_C2_H3 (zero non-FK < 5.3000 in logged 15-row table from task-1074.log, but raw basin JSON was overwritten before saving per V3 R7)"
+  },
+  "s6_15_se_relaxed_table": [
+    {
+      "name": "s6_P42a_b00",
+      "spec": "Tri_N14",
+      "n_cells": 14,
+      "S_Lag": 5.315025,
+      "S_hat_SE": 5.308429,
+      "SE_M1_r2": 5.3043187952,
+      "SE_Lag_p3": 5.3040295371,
+      "delta_true": 0.0109956,
+      "is_P42a": true
+    },
+    {
+      "name": "s6_P21c_4x4e_N16_b01",
+      "spec": "P21c_4x4e_N16",
+      "n_cells": 16,
+      "S_Lag": 5.337698,
+      "S_hat_SE": 5.297077,
+      "SE_M1_r2": 5.3232055781,
+      "SE_Lag_p3": 5.3226258923,
+      "delta_true": 0.0150726,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_Tri_N12_b02",
+      "spec": "Tri_N12",
+      "n_cells": 12,
+      "S_Lag": 5.317621,
+      "S_hat_SE": 5.304908,
+      "SE_M1_r2": 5.3035424582,
+      "SE_Lag_p3": 5.3032799744,
+      "delta_true": 0.0143408,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_Pm1_2inv_5p_N12_b03",
+      "spec": "Pm1_2inv_5p_N12",
+      "n_cells": 12,
+      "S_Lag": 5.317709,
+      "S_hat_SE": 5.304914,
+      "SE_M1_r2": 5.3035876308,
+      "SE_Lag_p3": 5.303325124,
+      "delta_true": 0.0143838,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_Pm1_2inv_5p_N12_b04",
+      "spec": "Pm1_2inv_5p_N12",
+      "n_cells": 12,
+      "S_Lag": 5.318096,
+      "S_hat_SE": 5.305103,
+      "SE_M1_r2": 5.3038091907,
+      "SE_Lag_p3": 5.3035468805,
+      "delta_true": 0.0145487,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_P21c_2a_3x4e_N14_b05",
+      "spec": "P21c_2a_3x4e_N14",
+      "n_cells": 14,
+      "S_Lag": 5.312293,
+      "S_hat_SE": 5.307599,
+      "SE_M1_r2": 5.3068248373,
+      "SE_Lag_p3": 5.3067229908,
+      "delta_true": 0.00557,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_Tri_N12_b06",
+      "spec": "Tri_N12",
+      "n_cells": 12,
+      "S_Lag": 5.320144,
+      "S_hat_SE": 5.308353,
+      "SE_M1_r2": 5.3067370398,
+      "SE_Lag_p3": 5.3064595089,
+      "delta_true": 0.0136847,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_Tri_N16_b07",
+      "spec": "Tri_N16",
+      "n_cells": 16,
+      "S_Lag": 5.331364,
+      "S_hat_SE": 5.309278,
+      "SE_M1_r2": 5.3172696402,
+      "SE_Lag_p3": 5.316898357,
+      "delta_true": 0.0144656,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_Tri_N14_b08",
+      "spec": "Tri_N14",
+      "n_cells": 14,
+      "S_Lag": 5.319068,
+      "S_hat_SE": 5.308702,
+      "SE_M1_r2": 5.3082958383,
+      "SE_Lag_p3": 5.3079794697,
+      "delta_true": 0.0110882,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_C2c_4c_3x8f_N14_b09",
+      "spec": "C2c_4c_3x8f_N14",
+      "n_cells": 14,
+      "S_Lag": 5.324314,
+      "S_hat_SE": 5.311583,
+      "SE_M1_r2": 5.310059601,
+      "SE_Lag_p3": 5.3097419029,
+      "delta_true": 0.0145718,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_Pm1_7p_N14_b10",
+      "spec": "Pm1_7p_N14",
+      "n_cells": 14,
+      "S_Lag": 5.321785,
+      "S_hat_SE": 5.312414,
+      "SE_M1_r2": 5.3118868908,
+      "SE_Lag_p3": 5.3115391865,
+      "delta_true": 0.0102458,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_C2c_4e_4a_3x8f_N16_b11",
+      "spec": "C2c_4e_4a_3x8f_N16",
+      "n_cells": 16,
+      "S_Lag": 5.328269,
+      "S_hat_SE": 5.31254,
+      "SE_M1_r2": 5.3111980419,
+      "SE_Lag_p3": 5.3108725766,
+      "delta_true": 0.0173966,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_C2c_4e_4a_3x8f_N16_b12",
+      "spec": "C2c_4e_4a_3x8f_N16",
+      "n_cells": 16,
+      "S_Lag": 5.32905,
+      "S_hat_SE": 5.312556,
+      "SE_M1_r2": 5.3114777601,
+      "SE_Lag_p3": 5.31115106,
+      "delta_true": 0.0178991,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_C2c_4e_4a_2x8f_N12_b13",
+      "spec": "C2c_4e_4a_2x8f_N12",
+      "n_cells": 12,
+      "S_Lag": 5.323131,
+      "S_hat_SE": 5.313577,
+      "SE_M1_r2": 5.3137516338,
+      "SE_Lag_p3": 5.3134649143,
+      "delta_true": 0.0096657,
+      "is_P42a": false
+    },
+    {
+      "name": "s6_P21c_2a_3x4e_N14_b14",
+      "spec": "P21c_2a_3x4e_N14",
+      "n_cells": 14,
+      "S_Lag": 5.319848,
+      "S_hat_SE": 5.313593,
+      "SE_M1_r2": 5.3129001413,
+      "SE_Lag_p3": 5.31278024,
+      "delta_true": 0.007068,
+      "is_P42a": false
+    }
+  ],
+  "p42a_high_precision_audit": {
+    "id": "s6_P42a_curvedopt",
+    "name": "Independent C2/c reconstruction consistent with all published invariants of Gabbrielli (2009) P42a (N=14)",
+    "fe_file": "structures/candidates/s6_P42a_curvedopt.fe",
+    "cells_json": "structures/candidates/s6_P42a_curvedopt_cells.json",
+    "geom_audit_r3_json": "experiments/results/S6_s6_P42a_curvedopt_r3_geom_audit.json",
+    "n_cells": 14,
+    "space_group_certified": "C2/c (C12/c1, #15)",
+    "minkowski_lengths": [
+      1.928912118739889,
+      2.8846911951183745,
+      2.88479102399314
+    ],
+    "minkowski_angles_deg": [
+      60.912552767686925,
+      86.91363968207435,
+      86.91188419609048
+    ],
+    "symmetry_ops_count": 4,
+    "symmetry_max_err": 3.5179771203794086e-05,
+    "orbit_sizes": [
+      2,
+      4,
+      4,
+      4
+    ],
+    "cell_type_hist": {
+      "Z13(0,1,10,2,0)": 4,
+      "Z14(0,0,12,2,0)": 2,
+      "Z14(0,1,10,3,0)": 4,
+      "Z14(0,2,8,4,0)": 4
+    },
+    "z13_isomers": [
+      {
+        "body_id": 3,
+        "isomer_id": "Z13_iso_0",
+        "gon_hist": {
+          "5": 10,
+          "6": 2,
+          "4": 1
+        }
+      },
+      {
+        "body_id": 9,
+        "isomer_id": "Z13_iso_0",
+        "gon_hist": {
+          "5": 10,
+          "4": 1,
+          "6": 2
+        }
+      },
+      {
+        "body_id": 10,
+        "isomer_id": "Z13_iso_0",
+        "gon_hist": {
+          "5": 10,
+          "6": 2,
+          "4": 1
+        }
+      },
+      {
+        "body_id": 12,
+        "isomer_id": "Z13_iso_0",
+        "gon_hist": {
+          "5": 10,
+          "6": 2,
+          "4": 1
+        }
+      }
+    ],
+    "lp_realizable": true,
+    "lp_eps_margin": 0.12563247110347753,
+    "S_Lag_at_curvedopt_P": 5.316130217674968,
+    "m1_levels": [
+      {
+        "level": 0,
+        "facets": 492,
+        "S_cell": 5.307700975210588,
+        "max_vol_err": 3.182e-08
+      },
+      {
+        "level": 1,
+        "facets": 1968,
+        "S_cell": 5.30453342313067,
+        "max_vol_err": 6.439e-15
+      },
+      {
+        "level": 2,
+        "facets": 7872,
+        "S_cell": 5.3036590436099225,
+        "max_vol_err": 7.883e-15
+      },
+      {
+        "level": 3,
+        "facets": 31488,
+        "S_cell": 5.30344103294264,
+        "max_vol_err": 2.92e-14
+      }
+    ],
+    "S_M1_r3_dumped_pl_ub": 5.303441032942657,
+    "S_M1_r2_r3_richardson": 5.303368362720213,
+    "S_Lag_p4_r2": 5.3033687751,
+    "S_Lag_p4_r2_unconverged_pre_v3_retracted": 5.3033692388332705,
+    "S_Lag_p4_r3": 5.3033683037,
+    "quad_diff_p4_r2": 3.045183153257574e-15,
+    "S_Lag_p3_r3": 5.303368311822642,
+    "quad_diff_p3_r3": 4.060244204343432e-15,
+    "delta_relax_curved": 0.012761913974968,
+    "delta_vs_N12_f13_0": 9.19e-05,
+    "delta_vs_kelvin": -0.00290782,
+    "r2_min_edge": 0.03802,
+    "r3_min_edge": 0.01851,
+    "ritz_eigs_r2_artifact_retracted": [
+      -0.009999976570126,
+      -0.009892648972179,
+      -0.009819885428398,
+      -0.009525504794735,
+      -0.00396394444861,
+      -0.010296145929829,
+      -0.010101493314248,
+      -0.010029304576249
+    ],
+    "se_not_a_saddle_r3": true,
+    "geom_r3_checks": {
+      "shared_face_exact_2occ_opposite_orient": true,
+      "all_holonomy_zero": true,
+      "all_watertight_zero_open_edges": true,
+      "all_euler_chi_eq_2": true,
+      "max_cell_volume_rel_err": 3.852473895449306e-14,
+      "sum_volume_vs_torus_rel_err": 5.075305255429304e-16,
+      "space_filling_volume_exact": true
+    },
+    "geom_r3_all_ok": true,
+    "periods_opt": [
+      [
+        1.927771741330774,
+        0.0569799445690382,
+        0.0339317117904739
+      ],
+      [
+        0.0699129307224904,
+        2.883777177181883,
+        0.0196128956596391
+      ],
+      [
+        0.0699709576210949,
+        1.383963839288978,
+        2.5301714188452697
+      ]
+    ],
+    "opus_v3_locked_continuum": 5.3033682,
+    "opus_v3_continuum_err": 5e-07,
+    "opus_v3_lagrange_p4_r2_converged": 5.3033687751,
+    "opus_v3_lagrange_p4_r3_converged": 5.3033683037,
+    "opus_v3_dumped_r3_pl_ub": 5.3034410329,
+    "opus_v3_r3_self_intersections": "0 / 224,895 pairs",
+    "opus_v3_r3_stability": "STABLE (3 translations then +4.20e-3; SE saddle: Not a saddle point; r2 Ritz ~-0.01 was numerical artifact)",
+    "opus_v3_residual_stress_gain": -7.4e-07,
+    "opus_v3_n12_f13_0_residual_stress_gain_E": -2.66e-05,
+    "opus_v3_gap_P42a_minus_N12_stored": 9.19e-05,
+    "opus_v3_gap_P42a_minus_N12_relaxed_E": 0.000118,
+    "preserved_local_dumps": [
+      "structures/candidates/dumps/s6_P42a_curvedopt_r2.dmp",
+      "structures/candidates/dumps/s6_P42a_curvedopt_r3.dmp"
+    ]
+  }
+}

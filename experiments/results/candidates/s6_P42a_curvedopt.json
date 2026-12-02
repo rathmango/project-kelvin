@@ -1,0 +1,45 @@
+{
+  "id": "s6_P42a_curvedopt",
+  "name": "Gabbrielli P42a Reconstruction (C2/c, N=14)",
+  "family": "Non-FK Sparse-Quad F=13 (Spec S6 Independent Reconstruction)",
+  "category": "candidate",
+  "space_group": "C2/c (#15, Wyckoff 2x4e + 12x8f, orbits [2,4,4,4], to 3.5e-5)",
+  "n_cells": 14,
+  "S_cell": 5.3033682,
+  "S_cell_linear_ub": 5.3034410329,
+  "A_sphere": 1.096649022096756,
+  "Q_iso": 0.7582231374182685,
+  "mean_faces": 13.714285714285714,
+  "cell_types_summary": "4 \u00d7 Z13(1,10,2), 4 \u00d7 Z14(1,10,3), 4 \u00d7 Z14(2,8,4), 2 \u00d7 Z14(0,12,2) [0 Z12]",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V3_cycle2_experiments_audit.md",
+  "mesh_cells_json": "structures/candidates/s6_P42a_curvedopt_cells.json",
+  "geom_audit_json": "experiments/results/S6_s6_P42a_curvedopt_r3_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 0,
+      "facets": 492,
+      "S_cell": 5.307700975210588,
+      "max_vol_err": 3.182e-08
+    },
+    {
+      "level": 1,
+      "facets": 1968,
+      "S_cell": 5.30453342313067,
+      "max_vol_err": 6.439e-15
+    },
+    {
+      "level": 2,
+      "facets": 7872,
+      "S_cell": 5.3036590436099225,
+      "max_vol_err": 7.883e-15
+    },
+    {
+      "level": 3,
+      "facets": 31488,
+      "S_cell": 5.303441032942657,
+      "max_vol_err": 3.852e-14
+    }
+  ],
+  "notes": "Opus V3 VERIFIED PASS: Independent C2/c (#15) reconstruction consistent with every published invariant of Gabbrielli (2009) P42a (N=14, cell inventory, C2/c, <F>=13.714, 3-decimal cost 5.303; all four Z13 cells are unique Z13_iso_0). Embedded (0 self-intersections in 224,895 pairs), equal-vol (<=3.85e-14), stress-free (5D Newton gain -7.4e-7), strictly locally stable at r3 (Ritz gap +4.20e-3 above 3 translations; SE 'Not a saddle point'). Verified dumped M1 r3 PL UB = 5.3034410329; converged Lagrange p=4 on r3 = 5.3033683037; locked continuum = 5.3033682 +- 5e-7 (+9.19e-5 above s3_uncon_N12_f13_0_curvedopt)."
+}

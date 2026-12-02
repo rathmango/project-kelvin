@@ -1,0 +1,1601 @@
+{
+  "spec_id": "S5_part1",
+  "n_z13_1_10_2_isomers": 1,
+  "isomers": [
+    {
+      "isomer_id": "Z13_iso_0",
+      "q_vertex": 0,
+      "h_vertices": [
+        2,
+        4
+      ],
+      "hex_dists_from_quad": [
+        1,
+        1
+      ],
+      "hex_to_hex_dist": 2,
+      "hexagons_adjacent": false,
+      "quad_ring_degrees_canon": [
+        5,
+        6,
+        5,
+        6
+      ],
+      "automorphism_order": 4,
+      "adj_cyc": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          0,
+          4,
+          5,
+          6
+        ],
+        [
+          0,
+          1,
+          6,
+          10,
+          9,
+          3
+        ],
+        [
+          0,
+          2,
+          9,
+          7,
+          4
+        ],
+        [
+          0,
+          3,
+          7,
+          8,
+          5,
+          1
+        ],
+        [
+          1,
+          4,
+          8,
+          11,
+          6
+        ],
+        [
+          1,
+          5,
+          11,
+          10,
+          2
+        ],
+        [
+          4,
+          3,
+          9,
+          12,
+          8
+        ],
+        [
+          4,
+          7,
+          12,
+          11,
+          5
+        ],
+        [
+          3,
+          2,
+          10,
+          12,
+          7
+        ],
+        [
+          2,
+          6,
+          11,
+          12,
+          9
+        ],
+        [
+          6,
+          5,
+          8,
+          12,
+          10
+        ],
+        [
+          8,
+          7,
+          9,
+          10,
+          11
+        ]
+      ]
+    }
+  ],
+  "fe_3d_link_verification": {
+    "s3_uncon_N8_best.fe": {
+      "fe_file": "s3_uncon_N8_best.fe",
+      "faces_checked": 54,
+      "orientation_law_passed": 54,
+      "z13_quad_contacts": []
+    },
+    "s3_uncon_N12_f13_0_curvedopt.fe": {
+      "fe_file": "s3_uncon_N12_f13_0_curvedopt.fe",
+      "faces_checked": 82,
+      "orientation_law_passed": 82,
+      "z13_quad_contacts": [
+        {
+          "face_id": 58,
+          "body1": 5,
+          "type1": [
+            14,
+            2,
+            8,
+            4
+          ],
+          "body2": 6,
+          "type2": [
+            13,
+            1,
+            10,
+            2
+          ],
+          "ring_bodies": [
+            4,
+            12,
+            2,
+            10
+          ],
+          "ring_types": [
+            [
+              14,
+              2,
+              8,
+              4
+            ],
+            [
+              14,
+              2,
+              8,
+              4
+            ],
+            [
+              14,
+              2,
+              8,
+              4
+            ],
+            [
+              13,
+              1,
+              10,
+              2
+            ]
+          ]
+        },
+        {
+          "face_id": 76,
+          "body1": 8,
+          "type1": [
+            14,
+            2,
+            8,
+            4
+          ],
+          "body2": 10,
+          "type2": [
+            13,
+            1,
+            10,
+            2
+          ],
+          "ring_bodies": [
+            12,
+            2,
+            4,
+            6
+          ],
+          "ring_types": [
+            [
+              14,
+              2,
+              8,
+              4
+            ],
+            [
+              14,
+              2,
+              8,
+              4
+            ],
+            [
+              14,
+              2,
+              8,
+              4
+            ],
+            [
+              13,
+              1,
+              10,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "s3_uncon_N12_f13_1_curvedopt.fe": {
+      "fe_file": "s3_uncon_N12_f13_1_curvedopt.fe",
+      "faces_checked": 82,
+      "orientation_law_passed": 82,
+      "z13_quad_contacts": [
+        {
+          "face_id": 27,
+          "body1": 2,
+          "type1": [
+            13,
+            1,
+            10,
+            2
+          ],
+          "body2": 8,
+          "type2": [
+            13,
+            2,
+            8,
+            3
+          ],
+          "ring_bodies": [
+            10,
+            7,
+            5,
+            3
+          ],
+          "ring_types": [
+            [
+              13,
+              1,
+              10,
+              2
+            ],
+            [
+              14,
+              2,
+              8,
+              4
+            ],
+            [
+              15,
+              2,
+              8,
+              5
+            ],
+            [
+              15,
+              2,
+              8,
+              5
+            ]
+          ]
+        },
+        {
+          "face_id": 80,
+          "body1": 10,
+          "type1": [
+            13,
+            1,
+            10,
+            2
+          ],
+          "body2": 11,
+          "type2": [
+            13,
+            2,
+            8,
+            3
+          ],
+          "ring_bodies": [
+            3,
+            7,
+            2,
+            5
+          ],
+          "ring_types": [
+            [
+              15,
+              2,
+              8,
+              5
+            ],
+            [
+              14,
+              2,
+              8,
+              4
+            ],
+            [
+              13,
+              1,
+              10,
+              2
+            ],
+            [
+              15,
+              2,
+              8,
+              5
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "cycle1_foam_isomer_identifications": {
+    "s3_uncon_N12_f13_0_curvedopt.fe": [
+      {
+        "body_id": 6,
+        "isomer_id": "Z13_iso_0",
+        "gon_hist": {
+          "5": 10,
+          "4": 1,
+          "6": 2
+        }
+      },
+      {
+        "body_id": 10,
+        "isomer_id": "Z13_iso_0",
+        "gon_hist": {
+          "6": 2,
+          "5": 10,
+          "4": 1
+        }
+      }
+    ],
+    "s3_uncon_N12_f13_1_curvedopt.fe": [
+      {
+        "body_id": 2,
+        "isomer_id": "Z13_iso_0",
+        "gon_hist": {
+          "6": 2,
+          "5": 10,
+          "4": 1
+        }
+      },
+      {
+        "body_id": 10,
+        "isomer_id": "Z13_iso_0",
+        "gon_hist": {
+          "5": 10,
+          "6": 2,
+          "4": 1
+        }
+      }
+    ]
+  },
+  "dimer_1shell_closure": {
+    "total_isomer_alignments_tested": 2,
+    "strict_isolated_dimer_feasible_alignments": 1,
+    "extended_z13_ring_feasible_alignments": 1,
+    "alignments": [
+      {
+        "iso_A": "Z13_iso_0",
+        "iso_B": "Z13_iso_0",
+        "ringA_degs": [
+          5,
+          6,
+          5,
+          6
+        ],
+        "ringB_degs": [
+          5,
+          6,
+          5,
+          6
+        ],
+        "has_66_collision": true,
+        "n_strict_1shell_solutions": 0,
+        "n_extended_1shell_solutions": 0,
+        "sample_strict": [],
+        "sample_extended": []
+      },
+      {
+        "iso_A": "Z13_iso_0",
+        "iso_B": "Z13_iso_0",
+        "ringA_degs": [
+          5,
+          6,
+          5,
+          6
+        ],
+        "ringB_degs": [
+          6,
+          5,
+          6,
+          5
+        ],
+        "has_66_collision": false,
+        "n_strict_1shell_solutions": 1,
+        "n_extended_1shell_solutions": 34,
+        "sample_strict": [
+          {
+            "ring_cells": [
+              "Z14(0,12,2)",
+              "Z14(0,12,2)",
+              "Z14(0,12,2)",
+              "Z14(0,12,2)"
+            ],
+            "ring_face_sizes": [
+              5,
+              5,
+              5,
+              5
+            ]
+          }
+        ],
+        "sample_extended": [
+          {
+            "ring_cells": [
+              "Z14(0,12,2)",
+              "Z14(0,12,2)",
+              "Z14(0,12,2)",
+              "Z14(0,12,2)"
+            ],
+            "ring_face_sizes": [
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          {
+            "ring_cells": [
+              "Z14(0,12,2)",
+              "Z14(0,12,2)",
+              "Z14(0,12,2)",
+              "Z13_iso_0"
+            ],
+            "ring_face_sizes": [
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          {
+            "ring_cells": [
+              "Z14(0,12,2)",
+              "Z14(0,12,2)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "ring_face_sizes": [
+              5,
+              5,
+              5,
+              5
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dimer_2shell_closure": {
+    "n_strict_glued_3d_1shell": 1,
+    "n_extended_glued_3d_1shell": 322,
+    "strict_2shell_reports": [
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_in_Z12_Z14_only": {
+          "n_shell2_cells": 32,
+          "obstructed_shell2_cells": [],
+          "per_cell_feasible_types": {
+            "A10": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "A11": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "A12": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "A5": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "A6": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "A7": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "A8": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "A9": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "B10": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "B11": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "B12": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "B5": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "B6": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "B7": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "B8": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "B9": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C0_v1": [
+              "Z14(0,12,2)"
+            ],
+            "U_C0_v11": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C0_v13": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C0_v5": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C1_v1": [
+              "Z14(0,12,2)"
+            ],
+            "U_C1_v3": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C1_v7": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C1_v9": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C2_v0": [
+              "Z14(0,12,2)"
+            ],
+            "U_C2_v12": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C2_v4": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C2_v8": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C3_v1": [
+              "Z14(0,12,2)"
+            ],
+            "U_C3_v11": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C3_v3": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ],
+            "U_C3_v7": [
+              "Z12(0,12,0)",
+              "Z14(0,12,2)"
+            ]
+          },
+          "joint_A_cap_closure_feasible": true,
+          "joint_A_cap_witness": {
+            "A5": "Z12(0,12,0)",
+            "A6": "Z12(0,12,0)",
+            "A7": "Z12(0,12,0)",
+            "A8": "Z12(0,12,0)",
+            "A9": "Z12(0,12,0)",
+            "A10": "Z12(0,12,0)",
+            "A11": "Z12(0,12,0)",
+            "A12": "Z12(0,12,0)"
+          },
+          "cap_domain_sizes_raw": {
+            "A5": 154,
+            "A6": 154,
+            "A7": 154,
+            "A8": 206,
+            "A9": 154,
+            "A10": 206,
+            "A11": 235,
+            "A12": 235
+          },
+          "cap_domain_sizes_after_ac3": {
+            "A5": 154,
+            "A6": 154,
+            "A7": 154,
+            "A8": 206,
+            "A9": 154,
+            "A10": 206,
+            "A11": 235,
+            "A12": 235
+          }
+        },
+        "shell2_in_Z12_Z13_Z14": {
+          "n_shell2_cells": 32,
+          "obstructed_shell2_cells": [],
+          "per_cell_feasible_types": {
+            "A10": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "A11": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "A12": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "A5": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "A6": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "A7": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "A8": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "A9": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "B10": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "B11": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "B12": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "B5": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "B6": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "B7": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "B8": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "B9": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C0_v1": [
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C0_v11": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C0_v13": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C0_v5": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C1_v1": [
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C1_v3": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C1_v7": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C1_v9": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C2_v0": [
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C2_v12": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C2_v4": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C2_v8": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C3_v1": [
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C3_v11": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C3_v3": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ],
+            "U_C3_v7": [
+              "Z12(0,12,0)",
+              "Z13_iso_0",
+              "Z14(0,12,2)"
+            ]
+          },
+          "joint_A_cap_closure_feasible": true,
+          "joint_A_cap_witness": {
+            "A5": "Z12(0,12,0)",
+            "A6": "Z12(0,12,0)",
+            "A7": "Z12(0,12,0)",
+            "A8": "Z12(0,12,0)",
+            "A9": "Z12(0,12,0)",
+            "A10": "Z12(0,12,0)",
+            "A11": "Z12(0,12,0)",
+            "A12": "Z12(0,12,0)"
+          },
+          "cap_domain_sizes_raw": {
+            "A5": 208,
+            "A6": 208,
+            "A7": 208,
+            "A8": 282,
+            "A9": 208,
+            "A10": 282,
+            "A11": 335,
+            "A12": 335
+          },
+          "cap_domain_sizes_after_ac3": {
+            "A5": 208,
+            "A6": 208,
+            "A7": 208,
+            "A8": 282,
+            "A9": 208,
+            "A10": 282,
+            "A11": 335,
+            "A12": 335
+          }
+        }
+      }
+    ],
+    "extended_patterns_summary": [
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          4,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5",
+          "B5",
+          "U_C0_v4"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          5,
+          4,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "B5"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5",
+          "B5",
+          "B9",
+          "U_C0_v4"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "B5",
+          "B9"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          4,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "B5"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5",
+          "B5",
+          "U_C0_v4"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "B5"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5",
+          "B5",
+          "B9",
+          "U_C0_v4"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "B5",
+          "B9"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          4,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "B5"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5",
+          "B5",
+          "U_C0_v4"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "B5"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          4,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5",
+          "B9"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          4,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "B9"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          4,
+          5,
+          4,
+          5
+        ],
+        "shell2_obstructed_cells": [],
+        "joint_A_cap_closure_feasible": true,
+        "joint_A_cap_witness": {
+          "A5": "Z12(0,12,0)",
+          "A6": "Z13_iso_0",
+          "A7": "Z13_iso_0",
+          "A8": "Z12(0,12,0)",
+          "A9": "Z12(0,12,0)",
+          "A10": "Z12(0,12,0)",
+          "A11": "Z12(0,12,0)",
+          "A12": "Z12(0,12,0)"
+        }
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          4,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          4,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [],
+        "joint_A_cap_closure_feasible": true,
+        "joint_A_cap_witness": {
+          "A5": "Z12(0,12,0)",
+          "A6": "Z13_iso_0",
+          "A7": "Z12(0,12,0)",
+          "A8": "Z12(0,12,0)",
+          "A9": "Z12(0,12,0)",
+          "A10": "Z12(0,12,0)",
+          "A11": "Z12(0,12,0)",
+          "A12": "Z12(0,12,0)"
+        }
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          4,
+          5,
+          4
+        ],
+        "shell2_obstructed_cells": [],
+        "joint_A_cap_closure_feasible": true,
+        "joint_A_cap_witness": {
+          "A5": "Z13_iso_0",
+          "A6": "Z12(0,12,0)",
+          "A7": "Z12(0,12,0)",
+          "A8": "Z12(0,12,0)",
+          "A9": "Z13_iso_0",
+          "A10": "Z12(0,12,0)",
+          "A11": "Z12(0,12,0)",
+          "A12": "Z12(0,12,0)"
+        }
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "shell2_obstructed_cells": [
+          "B9"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "shell2_obstructed_cells": [],
+        "joint_A_cap_closure_feasible": true,
+        "joint_A_cap_witness": {
+          "A5": "Z13_iso_0",
+          "A6": "Z13_iso_0",
+          "A7": "Z12(0,12,0)",
+          "A8": "Z12(0,12,0)",
+          "A9": "Z13_iso_0",
+          "A10": "Z13_iso_0",
+          "A11": "Z12(0,12,0)",
+          "A12": "Z12(0,12,0)"
+        }
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "shell2_obstructed_cells": [
+          "B9"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          4
+        ],
+        "shell2_obstructed_cells": [],
+        "joint_A_cap_closure_feasible": true,
+        "joint_A_cap_witness": {
+          "A5": "Z13_iso_0",
+          "A6": "Z12(0,12,0)",
+          "A7": "Z12(0,12,0)",
+          "A8": "Z12(0,12,0)",
+          "A9": "Z12(0,12,0)",
+          "A10": "Z12(0,12,0)",
+          "A11": "Z12(0,12,0)",
+          "A12": "Z12(0,12,0)"
+        }
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          4,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          5,
+          4,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [],
+        "joint_A_cap_closure_feasible": true,
+        "joint_A_cap_witness": {
+          "A5": "Z12(0,12,0)",
+          "A6": "Z12(0,12,0)",
+          "A7": "Z12(0,12,0)",
+          "A8": "Z12(0,12,0)",
+          "A9": "Z13_iso_0",
+          "A10": "Z12(0,12,0)",
+          "A11": "Z12(0,12,0)",
+          "A12": "Z12(0,12,0)"
+        }
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5",
+          "B9"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "B9"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          4,
+          5
+        ],
+        "shell2_obstructed_cells": [],
+        "joint_A_cap_closure_feasible": true,
+        "joint_A_cap_witness": {
+          "A5": "Z12(0,12,0)",
+          "A6": "Z13_iso_0",
+          "A7": "Z13_iso_0",
+          "A8": "Z12(0,12,0)",
+          "A9": "Z13_iso_0",
+          "A10": "Z13_iso_0",
+          "A11": "Z12(0,12,0)",
+          "A12": "Z12(0,12,0)"
+        }
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [],
+        "joint_A_cap_closure_feasible": true,
+        "joint_A_cap_witness": {
+          "A5": "Z12(0,12,0)",
+          "A6": "Z13_iso_0",
+          "A7": "Z12(0,12,0)",
+          "A8": "Z12(0,12,0)",
+          "A9": "Z13_iso_0",
+          "A10": "Z13_iso_0",
+          "A11": "Z12(0,12,0)",
+          "A12": "Z12(0,12,0)"
+        }
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5",
+          "B9"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "B9"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z13_iso_0",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          4,
+          5
+        ],
+        "shell2_obstructed_cells": [],
+        "joint_A_cap_closure_feasible": true,
+        "joint_A_cap_witness": {
+          "A5": "Z12(0,12,0)",
+          "A6": "Z12(0,12,0)",
+          "A7": "Z13_iso_0",
+          "A8": "Z12(0,12,0)",
+          "A9": "Z12(0,12,0)",
+          "A10": "Z12(0,12,0)",
+          "A11": "Z12(0,12,0)",
+          "A12": "Z12(0,12,0)"
+        }
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z13_iso_0"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [
+          "A5"
+        ],
+        "joint_A_cap_closure_feasible": false,
+        "joint_A_cap_witness": null
+      },
+      {
+        "ring_types": [
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)",
+          "Z14(0,12,2)"
+        ],
+        "ring_face_sizes": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "shell2_obstructed_cells": [],
+        "joint_A_cap_closure_feasible": true,
+        "joint_A_cap_witness": {
+          "A5": "Z12(0,12,0)",
+          "A6": "Z12(0,12,0)",
+          "A7": "Z12(0,12,0)",
+          "A8": "Z12(0,12,0)",
+          "A9": "Z12(0,12,0)",
+          "A10": "Z12(0,12,0)",
+          "A11": "Z12(0,12,0)",
+          "A12": "Z12(0,12,0)"
+        }
+      }
+    ]
+  },
+  "opus_v3_audit": {
+    "G5_0_verdict": "PASS (independently verified via plantri 5.5 across all 525 min-deg-4 13-vertex triangulations: exactly 1 achiral (1,10,2) isomer Z13_iso_0, |Aut|=4, quad_ring=[5,6,5,6])",
+    "G5_1_verdict": "CONDITIONAL (obstruction theorem NOT established; exact 1-shell reproduced: 0 aligned, 1 strict + 34 extended twisted, zero Z12; 2-shell joint closure solved only on A-cap, NOT jointly across A-cap + B-cap + X-cells; C2-H1 unproven, NOT falsified)"
+  }
+}

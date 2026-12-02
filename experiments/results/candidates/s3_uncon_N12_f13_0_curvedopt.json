@@ -12,7 +12,7 @@
   "mean_faces": 13.666666666666666,
   "cell_types_summary": "1 \u00d7 Z12(0,12,0), 2 \u00d7 Z13(1,10,2), 4 \u00d7 Z14(0,12,2), 5 \u00d7 Z14(2,8,4)",
   "opus_verified": true,
-  "verification_doc": "docs/verifications/V2_cycle1_experiments_audit.md",
+  "verification_doc": "docs/verifications/V3_cycle2_experiments_audit.md",
   "mesh_cells_json": "structures/candidates/s3_uncon_N12_f13_0_curvedopt_cells.json",
   "geom_audit_json": "experiments/results/S3_s3_uncon_N12_f13_0_curvedopt_r3_geom_audit.json",
   "convergence_m1": [
@@ -49,5 +49,5 @@
       "max_vol_err": 3.129e-12
     }
   ],
-  "notes": "Opus V2 PASS-conditional Level 2 discovery (second known non-FK quad-bearing Kelvin counterexample, distinct from Gabbrielli P42a N=14 C2/c which lacks Z12; near-ties P42a 5.303). Embedded (0 self-intersections in 198.9k pairs), equal-vol (8.1e-15), strictly stable modulo 3 translations (Ritz gap +3.70e-3, not a saddle). Verified dumped M1 r3 PL UB = 5.3033423281; continuum = 5.3032764 \u00b1 5e-7 (-0.00300 vs Kelvin); dRelax = 0.0143445."
+  "notes": "Opus V2 & V3 VERIFIED: To our knowledge (literature searched to 2026-12-02), lowest-area known periodic equal-volume foam that is not a Frank-Kasper/TCP structure and is a verified stable Plateau equilibrium (does NOT beat Weaire-Phelan or numerous TCP structures). Embedded (0 self-intersections in 198.9k pairs), equal-vol (8.1e-15), strictly stable modulo 3 translations (Ritz gap +3.70e-3 at r3). Verified dumped M1 r3 PL UB = 5.3033423281; continuum = 5.3032764 +- 5e-7 at stored lattice (residual stress |grad S|=9.6e-3, verified Newton gain -2.66e-5 -> ~5.303250 [E]). Strictly beats our C2/c reconstruction of Gabbrielli (2009) P42a (5.3033682 +- 5e-7) by -9.19e-5 (-1.18e-4 relaxed [E]); beats Kelvin by -0.00300."
 }
