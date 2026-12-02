@@ -1,0 +1,45 @@
+{
+  "id": "skt_s4t",
+  "name": "Sadoc\u2013Mosseri s^4t Intergrowth (N=39, First Verified Eval)",
+  "family": "Frank-Kasper / Sadoc-Mosseri",
+  "category": "candidate",
+  "space_group": "Cmmm / Monoclinic",
+  "n_cells": 39,
+  "S_cell": 5.2911035,
+  "S_cell_linear_ub": 5.2912261,
+  "A_sphere": 1.0941128845415113,
+  "Q_iso": 0.7635080189896654,
+  "mean_faces": 13.487179487179487,
+  "cell_types_summary": "11 \u00d7 Z12, 26 \u00d7 Z14, 2 \u00d7 Z15",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V2_cycle1_experiments_audit.md",
+  "mesh_cells_json": "structures/candidates/skt_s4t_cells.json",
+  "geom_audit_json": "experiments/results/S2_skt_s4t_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 0,
+      "facets": 1344,
+      "total_area": 103.21711433081022,
+      "S_cell": 5.2931853502979616,
+      "A_sphere": 1.0945433768262844,
+      "max_vol_err": 1.82e-12
+    },
+    {
+      "level": 1,
+      "facets": 5376,
+      "total_area": 103.18621731842426,
+      "S_cell": 5.291600888124322,
+      "A_sphere": 1.0942157361972082,
+      "max_vol_err": 2.143e-12
+    },
+    {
+      "level": 2,
+      "facets": 21504,
+      "total_area": 103.1789088199835,
+      "S_cell": 5.291226093332489,
+      "A_sphere": 1.0941382348195083,
+      "max_vol_err": 5.29e-13
+    }
+  ],
+  "notes": "First (to our knowledge) independently verified equal-volume computation of Sadoc\u2013Mosseri App. B s^4t (NOT Level 2 novel; family previously described). Lowest computed non-WP area via dilution (beats sigma, H, P, Kelvin); confirms positive defect slope +0.0539 x_15 (H5 KILL). Embedded (0 self-intersections in 167.4k pairs), continuum 5.2911035 \u00b1 1e-6."
+}

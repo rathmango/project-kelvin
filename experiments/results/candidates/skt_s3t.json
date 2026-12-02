@@ -1,0 +1,45 @@
+{
+  "id": "skt_s3t",
+  "name": "Sadoc\u2013Mosseri s^3t Intergrowth (N=31, First Verified Eval)",
+  "family": "Frank-Kasper / Sadoc-Mosseri",
+  "category": "candidate",
+  "space_group": "Cmmm / Monoclinic",
+  "n_cells": 31,
+  "S_cell": 5.2918131,
+  "S_cell_linear_ub": 5.2919342,
+  "A_sphere": 1.0942596181109587,
+  "Q_iso": 0.7632009148082621,
+  "mean_faces": 13.483870967741936,
+  "cell_types_summary": "9 \u00d7 Z12, 20 \u00d7 Z14, 2 \u00d7 Z15",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V2_cycle1_experiments_audit.md",
+  "mesh_cells_json": "structures/candidates/skt_s3t_cells.json",
+  "geom_audit_json": "experiments/results/S2_skt_s3t_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 0,
+      "facets": 1068,
+      "total_area": 82.05505096689264,
+      "S_cell": 5.293874255928559,
+      "A_sphere": 1.0946858311416594,
+      "max_vol_err": 5.951e-14
+    },
+    {
+      "level": 1,
+      "facets": 4272,
+      "total_area": 82.03072042077085,
+      "S_cell": 5.292304543275541,
+      "A_sphere": 1.0943612404700358,
+      "max_vol_err": 4.863e-14
+    },
+    {
+      "level": 2,
+      "facets": 17088,
+      "total_area": 82.02498024261756,
+      "S_cell": 5.291934209201135,
+      "A_sphere": 1.0942846614950843,
+      "max_vol_err": 7.063e-13
+    }
+  ],
+  "notes": "First independently verified equal-volume computation of Sadoc\u2013Mosseri App. B s^3t (NOT Level 2 novel). Embedded (0 self-intersections in 132.7k pairs), beats sigma/H/P/Kelvin, slope +0.05385 x_15 (H5 KILL). Continuum 5.2918131 \u00b1 1e-6."
+}

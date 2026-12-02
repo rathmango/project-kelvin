@@ -1,0 +1,2420 @@
+{
+  "spec_id": "S3",
+  "timestamp_utc": "2026-12-02T07:31:32Z",
+  "total_runtime_sec": 450.19,
+  "regime_a_distinct_topologies": 143,
+  "regime_b_distinct_topologies": 10,
+  "regime_a_small_n_frontier": {
+    "3": [
+      {
+        "regime": "A_unconstrained",
+        "N": 3,
+        "seed": 300235,
+        "hop": 1,
+        "S_Lag": 5.3147397001816294,
+        "face_counts": [
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 9,
+          "6": 12
+        },
+        "fingerprint": "N3|Z[14,14,14]|G[4:9,6:12]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 3,
+        "seed": 300864,
+        "hop": 2,
+        "S_Lag": 5.3301436040936085,
+        "face_counts": [
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 7,
+          "5": 4,
+          "6": 10
+        },
+        "fingerprint": "N3|Z[14,14,14]|G[4:7,5:4,6:10]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 3,
+        "seed": 301012,
+        "hop": 1,
+        "S_Lag": 5.334943336768482,
+        "face_counts": [
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 6,
+          "5": 6,
+          "6": 9
+        },
+        "fingerprint": "N3|Z[14,14,14]|G[4:6,5:6,6:9]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 3,
+        "seed": 300494,
+        "hop": 1,
+        "S_Lag": 5.358553502900496,
+        "face_counts": [
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 5,
+          "5": 8,
+          "6": 8
+        },
+        "fingerprint": "N3|Z[14,14,14]|G[4:5,5:8,6:8]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      }
+    ],
+    "4": [
+      {
+        "regime": "A_unconstrained",
+        "N": 4,
+        "seed": 400346,
+        "hop": 2,
+        "S_Lag": 5.314739700134368,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 12,
+          "6": 16
+        },
+        "fingerprint": "N4|Z[14,14,14,14]|G[4:12,6:16]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 4,
+        "seed": 400124,
+        "hop": 2,
+        "S_Lag": 5.329668133592517,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 10,
+          "5": 4,
+          "6": 14
+        },
+        "fingerprint": "N4|Z[14,14,14,14]|G[4:10,5:4,6:14]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 4,
+        "seed": 401012,
+        "hop": 1,
+        "S_Lag": 5.331859701772181,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 8,
+          "5": 8,
+          "6": 12
+        },
+        "fingerprint": "N4|Z[14,14,14,14]|G[4:8,5:8,6:12]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 4,
+        "seed": 400790,
+        "hop": 0,
+        "S_Lag": 5.34276926030597,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 6,
+          "5": 12,
+          "6": 10
+        },
+        "fingerprint": "N4|Z[14,14,14,14]|G[4:6,5:12,6:10]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      }
+    ],
+    "5": [
+      {
+        "regime": "A_unconstrained",
+        "N": 5,
+        "seed": 501197,
+        "hop": 1,
+        "S_Lag": 5.314739700293171,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 15,
+          "6": 20
+        },
+        "fingerprint": "N5|Z[14,14,14,14,14]|G[4:15,6:20]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 5,
+        "seed": 500309,
+        "hop": 2,
+        "S_Lag": 5.330065141416431,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 11,
+          "5": 8,
+          "6": 16
+        },
+        "fingerprint": "N5|Z[14,14,14,14,14]|G[4:11,5:8,6:16]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 5,
+        "seed": 500901,
+        "hop": 1,
+        "S_Lag": 5.343038067895438,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 9,
+          "5": 12,
+          "6": 14
+        },
+        "fingerprint": "N5|Z[14,14,14,14,14]|G[4:9,5:12,6:14]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 5,
+        "seed": 500087,
+        "hop": 0,
+        "S_Lag": 5.3699173553693,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 13,
+          "5": 4,
+          "6": 18
+        },
+        "fingerprint": "N5|Z[14,14,14,14,14]|G[4:13,5:4,6:18]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 5,
+        "seed": 500716,
+        "hop": 2,
+        "S_Lag": 5.381216763846816,
+        "face_counts": [
+          14,
+          16,
+          13,
+          13,
+          14
+        ],
+        "gon_hist": {
+          "4": 6,
+          "5": 18,
+          "6": 11
+        },
+        "fingerprint": "N5|Z[13,13,14,14,16]|G[4:6,5:18,6:11]",
+        "has_f13": true,
+        "mean_faces": 14.0,
+        "F_rms": 1.2504435213155367
+      }
+    ],
+    "6": [
+      {
+        "regime": "A_unconstrained",
+        "N": 6,
+        "seed": 601234,
+        "hop": 0,
+        "S_Lag": 5.314739700545364,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 18,
+          "6": 24
+        },
+        "fingerprint": "N6|Z[14,14,14,14,14,14]|G[4:18,6:24]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 6,
+        "seed": 600161,
+        "hop": 1,
+        "S_Lag": 5.330143618548896,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 14,
+          "5": 8,
+          "6": 20
+        },
+        "fingerprint": "N6|Z[14,14,14,14,14,14]|G[4:14,5:8,6:20]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 6,
+        "seed": 600864,
+        "hop": 2,
+        "S_Lag": 5.331859708270523,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 12,
+          "5": 12,
+          "6": 18
+        },
+        "fingerprint": "N6|Z[14,14,14,14,14,14]|G[4:12,5:12,6:18]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 6,
+        "seed": 600642,
+        "hop": 2,
+        "S_Lag": 5.3422482603622115,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 10,
+          "5": 16,
+          "6": 16
+        },
+        "fingerprint": "N6|Z[14,14,14,14,14,14]|G[4:10,5:16,6:16]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 6,
+        "seed": 600975,
+        "hop": 2,
+        "S_Lag": 5.344925737375605,
+        "face_counts": [
+          14,
+          15,
+          13,
+          15,
+          14,
+          13
+        ],
+        "gon_hist": {
+          "4": 15,
+          "5": 6,
+          "6": 21
+        },
+        "fingerprint": "N6|Z[13,13,14,14,15,15]|G[4:15,5:6,6:21]",
+        "has_f13": true,
+        "mean_faces": 14.0,
+        "F_rms": 1.0150249586422329
+      }
+    ],
+    "7": [
+      {
+        "regime": "A_unconstrained",
+        "N": 7,
+        "seed": 700013,
+        "hop": 1,
+        "S_Lag": 5.312644272085961,
+        "face_counts": [
+          15,
+          12,
+          12,
+          12,
+          14,
+          15,
+          14
+        ],
+        "gon_hist": {
+          "5": 42,
+          "6": 5
+        },
+        "fingerprint": "N7|Z[12,12,12,14,14,15,15]|G[5:42,6:5]",
+        "has_f13": false,
+        "mean_faces": 13.428571428571429,
+        "F_rms": 1.2940116471103122
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 7,
+        "seed": 700753,
+        "hop": 1,
+        "S_Lag": 5.314739700532426,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 21,
+          "6": 28
+        },
+        "fingerprint": "N7|Z[14,14,14,14,14,14,14]|G[4:21,6:28]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 7,
+        "seed": 700272,
+        "hop": 0,
+        "S_Lag": 5.363752536630505,
+        "face_counts": [
+          14,
+          14,
+          14,
+          15,
+          13,
+          13,
+          15
+        ],
+        "gon_hist": {
+          "4": 9,
+          "5": 26,
+          "6": 13,
+          "8": 1
+        },
+        "fingerprint": "N7|Z[13,13,14,14,14,15,15]|G[4:9,5:26,6:13,8:1]",
+        "has_f13": true,
+        "mean_faces": 14.0,
+        "F_rms": 0.9669734078187318
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 7,
+        "seed": 700161,
+        "hop": 1,
+        "S_Lag": 5.37190972615994,
+        "face_counts": [
+          14,
+          14,
+          13,
+          13,
+          16,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 12,
+          "5": 18,
+          "6": 19
+        },
+        "fingerprint": "N7|Z[13,13,14,14,14,14,16]|G[4:12,5:18,6:19]",
+        "has_f13": true,
+        "mean_faces": 14.0,
+        "F_rms": 1.1048763990342345
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 7,
+        "seed": 700568,
+        "hop": 0,
+        "S_Lag": 5.373177817289559,
+        "face_counts": [
+          15,
+          15,
+          15,
+          12,
+          12,
+          12,
+          15
+        ],
+        "gon_hist": {
+          "4": 6,
+          "5": 30,
+          "6": 12
+        },
+        "fingerprint": "N7|Z[12,12,12,15,15,15,15]|G[4:6,5:30,6:12]",
+        "has_f13": false,
+        "mean_faces": 13.714285714285714,
+        "F_rms": 1.5181409213715495
+      }
+    ],
+    "8": [
+      {
+        "regime": "A_unconstrained",
+        "N": 8,
+        "seed": 801160,
+        "hop": 0,
+        "S_Lag": 5.296950418474155,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          12,
+          12,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "5": 48,
+          "6": 6
+        },
+        "fingerprint": "N8|Z[12,12,14,14,14,14,14,14]|G[5:48,6:6]",
+        "has_f13": false,
+        "mean_faces": 13.5,
+        "F_rms": 0.8721290042189859
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 8,
+        "seed": 800087,
+        "hop": 2,
+        "S_Lag": 5.314739700875313,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 24,
+          "6": 32
+        },
+        "fingerprint": "N8|Z[14,14,14,14,14,14,14,14]|G[4:24,6:32]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 8,
+        "seed": 801123,
+        "hop": 0,
+        "S_Lag": 5.331859708102723,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 16,
+          "5": 16,
+          "6": 24
+        },
+        "fingerprint": "N8|Z[14,14,14,14,14,14,14,14]|G[4:16,5:16,6:24]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 8,
+        "seed": 800124,
+        "hop": 1,
+        "S_Lag": 5.333997220945413,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 18,
+          "5": 12,
+          "6": 26
+        },
+        "fingerprint": "N8|Z[14,14,14,14,14,14,14,14]|G[4:18,5:12,6:26]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 8,
+        "seed": 800568,
+        "hop": 0,
+        "S_Lag": 5.33806425107417,
+        "face_counts": [
+          14,
+          14,
+          14,
+          13,
+          15,
+          15,
+          13,
+          14
+        ],
+        "gon_hist": {
+          "4": 16,
+          "5": 16,
+          "6": 24
+        },
+        "fingerprint": "N8|Z[13,13,14,14,14,14,15,15]|G[4:16,5:16,6:24]",
+        "has_f13": true,
+        "mean_faces": 14.0,
+        "F_rms": 0.9293056547767261
+      }
+    ],
+    "9": [
+      {
+        "regime": "A_unconstrained",
+        "N": 9,
+        "seed": 900642,
+        "hop": 1,
+        "S_Lag": 5.314739701194441,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 27,
+          "6": 36
+        },
+        "fingerprint": "N9|Z[14,14,14,14,14,14,14,14,14]|G[4:27,6:36]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 9,
+        "seed": 900679,
+        "hop": 2,
+        "S_Lag": 5.324577972810471,
+        "face_counts": [
+          14,
+          15,
+          12,
+          12,
+          12,
+          15,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 2,
+          "5": 50,
+          "6": 9
+        },
+        "fingerprint": "N9|Z[12,12,12,14,14,14,14,15,15]|G[4:2,5:50,6:9]",
+        "has_f13": false,
+        "mean_faces": 13.555555555555555,
+        "F_rms": 1.1760801654460276
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 9,
+        "seed": 900013,
+        "hop": 0,
+        "S_Lag": 5.327769608079202,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 21,
+          "5": 12,
+          "6": 30
+        },
+        "fingerprint": "N9|Z[14,14,14,14,14,14,14,14,14]|G[4:21,5:12,6:30]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 9,
+        "seed": 900420,
+        "hop": 2,
+        "S_Lag": 5.333790262981601,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 19,
+          "5": 16,
+          "6": 28
+        },
+        "fingerprint": "N9|Z[14,14,14,14,14,14,14,14,14]|G[4:19,5:16,6:28]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 9,
+        "seed": 900050,
+        "hop": 2,
+        "S_Lag": 5.3349433649791935,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 18,
+          "5": 18,
+          "6": 27
+        },
+        "fingerprint": "N9|Z[14,14,14,14,14,14,14,14,14]|G[4:18,5:18,6:27]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      }
+    ],
+    "10": [
+      {
+        "regime": "A_unconstrained",
+        "N": 10,
+        "seed": 1000124,
+        "hop": 0,
+        "S_Lag": 5.3147397011527255,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 30,
+          "6": 40
+        },
+        "fingerprint": "N10|Z[14,14,14,14,14,14,14,14,14,14]|G[4:30,6:40]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 10,
+        "seed": 1000568,
+        "hop": 1,
+        "S_Lag": 5.325888834196642,
+        "face_counts": [
+          15,
+          15,
+          13,
+          13,
+          13,
+          12,
+          12,
+          13,
+          15,
+          15
+        ],
+        "gon_hist": {
+          "4": 6,
+          "5": 48,
+          "6": 14
+        },
+        "fingerprint": "N10|Z[12,12,13,13,13,13,15,15,15,15]|G[4:6,5:48,6:14]",
+        "has_f13": true,
+        "mean_faces": 13.6,
+        "F_rms": 1.2170493005626355
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 10,
+        "seed": 1000642,
+        "hop": 1,
+        "S_Lag": 5.334118984054162,
+        "face_counts": [
+          14,
+          13,
+          15,
+          14,
+          14,
+          15,
+          13,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 22,
+          "5": 16,
+          "6": 32
+        },
+        "fingerprint": "N10|Z[13,13,14,14,14,14,14,14,15,15]|G[4:22,5:16,6:32]",
+        "has_f13": true,
+        "mean_faces": 14.0,
+        "F_rms": 0.8738472406547952
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 10,
+        "seed": 1000753,
+        "hop": 0,
+        "S_Lag": 5.336296802544953,
+        "face_counts": [
+          12,
+          12,
+          14,
+          12,
+          15,
+          15,
+          15,
+          14,
+          15,
+          12
+        ],
+        "gon_hist": {
+          "4": 6,
+          "5": 48,
+          "6": 14
+        },
+        "fingerprint": "N10|Z[12,12,12,12,14,14,15,15,15,15]|G[4:6,5:48,6:14]",
+        "has_f13": false,
+        "mean_faces": 13.6,
+        "F_rms": 1.3715717261594451
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 10,
+        "seed": 1000679,
+        "hop": 1,
+        "S_Lag": 5.338350130538788,
+        "face_counts": [
+          14,
+          13,
+          15,
+          14,
+          14,
+          14,
+          13,
+          15,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 20,
+          "5": 20,
+          "6": 30
+        },
+        "fingerprint": "N10|Z[13,13,14,14,14,14,14,14,15,15]|G[4:20,5:20,6:30]",
+        "has_f13": true,
+        "mean_faces": 14.0,
+        "F_rms": 0.8738472406547952
+      }
+    ],
+    "12": [
+      {
+        "regime": "A_unconstrained",
+        "N": 12,
+        "seed": 1200161,
+        "hop": 1,
+        "S_Lag": 5.314739702770426,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 36,
+          "6": 48
+        },
+        "fingerprint": "N12|Z[14,14,14,14,14,14,14,14,14,14,14,14]|G[4:36,6:48]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 12,
+        "seed": 1200087,
+        "hop": 0,
+        "S_Lag": 5.317620732803672,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          13,
+          14,
+          14,
+          14,
+          13,
+          12,
+          14
+        ],
+        "gon_hist": {
+          "4": 6,
+          "5": 60,
+          "6": 16
+        },
+        "fingerprint": "N12|Z[12,13,13,14,14,14,14,14,14,14,14,14]|G[4:6,5:60,6:16]",
+        "has_f13": true,
+        "mean_faces": 13.666666666666666,
+        "F_rms": 0.6794181334053426
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 12,
+        "seed": 1200050,
+        "hop": 1,
+        "S_Lag": 5.320144231837055,
+        "face_counts": [
+          14,
+          13,
+          15,
+          14,
+          15,
+          14,
+          14,
+          13,
+          12,
+          13,
+          13,
+          14
+        ],
+        "gon_hist": {
+          "4": 6,
+          "5": 60,
+          "6": 16
+        },
+        "fingerprint": "N12|Z[12,13,13,13,13,14,14,14,14,14,15,15]|G[4:6,5:60,6:16]",
+        "has_f13": true,
+        "mean_faces": 13.666666666666666,
+        "F_rms": 0.8915953865590228
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 12,
+        "seed": 1200568,
+        "hop": 1,
+        "S_Lag": 5.333284503617314,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 30,
+          "5": 12,
+          "6": 42
+        },
+        "fingerprint": "N12|Z[14,14,14,14,14,14,14,14,14,14,14,14]|G[4:30,5:12,6:42]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      },
+      {
+        "regime": "A_unconstrained",
+        "N": 12,
+        "seed": 1200605,
+        "hop": 0,
+        "S_Lag": 5.333631467725491,
+        "face_counts": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gon_hist": {
+          "4": 24,
+          "5": 24,
+          "6": 36
+        },
+        "fingerprint": "N12|Z[14,14,14,14,14,14,14,14,14,14,14,14]|G[4:24,5:24,6:36]",
+        "has_f13": false,
+        "mean_faces": 14.0,
+        "F_rms": 0.6029999999999998
+      }
+    ]
+  },
+  "regime_b_top_25": [
+    {
+      "regime": "B_wyckoff",
+      "wyckoff_id": "pm3n_2a_6c",
+      "space_group": "Pm-3n",
+      "N": 8,
+      "S_Lag": 5.296950417263703,
+      "params": [],
+      "face_counts": [
+        12,
+        12,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "gon_hist": {
+        "5": 48,
+        "6": 6
+      },
+      "fingerprint": "N8|Z[12,12,14,14,14,14,14,14]|G[5:48,6:6]",
+      "has_f13": false,
+      "mean_faces": 13.5,
+      "F_rms": 0.8721290042189859
+    },
+    {
+      "regime": "B_wyckoff",
+      "wyckoff_id": "ia3d_16a",
+      "space_group": "Ia-3d",
+      "N": 16,
+      "S_Lag": 5.314739699971957,
+      "params": [],
+      "face_counts": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "gon_hist": {
+        "4": 48,
+        "6": 64
+      },
+      "fingerprint": "N16|Z[14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14]|G[4:48,6:64]",
+      "has_f13": false,
+      "mean_faces": 14.0,
+      "F_rms": 0.6029999999999998
+    },
+    {
+      "regime": "B_wyckoff",
+      "wyckoff_id": "p4132_8c_12d_betaMn",
+      "space_group": "P4_132",
+      "N": 20,
+      "S_Lag": 5.332527036260422,
+      "params": [
+        0.06882908513364769,
+        0.19703341478880337
+      ],
+      "face_counts": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "gon_hist": {
+        "4": 12,
+        "5": 120
+      },
+      "fingerprint": "N20|Z[12,12,12,12,12,12,12,12,14,14,14,14,14,14,14,14,14,14,14,14]|G[4:12,5:120]",
+      "has_f13": false,
+      "mean_faces": 13.2,
+      "F_rms": 0.9994043225842082
+    },
+    {
+      "regime": "B_wyckoff",
+      "wyckoff_id": "i_42d_4a_8d",
+      "space_group": "I-42d",
+      "N": 12,
+      "S_Lag": 5.35539462360431,
+      "params": [
+        0.4499999997104073,
+        1.4186539231592286
+      ],
+      "face_counts": [
+        16,
+        16,
+        16,
+        16,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "gon_hist": {
+        "5": 72,
+        "6": 8
+      },
+      "fingerprint": "N12|Z[12,12,12,12,12,12,12,12,16,16,16,16]|G[5:72,6:8]",
+      "has_f13": false,
+      "mean_faces": 13.333333333333334,
+      "F_rms": 1.8866926087733524
+    },
+    {
+      "regime": "B_wyckoff",
+      "wyckoff_id": "pbam_2a_4g_4h",
+      "space_group": "Pbam",
+      "N": 10,
+      "S_Lag": 5.400089083240303,
+      "params": [
+        0.13150639928414515,
+        0.4089767263987504,
+        0.32737932328268315,
+        0.1977101601846758,
+        1.1785521420778302,
+        0.45000009853532286
+      ],
+      "face_counts": [
+        14,
+        14,
+        11,
+        11,
+        11,
+        11,
+        14,
+        14,
+        14,
+        14
+      ],
+      "gon_hist": {
+        "4": 16,
+        "5": 40,
+        "6": 8
+      },
+      "fingerprint": "N10|Z[11,11,11,11,14,14,14,14,14,14]|G[4:16,5:40,6:8]",
+      "has_f13": false,
+      "mean_faces": 12.8,
+      "F_rms": 1.5863193247262672
+    },
+    {
+      "regime": "B_wyckoff",
+      "wyckoff_id": "i4mmm_2a_4d_8h",
+      "space_group": "I4/mmm",
+      "N": 14,
+      "S_Lag": 5.410075200949162,
+      "params": [
+        0.31323363235076973,
+        0.7556339458622043
+      ],
+      "face_counts": [
+        20,
+        20,
+        14,
+        14,
+        14,
+        14,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "gon_hist": {
+        "4": 8,
+        "5": 72,
+        "6": 12
+      },
+      "fingerprint": "N14|Z[11,11,11,11,11,11,11,11,14,14,14,14,20,20]|G[4:8,5:72,6:12]",
+      "has_f13": false,
+      "mean_faces": 13.142857142857142,
+      "F_rms": 3.1009045454512134
+    },
+    {
+      "regime": "B_wyckoff",
+      "wyckoff_id": "i_42d_4a_8d",
+      "space_group": "I-42d",
+      "N": 12,
+      "S_Lag": 5.41558156192164,
+      "params": [
+        0.3645222578530947,
+        0.6989345072919644
+      ],
+      "face_counts": [
+        16,
+        16,
+        16,
+        16,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "gon_hist": {
+        "3": 8,
+        "4": 16,
+        "5": 32,
+        "6": 16,
+        "7": 16
+      },
+      "fingerprint": "N12|Z[14,14,14,14,14,14,14,14,16,16,16,16]|G[3:8,4:16,5:32,6:16,7:16]",
+      "has_f13": false,
+      "mean_faces": 14.666666666666666,
+      "F_rms": 1.5814367939735476
+    },
+    {
+      "regime": "B_wyckoff",
+      "wyckoff_id": "pbam_2a_4g_4h",
+      "space_group": "Pbam",
+      "N": 10,
+      "S_Lag": 5.415994263201161,
+      "params": [
+        0.3548095987159501,
+        0.14520251561724629,
+        0.16728805751061337,
+        0.33270648414021675,
+        1.0000058094302906,
+        0.6777563173417516
+      ],
+      "face_counts": [
+        14,
+        14,
+        13,
+        13,
+        13,
+        13,
+        15,
+        15,
+        15,
+        15
+      ],
+      "gon_hist": {
+        "4": 10,
+        "5": 40,
+        "6": 20
+      },
+      "fingerprint": "N10|Z[13,13,13,13,14,14,15,15,15,15]|G[4:10,5:40,6:20]",
+      "has_f13": true,
+      "mean_faces": 14.0,
+      "F_rms": 1.0787070964817094
+    },
+    {
+      "regime": "B_wyckoff",
+      "wyckoff_id": "pbam_2a_4g_4h",
+      "space_group": "Pbam",
+      "N": 10,
+      "S_Lag": 5.416484235447985,
+      "params": [
+        0.44999943580415236,
+        0.1598283849626551,
+        0.23127309500197135,
+        0.35529239858872386,
+        1.333469004849198,
+        0.8773901651226198
+      ],
+      "face_counts": [
+        14,
+        14,
+        12,
+        12,
+        12,
+        12,
+        16,
+        16,
+        16,
+        16
+      ],
+      "gon_hist": {
+        "4": 26,
+        "5": 8,
+        "6": 36
+      },
+      "fingerprint": "N10|Z[12,12,12,12,14,14,16,16,16,16]|G[4:26,5:8,6:36]",
+      "has_f13": false,
+      "mean_faces": 14.0,
+      "F_rms": 1.8877523672346432
+    },
+    {
+      "regime": "B_wyckoff",
+      "wyckoff_id": "i_43d_12a",
+      "space_group": "I-43d",
+      "N": 12,
+      "S_Lag": 5.4444821745670735,
+      "params": [],
+      "face_counts": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "gon_hist": {
+        "3": 24,
+        "4": 48
+      },
+      "fingerprint": "N12|Z[12,12,12,12,12,12,12,12,12,12,12,12]|G[3:24,4:48]",
+      "has_f13": false,
+      "mean_faces": 12.0,
+      "F_rms": 1.3970000000000002
+    }
+  ],
+  "se_evaluated_candidates": [
+    {
+      "id": "s3_uncon_N8_best",
+      "name": "Unconstrained N=8 Best",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 8,
+      "fingerprint": "N8|Z[12,12,14,14,14,14,14,14]|G[5:48,6:6]",
+      "has_f13": false,
+      "S_Lag": 5.296950418474155,
+      "S_M1_r2": 5.2884657750917885,
+      "S_Lag_p3": 5.288339011864501,
+      "A_sphere": 1.0935412340175306,
+      "Q_iso": 0.7647060203416949,
+      "delta_relax": 0.008611406609653649,
+      "quad_diff": 3.552713678800502e-15,
+      "zp_hist": {
+        "Z14": 6,
+        "Z12": 2
+      },
+      "face_gon_hist": {
+        "5": 48,
+        "6": 6
+      },
+      "mean_faces": 13.5,
+      "F_rms": 0.8721290042189859,
+      "beats_kelvin": true,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 4.884981308350686e-15,
+        "sum_volume_vs_torus_rel_err": 6.661338147750935e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N8_best.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N8_best_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N8_best_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 276,
+          "total_area": 21.162042508786563,
+          "S_cell": 5.290510627196642,
+          "A_sphere": 1.0939902882299766,
+          "max_vol_err": 2.887e-15
+        },
+        {
+          "level": 1,
+          "facets": 1104,
+          "total_area": 21.155433538518594,
+          "S_cell": 5.288858384629649,
+          "A_sphere": 1.0936486317341372,
+          "max_vol_err": 4.663e-15
+        },
+        {
+          "level": 2,
+          "facets": 4416,
+          "total_area": 21.15386310036715,
+          "S_cell": 5.2884657750917885,
+          "A_sphere": 1.0935674465609557,
+          "max_vol_err": 1.776e-15
+        }
+      ],
+      "runtime_sec": 17.0
+    },
+    {
+      "id": "s3_uncon_N12_f13_0",
+      "name": "Unconstrained N=12 F=13 Basin-0",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 12,
+      "fingerprint": "N12|Z[12,13,13,14,14,14,14,14,14,14,14,14]|G[4:6,5:60,6:16]",
+      "has_f13": true,
+      "S_Lag": 5.317620732803673,
+      "S_M1_r2": 5.3035430238085315,
+      "S_Lag_p3": 5.303280368830344,
+      "A_sphere": 1.0966308600603518,
+      "Q_iso": 0.7582608103621801,
+      "delta_relax": 0.014340363973328607,
+      "quad_diff": 2.9605947323337505e-15,
+      "zp_hist": {
+        "Z14": 9,
+        "Z13": 2,
+        "Z12": 1
+      },
+      "face_gon_hist": {
+        "4": 6,
+        "5": 60,
+        "6": 16
+      },
+      "mean_faces": 13.666666666666666,
+      "F_rms": 0.6794181334053426,
+      "beats_kelvin": true,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 5.1070259132757225e-15,
+        "sum_volume_vs_torus_rel_err": 4.440892098500628e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N12_f13_0.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N12_f13_0_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N12_f13_0_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 420,
+          "total_area": 31.844313232348828,
+          "S_cell": 5.307385538724804,
+          "A_sphere": 1.0974797414467699,
+          "max_vol_err": 1.776e-15
+        },
+        {
+          "level": 1,
+          "facets": 1680,
+          "total_area": 31.82600437064773,
+          "S_cell": 5.304334061774622,
+          "A_sphere": 1.0968487463720984,
+          "max_vol_err": 1.492e-09
+        },
+        {
+          "level": 2,
+          "facets": 6720,
+          "total_area": 31.821258142851192,
+          "S_cell": 5.3035430238085315,
+          "A_sphere": 1.0966851727752371,
+          "max_vol_err": 1.211e-11
+        }
+      ],
+      "runtime_sec": 26.73
+    },
+    {
+      "id": "s3_uncon_N9_best",
+      "name": "Unconstrained N=9 Best",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 9,
+      "fingerprint": "N9|Z[14,14,14,14,14,14,14,14,14]|G[4:27,6:36]",
+      "has_f13": false,
+      "S_Lag": 5.314739701194441,
+      "S_M1_r2": 5.30690028288031,
+      "S_Lag_p3": 5.306276190615185,
+      "A_sphere": 1.0972503465653096,
+      "Q_iso": 0.756977236776356,
+      "delta_relax": 0.008463510579255207,
+      "quad_diff": 2.368475785867e-15,
+      "zp_hist": {
+        "Z14": 9
+      },
+      "face_gon_hist": {
+        "4": 27,
+        "6": 36
+      },
+      "mean_faces": 14.0,
+      "F_rms": 0.6029999999999998,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 7.32747196252608e-15,
+        "sum_volume_vs_torus_rel_err": 5.92118946466754e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N9_best.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N9_best_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N9_best_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 324,
+          "total_area": 23.91632865002388,
+          "S_cell": 5.314739700005306,
+          "A_sphere": 1.0990004606336072,
+          "max_vol_err": 6.661e-16
+        },
+        {
+          "level": 1,
+          "facets": 1296,
+          "total_area": 23.889335359450868,
+          "S_cell": 5.308741190989081,
+          "A_sphere": 1.0977600679626474,
+          "max_vol_err": 3.775e-15
+        },
+        {
+          "level": 2,
+          "facets": 5184,
+          "total_area": 23.8810512729614,
+          "S_cell": 5.30690028288031,
+          "A_sphere": 1.0973793985463218,
+          "max_vol_err": 1.998e-15
+        }
+      ],
+      "runtime_sec": 15.73
+    },
+    {
+      "id": "s3_uncon_N3_best",
+      "name": "Unconstrained N=3 Best",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 3,
+      "fingerprint": "N3|Z[14,14,14]|G[4:9,6:12]",
+      "has_f13": false,
+      "S_Lag": 5.314739700181629,
+      "S_M1_r2": 5.3069003983879375,
+      "S_Lag_p3": 5.306276191052527,
+      "A_sphere": 1.0972503466557448,
+      "Q_iso": 0.7569772365891865,
+      "delta_relax": 0.008463509129101432,
+      "quad_diff": 1.776356839400251e-15,
+      "zp_hist": {
+        "Z14": 3
+      },
+      "face_gon_hist": {
+        "4": 9,
+        "6": 12
+      },
+      "mean_faces": 14.0,
+      "F_rms": 0.6029999999999998,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 3.108624468950428e-15,
+        "sum_volume_vs_torus_rel_err": 2.960594732333741e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N3_best.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N3_best_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N3_best_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 108,
+          "total_area": 7.9721095499887165,
+          "S_cell": 5.314739699992479,
+          "A_sphere": 1.099000460630955,
+          "max_vol_err": 3.331e-16
+        },
+        {
+          "level": 1,
+          "facets": 432,
+          "total_area": 7.963111787598132,
+          "S_cell": 5.308741191732089,
+          "A_sphere": 1.0977600681162893,
+          "max_vol_err": 7.772e-16
+        },
+        {
+          "level": 2,
+          "facets": 1728,
+          "total_area": 7.960350597581904,
+          "S_cell": 5.3069003983879375,
+          "A_sphere": 1.097379422431393,
+          "max_vol_err": 7.772e-16
+        }
+      ],
+      "runtime_sec": 4.47
+    },
+    {
+      "id": "s3_uncon_N4_best",
+      "name": "Unconstrained N=4 Best",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 4,
+      "fingerprint": "N4|Z[14,14,14,14]|G[4:12,6:16]",
+      "has_f13": false,
+      "S_Lag": 5.314739700134366,
+      "S_M1_r2": 5.30690035221725,
+      "S_Lag_p3": 5.306276191871744,
+      "A_sphere": 1.0972503468251453,
+      "Q_iso": 0.7569772362385856,
+      "delta_relax": 0.0084635082626221,
+      "quad_diff": 3.552713678800501e-15,
+      "zp_hist": {
+        "Z14": 4
+      },
+      "face_gon_hist": {
+        "4": 12,
+        "6": 16
+      },
+      "mean_faces": 14.0,
+      "F_rms": 0.6029999999999998,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 3.108624468950441e-15,
+        "sum_volume_vs_torus_rel_err": 2.220446049250315e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N4_best.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N4_best_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N4_best_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 144,
+          "total_area": 10.629479399991197,
+          "S_cell": 5.314739699995599,
+          "A_sphere": 1.0990004606316,
+          "max_vol_err": 6.661e-16
+        },
+        {
+          "level": 1,
+          "facets": 576,
+          "total_area": 10.61748238346276,
+          "S_cell": 5.30874119173138,
+          "A_sphere": 1.0977600681161426,
+          "max_vol_err": 6.661e-16
+        },
+        {
+          "level": 2,
+          "facets": 2304,
+          "total_area": 10.6138007044345,
+          "S_cell": 5.30690035221725,
+          "A_sphere": 1.0973794128840568,
+          "max_vol_err": 2.22e-16
+        }
+      ],
+      "runtime_sec": 7.23
+    },
+    {
+      "id": "s3_uncon_N6_best",
+      "name": "Unconstrained N=6 Best",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 6,
+      "fingerprint": "N6|Z[14,14,14,14,14,14]|G[4:18,6:24]",
+      "has_f13": false,
+      "S_Lag": 5.314739700545364,
+      "S_M1_r2": 5.306900425901881,
+      "S_Lag_p3": 5.3062762062013284,
+      "A_sphere": 1.0972503497882669,
+      "Q_iso": 0.7569772301059406,
+      "delta_relax": 0.008463494344035816,
+      "quad_diff": 2.9605947323337505e-15,
+      "zp_hist": {
+        "Z14": 6
+      },
+      "face_gon_hist": {
+        "4": 18,
+        "6": 24
+      },
+      "mean_faces": 14.0,
+      "F_rms": 0.6029999999999998,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 3.774758283725531e-15,
+        "sum_volume_vs_torus_rel_err": 7.401486830834373e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N6_best.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N6_best_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N6_best_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 216,
+          "total_area": 15.944219100000664,
+          "S_cell": 5.314739700000221,
+          "A_sphere": 1.0990004606325559,
+          "max_vol_err": 1.776e-15
+        },
+        {
+          "level": 1,
+          "facets": 864,
+          "total_area": 15.926223573231432,
+          "S_cell": 5.308741191077144,
+          "A_sphere": 1.0977600679808575,
+          "max_vol_err": 1.634e-13
+        },
+        {
+          "level": 2,
+          "facets": 3456,
+          "total_area": 15.920701277705643,
+          "S_cell": 5.306900425901881,
+          "A_sphere": 1.0973794281208225,
+          "max_vol_err": 1.479e-11
+        }
+      ],
+      "runtime_sec": 10.08
+    },
+    {
+      "id": "s3_uncon_N5_best",
+      "name": "Unconstrained N=5 Best",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 5,
+      "fingerprint": "N5|Z[14,14,14,14,14]|G[4:15,6:20]",
+      "has_f13": false,
+      "S_Lag": 5.3147397002931696,
+      "S_M1_r2": 5.306901051751613,
+      "S_Lag_p3": 5.3062762120404825,
+      "A_sphere": 1.0972503509957074,
+      "Q_iso": 0.7569772276069527,
+      "delta_relax": 0.008463488252687057,
+      "quad_diff": 2.131628207280301e-15,
+      "zp_hist": {
+        "Z14": 5
+      },
+      "face_gon_hist": {
+        "4": 15,
+        "6": 20
+      },
+      "mean_faces": 14.0,
+      "F_rms": 0.6029999999999998,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 4.662936703425667e-15,
+        "sum_volume_vs_torus_rel_err": 3.5527136788005085e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N5_best.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N5_best_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N5_best_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 180,
+          "total_area": 13.28684925003903,
+          "S_cell": 5.314739700015613,
+          "A_sphere": 1.0990004606357386,
+          "max_vol_err": 5.551e-16
+        },
+        {
+          "level": 1,
+          "facets": 720,
+          "total_area": 13.271852991973502,
+          "S_cell": 5.308741196789402,
+          "A_sphere": 1.0977600691620581,
+          "max_vol_err": 1.994e-12
+        },
+        {
+          "level": 2,
+          "facets": 2880,
+          "total_area": 13.26725262937903,
+          "S_cell": 5.306901051751613,
+          "A_sphere": 1.0973795575362186,
+          "max_vol_err": 2.648e-12
+        }
+      ],
+      "runtime_sec": 8.72
+    },
+    {
+      "id": "s3_uncon_N12_best",
+      "name": "Unconstrained N=12 Best",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 12,
+      "fingerprint": "N12|Z[14,14,14,14,14,14,14,14,14,14,14,14]|G[4:36,6:48]",
+      "has_f13": false,
+      "S_Lag": 5.314739702770426,
+      "S_M1_r2": 5.306900602103632,
+      "S_Lag_p3": 5.3062762163113835,
+      "A_sphere": 1.0972503518788594,
+      "Q_iso": 0.7569772257791315,
+      "delta_relax": 0.008463486459042713,
+      "quad_diff": 2.3684757858670013e-15,
+      "zp_hist": {
+        "Z14": 12
+      },
+      "face_gon_hist": {
+        "4": 36,
+        "6": 48
+      },
+      "mean_faces": 14.0,
+      "F_rms": 0.6029999999999998,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 3.6637359812630245e-15,
+        "sum_volume_vs_torus_rel_err": 2.9605947323337575e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N12_best.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N12_best_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N12_best_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 432,
+          "total_area": 31.888438199922987,
+          "S_cell": 5.314739699987166,
+          "A_sphere": 1.0990004606298565,
+          "max_vol_err": 3.997e-15
+        },
+        {
+          "level": 1,
+          "facets": 1728,
+          "total_area": 31.852447145391743,
+          "S_cell": 5.308741190898625,
+          "A_sphere": 1.0977600679439428,
+          "max_vol_err": 5.773e-15
+        },
+        {
+          "level": 2,
+          "facets": 6912,
+          "total_area": 31.841403612621782,
+          "S_cell": 5.306900602103632,
+          "A_sphere": 1.0973794645564365,
+          "max_vol_err": 3.334e-12
+        }
+      ],
+      "runtime_sec": 29.63
+    },
+    {
+      "id": "s3_uncon_N10_best",
+      "name": "Unconstrained N=10 Best",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 10,
+      "fingerprint": "N10|Z[14,14,14,14,14,14,14,14,14,14]|G[4:30,6:40]",
+      "has_f13": false,
+      "S_Lag": 5.3147397011527255,
+      "S_M1_r2": 5.306900526411311,
+      "S_Lag_p3": 5.306276226591446,
+      "A_sphere": 1.0972503540046066,
+      "Q_iso": 0.7569772213795642,
+      "delta_relax": 0.008463474561279938,
+      "quad_diff": 2.8421709430404e-15,
+      "zp_hist": {
+        "Z14": 10
+      },
+      "face_gon_hist": {
+        "4": 30,
+        "6": 40
+      },
+      "mean_faces": 14.0,
+      "F_rms": 0.6029999999999998,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 2.442490654175346e-15,
+        "sum_volume_vs_torus_rel_err": 3.5527136788005036e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N10_best.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N10_best_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N10_best_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 360,
+          "total_area": 26.573698499963193,
+          "S_cell": 5.3147396999926375,
+          "A_sphere": 1.0990004606309878,
+          "max_vol_err": 1.998e-15
+        },
+        {
+          "level": 1,
+          "facets": 1440,
+          "total_area": 26.54370596043146,
+          "S_cell": 5.30874119208629,
+          "A_sphere": 1.0977600681895323,
+          "max_vol_err": 1.623e-13
+        },
+        {
+          "level": 2,
+          "facets": 5760,
+          "total_area": 26.53450263205656,
+          "S_cell": 5.306900526411311,
+          "A_sphere": 1.0973794489045139,
+          "max_vol_err": 1.727e-11
+        }
+      ],
+      "runtime_sec": 21.57
+    },
+    {
+      "id": "s3_wyck_ia3d_16a",
+      "name": "Wyckoff Ia-3d ia3d_16a (N=16)",
+      "regime": "B_wyckoff",
+      "wyckoff_id": "ia3d_16a",
+      "space_group": "Ia-3d",
+      "n_cells": 16,
+      "fingerprint": "N16|Z[14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14]|G[4:48,6:64]",
+      "has_f13": false,
+      "S_Lag": 5.314739699971955,
+      "S_M1_r2": 5.30690075748554,
+      "S_Lag_p3": 5.306276234045932,
+      "A_sphere": 1.0972503555460715,
+      "Q_iso": 0.7569772181892611,
+      "delta_relax": 0.008463465926022984,
+      "quad_diff": 3.5527136788005025e-15,
+      "zp_hist": {
+        "Z14": 16
+      },
+      "face_gon_hist": {
+        "4": 48,
+        "6": 64
+      },
+      "mean_faces": 14.0,
+      "F_rms": 0.6029999999999998,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 1.1102230246251521e-14,
+        "sum_volume_vs_torus_rel_err": 8.881784197001217e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_wyck_ia3d_16a.fe",
+      "mesh_cells_json": "structures/candidates/s3_wyck_ia3d_16a_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_wyck_ia3d_16a_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 576,
+          "total_area": 42.51791759977565,
+          "S_cell": 5.314739699971959,
+          "A_sphere": 1.0990004606267116,
+          "max_vol_err": 2.998e-15
+        },
+        {
+          "level": 1,
+          "facets": 2304,
+          "total_area": 42.46992952711384,
+          "S_cell": 5.308741190889233,
+          "A_sphere": 1.0977600679420005,
+          "max_vol_err": 8.993e-15
+        },
+        {
+          "level": 2,
+          "facets": 9216,
+          "total_area": 42.4552060598843,
+          "S_cell": 5.30690075748554,
+          "A_sphere": 1.0973794966868509,
+          "max_vol_err": 4.119e-14
+        }
+      ],
+      "runtime_sec": 42.03
+    },
+    {
+      "id": "s3_uncon_N12_f13_1",
+      "name": "Unconstrained N=12 F=13 Basin-1",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 12,
+      "fingerprint": "N12|Z[12,13,13,13,13,14,14,14,14,14,15,15]|G[4:6,5:60,6:16]",
+      "has_f13": true,
+      "S_Lag": 5.320144231837058,
+      "S_M1_r2": 5.306736426883813,
+      "S_Lag_p3": 5.306459359828705,
+      "A_sphere": 1.0972882229358178,
+      "Q_iso": 0.7568988510978916,
+      "delta_relax": 0.01368487200835311,
+      "quad_diff": 2.3684757858670005e-15,
+      "zp_hist": {
+        "Z14": 5,
+        "Z13": 4,
+        "Z15": 2,
+        "Z12": 1
+      },
+      "face_gon_hist": {
+        "4": 6,
+        "5": 60,
+        "6": 16
+      },
+      "mean_faces": 13.666666666666666,
+      "F_rms": 0.8915953865590228,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 1.1213252548714056e-14,
+        "sum_volume_vs_torus_rel_err": 4.4408920985006163e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N12_f13_1.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N12_f13_1_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N12_f13_1_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 420,
+          "total_area": 31.864428170486644,
+          "S_cell": 5.31073802841444,
+          "A_sphere": 1.0981729809883367,
+          "max_vol_err": 7.11e-13
+        },
+        {
+          "level": 1,
+          "facets": 1680,
+          "total_area": 31.845425225704695,
+          "S_cell": 5.307570870950782,
+          "A_sphere": 1.097518065092558,
+          "max_vol_err": 1.61e-11
+        },
+        {
+          "level": 2,
+          "facets": 6720,
+          "total_area": 31.840418561302876,
+          "S_cell": 5.306736426883813,
+          "A_sphere": 1.0973455158303673,
+          "max_vol_err": 3.224e-09
+        }
+      ],
+      "runtime_sec": 28.38
+    },
+    {
+      "id": "s3_uncon_N7_best",
+      "name": "Unconstrained N=7 Best",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 7,
+      "fingerprint": "N7|Z[12,12,12,14,14,15,15]|G[5:42,6:5]",
+      "has_f13": false,
+      "S_Lag": 5.312644272085962,
+      "S_M1_r2": 5.307073754657979,
+      "S_Lag_p3": 5.306970621448205,
+      "A_sphere": 1.0973939434013626,
+      "Q_iso": 0.756680118370089,
+      "delta_relax": 0.00567365063775771,
+      "quad_diff": 3.0451831532575732e-15,
+      "zp_hist": {
+        "Z15": 2,
+        "Z12": 3,
+        "Z14": 2
+      },
+      "face_gon_hist": {
+        "5": 42,
+        "6": 5
+      },
+      "mean_faces": 13.428571428571429,
+      "F_rms": 1.2940116471103122,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 6.439293542825904e-15,
+        "sum_volume_vs_torus_rel_err": 0.0,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N7_best.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N7_best_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N7_best_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 240,
+          "total_area": 18.580132589642744,
+          "S_cell": 5.3086093113265,
+          "A_sphere": 1.0977327974248403,
+          "max_vol_err": 1.443e-15
+        },
+        {
+          "level": 1,
+          "facets": 960,
+          "total_area": 18.57579214403858,
+          "S_cell": 5.307369184011025,
+          "A_sphere": 1.0974763595618626,
+          "max_vol_err": 1.221e-15
+        },
+        {
+          "level": 2,
+          "facets": 3840,
+          "total_area": 18.57475814130292,
+          "S_cell": 5.307073754657979,
+          "A_sphere": 1.097415269647133,
+          "max_vol_err": 1.443e-15
+        }
+      ],
+      "runtime_sec": 14.8
+    },
+    {
+      "id": "s3_uncon_N10_f13_0",
+      "name": "Unconstrained N=10 F=13 Basin-0",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 10,
+      "fingerprint": "N10|Z[12,12,13,13,13,13,15,15,15,15]|G[4:6,5:48,6:14]",
+      "has_f13": true,
+      "S_Lag": 5.325888834196643,
+      "S_M1_r2": 5.315447995138323,
+      "S_Lag_p3": 5.315181524413661,
+      "A_sphere": 1.099091822629812,
+      "Q_iso": 0.7531787699899052,
+      "delta_relax": 0.0107073097829824,
+      "quad_diff": 1.4210854715202e-15,
+      "zp_hist": {
+        "Z15": 4,
+        "Z13": 4,
+        "Z12": 2
+      },
+      "face_gon_hist": {
+        "4": 6,
+        "5": 48,
+        "6": 14
+      },
+      "mean_faces": 13.6,
+      "F_rms": 1.2170493005626355,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 8.659739592076193e-15,
+        "sum_volume_vs_torus_rel_err": 5.329070518200733e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N10_f13_0.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N10_f13_0_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N10_f13_0_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 348,
+          "total_area": 26.595536852851502,
+          "S_cell": 5.3191073705703,
+          "A_sphere": 1.0999036228266341,
+          "max_vol_err": 2.556e-09
+        },
+        {
+          "level": 1,
+          "facets": 1392,
+          "total_area": 26.58118263424858,
+          "S_cell": 5.316236526849715,
+          "A_sphere": 1.0993099797228476,
+          "max_vol_err": 8.646e-10
+        },
+        {
+          "level": 2,
+          "facets": 5568,
+          "total_area": 26.57723997569162,
+          "S_cell": 5.315447995138323,
+          "A_sphere": 1.099146924378097,
+          "max_vol_err": 1.179e-11
+        }
+      ],
+      "runtime_sec": 21.87
+    },
+    {
+      "id": "s3_uncon_N10_f13_1",
+      "name": "Unconstrained N=10 F=13 Basin-1",
+      "regime": "A_unconstrained",
+      "wyckoff_id": null,
+      "space_group": "P1 (unconstrained)",
+      "n_cells": 10,
+      "fingerprint": "N10|Z[13,13,14,14,14,14,14,14,15,15]|G[4:22,5:16,6:32]",
+      "has_f13": true,
+      "S_Lag": 5.334118984054161,
+      "S_M1_r2": 5.32153480175895,
+      "S_Lag_p3": 5.320946457857349,
+      "A_sphere": 1.1002839157270767,
+      "Q_iso": 0.7507333462949713,
+      "delta_relax": 0.013172526196812306,
+      "quad_diff": 2.8421709430404e-15,
+      "zp_hist": {
+        "Z14": 6,
+        "Z13": 2,
+        "Z15": 2
+      },
+      "face_gon_hist": {
+        "4": 22,
+        "5": 16,
+        "6": 32
+      },
+      "mean_faces": 14.0,
+      "F_rms": 0.8738472406547952,
+      "beats_kelvin": false,
+      "beats_wp": false,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 2.1094237467878006e-14,
+        "sum_volume_vs_torus_rel_err": 3.5527136788005065e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/s3_uncon_N10_f13_1.fe",
+      "mesh_cells_json": "structures/candidates/s3_uncon_N10_f13_1_cells.json",
+      "geom_audit_json": "experiments/results/S3_s3_uncon_N10_f13_1_geom_audit.json",
+      "evolver_m1_levels": [
+        {
+          "level": 0,
+          "facets": 360,
+          "total_area": 26.645436893044412,
+          "S_cell": 5.3290873786088815,
+          "A_sphere": 1.1019673237886056,
+          "max_vol_err": 2.132e-08
+        },
+        {
+          "level": 1,
+          "facets": 1440,
+          "total_area": 26.61632689941864,
+          "S_cell": 5.323265379883727,
+          "A_sphere": 1.100763430532884,
+          "max_vol_err": 1.18e-11
+        },
+        {
+          "level": 2,
+          "facets": 5760,
+          "total_area": 26.607674008794753,
+          "S_cell": 5.32153480175895,
+          "A_sphere": 1.1004055755364688,
+          "max_vol_err": 1.963e-09
+        }
+      ],
+      "runtime_sec": 21.58
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "fk_H_opt",
+  "name": "FK H (Metric-Unlocked b/a=3.728, N=15)",
+  "family": "Frank-Kasper / Sadoc-Mosseri",
+  "category": "candidate",
+  "space_group": "Cmmm / Monoclinic",
+  "n_cells": 15,
+  "S_cell": 5.2955041,
+  "S_cell_linear_ub": 5.2956205,
+  "A_sphere": 1.095022855998262,
+  "Q_iso": 0.7616061592210311,
+  "mean_faces": 13.466666666666667,
+  "cell_types_summary": "5 \u00d7 Z12, 8 \u00d7 Z14, 2 \u00d7 Z15",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V2_cycle1_experiments_audit.md",
+  "mesh_cells_json": "structures/candidates/fk_H_opt_cells.json",
+  "geom_audit_json": "experiments/results/S2_fk_H_opt_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 0,
+      "facets": 516,
+      "total_area": 39.730731355738094,
+      "S_cell": 5.2974308474317455,
+      "A_sphere": 1.0954212755699695,
+      "max_vol_err": 1.387e-11
+    },
+    {
+      "level": 1,
+      "facets": 2064,
+      "total_area": 39.71975406727797,
+      "S_cell": 5.295967208970396,
+      "A_sphere": 1.095118619290637,
+      "max_vol_err": 3.451e-08
+    },
+    {
+      "level": 2,
+      "facets": 8256,
+      "total_area": 39.717153534700955,
+      "S_cell": 5.295620471293461,
+      "A_sphere": 1.0950469196612702,
+      "max_vol_err": 7.28e-12
+    }
+  ],
+  "notes": "Opus V2 audited metric-unlocked H (b/a=3.728 vs Reddy Fig. 9 alloy XRD 3.88 -> -1.1722e-3 drop, G2.1 letter PASS; matches Kim Nov-2026 Phys25 = 5.295503). Embedded (0 self-intersections), Ritz-stable (+1.12e-2 gap). Continuum 5.2955041 \u00b1 1e-6."
+}

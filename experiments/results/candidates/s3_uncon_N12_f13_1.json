@@ -1,0 +1,53 @@
+{
+  "id": "s3_uncon_N12_f13_1",
+  "name": "Non-FK N=12 F=13 Basin #1 (Does Not Beat Kelvin)",
+  "family": "S3 Discovery (A_unconstrained)",
+  "category": "candidate",
+  "space_group": "Triclinic P1 (unconstrained)",
+  "n_cells": 12,
+  "S_cell": 5.3064076,
+  "S_cell_linear_ub": 5.30647705,
+  "A_sphere": 1.0972775198574358,
+  "Q_iso": 0.7569210001712241,
+  "mean_faces": 13.666666666666666,
+  "cell_types_summary": "1 \u00d7 Z12(0,12,0), 2 \u00d7 Z13(1,10,2), 2 \u00d7 Z13(2,8,3), 4 \u00d7 Z14(0,12,2), 1 \u00d7 Z14(2,8,4), 2 \u00d7 Z15(2,8,5)",
+  "opus_verified": false,
+  "verification_doc": "docs/verifications/V2_cycle1_experiments_audit.md",
+  "mesh_cells_json": "structures/candidates/s3_uncon_N12_f13_1_curvedopt_cells.json",
+  "geom_audit_json": "experiments/results/S3_s3_uncon_N12_f13_1_curvedopt_r3_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 0,
+      "facets": 420,
+      "total_area": 31.864136171793938,
+      "S_cell": 5.310689361965656,
+      "A_sphere": 1.0981629175698722,
+      "max_vol_err": 5.056e-09
+    },
+    {
+      "level": 1,
+      "facets": 1680,
+      "total_area": 31.845137633835144,
+      "S_cell": 5.307522938972523,
+      "A_sphere": 1.0975081535504772,
+      "max_vol_err": 1.066e-14
+    },
+    {
+      "level": 2,
+      "facets": 6720,
+      "total_area": 31.840118965028026,
+      "S_cell": 5.306686494171338,
+      "A_sphere": 1.0973351905694686,
+      "max_vol_err": 9.877e-11
+    },
+    {
+      "level": 3,
+      "facets": 26880,
+      "total_area": 31.838862310904393,
+      "S_cell": 5.3064770518173985,
+      "A_sphere": 1.0972918813471082,
+      "max_vol_err": 7.105e-14
+    }
+  ],
+  "notes": "Does NOT beat Kelvin (+1.3e-4 above Kelvin). Included to illustrate high curved relaxation dRelax = 0.013795 and individual Z13(1,10,2) cell area 5.28868 (below WP Z14 barrel 5.29907). Opus V2 spot-checked p4(r2) = 5.3064076."
+}

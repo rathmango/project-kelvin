@@ -14,6 +14,8 @@ __pycache__/
 
 # Surface Evolver / C build artifacts
 *.o
+*.so
+*.dylib
 *.dmp
 *.ps
 *.eps

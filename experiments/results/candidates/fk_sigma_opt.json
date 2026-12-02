@@ -1,0 +1,45 @@
+{
+  "id": "fk_sigma_opt",
+  "name": "FK sigma (Metric-Unlocked, N=30)",
+  "family": "Frank-Kasper / Sadoc-Mosseri",
+  "category": "candidate",
+  "space_group": "P4_2/mnm",
+  "n_cells": 30,
+  "S_cell": 5.2941954,
+  "S_cell_linear_ub": 5.2943113,
+  "A_sphere": 1.094752238435782,
+  "Q_iso": 0.7621710951415168,
+  "mean_faces": 13.466666666666667,
+  "cell_types_summary": "10 \u00d7 Z12, 16 \u00d7 Z14, 4 \u00d7 Z15",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V2_cycle1_experiments_audit.md",
+  "mesh_cells_json": "structures/candidates/fk_sigma_opt_cells.json",
+  "geom_audit_json": "experiments/results/S2_fk_sigma_opt_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 0,
+      "facets": 1032,
+      "total_area": 79.44185372560223,
+      "S_cell": 5.296123581706817,
+      "A_sphere": 1.0951509545919043,
+      "max_vol_err": 2.814e-08
+    },
+    {
+      "level": 1,
+      "facets": 4128,
+      "total_area": 79.41992808005419,
+      "S_cell": 5.294661872003614,
+      "A_sphere": 1.094848697147926,
+      "max_vol_err": 8.244e-06
+    },
+    {
+      "level": 2,
+      "facets": 16512,
+      "total_area": 79.41466892028524,
+      "S_cell": 5.29431126135235,
+      "A_sphere": 1.0947761966513843,
+      "max_vol_err": 2.206e-11
+    }
+  ],
+  "notes": "Opus V2 audited metric-unlocked sigma (a/c=1.908 vs alloy XRD 1.90; shift -2.0e-5). Embedded (0 self-intersections), equal-vol (7.6e-14); strictly beats H_opt by -1.309e-3, resolving Reddy Footnote 7 typo. Continuum 5.2941954 \u00b1 1e-6."
+}

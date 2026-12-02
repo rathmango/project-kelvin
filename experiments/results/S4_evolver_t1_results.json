@@ -1,0 +1,462 @@
+{
+  "spec_id": "S4",
+  "timestamp_utc": "2026-12-02T07:16:53Z",
+  "total_runtime_sec": 2.23,
+  "n_cases": 14,
+  "n_stable": 0,
+  "n_unstable_collapsed": 14,
+  "cases": [
+    {
+      "id": "N8_single_E0_0277",
+      "description": "Single T1 on A15 N=8 N8_single_E0_0277",
+      "n_cells": 8,
+      "pop_eids": [
+        70
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 3,
+      "coarse_S_cell": 5.299150481,
+      "coarse_min_E3": 6.91302e-09,
+      "coarse_min_facet_area": 0.0,
+      "reverted_test_S_cell": 5.2906533057,
+      "zp_hist": {
+        "Z13": 2,
+        "Z14": 6
+      },
+      "face_gon_hist": {
+        "3": 1,
+        "4": 3,
+        "5": 39,
+        "6": 12
+      },
+      "has_f13": true,
+      "F_rms": 0.558667163882038,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.1
+    },
+    {
+      "id": "N8_single_E1_0414",
+      "description": "Single T1 on A15 N=8 N8_single_E1_0414",
+      "n_cells": 8,
+      "pop_eids": [
+        61
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 6,
+      "coarse_S_cell": 5.3053863674,
+      "coarse_min_E3": 7.67368e-09,
+      "coarse_min_facet_area": 0.0,
+      "reverted_test_S_cell": 5.290590676,
+      "zp_hist": {
+        "Z12": 1,
+        "Z13": 1,
+        "Z14": 5,
+        "Z15": 1
+      },
+      "face_gon_hist": {
+        "3": 1,
+        "4": 2,
+        "5": 42,
+        "6": 9,
+        "7": 1
+      },
+      "has_f13": true,
+      "F_rms": 0.9011709049897249,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.1
+    },
+    {
+      "id": "N8_single_E2_0481",
+      "description": "Single T1 on A15 N=8 N8_single_E2_0481",
+      "n_cells": 8,
+      "pop_eids": [
+        2
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 0,
+      "coarse_S_cell": 5.3119237336,
+      "coarse_min_E3": 9.87557e-09,
+      "coarse_min_facet_area": 5.37336e-17,
+      "reverted_test_S_cell": 5.2906399614,
+      "zp_hist": {
+        "Z12": 2,
+        "Z14": 4,
+        "Z15": 2
+      },
+      "face_gon_hist": {
+        "3": 1,
+        "4": 3,
+        "5": 40,
+        "6": 10,
+        "7": 1
+      },
+      "has_f13": false,
+      "F_rms": 1.145473264637809,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.1
+    },
+    {
+      "id": "N8_single_E3_0630",
+      "description": "Single T1 on A15 N=8 N8_single_E3_0630",
+      "n_cells": 8,
+      "pop_eids": [
+        6
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 11,
+      "coarse_S_cell": 5.3225284571,
+      "coarse_min_E3": 4.5513e-09,
+      "coarse_min_facet_area": 0.0,
+      "reverted_test_S_cell": 5.2906118169,
+      "zp_hist": {
+        "Z12": 2,
+        "Z14": 5,
+        "Z16": 1
+      },
+      "face_gon_hist": {
+        "3": 1,
+        "4": 2,
+        "5": 41,
+        "6": 11
+      },
+      "has_f13": false,
+      "F_rms": 1.2498435902143914,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.1
+    },
+    {
+      "id": "N8_tet_c115_shortest",
+      "description": "Single T1 on stretched tet_c115 shortest edge",
+      "n_cells": 8,
+      "pop_eids": [
+        70
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 0,
+      "coarse_S_cell": 5.3106675539,
+      "coarse_min_E3": 1.20745e-08,
+      "coarse_min_facet_area": 7.1614e-17,
+      "reverted_test_S_cell": 5.3021274489,
+      "zp_hist": {
+        "Z13": 2,
+        "Z14": 6
+      },
+      "face_gon_hist": {
+        "3": 1,
+        "4": 3,
+        "5": 39,
+        "6": 12
+      },
+      "has_f13": true,
+      "F_rms": 0.558667163882038,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.1
+    },
+    {
+      "id": "N8_tet_c085_shortest",
+      "description": "Single T1 on stretched tet_c085 shortest edge",
+      "n_cells": 8,
+      "pop_eids": [
+        70
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 4,
+      "coarse_S_cell": 5.3152029543,
+      "coarse_min_E3": 5.35533e-09,
+      "coarse_min_facet_area": 0.0,
+      "reverted_test_S_cell": 5.3066515223,
+      "zp_hist": {
+        "Z13": 2,
+        "Z14": 6
+      },
+      "face_gon_hist": {
+        "3": 1,
+        "4": 3,
+        "5": 39,
+        "6": 12
+      },
+      "has_f13": true,
+      "F_rms": 0.558667163882038,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.1
+    },
+    {
+      "id": "N8_pair_E0_adjE2",
+      "description": "Adjacent double-T1 (E0 + adj E2 -> 4-gon on Z13)",
+      "n_cells": 8,
+      "pop_eids": [
+        70,
+        9
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 1,
+      "coarse_S_cell": 5.3248374702,
+      "coarse_min_E3": 2.46802e-09,
+      "coarse_min_facet_area": 2.04764e-17,
+      "reverted_test_S_cell": 5.2997473682,
+      "zp_hist": {
+        "Z13": 1,
+        "Z14": 6,
+        "Z15": 1
+      },
+      "face_gon_hist": {
+        "3": 2,
+        "4": 3,
+        "5": 39,
+        "6": 9,
+        "7": 3
+      },
+      "has_f13": true,
+      "F_rms": 0.7833319858144436,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.1
+    },
+    {
+      "id": "N8_sym_2xE0",
+      "description": "Symmetric pair of 2 disjoint E0 pops",
+      "n_cells": 8,
+      "pop_eids": [
+        70,
+        71
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 0,
+      "coarse_S_cell": 5.30819012,
+      "coarse_min_E3": 2.10375e-08,
+      "coarse_min_facet_area": 2.08477e-16,
+      "reverted_test_S_cell": 5.2907255701,
+      "zp_hist": {
+        "Z14": 8
+      },
+      "face_gon_hist": {
+        "3": 2,
+        "4": 6,
+        "5": 32,
+        "6": 14,
+        "7": 2
+      },
+      "has_f13": false,
+      "F_rms": 0.6029999999999998,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.1
+    },
+    {
+      "id": "N8_sym_4xE0",
+      "description": "Symmetric 4 disjoint E0 pops",
+      "n_cells": 8,
+      "pop_eids": [
+        70,
+        71,
+        74,
+        76
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 0,
+      "coarse_S_cell": 5.3323030359,
+      "coarse_min_E3": 1.40444e-08,
+      "coarse_min_facet_area": 9.07441e-17,
+      "reverted_test_S_cell": 5.2908668718,
+      "zp_hist": {
+        "Z14": 6,
+        "Z16": 2
+      },
+      "face_gon_hist": {
+        "3": 4,
+        "4": 12,
+        "5": 20,
+        "6": 14,
+        "7": 8
+      },
+      "has_f13": false,
+      "F_rms": 1.4023583707455094,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.1
+    },
+    {
+      "id": "N8_sym_all8xE0",
+      "description": "Full cubic-symmetric all-8 E0 pops",
+      "n_cells": 8,
+      "pop_eids": [
+        70,
+        71,
+        74,
+        76,
+        77,
+        80,
+        82,
+        84
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 83,
+      "coarse_S_cell": 5.4175710629,
+      "coarse_min_E3": 4.54367e-09,
+      "coarse_min_facet_area": 0.0,
+      "reverted_test_S_cell": 5.2911440172,
+      "zp_hist": {
+        "Z14": 6,
+        "Z20": 2
+      },
+      "face_gon_hist": {
+        "3": 8,
+        "4": 24,
+        "6": 6,
+        "7": 24
+      },
+      "has_f13": false,
+      "F_rms": 3.342545287651313,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.12
+    },
+    {
+      "id": "N8_pair_2xE1",
+      "description": "Disjoint pair of 2 E1 (hex-pent) pops",
+      "n_cells": 8,
+      "pop_eids": [
+        61,
+        63
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 25,
+      "coarse_S_cell": 5.3211408009,
+      "coarse_min_E3": 2.72913e-09,
+      "coarse_min_facet_area": 0.0,
+      "reverted_test_S_cell": 5.2906028897,
+      "zp_hist": {
+        "Z12": 1,
+        "Z14": 5,
+        "Z15": 2
+      },
+      "face_gon_hist": {
+        "3": 2,
+        "4": 5,
+        "5": 34,
+        "6": 14,
+        "8": 1
+      },
+      "has_f13": false,
+      "F_rms": 1.0552767409547128,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.1
+    },
+    {
+      "id": "N16_single_E0",
+      "description": "Isolated single E0 pop in 2x1x1 A15 (N=16)",
+      "n_cells": 16,
+      "pop_eids": [
+        69
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 0,
+      "coarse_S_cell": 5.2949225356,
+      "coarse_min_E3": 1.3248e-08,
+      "coarse_min_facet_area": 8.8739e-17,
+      "reverted_test_S_cell": 5.2906159261,
+      "zp_hist": {
+        "Z12": 2,
+        "Z13": 2,
+        "Z14": 12
+      },
+      "face_gon_hist": {
+        "3": 1,
+        "4": 3,
+        "5": 87,
+        "6": 18
+      },
+      "has_f13": true,
+      "F_rms": 0.7323653459851851,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.19
+    },
+    {
+      "id": "N16_single_E1",
+      "description": "Isolated single E1 pop in 2x1x1 A15 (N=16)",
+      "n_cells": 16,
+      "pop_eids": [
+        61
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 5,
+      "coarse_S_cell": 5.2979456083,
+      "coarse_min_E3": 8.11791e-09,
+      "coarse_min_facet_area": 0.0,
+      "reverted_test_S_cell": 5.2905845542,
+      "zp_hist": {
+        "Z12": 3,
+        "Z13": 1,
+        "Z14": 11,
+        "Z15": 1
+      },
+      "face_gon_hist": {
+        "3": 1,
+        "4": 2,
+        "5": 90,
+        "6": 15,
+        "7": 1
+      },
+      "has_f13": true,
+      "F_rms": 0.8867688537606628,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.19
+    },
+    {
+      "id": "N16_pair_E0_adjE2",
+      "description": "Isolated adjacent double-T1 (E0 + adj E2) in N=16",
+      "n_cells": 16,
+      "pop_eids": [
+        69,
+        13
+      ],
+      "pop_count": 1,
+      "collapsed_unstable": true,
+      "zero_area_warnings": 1,
+      "coarse_S_cell": 5.3079412661,
+      "coarse_min_E3": 3.92142e-09,
+      "coarse_min_facet_area": 1.74795e-16,
+      "reverted_test_S_cell": 5.2951877895,
+      "zp_hist": {
+        "Z12": 2,
+        "Z13": 1,
+        "Z14": 12,
+        "Z15": 1
+      },
+      "face_gon_hist": {
+        "3": 2,
+        "4": 3,
+        "5": 87,
+        "6": 15,
+        "7": 3
+      },
+      "has_f13": true,
+      "F_rms": 0.8289203821839585,
+      "coarse_geom_ok": true,
+      "status": "UNSTABLE_COLLAPSED_TO_ZERO_AREA",
+      "runtime_sec": 0.2
+    }
+  ]
+}

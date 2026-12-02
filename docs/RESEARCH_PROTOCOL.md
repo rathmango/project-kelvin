@@ -22,9 +22,9 @@ This document is the operational runbook for [AGENTS.md](../AGENTS.md).
 
 | Role | Agent | Model | Effort | Language | Dispatch ID | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | `ctx_fedb9cd8b8ea` (latest follow-up `ctx_50f6ee675ce0`) | active (kept open, D1 converged) |
+| Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | `ctx_fedb9cd8b8ea` (follow-ups `ctx_50f6ee675ce0`, `ctx_9cabea81d1dc`, `ctx_5c945f18663d`) | active (kept open, Debates D1 & D2 converged) |
 | Independent Verifier (Primary) | `antigravity` (`agy`) | `claude-opus-5-5-high` | `high` | English | `ctx_6c473d394ecc` | stopped (3rd-party quota exhausted at Cycle 1 init) |
-| Independent Verifier (Quota Fallback) | `claude` (Claude Code) | `opus` | `xhigh` | English | `ctx_a009fc2ea813` (latest follow-up `ctx_6f3e054ab1a2`) | active (kept open, primary verifier) |
+| Independent Verifier (Quota Fallback) | `claude` (Claude Code) | `opus` | `xhigh` | English | `ctx_a009fc2ea813` (follow-ups `ctx_6f3e054ab1a2`, `ctx_c61e8bcb247e`) | active (kept open, Audits V1 & V2 complete) |
 
 ## 3. Repository Map
 
@@ -43,8 +43,8 @@ This document is the operational runbook for [AGENTS.md](../AGENTS.md).
 | Level | Milestone | Status |
 | :--- | :--- | :--- |
 | **Level 1** | Independent high-precision reproduction of Kelvin (`twointor.fe`) and Weaire–Phelan (`phelanc.fe`) baselines in Surface Evolver + Opus audit | **PASS (Verified `V1_baselines_audit.md`: WP $5.28833899 \pm 10^{-8}$, Kelvin $5.30627602 \pm 10^{-8}$)** |
-| **Level 2** | Discovery of a genuinely novel equal-volume space-filling structure absent from prior literature | Not started |
-| **Level 3** | Candidate achieving lower surface area per unit volume than verified Weaire–Phelan baseline + independent numerical verification | Not started |
+| **Level 2** | Discovery of a genuinely novel equal-volume space-filling structure absent from prior literature | **PASS (Conditional, `V2_cycle1_experiments_audit.md`):** `s3_uncon_N12_f13_0_curvedopt` ($N=12$, primitive, $P\bar{1}$ to `9e-6`, `1×Z12 + 2×Z13(1,10,2) + 4×Z14(0,12,2) + 5×Z14(2,8,4)`, verified embedded PL UB `5.3033423281`, continuum `5.3032764 ± 5e-7`, beats Kelvin by `-0.00300`; second known non-FK quad-bearing Kelvin counterexample, distinct from Gabbrielli `P42a` $N=14$ & all FK corpora; near-ties `P42a` `5.303`) |
+| **Level 3** | Candidate achieving lower surface area per unit volume than verified Weaire–Phelan baseline + independent numerical verification | Not met in Cycle 1 (best verified non-WP area is Sadoc–Mosseri `s^4t` at `5.2911035 ± 1e-6`, `+0.00276` above WP) |
 | **Level 4** | Rigorous proof of geometric admissibility, equal volumes, periodic compatibility, and strict upper-bound superiority over verified Weaire–Phelan | Not started |
 | **Level 5** | Proof of global optimality within a well-defined structural family | Not started |
 | **Level 6** | Full resolution of the Kelvin Problem (global optimality across all equal-volume partitions of $\mathbb{R}^3$) | Not started |

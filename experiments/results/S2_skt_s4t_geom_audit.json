@@ -1,0 +1,948 @@
+{
+  "dmp_file": "/Users/mingyu/project-kelvin/structures/candidates/dumps/skt_s4t_M1_r2.dmp",
+  "periods": [
+    [
+      1.99880687043132,
+      0.0,
+      0.0
+    ],
+    [
+      0.99940343521566,
+      9.7221034704483,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      2.00693605211996
+    ]
+  ],
+  "v_torus": 39.000000000000064,
+  "n_cells": 39,
+  "v_expected_per_cell": 1.0000000000000016,
+  "total_unshared_area": 103.17890881998431,
+  "total_cell_boundary_area": 206.35781763996732,
+  "shared_face_doubling_ratio": 1.9999999999999873,
+  "S_cell": 5.291226093332523,
+  "S_int": 2.6456130466662615,
+  "A_sphere": 1.0941382348195152,
+  "Q_iso": 0.7634549506711902,
+  "checks": {
+    "shared_face_exact_2occ_opposite_orient": true,
+    "all_holonomy_zero": true,
+    "all_watertight_zero_open_edges": true,
+    "all_euler_chi_eq_2": true,
+    "max_cell_volume_rel_err": 5.286882043264987e-13,
+    "sum_volume_vs_torus_rel_err": 7.287617802667682e-16,
+    "space_filling_volume_exact": true
+  },
+  "plateau_diagnostics": {
+    "edge_valence_counts": {
+      "2": 29568,
+      "3": 1792
+    },
+    "plateau_vertex_valence_counts": {
+      "2": 1344,
+      "4": 224
+    },
+    "triple_junction_dihedral_deg": {
+      "count": 5376,
+      "mean": 120.0,
+      "max_dev_from_120": 2.482276836405461
+    },
+    "tetrahedral_vertex_angle_deg": {
+      "count": 1344,
+      "ideal": 109.47122063449069,
+      "mean": 109.47796258476617,
+      "max_dev_from_ideal": 3.8065801646920505
+    }
+  },
+  "cells": [
+    {
+      "id": 1,
+      "volume": 1.0000000000005302,
+      "volume_rel_err": 5.286882043264987e-13,
+      "surface_area": 5.312448796861656,
+      "normalized_S_cell": 5.312448796859778,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.9988068704313242,
+        0.010427113529798561,
+        0.47536291522015944
+      ]
+    },
+    {
+      "id": 2,
+      "volume": 0.9999999999998583,
+      "volume_rel_err": 1.4321877017664497e-13,
+      "surface_area": 5.312448181991154,
+      "normalized_S_cell": 5.312448181991656,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.9988068704313242,
+        0.010427100389081252,
+        1.531573089504369
+      ]
+    },
+    {
+      "id": 3,
+      "volume": 0.9999999999999928,
+      "volume_rel_err": 8.770761894538722e-15,
+      "surface_area": 5.297432966685459,
+      "normalized_S_cell": 5.297432966685484,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.9988068704313247,
+        2.0067027317593107,
+        0.5011698201245932
+      ]
+    },
+    {
+      "id": 4,
+      "volume": 0.9999999999999992,
+      "volume_rel_err": 2.331468351712825e-15,
+      "surface_area": 5.2974329669857285,
+      "normalized_S_cell": 5.297432966985731,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.9988068704313293,
+        2.0067027285554637,
+        1.5057662744904923
+      ]
+    },
+    {
+      "id": 5,
+      "volume": 0.999999999999996,
+      "volume_rel_err": 5.551115123125774e-15,
+      "surface_area": 5.297710829077517,
+      "normalized_S_cell": 5.297710829077531,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.9988068704313247,
+        4.000803327445009,
+        0.5017141249627198
+      ]
+    },
+    {
+      "id": 6,
+      "volume": 1.0000000000000029,
+      "volume_rel_err": 1.3322676295501859e-15,
+      "surface_area": 5.297710828967726,
+      "normalized_S_cell": 5.297710828967715,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.998806870431323,
+        4.00080332884724,
+        1.5052218642032262
+      ]
+    },
+    {
+      "id": 7,
+      "volume": 0.9999999999999823,
+      "volume_rel_err": 1.920685832601518e-14,
+      "surface_area": 5.297432960269625,
+      "normalized_S_cell": 5.2974329602696875,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.9988068704313247,
+        5.994903924751937,
+        0.5011698199359249
+      ]
+    },
+    {
+      "id": 8,
+      "volume": 0.9999999999999819,
+      "volume_rel_err": 1.965094753586524e-14,
+      "surface_area": 5.297432960381084,
+      "normalized_S_cell": 5.297432960381148,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.9988068704313258,
+        5.99490392567676,
+        1.5057662800931233
+      ]
+    },
+    {
+      "id": 9,
+      "volume": 0.9999999999999899,
+      "volume_rel_err": 1.1657341758564126e-14,
+      "surface_area": 5.312448276483255,
+      "normalized_S_cell": 5.312448276483291,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.9988068704313218,
+        7.991179535642728,
+        0.475362942608438
+      ]
+    },
+    {
+      "id": 10,
+      "volume": 0.9999999999999915,
+      "volume_rel_err": 1.0103029524088909e-14,
+      "surface_area": 5.312448276830238,
+      "normalized_S_cell": 5.312448276830268,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.9988068704313227,
+        7.991179553627279,
+        1.531573076160906
+      ]
+    },
+    {
+      "id": 11,
+      "volume": 0.9999999999998694,
+      "volume_rel_err": 1.3211653993039343e-13,
+      "surface_area": 5.280767552245001,
+      "normalized_S_cell": 5.280767552245461,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 482,
+      "mesh_E": 1440,
+      "mesh_F": 960,
+      "foam_face_count": 12,
+      "foam_face_gon_hist": {
+        "5": 12
+      },
+      "centroid": [
+        0.9994034352156634,
+        0.03730741995026097,
+        1.0034680327031602
+      ]
+    },
+    {
+      "id": 12,
+      "volume": 0.9999999999999959,
+      "volume_rel_err": 5.66213742558829e-15,
+      "surface_area": 5.257239567042756,
+      "normalized_S_cell": 5.25723956704277,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 482,
+      "mesh_E": 1440,
+      "mesh_F": 960,
+      "foam_face_count": 12,
+      "foam_face_gon_hist": {
+        "5": 12
+      },
+      "centroid": [
+        0.9994034352156648,
+        2.0070396830718984,
+        1.0034680394899098
+      ]
+    },
+    {
+      "id": 13,
+      "volume": 1.0000000000000069,
+      "volume_rel_err": 5.3290705182007435e-15,
+      "surface_area": 5.257210929224989,
+      "normalized_S_cell": 5.257210929224964,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 482,
+      "mesh_E": 1440,
+      "mesh_F": 960,
+      "foam_face_count": 12,
+      "foam_face_gon_hist": {
+        "5": 12
+      },
+      "centroid": [
+        0.9994034352156667,
+        4.000803323998996,
+        1.0034679993658737
+      ]
+    },
+    {
+      "id": 14,
+      "volume": 1.0000000000000817,
+      "volume_rel_err": 8.015810237793618e-14,
+      "surface_area": 5.257239434768003,
+      "normalized_S_cell": 5.257239434767717,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 482,
+      "mesh_E": 1440,
+      "mesh_F": 960,
+      "foam_face_count": 12,
+      "foam_face_gon_hist": {
+        "5": 12
+      },
+      "centroid": [
+        0.9994034352156648,
+        5.994566971087568,
+        1.0034680454310787
+      ]
+    },
+    {
+      "id": 15,
+      "volume": 0.999999999999988,
+      "volume_rel_err": 1.354472090042689e-14,
+      "surface_area": 5.280767631917741,
+      "normalized_S_cell": 5.280767631917784,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 482,
+      "mesh_E": 1440,
+      "mesh_F": 960,
+      "foam_face_count": 12,
+      "foam_face_gon_hist": {
+        "5": 12
+      },
+      "centroid": [
+        0.9994034352156665,
+        7.9642992612480565,
+        1.0034680323541514
+      ]
+    },
+    {
+      "id": 16,
+      "volume": 0.9999999999999512,
+      "volume_rel_err": 5.040412531798203e-14,
+      "surface_area": 5.257255115699249,
+      "normalized_S_cell": 5.2572551156994205,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 482,
+      "mesh_E": 1440,
+      "mesh_F": 960,
+      "foam_face_count": 12,
+      "foam_face_gon_hist": {
+        "5": 12
+      },
+      "centroid": [
+        1.9988068704313247,
+        1.0077916005024616,
+        3.96748070337597e-08
+      ]
+    },
+    {
+      "id": 17,
+      "volume": 1.0000000000000069,
+      "volume_rel_err": 5.3290705182007435e-15,
+      "surface_area": 5.257209700491822,
+      "normalized_S_cell": 5.2572097004917975,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 482,
+      "mesh_E": 1440,
+      "mesh_F": 960,
+      "foam_face_count": 12,
+      "foam_face_gon_hist": {
+        "5": 12
+      },
+      "centroid": [
+        1.9988068704313238,
+        3.0036664937746735,
+        2.0069360225748114
+      ]
+    },
+    {
+      "id": 18,
+      "volume": 1.000000000000029,
+      "volume_rel_err": 2.7533531010703838e-14,
+      "surface_area": 5.2572096389788445,
+      "normalized_S_cell": 5.257209638978743,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 482,
+      "mesh_E": 1440,
+      "mesh_F": 960,
+      "foam_face_count": 12,
+      "foam_face_gon_hist": {
+        "5": 12
+      },
+      "centroid": [
+        1.9988068704313229,
+        4.9979401563393635,
+        2.006936051419793
+      ]
+    },
+    {
+      "id": 19,
+      "volume": 1.0000000000000193,
+      "volume_rel_err": 1.7763568394002476e-14,
+      "surface_area": 5.257254973027753,
+      "normalized_S_cell": 5.257254973027686,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 482,
+      "mesh_E": 1440,
+      "mesh_F": 960,
+      "foam_face_count": 12,
+      "foam_face_gon_hist": {
+        "5": 12
+      },
+      "centroid": [
+        1.9988068704313255,
+        6.993815063185073,
+        2.5628071329683837e-08
+      ]
+    },
+    {
+      "id": 20,
+      "volume": 0.9999999999999459,
+      "volume_rel_err": 5.5622173533720254e-14,
+      "surface_area": 5.299411029744716,
+      "normalized_S_cell": 5.299411029744907,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 482,
+      "mesh_E": 1440,
+      "mesh_F": 960,
+      "foam_face_count": 12,
+      "foam_face_gon_hist": {
+        "5": 12
+      },
+      "centroid": [
+        2.4985085824117976,
+        8.861855051052496,
+        1.003468025804554
+      ]
+    },
+    {
+      "id": 21,
+      "volume": 0.9999999999999512,
+      "volume_rel_err": 5.040412531798203e-14,
+      "surface_area": 5.299411029744722,
+      "normalized_S_cell": 5.299411029744895,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 482,
+      "mesh_E": 1440,
+      "mesh_F": 960,
+      "foam_face_count": 12,
+      "foam_face_gon_hist": {
+        "5": 12
+      },
+      "centroid": [
+        1.4991051584508484,
+        8.861855051052501,
+        1.0034680258045536
+      ]
+    },
+    {
+      "id": 22,
+      "volume": 1.0000000000000298,
+      "volume_rel_err": 2.8199664825478932e-14,
+      "surface_area": 5.281349122927335,
+      "normalized_S_cell": 5.28134912292723,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 626,
+      "mesh_E": 1872,
+      "mesh_F": 1248,
+      "foam_face_count": 15,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 3
+      },
+      "centroid": [
+        0.9994034352156637,
+        8.5807000089853,
+        2.0069359960021855
+      ]
+    },
+    {
+      "id": 23,
+      "volume": 0.9999999999999343,
+      "volume_rel_err": 6.727951529228439e-14,
+      "surface_area": 5.281349346769928,
+      "normalized_S_cell": 5.28134934677016,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 626,
+      "mesh_E": 1872,
+      "mesh_F": 1248,
+      "foam_face_count": 15,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 3
+      },
+      "centroid": [
+        1.9988068704313238,
+        9.143010080029793,
+        2.006935994972013
+      ]
+    },
+    {
+      "id": 24,
+      "volume": 0.999999999999973,
+      "volume_rel_err": 2.853273173286648e-14,
+      "surface_area": 5.303916347148059,
+      "normalized_S_cell": 5.303916347148154,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.4996745157380424,
+        1.0117701895800535,
+        1.0034680622664671
+      ]
+    },
+    {
+      "id": 25,
+      "volume": 0.9999999999999765,
+      "volume_rel_err": 2.50910403565285e-14,
+      "surface_area": 5.303916347148052,
+      "normalized_S_cell": 5.303916347148134,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        0.49913235469328404,
+        1.0117701895800535,
+        1.0034680622664665
+      ]
+    },
+    {
+      "id": 26,
+      "volume": 1.000000000000014,
+      "volume_rel_err": 1.2434497875801734e-14,
+      "surface_area": 5.2968507133498495,
+      "normalized_S_cell": 5.2968507133498,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        0.999403435215665,
+        0.49936681813987294,
+        1.551399794943077e-08
+      ]
+    },
+    {
+      "id": 27,
+      "volume": 1.0000000000000038,
+      "volume_rel_err": 2.2204460492503095e-15,
+      "surface_area": 5.2971021186639815,
+      "normalized_S_cell": 5.297102118663968,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        0.9994034352156652,
+        1.5062401126794929,
+        4.919902655738889e-08
+      ]
+    },
+    {
+      "id": 28,
+      "volume": 0.9999999999999963,
+      "volume_rel_err": 5.218048215738228e-15,
+      "surface_area": 5.299173800701119,
+      "normalized_S_cell": 5.299173800701133,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.499055171178023,
+        3.0037075340942216,
+        1.0034679974137237
+      ]
+    },
+    {
+      "id": 29,
+      "volume": 0.9999999999999983,
+      "volume_rel_err": 3.219646771412949e-15,
+      "surface_area": 5.299173800701122,
+      "normalized_S_cell": 5.299173800701128,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        0.4997516992533049,
+        3.00370753409422,
+        1.0034679974137237
+      ]
+    },
+    {
+      "id": 30,
+      "volume": 1.0000000000000067,
+      "volume_rel_err": 5.107025913275712e-15,
+      "surface_area": 5.299629871472181,
+      "normalized_S_cell": 5.299629871472158,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        0.9994034352156667,
+        2.504888237580797,
+        2.0069360454742684
+      ]
+    },
+    {
+      "id": 31,
+      "volume": 1.000000000000002,
+      "volume_rel_err": 4.4408920985006193e-16,
+      "surface_area": 5.299834608392674,
+      "normalized_S_cell": 5.299834608392667,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        0.9994034352156652,
+        3.5021700789363557,
+        2.00693600709737
+      ]
+    },
+    {
+      "id": 32,
+      "volume": 0.9999999999999837,
+      "volume_rel_err": 1.7874590696464992e-14,
+      "surface_area": 5.2991738056073805,
+      "normalized_S_cell": 5.299173805607438,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.4990551734639275,
+        4.997899122483741,
+        1.0034680238793359
+      ]
+    },
+    {
+      "id": 33,
+      "volume": 0.9999999999999826,
+      "volume_rel_err": 1.898481372109015e-14,
+      "surface_area": 5.299173805607386,
+      "normalized_S_cell": 5.299173805607448,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        2.4985585673987196,
+        4.99789912248374,
+        1.0034680238793359
+      ]
+    },
+    {
+      "id": 34,
+      "volume": 1.0000000000000007,
+      "volume_rel_err": 8.881784197001239e-16,
+      "surface_area": 5.299834603628402,
+      "normalized_S_cell": 5.299834603628399,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        0.9994034352156659,
+        4.499436572177036,
+        2.0069360312208073
+      ]
+    },
+    {
+      "id": 35,
+      "volume": 0.9999999999999932,
+      "volume_rel_err": 8.326672684688661e-15,
+      "surface_area": 5.299629881797707,
+      "normalized_S_cell": 5.299629881797731,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        0.9994034352156642,
+        5.4967184199862285,
+        1.5888648604413205e-08
+      ]
+    },
+    {
+      "id": 36,
+      "volume": 0.9999999999999883,
+      "volume_rel_err": 1.3211653993039342e-14,
+      "surface_area": 5.303916389710585,
+      "normalized_S_cell": 5.303916389710626,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        1.4996745187344602,
+        6.989836466442266,
+        1.0034680513744674
+      ]
+    },
+    {
+      "id": 37,
+      "volume": 0.99999999999998,
+      "volume_rel_err": 2.1538326677728002e-14,
+      "surface_area": 5.3039163897105865,
+      "normalized_S_cell": 5.303916389710658,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        2.497939222128191,
+        6.989836466442269,
+        1.0034680513744678
+      ]
+    },
+    {
+      "id": 38,
+      "volume": 0.9999999999999841,
+      "volume_rel_err": 1.743050148661493e-14,
+      "surface_area": 5.297102131892458,
+      "normalized_S_cell": 5.2971021318925136,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        0.9994034352156641,
+        6.4953665416502275,
+        3.533677763184684e-08
+      ]
+    },
+    {
+      "id": 39,
+      "volume": 1.0000000000000207,
+      "volume_rel_err": 1.9095836023552664e-14,
+      "surface_area": 5.2968509073195085,
+      "normalized_S_cell": 5.296850907319436,
+      "euler_chi": 2,
+      "holonomy_errors": 0,
+      "open_edges": 0,
+      "mesh_V": 578,
+      "mesh_E": 1728,
+      "mesh_F": 1152,
+      "foam_face_count": 14,
+      "foam_face_gon_hist": {
+        "5": 12,
+        "6": 2
+      },
+      "centroid": [
+        0.9994034352156668,
+        7.502239852781896,
+        8.460505505619508e-09
+      ]
+    }
+  ]
+}

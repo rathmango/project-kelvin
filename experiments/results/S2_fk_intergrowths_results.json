@@ -1,0 +1,1732 @@
+{
+  "spec_id": "S2",
+  "timestamp_utc": "2026-12-02T07:05:21Z",
+  "wp_locked_continuum": 5.288338993,
+  "wp_record_pl_threshold": 5.28833898,
+  "kelvin_locked_continuum": 5.30627602,
+  "a15_shear_check": [
+    {
+      "eps_tet": 0.0,
+      "gamma_xy": 0.0,
+      "S_Lag": 5.296950417263705,
+      "S_M1_r2": 5.288465891007854,
+      "S_Lag_p3": 5.288339012295214,
+      "delta_vs_cubic": 1.9295214315206977e-08
+    },
+    {
+      "eps_tet": 0.02,
+      "gamma_xy": 0.0,
+      "S_Lag": 5.299976302651133,
+      "S_M1_r2": 5.290616837712744,
+      "S_Lag_p3": 5.290488733004882,
+      "delta_vs_cubic": 0.002149740004882439
+    },
+    {
+      "eps_tet": -0.02,
+      "gamma_xy": 0.0,
+      "S_Lag": 5.299937857029027,
+      "S_M1_r2": 5.290590154693878,
+      "S_Lag_p3": 5.290462877718961,
+      "delta_vs_cubic": 0.0021238847189612997
+    },
+    {
+      "eps_tet": 0.0,
+      "gamma_xy": 0.03,
+      "S_Lag": 5.297643315393526,
+      "S_M1_r2": 5.288852766368041,
+      "S_Lag_p3": 5.288723203480155,
+      "delta_vs_cubic": 0.0003842104801545787
+    },
+    {
+      "eps_tet": 0.015,
+      "gamma_xy": 0.02,
+      "S_Lag": 5.298941510542131,
+      "S_M1_r2": 5.289836353598644,
+      "S_Lag_p3": 5.289709490476993,
+      "delta_vs_cubic": 0.0013704974769925826
+    }
+  ],
+  "fk_h2_audit": [
+    {
+      "id": "fk_sigma_xrd",
+      "name": "FK sigma (alloy XRD a/c=1.90)",
+      "n_cells": 30,
+      "periods": [
+        [
+          3.7173666352029624,
+          0.9960653878730337,
+          0.0
+        ],
+        [
+          -0.9960653878730337,
+          3.7173666352029624,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0255269111983187
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.2900297437350945,
+        "A_sphere": 1.0938908494661645,
+        "vol_min": 0.8971760425590606,
+        "vol_max": 1.0769077714251876,
+        "vol_cv": 0.053739492238303085
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.301523470100791,
+        "A_sphere": 1.0962675623972389,
+        "newton_iters": 4,
+        "max_vol_rel_err": 1.1102230246251561e-15
+      },
+      "topology": {
+        "mean_faces": 13.466666666666667,
+        "F_rms": 1.0895300210029395,
+        "zp_hist": {
+          "Z14": 16,
+          "Z12": 10,
+          "Z15": 4
+        },
+        "face_gon_hist": {
+          "5": 180,
+          "6": 22
+        },
+        "x_15": 0.13333333333333333,
+        "x_16": 0.0
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 2,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 1032,
+            "total_area": 79.44208615946758,
+            "S_cell": 5.296139077297838,
+            "A_sphere": 1.0951541588244031,
+            "max_vol_err": 9.812e-08
+          },
+          {
+            "level": 1,
+            "facets": 4128,
+            "total_area": 79.42023905746916,
+            "S_cell": 5.294682603831276,
+            "A_sphere": 1.0948529841477488,
+            "max_vol_err": 4.804e-08
+          },
+          {
+            "level": 2,
+            "facets": 16512,
+            "total_area": 79.41496864003298,
+            "S_cell": 5.294331242668864,
+            "A_sphere": 1.094780328457887,
+            "max_vol_err": 5.964e-10
+          }
+        ],
+        "best_m1_S_cell": 5.294331242668864,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 79.41322548983614,
+          "S_cell": 5.294215032655742,
+          "A_sphere": 1.094756298144991,
+          "max_vol_err": 7.535e-11,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.294215032655737,
+          "quad_diff": 3.7895612573872e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.007308437445049165,
+      "S_cell_continuum_est": 5.294215032655742,
+      "S_cell_pl_upper_bound": 5.294331242668864,
+      "A_sphere_est": 1.094756298144991,
+      "Q_iso_est": 0.7621626160447224,
+      "geom_all_ok": false,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 5.964173599437569e-10,
+        "sum_volume_vs_torus_rel_err": 9.473903143467998e-16,
+        "space_filling_volume_exact": false
+      },
+      "fe_file": "structures/candidates/fk_sigma_xrd.fe",
+      "mesh_cells_json": "structures/candidates/fk_sigma_xrd_cells.json",
+      "geom_audit_json": "experiments/results/S2_fk_sigma_xrd_geom_audit.json",
+      "runtime_sec": 56.51
+    },
+    {
+      "id": "fk_sigma_opt",
+      "name": "FK sigma (metric-unlocked)",
+      "n_cells": 30,
+      "periods": [
+        [
+          3.7222410637703214,
+          0.9973714870712208,
+          0.0
+        ],
+        [
+          -0.9973714870712208,
+          3.7222410637703214,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.020225362302053
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.2901326773924655,
+        "A_sphere": 1.0939121344477913,
+        "vol_min": 0.897720753450133,
+        "vol_max": 1.0709992004937943,
+        "vol_cv": 0.05338915635775847
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.301443436840256,
+        "A_sphere": 1.096251012839752,
+        "newton_iters": 4,
+        "max_vol_rel_err": 1.3322676295501882e-15
+      },
+      "topology": {
+        "mean_faces": 13.466666666666667,
+        "F_rms": 1.0895300210029395,
+        "zp_hist": {
+          "Z14": 16,
+          "Z12": 10,
+          "Z15": 4
+        },
+        "face_gon_hist": {
+          "5": 180,
+          "6": 22
+        },
+        "x_15": 0.13333333333333333,
+        "x_16": 0.0
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 2,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 1032,
+            "total_area": 79.44185372560223,
+            "S_cell": 5.296123581706817,
+            "A_sphere": 1.0951509545919043,
+            "max_vol_err": 2.814e-08
+          },
+          {
+            "level": 1,
+            "facets": 4128,
+            "total_area": 79.41992808005419,
+            "S_cell": 5.294661872003614,
+            "A_sphere": 1.094848697147926,
+            "max_vol_err": 8.244e-06
+          },
+          {
+            "level": 2,
+            "facets": 16512,
+            "total_area": 79.41466892028524,
+            "S_cell": 5.29431126135235,
+            "A_sphere": 1.0947761966513843,
+            "max_vol_err": 2.206e-11
+          }
+        ],
+        "best_m1_S_cell": 5.29431126135235,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 79.41293274834429,
+          "S_cell": 5.294195516556287,
+          "A_sphere": 1.0947522625376986,
+          "max_vol_err": 2.165e-14,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.294195516556284,
+          "quad_diff": 2.8421709430404013e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.007247920283969478,
+      "S_cell_continuum_est": 5.294195516556287,
+      "S_cell_pl_upper_bound": 5.2943112596490165,
+      "A_sphere_est": 1.0947522625376986,
+      "Q_iso_est": 0.7621710448019532,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 7.172040739078526e-14,
+        "sum_volume_vs_torus_rel_err": 1.1842378929335028e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/fk_sigma_opt.fe",
+      "mesh_cells_json": "structures/candidates/fk_sigma_opt_cells.json",
+      "geom_audit_json": "experiments/results/S2_fk_sigma_opt_geom_audit.json",
+      "runtime_sec": 70.16,
+      "opt_params": {
+        "c_over_a": 0.5242507991664432,
+        "a_over_c": 1.9074839782600164,
+        "sq_disp": 0.24506720090575984
+      }
+    },
+    {
+      "id": "fk_H_xrd",
+      "name": "FK H (alloy XRD a:b:c=1:3.88:1)",
+      "n_cells": 15,
+      "periods": [
+        [
+          1.9774090147131378,
+          0.0,
+          0.0
+        ],
+        [
+          0.9887045073565689,
+          3.836173488543487,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.9774090147131378
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.292380611427531,
+        "A_sphere": 1.0943769701085122,
+        "vol_min": 0.9015915366867042,
+        "vol_max": 1.0951009233915918,
+        "vol_cv": 0.05669717897905402
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.304633628188662,
+        "A_sphere": 1.0969106917627673,
+        "newton_iters": 3,
+        "max_vol_rel_err": 1.4210854715202011e-13
+      },
+      "topology": {
+        "mean_faces": 13.466666666666667,
+        "F_rms": 1.08953002100294,
+        "zp_hist": {
+          "Z14": 8,
+          "Z12": 5,
+          "Z15": 2
+        },
+        "face_gon_hist": {
+          "5": 90,
+          "6": 11
+        },
+        "x_15": 0.13333333333333333,
+        "x_16": 0.0
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 516,
+            "total_area": 39.73956745344572,
+            "S_cell": 5.298608993792765,
+            "A_sphere": 1.0956648967944393,
+            "max_vol_err": 9.646e-10
+          },
+          {
+            "level": 1,
+            "facets": 2064,
+            "total_area": 39.72857612641629,
+            "S_cell": 5.2971434835221745,
+            "A_sphere": 1.0953618534558465,
+            "max_vol_err": 3.265e-09
+          },
+          {
+            "level": 2,
+            "facets": 8256,
+            "total_area": 39.725954606934295,
+            "S_cell": 5.296793947591241,
+            "A_sphere": 1.0952895751937326,
+            "max_vol_err": 4.669e-11
+          }
+        ],
+        "best_m1_S_cell": 5.296793947591241,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 39.72507160266277,
+          "S_cell": 5.296676213688372,
+          "A_sphere": 1.0952652297655858,
+          "max_vol_err": 2.798e-14,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.296676213688369,
+          "quad_diff": 2.8421709430404017e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.007957414500290305,
+      "S_cell_continuum_est": 5.296676213688372,
+      "S_cell_pl_upper_bound": 5.296793947591241,
+      "A_sphere_est": 1.0952652297655858,
+      "Q_iso_est": 0.7611006583534704,
+      "geom_all_ok": false,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 4.6692205657450216e-11,
+        "sum_volume_vs_torus_rel_err": 1.1842378929334966e-16,
+        "space_filling_volume_exact": false
+      },
+      "fe_file": "structures/candidates/fk_H_xrd.fe",
+      "mesh_cells_json": "structures/candidates/fk_H_xrd_cells.json",
+      "geom_audit_json": "experiments/results/S2_fk_H_xrd_geom_audit.json",
+      "runtime_sec": 29.83
+    },
+    {
+      "id": "fk_H_opt",
+      "name": "FK H (metric-unlocked)",
+      "n_cells": 15,
+      "periods": [
+        [
+          1.9970287893565886,
+          0.0,
+          0.0
+        ],
+        [
+          0.9985143946782943,
+          3.7222160394856876,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0179265624387974
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.2901637984417595,
+        "A_sphere": 1.0939185697671936,
+        "vol_min": 0.8966320054527208,
+        "vol_max": 1.0945242632283014,
+        "vol_cv": 0.0584362946712968
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.302790000798969,
+        "A_sphere": 1.0965294600440236,
+        "newton_iters": 3,
+        "max_vol_rel_err": 3.2218672174622043e-13
+      },
+      "topology": {
+        "mean_faces": 13.466666666666667,
+        "F_rms": 1.08953002100294,
+        "zp_hist": {
+          "Z14": 8,
+          "Z12": 5,
+          "Z15": 2
+        },
+        "face_gon_hist": {
+          "5": 90,
+          "6": 11
+        },
+        "x_15": 0.13333333333333333,
+        "x_16": 0.0
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 516,
+            "total_area": 39.730731355738094,
+            "S_cell": 5.2974308474317455,
+            "A_sphere": 1.0954212755699695,
+            "max_vol_err": 1.387e-11
+          },
+          {
+            "level": 1,
+            "facets": 2064,
+            "total_area": 39.71975406727797,
+            "S_cell": 5.295967208970396,
+            "A_sphere": 1.095118619290637,
+            "max_vol_err": 3.451e-08
+          },
+          {
+            "level": 2,
+            "facets": 8256,
+            "total_area": 39.717153534700955,
+            "S_cell": 5.295620471293461,
+            "A_sphere": 1.0950469196612702,
+            "max_vol_err": 7.28e-12
+          }
+        ],
+        "best_m1_S_cell": 5.295620471293461,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 39.71628095272794,
+          "S_cell": 5.295504127030393,
+          "A_sphere": 1.0950228615877011,
+          "max_vol_err": 2.132e-14,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.295504127030389,
+          "quad_diff": 2.842170943040401e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.0072858737685761454,
+      "S_cell_continuum_est": 5.295504127030393,
+      "S_cell_pl_upper_bound": 5.295620471293461,
+      "A_sphere_est": 1.0950228615877011,
+      "Q_iso_est": 0.7616061475583942,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 7.282396907726232e-12,
+        "sum_volume_vs_torus_rel_err": 1.1842378929334973e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/fk_H_opt.fe",
+      "mesh_cells_json": "structures/candidates/fk_H_opt_cells.json",
+      "geom_audit_json": "experiments/results/S2_fk_H_opt_geom_audit.json",
+      "runtime_sec": 29.73,
+      "opt_params": {
+        "c": 1.010464432557801,
+        "tri_y": 0.9974317163828006,
+        "sq_y": 1.0000758004131627,
+        "sq_disp": 0.24730912169878316
+      }
+    },
+    {
+      "id": "fk_Z_xrd",
+      "name": "FK Z (alloy XRD c/a=0.993)",
+      "n_cells": 7,
+      "periods": [
+        [
+          2.011589623034714,
+          0.0,
+          0.0
+        ],
+        [
+          1.005794811517357,
+          1.7420877155372247,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.9975084956734708
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.2859591918685975,
+        "A_sphere": 1.093049126516627,
+        "vol_min": 0.9054626047194487,
+        "vol_max": 1.1220553964114854,
+        "vol_cv": 0.09054373602285198
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.3129144453985,
+        "A_sphere": 1.098623028103158,
+        "newton_iters": 4,
+        "max_vol_rel_err": 6.66133814775094e-16
+      },
+      "topology": {
+        "mean_faces": 13.428571428571429,
+        "F_rms": 1.2940116471103122,
+        "zp_hist": {
+          "Z14": 2,
+          "Z12": 3,
+          "Z15": 2
+        },
+        "face_gon_hist": {
+          "5": 42,
+          "6": 5
+        },
+        "x_15": 0.2857142857142857,
+        "x_16": 0.0
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 240,
+            "total_area": 18.57992480763899,
+            "S_cell": 5.308549945039712,
+            "A_sphere": 1.0977205214564563,
+            "max_vol_err": 3.331e-16
+          },
+          {
+            "level": 1,
+            "facets": 960,
+            "total_area": 18.57553483772736,
+            "S_cell": 5.307295667922104,
+            "A_sphere": 1.0974611576479123,
+            "max_vol_err": 1.887e-15
+          },
+          {
+            "level": 2,
+            "facets": 3840,
+            "total_area": 18.574485845101833,
+            "S_cell": 5.306995955743382,
+            "A_sphere": 1.0973991821155127,
+            "max_vol_err": 1.221e-15
+          }
+        ],
+        "best_m1_S_cell": 5.306995955743382,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 18.574119608781594,
+          "S_cell": 5.306891316794742,
+          "A_sphere": 1.097377544507794,
+          "max_vol_err": 1.887e-15,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.30689131679474,
+          "quad_diff": 2.030122102171715e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.006023128603758643,
+      "S_cell_continuum_est": 5.306891316794742,
+      "S_cell_pl_upper_bound": 5.306995955743382,
+      "A_sphere_est": 1.097377544507794,
+      "Q_iso_est": 0.756714041705468,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 6.7723604502134904e-15,
+        "sum_volume_vs_torus_rel_err": 2.5376526277146567e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/fk_Z_xrd.fe",
+      "mesh_cells_json": "structures/candidates/fk_Z_xrd_cells.json",
+      "geom_audit_json": "experiments/results/S2_fk_Z_xrd_geom_audit.json",
+      "runtime_sec": 12.49
+    },
+    {
+      "id": "fk_Z_opt",
+      "name": "FK Z (metric-unlocked)",
+      "n_cells": 7,
+      "periods": [
+        [
+          1.9942370458252723,
+          0.0,
+          0.0
+        ],
+        [
+          0.9971185229126361,
+          1.7270189980713224,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.032470006346028
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.284254803211864,
+        "A_sphere": 1.0926966870699977,
+        "vol_min": 0.9018036520680887,
+        "vol_max": 1.1250248535963456,
+        "vol_cv": 0.09348894222354591
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.312332943178678,
+        "A_sphere": 1.0985027830406493,
+        "newton_iters": 4,
+        "max_vol_rel_err": 4.440892098500625e-16
+      },
+      "topology": {
+        "mean_faces": 13.428571428571429,
+        "F_rms": 1.2940116471103122,
+        "zp_hist": {
+          "Z14": 2,
+          "Z12": 3,
+          "Z15": 2
+        },
+        "face_gon_hist": {
+          "5": 42,
+          "6": 5
+        },
+        "x_15": 0.2857142857142857,
+        "x_16": 0.0
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 240,
+            "total_area": 18.579303888747752,
+            "S_cell": 5.308372539642214,
+            "A_sphere": 1.0976838369479809,
+            "max_vol_err": 1.998e-15
+          },
+          {
+            "level": 1,
+            "facets": 960,
+            "total_area": 18.574958403329063,
+            "S_cell": 5.307130972379731,
+            "A_sphere": 1.0974271013277257,
+            "max_vol_err": 7.772e-16
+          },
+          {
+            "level": 2,
+            "facets": 3840,
+            "total_area": 18.57390626864866,
+            "S_cell": 5.306830362471044,
+            "A_sphere": 1.0973649401595844,
+            "max_vol_err": 6.661e-16
+          }
+        ],
+        "best_m1_S_cell": 5.306830362471044,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 18.573549672207456,
+          "S_cell": 5.306728477773557,
+          "A_sphere": 1.0973438720855508,
+          "max_vol_err": 3.775e-15,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.3067284777735555,
+          "quad_diff": 2.0301221021717143e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.005604465405120607,
+      "S_cell_continuum_est": 5.306728477773557,
+      "S_cell_pl_upper_bound": 5.306830362471044,
+      "A_sphere_est": 1.0973438720855508,
+      "Q_iso_est": 0.7567837040344653,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 2.775557561562896e-15,
+        "sum_volume_vs_torus_rel_err": 2.537652627714648e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/fk_Z_opt.fe",
+      "mesh_cells_json": "structures/candidates/fk_Z_opt_cells.json",
+      "geom_audit_json": "experiments/results/S2_fk_Z_opt_geom_audit.json",
+      "runtime_sec": 12.37,
+      "opt_params": {
+        "c": 1.0191717231413349,
+        "tri_y": 0.9999762922059744
+      }
+    },
+    {
+      "id": "fk_C14_xrd",
+      "name": "FK C14 (alloy XRD c/a=1.63)",
+      "n_cells": 12,
+      "periods": [
+        [
+          2.040896605363143,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0204483026815716,
+          1.7674683067419061,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          3.3266614667419234
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.2875716867790015,
+        "A_sphere": 1.0933825638530408,
+        "vol_min": 0.9284074639615121,
+        "vol_max": 1.142317128343801,
+        "vol_cv": 0.10063361447088787
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.327907110370727,
+        "A_sphere": 1.1017232637949617,
+        "newton_iters": 3,
+        "max_vol_rel_err": 5.018208071305705e-14
+      },
+      "topology": {
+        "mean_faces": 13.333333333333334,
+        "F_rms": 1.8866926087733524,
+        "zp_hist": {
+          "Z12": 8,
+          "Z16": 4
+        },
+        "face_gon_hist": {
+          "5": 72,
+          "6": 8
+        },
+        "x_15": 0.0,
+        "x_16": 0.3333333333333333
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 408,
+            "total_area": 31.950840874240647,
+            "S_cell": 5.325140145706773,
+            "A_sphere": 1.1011511011657666,
+            "max_vol_err": 1.115e-12
+          },
+          {
+            "level": 1,
+            "facets": 1632,
+            "total_area": 31.946974013825418,
+            "S_cell": 5.3244956689709015,
+            "A_sphere": 1.1010178340126096,
+            "max_vol_err": 3.719e-12
+          },
+          {
+            "level": 2,
+            "facets": 6528,
+            "total_area": 31.94571682684009,
+            "S_cell": 5.324286137806681,
+            "A_sphere": 1.1009745064257483,
+            "max_vol_err": 6.587e-11
+          }
+        ],
+        "best_m1_S_cell": 5.324286137806681,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 31.945233263707507,
+          "S_cell": 5.32420554395125,
+          "A_sphere": 1.1009578409464886,
+          "max_vol_err": 1.752e-13,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.324205543951247,
+          "quad_diff": 3.5527136788005e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.0037015664194770537,
+      "S_cell_continuum_est": 5.32420554395125,
+      "S_cell_pl_upper_bound": 5.324286137806681,
+      "A_sphere_est": 1.1009578409464886,
+      "Q_iso_est": 0.7493555592040864,
+      "geom_all_ok": false,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 6.586453604739975e-11,
+        "sum_volume_vs_torus_rel_err": 4.440892098500628e-16,
+        "space_filling_volume_exact": false
+      },
+      "fe_file": "structures/candidates/fk_C14_xrd.fe",
+      "mesh_cells_json": "structures/candidates/fk_C14_xrd_cells.json",
+      "geom_audit_json": "experiments/results/S2_fk_C14_xrd_geom_audit.json",
+      "runtime_sec": 19.14
+    },
+    {
+      "id": "fk_C14_opt",
+      "name": "FK C14 (metric-unlocked)",
+      "n_cells": 12,
+      "periods": [
+        [
+          2.0395442720872925,
+          0.0,
+          0.0
+        ],
+        [
+          -1.0197721360436462,
+          1.7662971517706363,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          3.331074458923691
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.287736355219026,
+        "A_sphere": 1.0934166145689093,
+        "vol_min": 0.9287549425606687,
+        "vol_max": 1.1416792596226113,
+        "vol_cv": 0.1001840059427087
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.327898738895658,
+        "A_sphere": 1.101721532712072,
+        "newton_iters": 3,
+        "max_vol_rel_err": 5.1625370645069804e-14
+      },
+      "topology": {
+        "mean_faces": 13.333333333333334,
+        "F_rms": 1.8866926087733524,
+        "zp_hist": {
+          "Z12": 8,
+          "Z16": 4
+        },
+        "face_gon_hist": {
+          "5": 72,
+          "6": 8
+        },
+        "x_15": 0.0,
+        "x_16": 0.3333333333333333
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 408,
+            "total_area": 31.950829031469667,
+            "S_cell": 5.325138171911613,
+            "A_sphere": 1.101150693017501,
+            "max_vol_err": 4.826e-11
+          },
+          {
+            "level": 1,
+            "facets": 1632,
+            "total_area": 31.946960128891046,
+            "S_cell": 5.324493354815176,
+            "A_sphere": 1.101017355483396,
+            "max_vol_err": 3.38e-11
+          },
+          {
+            "level": 2,
+            "facets": 6528,
+            "total_area": 31.94570416480678,
+            "S_cell": 5.324284027467798,
+            "A_sphere": 1.1009740700424946,
+            "max_vol_err": 1.138e-10
+          }
+        ],
+        "best_m1_S_cell": 5.324284027467798,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 31.94522143863716,
+          "S_cell": 5.324203573106194,
+          "A_sphere": 1.100957433408256,
+          "max_vol_err": 6.262e-14,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.3242035731061925,
+          "quad_diff": 2.3684757858670013e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.003695165789463495,
+      "S_cell_continuum_est": 5.324203573106194,
+      "S_cell_pl_upper_bound": 5.324284027467798,
+      "A_sphere_est": 1.100957433408256,
+      "Q_iso_est": 0.7493563913647422,
+      "geom_all_ok": false,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 1.1376233288729049e-10,
+        "sum_volume_vs_torus_rel_err": 4.440892098500624e-16,
+        "space_filling_volume_exact": false
+      },
+      "fe_file": "structures/candidates/fk_C14_opt.fe",
+      "mesh_cells_json": "structures/candidates/fk_C14_opt_cells.json",
+      "geom_audit_json": "experiments/results/S2_fk_C14_opt_geom_audit.json",
+      "runtime_sec": 17.77,
+      "opt_params": {
+        "c_over_a": 1.633244497073178,
+        "z_4f": 0.062433418547273016,
+        "x_6h": 0.8326799322796267
+      }
+    },
+    {
+      "id": "fk_C15_cubic",
+      "name": "FK C15 (cubic)",
+      "n_cells": 24,
+      "periods": [
+        [
+          2.8844991406148166,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.8844991406148166,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.8844991406148166
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.287568391475958,
+        "A_sphere": 1.093381882438754,
+        "vol_min": 0.9288411458333325,
+        "vol_max": 1.1423177083333338,
+        "vol_cv": 0.10063381664542914
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.327903886321866,
+        "A_sphere": 1.1017225971148636,
+        "newton_iters": 3,
+        "max_vol_rel_err": 5.073719222536967e-14
+      },
+      "topology": {
+        "mean_faces": 13.333333333333334,
+        "F_rms": 1.8866926087733529,
+        "zp_hist": {
+          "Z16": 8,
+          "Z12": 16
+        },
+        "face_gon_hist": {
+          "5": 144,
+          "6": 16
+        },
+        "x_15": 0.0,
+        "x_16": 0.3333333333333333
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 816,
+            "total_area": 63.90165777343701,
+            "S_cell": 5.325138147786419,
+            "A_sphere": 1.101150688028809,
+            "max_vol_err": 1.454e-14
+          },
+          {
+            "level": 1,
+            "facets": 3264,
+            "total_area": 63.893922855239055,
+            "S_cell": 5.324493571269922,
+            "A_sphere": 1.1010174002426654,
+            "max_vol_err": 1.099e-14
+          },
+          {
+            "level": 2,
+            "facets": 13056,
+            "total_area": 63.891407340644946,
+            "S_cell": 5.324283945053747,
+            "A_sphere": 1.100974053000629,
+            "max_vol_err": 1.099e-14
+          }
+        ],
+        "best_m1_S_cell": 5.324283945053747,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 63.89044392600482,
+          "S_cell": 5.3242036605004035,
+          "A_sphere": 1.100957451479936,
+          "max_vol_err": 3.941e-14,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.324203660500401,
+          "quad_diff": 2.3684757858670013e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.003700225821462233,
+      "S_cell_continuum_est": 5.3242036605004035,
+      "S_cell_pl_upper_bound": 5.324283945053747,
+      "A_sphere_est": 1.100957451479936,
+      "Q_iso_est": 0.7493563544637826,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 9.325873406851283e-15,
+        "sum_volume_vs_torus_rel_err": 1.4802973661668706e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/fk_C15_cubic.fe",
+      "mesh_cells_json": "structures/candidates/fk_C15_cubic_cells.json",
+      "geom_audit_json": "experiments/results/S2_fk_C15_cubic_geom_audit.json",
+      "runtime_sec": 50.73
+    }
+  ],
+  "skt_h5_intergrowths": [
+    {
+      "k_squares": 0,
+      "id": "fk_Z_opt",
+      "name": "FK Z (metric-unlocked)",
+      "n_cells": 7,
+      "periods": [
+        [
+          1.9942370458252723,
+          0.0,
+          0.0
+        ],
+        [
+          0.9971185229126361,
+          1.7270189980713224,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.032470006346028
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.284254803211864,
+        "A_sphere": 1.0926966870699977,
+        "vol_min": 0.9018036520680887,
+        "vol_max": 1.1250248535963456,
+        "vol_cv": 0.09348894222354591
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.312332943178678,
+        "A_sphere": 1.0985027830406493,
+        "newton_iters": 4,
+        "max_vol_rel_err": 4.440892098500625e-16
+      },
+      "topology": {
+        "mean_faces": 13.428571428571429,
+        "F_rms": 1.2940116471103122,
+        "zp_hist": {
+          "Z14": 2,
+          "Z12": 3,
+          "Z15": 2
+        },
+        "face_gon_hist": {
+          "5": 42,
+          "6": 5
+        },
+        "x_15": 0.2857142857142857,
+        "x_16": 0.0
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 240,
+            "total_area": 18.579303888747752,
+            "S_cell": 5.308372539642214,
+            "A_sphere": 1.0976838369479809,
+            "max_vol_err": 1.998e-15
+          },
+          {
+            "level": 1,
+            "facets": 960,
+            "total_area": 18.574958403329063,
+            "S_cell": 5.307130972379731,
+            "A_sphere": 1.0974271013277257,
+            "max_vol_err": 7.772e-16
+          },
+          {
+            "level": 2,
+            "facets": 3840,
+            "total_area": 18.57390626864866,
+            "S_cell": 5.306830362471044,
+            "A_sphere": 1.0973649401595844,
+            "max_vol_err": 6.661e-16
+          }
+        ],
+        "best_m1_S_cell": 5.306830362471044,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 18.573549672207456,
+          "S_cell": 5.306728477773557,
+          "A_sphere": 1.0973438720855508,
+          "max_vol_err": 3.775e-15,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.3067284777735555,
+          "quad_diff": 2.0301221021717143e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.005604465405120607,
+      "S_cell_continuum_est": 5.306728477773557,
+      "S_cell_pl_upper_bound": 5.306830362471044,
+      "A_sphere_est": 1.0973438720855508,
+      "Q_iso_est": 0.7567837040344653,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 2.775557561562896e-15,
+        "sum_volume_vs_torus_rel_err": 2.537652627714648e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/fk_Z_opt.fe",
+      "mesh_cells_json": "structures/candidates/fk_Z_opt_cells.json",
+      "geom_audit_json": "experiments/results/S2_fk_Z_opt_geom_audit.json",
+      "runtime_sec": 12.37,
+      "opt_params": {
+        "c": 1.0191717231413349,
+        "tri_y": 0.9999762922059744
+      }
+    },
+    {
+      "k_squares": 1,
+      "id": "fk_H_opt",
+      "name": "FK H (metric-unlocked)",
+      "n_cells": 15,
+      "periods": [
+        [
+          1.9970287893565886,
+          0.0,
+          0.0
+        ],
+        [
+          0.9985143946782943,
+          3.7222160394856876,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.0179265624387974
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.2901637984417595,
+        "A_sphere": 1.0939185697671936,
+        "vol_min": 0.8966320054527208,
+        "vol_max": 1.0945242632283014,
+        "vol_cv": 0.0584362946712968
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.302790000798969,
+        "A_sphere": 1.0965294600440236,
+        "newton_iters": 3,
+        "max_vol_rel_err": 3.2218672174622043e-13
+      },
+      "topology": {
+        "mean_faces": 13.466666666666667,
+        "F_rms": 1.08953002100294,
+        "zp_hist": {
+          "Z14": 8,
+          "Z12": 5,
+          "Z15": 2
+        },
+        "face_gon_hist": {
+          "5": 90,
+          "6": 11
+        },
+        "x_15": 0.13333333333333333,
+        "x_16": 0.0
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 516,
+            "total_area": 39.730731355738094,
+            "S_cell": 5.2974308474317455,
+            "A_sphere": 1.0954212755699695,
+            "max_vol_err": 1.387e-11
+          },
+          {
+            "level": 1,
+            "facets": 2064,
+            "total_area": 39.71975406727797,
+            "S_cell": 5.295967208970396,
+            "A_sphere": 1.095118619290637,
+            "max_vol_err": 3.451e-08
+          },
+          {
+            "level": 2,
+            "facets": 8256,
+            "total_area": 39.717153534700955,
+            "S_cell": 5.295620471293461,
+            "A_sphere": 1.0950469196612702,
+            "max_vol_err": 7.28e-12
+          }
+        ],
+        "best_m1_S_cell": 5.295620471293461,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 39.71628095272794,
+          "S_cell": 5.295504127030393,
+          "A_sphere": 1.0950228615877011,
+          "max_vol_err": 2.132e-14,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.295504127030389,
+          "quad_diff": 2.842170943040401e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.0072858737685761454,
+      "S_cell_continuum_est": 5.295504127030393,
+      "S_cell_pl_upper_bound": 5.295620471293461,
+      "A_sphere_est": 1.0950228615877011,
+      "Q_iso_est": 0.7616061475583942,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 7.282396907726232e-12,
+        "sum_volume_vs_torus_rel_err": 1.1842378929334973e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/fk_H_opt.fe",
+      "mesh_cells_json": "structures/candidates/fk_H_opt_cells.json",
+      "geom_audit_json": "experiments/results/S2_fk_H_opt_geom_audit.json",
+      "runtime_sec": 29.73,
+      "opt_params": {
+        "c": 1.010464432557801,
+        "tri_y": 0.9974317163828006,
+        "sq_y": 1.0000758004131627,
+        "sq_disp": 0.24730912169878316
+      }
+    },
+    {
+      "id": "skt_s2t",
+      "name": "Sadoc-Mosseri s^2t Intergrowth (N=23)",
+      "n_cells": 23,
+      "periods": [
+        [
+          1.9979646822602426,
+          0.0,
+          0.0
+        ],
+        [
+          0.9989823411301213,
+          5.722174735038665,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.011772714381875
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.291884754171599,
+        "A_sphere": 1.0942744350111344,
+        "vol_min": 0.8934730222744812,
+        "vol_max": 1.0910179283248562,
+        "vol_cv": 0.047882989524080044
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.300786567578984,
+        "A_sphere": 1.0961151831168563,
+        "newton_iters": 3,
+        "max_vol_rel_err": 6.26387830493513e-13
+      },
+      "topology": {
+        "mean_faces": 13.478260869565217,
+        "F_rms": 1.0191856723789876,
+        "zp_hist": {
+          "Z14": 14,
+          "Z12": 7,
+          "Z15": 2
+        },
+        "face_gon_hist": {
+          "5": 138,
+          "6": 17
+        },
+        "x_15": 0.08695652173913043,
+        "x_16": 0.0
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 792,
+            "total_area": 60.892859789743184,
+            "S_cell": 5.295031286064623,
+            "A_sphere": 1.0949250858792903,
+            "max_vol_err": 1.377e-14
+          },
+          {
+            "level": 1,
+            "facets": 3168,
+            "total_area": 60.875213569399385,
+            "S_cell": 5.293496832121685,
+            "A_sphere": 1.0946077861270356,
+            "max_vol_err": 4.219e-14
+          },
+          {
+            "level": 2,
+            "facets": 12672,
+            "total_area": 60.871022240701876,
+            "S_cell": 5.293132368756684,
+            "A_sphere": 1.0945324211179044,
+            "max_vol_err": 6.368e-13
+          }
+        ],
+        "best_m1_S_cell": 5.293132368756684,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 60.869647835553806,
+          "S_cell": 5.293012855265547,
+          "A_sphere": 1.0945077077002725,
+          "max_vol_err": 2.538e-12,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.293012855265545,
+          "quad_diff": 2.471452993948174e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.007773712313436931,
+      "S_cell_continuum_est": 5.293012855265547,
+      "S_cell_pl_upper_bound": 5.293132368756684,
+      "A_sphere_est": 1.0945077077002725,
+      "Q_iso_est": 0.7626820533539463,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 6.366018823200636e-13,
+        "sum_volume_vs_torus_rel_err": 1.5446581212176066e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/skt_s2t.fe",
+      "mesh_cells_json": "structures/candidates/skt_s2t_cells.json",
+      "geom_audit_json": "experiments/results/S2_skt_s2t_geom_audit.json",
+      "runtime_sec": 38.36,
+      "k_squares": 2,
+      "opt_params": {
+        "c": 1.0069110491512852,
+        "tri_y": 0.9955848518647725,
+        "sq_y": 1.0009000855818222,
+        "sq_disp": 0.24860529950026866
+      }
+    },
+    {
+      "id": "skt_s3t",
+      "name": "Sadoc-Mosseri s^3t Intergrowth (N=31)",
+      "n_cells": 31,
+      "periods": [
+        [
+          1.9984689754990759,
+          0.0,
+          0.0
+        ],
+        [
+          0.9992344877495379,
+          7.722258051781475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.008722633453286
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.292706067977298,
+        "A_sphere": 1.0944442691519836,
+        "vol_min": 0.8918354149247694,
+        "vol_max": 1.0890432940020276,
+        "vol_cv": 0.041821823088165434
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.299809371625908,
+        "A_sphere": 1.0959131151204577,
+        "newton_iters": 3,
+        "max_vol_rel_err": 8.377742943821435e-13
+      },
+      "topology": {
+        "mean_faces": 13.483870967741936,
+        "F_rms": 0.9833431947746817,
+        "zp_hist": {
+          "Z14": 20,
+          "Z12": 9,
+          "Z15": 2
+        },
+        "face_gon_hist": {
+          "5": 186,
+          "6": 23
+        },
+        "x_15": 0.06451612903225806,
+        "x_16": 0.0
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 1068,
+            "total_area": 82.05505096689264,
+            "S_cell": 5.293874255928559,
+            "A_sphere": 1.0946858311416594,
+            "max_vol_err": 5.951e-14
+          },
+          {
+            "level": 1,
+            "facets": 4272,
+            "total_area": 82.03072042077085,
+            "S_cell": 5.292304543275541,
+            "A_sphere": 1.0943612404700358,
+            "max_vol_err": 4.863e-14
+          },
+          {
+            "level": 2,
+            "facets": 17088,
+            "total_area": 82.02498024261756,
+            "S_cell": 5.291934209201135,
+            "A_sphere": 1.0942846614950843,
+            "max_vol_err": 7.063e-13
+          }
+        ],
+        "best_m1_S_cell": 5.291934209201135,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 82.02310277911575,
+          "S_cell": 5.291813082523599,
+          "A_sphere": 1.0942596144971275,
+          "max_vol_err": 1.152e-12,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.291813082523597,
+          "quad_diff": 1.8336586729292915e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.007996289102308651,
+      "S_cell_continuum_est": 5.291813082523599,
+      "S_cell_pl_upper_bound": 5.291934209201135,
+      "A_sphere_est": 1.0942596144971275,
+      "Q_iso_est": 0.7632009223697566,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 7.10320691155172e-13,
+        "sum_volume_vs_torus_rel_err": 3.438110011742405e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/skt_s3t.fe",
+      "mesh_cells_json": "structures/candidates/skt_s3t_cells.json",
+      "geom_audit_json": "experiments/results/S2_skt_s3t_geom_audit.json",
+      "runtime_sec": 52.59,
+      "k_squares": 3,
+      "opt_params": {
+        "c": 1.0051307566341627,
+        "tri_y": 0.994551587255426,
+        "sq_y": 1.0009266973043787,
+        "sq_disp": 0.24904780423525594
+      }
+    },
+    {
+      "id": "skt_s4t",
+      "name": "Sadoc-Mosseri s^4t Intergrowth (N=39)",
+      "n_cells": 39,
+      "periods": [
+        [
+          1.9988068704313204,
+          0.0,
+          0.0
+        ],
+        [
+          0.9994034352156602,
+          9.722103470448296,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.006936052119956
+        ]
+      ],
+      "voronoi_unequal": {
+        "S_cell": 5.2931870820059475,
+        "A_sphere": 1.0945437349149176,
+        "vol_min": 0.8908944781679751,
+        "vol_max": 1.0878748538425116,
+        "vol_cv": 0.03778881874778493
+      },
+      "laguerre_equal_vol": {
+        "S_cell": 5.299228802451096,
+        "A_sphere": 1.0957930629962591,
+        "newton_iters": 3,
+        "max_vol_rel_err": 9.757750163430507e-13
+      },
+      "topology": {
+        "mean_faces": 13.487179487179487,
+        "F_rms": 0.9615792432377274,
+        "zp_hist": {
+          "Z14": 26,
+          "Z12": 11,
+          "Z15": 2
+        },
+        "face_gon_hist": {
+          "5": 234,
+          "6": 29
+        },
+        "x_15": 0.05128205128205128,
+        "x_16": 0.0
+      },
+      "evolver": {
+        "ok": true,
+        "n_warnings": 0,
+        "n_errors": 0,
+        "m1_levels": [
+          {
+            "level": 0,
+            "facets": 1344,
+            "total_area": 103.21711433081022,
+            "S_cell": 5.2931853502979616,
+            "A_sphere": 1.0945433768262844,
+            "max_vol_err": 1.82e-12
+          },
+          {
+            "level": 1,
+            "facets": 5376,
+            "total_area": 103.18621731842426,
+            "S_cell": 5.291600888124322,
+            "A_sphere": 1.0942157361972082,
+            "max_vol_err": 2.143e-12
+          },
+          {
+            "level": 2,
+            "facets": 21504,
+            "total_area": 103.1789088199835,
+            "S_cell": 5.291226093332489,
+            "A_sphere": 1.0941382348195083,
+            "max_vol_err": 5.29e-13
+          }
+        ],
+        "best_m1_S_cell": 5.291226093332489,
+        "lagrange": {
+          "order": 3,
+          "quad_order": 14,
+          "total_area": 103.17651908303905,
+          "S_cell": 5.291103542719953,
+          "A_sphere": 1.0941128933752926,
+          "max_vol_err": 1.474e-12,
+          "quad_check_order": 20,
+          "quad_check_S_cell": 5.291103542719952,
+          "quad_diff": 1.4575235605335394e-15
+        },
+        "log_tail": ""
+      },
+      "delta_relax": 0.008125259731142975,
+      "S_cell_continuum_est": 5.291103542719953,
+      "S_cell_pl_upper_bound": 5.291226093332489,
+      "A_sphere_est": 1.0941128933752926,
+      "Q_iso_est": 0.7635080004961547,
+      "geom_all_ok": true,
+      "geom_checks": {
+        "shared_face_exact_2occ_opposite_orient": true,
+        "all_holonomy_zero": true,
+        "all_watertight_zero_open_edges": true,
+        "all_euler_chi_eq_2": true,
+        "max_cell_volume_rel_err": 5.286882043264987e-13,
+        "sum_volume_vs_torus_rel_err": 7.287617802667682e-16,
+        "space_filling_volume_exact": true
+      },
+      "fe_file": "structures/candidates/skt_s4t.fe",
+      "mesh_cells_json": "structures/candidates/skt_s4t_cells.json",
+      "geom_audit_json": "experiments/results/S2_skt_s4t_geom_audit.json",
+      "runtime_sec": 67.62,
+      "k_squares": 4,
+      "opt_params": {
+        "c": 1.0040670170834871,
+        "tri_y": 0.9939222061425086,
+        "sq_y": 1.0007978796573744,
+        "sq_disp": 0.24928402600036573
+      }
+    }
+  ],
+  "h5_slope_analysis": [
+    {
+      "id": "fk_Z_opt",
+      "k": 0,
+      "N": 7,
+      "x_15": 0.2857142857142857,
+      "S_cell": 5.306728477773557,
+      "excess_over_wp": 0.018389484773557285,
+      "slope_dS_dx15": 0.0643631967074505
+    },
+    {
+      "id": "fk_H_opt",
+      "k": 1,
+      "N": 15,
+      "x_15": 0.13333333333333333,
+      "S_cell": 5.295504127030393,
+      "excess_over_wp": 0.00716513403039265,
+      "slope_dS_dx15": 0.05373850522794488
+    },
+    {
+      "id": "skt_s2t",
+      "k": 2,
+      "N": 23,
+      "x_15": 0.08695652173913043,
+      "S_cell": 5.293012855265547,
+      "excess_over_wp": 0.004673862265547335,
+      "slope_dS_dx15": 0.05374941605379435
+    },
+    {
+      "id": "skt_s3t",
+      "k": 3,
+      "N": 31,
+      "x_15": 0.06451612903225806,
+      "S_cell": 5.291813082523599,
+      "excess_over_wp": 0.0034740895235989555,
+      "slope_dS_dx15": 0.05384838761578381
+    },
+    {
+      "id": "skt_s4t",
+      "k": 4,
+      "N": 39,
+      "x_15": 0.05128205128205128,
+      "S_cell": 5.291103542719953,
+      "excess_over_wp": 0.002764549719953102,
+      "slope_dS_dx15": 0.05390871953908549
+    }
+  ]
+}
