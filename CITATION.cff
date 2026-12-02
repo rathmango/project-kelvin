@@ -11,7 +11,7 @@ authors:
     affiliation: "Independent Researcher, Seoul, South Korea"
 repository-code: "https://github.com/rathmango/project-kelvin"
 license: Apache-2.0
-# doi: "10.5281/zenodo.XXXXXXX"  # Stamped automatically via paper/scripts/stamp_doi.py after Zenodo DOI reservation
+doi: "10.5281/zenodo.24756008"
 abstract: >-
   Certified computational, variational, and formal-combinatorial investigation of the
   three-dimensional Kelvin problem (equal-volume minimal-area periodic partitions of R^3)

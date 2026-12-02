@@ -18,7 +18,7 @@ cs.LO (Logic in Computer Science)
 52C17, 49Q05 (Primary); 52B10, 65G20, 68V20 (Secondary)
 
 ## Comments
-Self-contained manuscript with 4 multi-panel vector figures, 3 tables, six exact-rational periodic PL witness bundles (verified in pure Python Q arithmetic), Surface Evolver input files, and a zero-dependency Lean 4 (v4.36.0, Palomar-compatible, 15 compared combinatorial theorems verified across 6 Lean kernels) formalization available at https://github.com/rathmango/project-kelvin (AI assistance disclosed in Section 7).
+Self-contained manuscript with 4 multi-panel vector figures, 3 tables, six exact-rational periodic PL witness bundles (verified in pure Python Q arithmetic), Surface Evolver input files, and a zero-dependency Lean 4 (v4.36.0, Palomar-compatible, 15 compared combinatorial theorems verified across 6 Lean kernels) formalization available at https://github.com/rathmango/project-kelvin (Zenodo DOI: 10.5281/zenodo.24756008) (AI assistance disclosed in Section 7).
 
 ## License
 arXiv.org perpetual, non-exclusive license to distribute (or CC BY 4.0)
