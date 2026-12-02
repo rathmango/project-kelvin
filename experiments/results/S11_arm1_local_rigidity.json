@@ -1,0 +1,6196 @@
+{
+  "spec": "S11_Arm1_local_rigidity_complete",
+  "elapsed_s": 266.47,
+  "n_belts_tested": 151,
+  "n_killed_uncapped": 139,
+  "n_survivors": 12,
+  "n_capped_no_sol": 0,
+  "survivors": [
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 0,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 108,
+      "capped": false,
+      "elapsed_s": 0.443,
+      "sample_sols": [
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 12,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 6,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 6,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 6,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 6,
+            "Z12": 2
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 10,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 255,
+      "capped": false,
+      "elapsed_s": 0.705,
+      "sample_sols": [
+        {
+          "n_cells": 20,
+          "type_counts": {
+            "Z14": 18,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 21,
+          "type_counts": {
+            "Z14": 18,
+            "Z12": 3
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 32,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 34,
+          "type_counts": {
+            "Z14": 30,
+            "Z12": 4
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 20,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 538,
+      "capped": false,
+      "elapsed_s": 1.875,
+      "sample_sols": [
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 32,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 27,
+          "type_counts": {
+            "Z14": 24,
+            "Z12": 3
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        3,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 47,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 363,
+      "capped": false,
+      "elapsed_s": 1.121,
+      "sample_sols": [
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 32,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 20,
+          "type_counts": {
+            "Z14": 18,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 14,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 14,
+            "Z12": 2
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        4,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 108,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 249,
+      "capped": false,
+      "elapsed_s": 0.823,
+      "sample_sols": [
+        {
+          "n_cells": 20,
+          "type_counts": {
+            "Z14": 18,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 21,
+          "type_counts": {
+            "Z14": 18,
+            "Z12": 3
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 34,
+          "type_counts": {
+            "Z14": 30,
+            "Z12": 4
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 118,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 305,
+      "capped": false,
+      "elapsed_s": 1.281,
+      "sample_sols": [
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 36
+          }
+        },
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 36
+          }
+        },
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 36
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 35
+          }
+        },
+        {
+          "n_cells": 34,
+          "type_counts": {
+            "Z14": 34
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 119,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 22437,
+      "capped": false,
+      "elapsed_s": 105.9,
+      "sample_sols": [
+        {
+          "n_cells": 43,
+          "type_counts": {
+            "Z14": 37,
+            "Z12": 6
+          }
+        },
+        {
+          "n_cells": 45,
+          "type_counts": {
+            "Z14": 39,
+            "Z12": 6
+          }
+        },
+        {
+          "n_cells": 46,
+          "type_counts": {
+            "Z14": 40,
+            "Z12": 6
+          }
+        },
+        {
+          "n_cells": 44,
+          "type_counts": {
+            "Z14": 38,
+            "Z12": 6
+          }
+        },
+        {
+          "n_cells": 45,
+          "type_counts": {
+            "Z14": 39,
+            "Z12": 6
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 120,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 30,
+      "capped": false,
+      "elapsed_s": 0.027,
+      "sample_sols": [
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        1,
+        2,
+        4,
+        1,
+        2,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 128,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 116,
+      "capped": false,
+      "elapsed_s": 0.503,
+      "sample_sols": [
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 8
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 8
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 8
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 8
+          }
+        },
+        {
+          "n_cells": 12,
+          "type_counts": {
+            "Z14": 12
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        1,
+        2,
+        4,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 136,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 36,
+      "capped": false,
+      "elapsed_s": 0.092,
+      "sample_sols": [
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 137,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 104,
+      "capped": false,
+      "elapsed_s": 0.204,
+      "sample_sols": [
+        {
+          "n_cells": 33,
+          "type_counts": {
+            "Z14": 33
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 31,
+          "type_counts": {
+            "Z14": 31
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 150,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 114,
+      "capped": false,
+      "elapsed_s": 0.226,
+      "sample_sols": [
+        {
+          "n_cells": 33,
+          "type_counts": {
+            "Z14": 33
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 31,
+          "type_counts": {
+            "Z14": 31
+          }
+        }
+      ]
+    }
+  ],
+  "capped": [],
+  "all_belts": [
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 0,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 108,
+      "capped": false,
+      "elapsed_s": 0.443,
+      "sample_sols": [
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 12,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 6,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 6,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 6,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 6,
+            "Z12": 2
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        0,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 1,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 2948,
+      "capped": false,
+      "elapsed_s": 17.327,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        0,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 2,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        0,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 3,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        0,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 4,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 2907,
+      "capped": false,
+      "elapsed_s": 17.126,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 5,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.003,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        1,
+        2,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 6,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.002,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 7,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1349,
+      "capped": false,
+      "elapsed_s": 7.319,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        3,
+        0,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 8,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 6414,
+      "capped": false,
+      "elapsed_s": 38.348,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 9,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 43347,
+      "capped": false,
+      "elapsed_s": 264.803,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 10,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 255,
+      "capped": false,
+      "elapsed_s": 0.705,
+      "sample_sols": [
+        {
+          "n_cells": 20,
+          "type_counts": {
+            "Z14": 18,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 21,
+          "type_counts": {
+            "Z14": 18,
+            "Z12": 3
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 32,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 34,
+          "type_counts": {
+            "Z14": 30,
+            "Z12": 4
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        3,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 11,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 12,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 13,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        4,
+        0,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 14,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1982,
+      "capped": false,
+      "elapsed_s": 11.439,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        4,
+        0,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 15,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1324,
+      "capped": false,
+      "elapsed_s": 7.293,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        4,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 16,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 42841,
+      "capped": false,
+      "elapsed_s": 265.694,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 17,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 18,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        4,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 19,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        1,
+        2,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 20,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 538,
+      "capped": false,
+      "elapsed_s": 1.875,
+      "sample_sols": [
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 32,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 27,
+          "type_counts": {
+            "Z14": 24,
+            "Z12": 3
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        3,
+        0,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 21,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 290,
+      "capped": false,
+      "elapsed_s": 1.473,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        3,
+        0,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 22,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 93,
+      "capped": false,
+      "elapsed_s": 0.475,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        3,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 23,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 438,
+      "capped": false,
+      "elapsed_s": 2.441,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 24,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 708,
+      "capped": false,
+      "elapsed_s": 3.252,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        3,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 25,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        3,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 26,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        3,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 27,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        4,
+        0,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 28,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 65,
+      "capped": false,
+      "elapsed_s": 0.332,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        4,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 29,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 5793,
+      "capped": false,
+      "elapsed_s": 35.459,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        4,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 30,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 31,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        4,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 32,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        0,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 33,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1360,
+      "capped": false,
+      "elapsed_s": 6.627,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        1,
+        2,
+        0,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 34,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1005,
+      "capped": false,
+      "elapsed_s": 6.243,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        1,
+        2,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        6,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 35,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.003,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        1,
+        2,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 36,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 157,
+      "capped": false,
+      "elapsed_s": 0.729,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        1,
+        2,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 37,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        1,
+        2,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 38,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        1,
+        2,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 39,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 3438,
+      "capped": false,
+      "elapsed_s": 17.364,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        0,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 40,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 656,
+      "capped": false,
+      "elapsed_s": 2.881,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        0,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 41,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        0,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 42,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        0,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 43,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1475,
+      "capped": false,
+      "elapsed_s": 7.219,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        1,
+        2,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 44,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 755,
+      "capped": false,
+      "elapsed_s": 4.372,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        1,
+        2,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 45,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 3748,
+      "capped": false,
+      "elapsed_s": 18.957,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        3,
+        0,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 46,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 2738,
+      "capped": false,
+      "elapsed_s": 13.367,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        3,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 47,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 363,
+      "capped": false,
+      "elapsed_s": 1.121,
+      "sample_sols": [
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 32,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 20,
+          "type_counts": {
+            "Z14": 18,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 14,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 14,
+            "Z12": 2
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 48,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 498,
+      "capped": false,
+      "elapsed_s": 1.648,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 49,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        3,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 50,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 51,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        4,
+        0,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 52,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        4,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 53,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        4,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 54,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 55,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        4,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 56,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 57,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        0,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 58,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        0,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 59,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        0,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 60,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        1,
+        2,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 61,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        1,
+        2,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 62,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        3,
+        0,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 63,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        3,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 64,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 65,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        3,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 66,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        3,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 67,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        3,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 68,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        4,
+        0,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 69,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        4,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 70,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        4,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 71,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 72,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        4,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 73,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 74,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        0,
+        4,
+        0,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 75,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 285,
+      "capped": false,
+      "elapsed_s": 1.55,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        0,
+        4,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 76,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 454,
+      "capped": false,
+      "elapsed_s": 2.641,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        0,
+        4,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 77,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        0,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 78,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        0,
+        4,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 79,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        0,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 80,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 660,
+      "capped": false,
+      "elapsed_s": 3.117,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        1,
+        2,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        6,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 81,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.003,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        1,
+        2,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 82,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 5048,
+      "capped": false,
+      "elapsed_s": 26.924,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        1,
+        2,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 83,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        1,
+        2,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 84,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        1,
+        2,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 85,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 968,
+      "capped": false,
+      "elapsed_s": 6.059,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        0,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 86,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        0,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 87,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        1,
+        2,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 88,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        1,
+        2,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 89,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        3,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 90,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 91,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        3,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 92,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        3,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 93,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        3,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 94,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        4,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 95,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        4,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 96,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 97,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        4,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 98,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 99,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        0,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z12",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 100,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 650,
+      "capped": false,
+      "elapsed_s": 2.965,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        1,
+        2,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 101,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 5158,
+      "capped": false,
+      "elapsed_s": 26.463,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        1,
+        2,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 102,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 831,
+      "capped": false,
+      "elapsed_s": 5.029,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        3,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 103,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 104,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        3,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 105,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        3,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 106,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 107,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        4,
+        1,
+        2
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 108,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 249,
+      "capped": false,
+      "elapsed_s": 0.823,
+      "sample_sols": [
+        {
+          "n_cells": 20,
+          "type_counts": {
+            "Z14": 18,
+            "Z12": 2
+          }
+        },
+        {
+          "n_cells": 21,
+          "type_counts": {
+            "Z14": 18,
+            "Z12": 3
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 31,
+            "Z12": 4
+          }
+        },
+        {
+          "n_cells": 34,
+          "type_counts": {
+            "Z14": 30,
+            "Z12": 4
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        4,
+        3,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 109,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 110,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 111,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        0,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z12",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 112,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1080,
+      "capped": false,
+      "elapsed_s": 4.273,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        6,
+        5,
+        6,
+        5
+      ],
+      "belt_idx": 113,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        1,
+        2,
+        3,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 114,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.002,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        1,
+        2,
+        3,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 115,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        1,
+        2,
+        4,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 116,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        1,
+        2,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        6,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 117,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.002,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 118,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 305,
+      "capped": false,
+      "elapsed_s": 1.281,
+      "sample_sols": [
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 36
+          }
+        },
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 36
+          }
+        },
+        {
+          "n_cells": 36,
+          "type_counts": {
+            "Z14": 36
+          }
+        },
+        {
+          "n_cells": 35,
+          "type_counts": {
+            "Z14": 35
+          }
+        },
+        {
+          "n_cells": 34,
+          "type_counts": {
+            "Z14": 34
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 119,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 22437,
+      "capped": false,
+      "elapsed_s": 105.9,
+      "sample_sols": [
+        {
+          "n_cells": 43,
+          "type_counts": {
+            "Z14": 37,
+            "Z12": 6
+          }
+        },
+        {
+          "n_cells": 45,
+          "type_counts": {
+            "Z14": 39,
+            "Z12": 6
+          }
+        },
+        {
+          "n_cells": 46,
+          "type_counts": {
+            "Z14": 40,
+            "Z12": 6
+          }
+        },
+        {
+          "n_cells": 44,
+          "type_counts": {
+            "Z14": 38,
+            "Z12": 6
+          }
+        },
+        {
+          "n_cells": 45,
+          "type_counts": {
+            "Z14": 39,
+            "Z12": 6
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 120,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 30,
+      "capped": false,
+      "elapsed_s": 0.027,
+      "sample_sols": [
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        3,
+        3,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 121,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        3,
+        4,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 122,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        3,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 123,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 124,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 125,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 126,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 127,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        4,
+        1,
+        2,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        6,
+        5,
+        5
+      ],
+      "belt_idx": 128,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 116,
+      "capped": false,
+      "elapsed_s": 0.503,
+      "sample_sols": [
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 8
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 8
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 8
+          }
+        },
+        {
+          "n_cells": 8,
+          "type_counts": {
+            "Z14": 8
+          }
+        },
+        {
+          "n_cells": 12,
+          "type_counts": {
+            "Z14": 12
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        1,
+        2,
+        4,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 129,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        4,
+        3,
+        3,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 130,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        4,
+        3,
+        4,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 131,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        4,
+        3,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 132,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        4,
+        4,
+        3,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 133,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        4,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 134,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        4,
+        4,
+        4,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 135,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        1,
+        2,
+        4,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        6,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 136,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 36,
+      "capped": false,
+      "elapsed_s": 0.092,
+      "sample_sols": [
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 137,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 104,
+      "capped": false,
+      "elapsed_s": 0.204,
+      "sample_sols": [
+        {
+          "n_cells": 33,
+          "type_counts": {
+            "Z14": 33
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 31,
+          "type_counts": {
+            "Z14": 31
+          }
+        }
+      ]
+    },
+    {
+      "seq": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 138,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        3,
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 139,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        3,
+        3,
+        3,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 140,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 141,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        3,
+        3,
+        4,
+        3,
+        3,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 142,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        3,
+        3,
+        4,
+        3,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 143,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 144,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 145,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        3,
+        4,
+        3,
+        4,
+        3,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 146,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        3,
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 147,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.0,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        3,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 148,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        3,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 149,
+      "seed_ok": true,
+      "n_solutions": 0,
+      "nodes": 1,
+      "capped": false,
+      "elapsed_s": 0.001,
+      "sample_sols": []
+    },
+    {
+      "seq": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "types": [
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14",
+        "Z14"
+      ],
+      "waist_faces": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "belt_idx": 150,
+      "seed_ok": true,
+      "n_solutions": 5,
+      "nodes": 114,
+      "capped": false,
+      "elapsed_s": 0.226,
+      "sample_sols": [
+        {
+          "n_cells": 33,
+          "type_counts": {
+            "Z14": 33
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 18,
+          "type_counts": {
+            "Z14": 18
+          }
+        },
+        {
+          "n_cells": 16,
+          "type_counts": {
+            "Z14": 16
+          }
+        },
+        {
+          "n_cells": 31,
+          "type_counts": {
+            "Z14": 31
+          }
+        }
+      ]
+    }
+  ]
+}

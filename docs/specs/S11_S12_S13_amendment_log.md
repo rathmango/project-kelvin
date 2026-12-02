@@ -1,0 +1,46 @@
+# Cycle 4 Pre-Registration Amendment & Execution Log (`S11`, `S12`, `S13`)
+
+**Parent Sealed Spec:** `docs/specs/S11_S12_S13_cycle4_specs.md` (committed on `research/cycle4` at `29e1a21` prior to Cycle 4 execution).
+**Post-V5A Corrections Applied:** Reflects independent adversarial audit corrections `V5A-1` through `V5A-9` from `docs/verifications/V5_cycle4_audit.md`.
+
+---
+
+## 1. Spec S11 (`{Z12, Z14}` Local/Periodic Rigidity, Zipper, Twin Slabs & Lean 4)
+
+1. **Abstract 8-Cell Non-Cell-Simple Quotient Counterexample (`V5A-2`) & Lean 4 Statement Scope (`V5A-1`):**
+   - Exhaustive fixed-seed Arm 1 backtracking (`experiments/scripts/run_s11_arm1_local_rigidity.py`, `151` canonical length-6 belts, `5`-solution cap, `0` node-capped) returned `139` exhausted contradictions and `12` solution-limited survivors (`Belt 0` = `A15` class word plus `11` non-`A15` belts all containing equatorial `(5,5)` `Z14` waist edges). Note (`V5A-3`): seed creation always instantiates fresh waist cells rather than branching on arbitrary pre-seed identifications, so Arm 1 is conditional finite backtracking evidence and does not resolve `V4B B1` at full unrestricted-identification scope.
+   - `Belt 128` (`0×Z12 + 8×Z14`) closes into an **abstract closed orientable 8-cell 3-manifold** (`V=48, E=96, F=56, N=8`, $H_1(\mathbb{Z}) = \mathbb{Z}$, $K_4$ vertex links, `0` self-contacts, `32` equatorial `Z14` hex-waist incidences). Per `V5A-2`, every unordered pair of its 8 cells shares **two** faces (`28 × 2 = 56`), so it **fails cell simplicity** as used by the zipper and is **NOT** identified with a smooth right-angled hyperbolic Löbell manifold (where 3 right-angled cells per edge would give $3\pi/2 < 2\pi$).
+   - `KelvinFoam/Z14Unique.lean` (kernel-verified finite disk-peeling enumerator + rooted-code automorphism counts `120/60` and `24/12`, `[propext]` only) and `KelvinFoam/A15NoZ12Z12Rigidity.lean` (built explicitly via `lake build +KelvinFoam.Z14Unique +KelvinFoam.A15NoZ12Z12Rigidity`, `sorry`-free, `native_decide`-free, standard axioms only) prove the conditional class-word waist-belt uniqueness `unique_hex_waist_belt_A15` under `IsolatedZ12 + MeridionalHexWaist + nextD^6 a = a`, the antipodal 4-slot blocking table `z14_antipodal_4_blocked_bool`, the arithmetic counting step `finite_exact_stoichiometry_1_to_3` (taking the `20*n14` Z12-facing dart count as explicit hypothesis), and the 576-dart abstract 8-cell counterexample violating `MeridionalHexWaist`. A full arbitrary-$N$ universal-cover rigidity theorem remains **open** (`V5A-1`, `V5A-9`).
+2. **Arm 2 Periodic Zipper, `V5A-4` Control Serialization, & Pure-`Z14` Counts:**
+   - All `N = 1..12` tuples (`78` restricted `no-Z12-Z12` + `90` unrestricted) were searched **100% uncapped** (`budget = 3,000,000` nodes, `4`-solution cap), establishing an exact uncapped horizon of **`N = 12`** in both modes (`A15 (2,6)` unique with $b_1 \ge 3$; `0` non-`A15` solutions). For $N \in \{13, 14\}$ (`budget = 500,000`) and $N \in \{15..36\}$ (`budget = 60,000`), capped flags are recorded per tuple (`226/406` capped in `11A_noZ12`, `258/434` in `11A_unres`, `74/74` in `11B`); no universal search conclusion extends beyond $N = 12$.
+   - Corrected pure-`Z14` accepted gluing leaf totals across `N = 1..12` (`V5A-4`): **`1,172,708`** accepted leaves (`1,118,254` with modular $b_1=0$, `53,952` with $b_1=1$, `502` with $b_1=2$, `0` with $b_1 \ge 3$; un-deduplicated under global isomorphism).
+   - Per `V5A-4`, full raw `sigma`, `mates`, and integer `gains` for the `A15 (2,6)` restricted/unrestricted and `2×A15 (4,12)` controls have been persisted in `experiments/results/S11_arm2_periodic_zipper_results.json` (and `run_s11_arm2_periodic_zipper.py` updated so all future `b1_Z >= 3` witnesses serialize `sigma`, `mates`, `gains`).
+   - Sweep `11C` (`V5A-5`): specific flat Laguerre point-set probe across `25` explicit `(100)/(110)/(210)` configurations (`2` pristine `A15` controls at $N=32, 40$ reproducing `S_Lag = 5.2969504`, `19` instantiated non-pure faulted complexes all bearing quads, and `4` degenerate coincident-site seeds). No Plateau SE relaxation or `N=12, 20` slabs were executed in `11C`.
+
+---
+
+## 2. Spec S12 (`3D A15` Point-Defect Spectroscopy)
+
+1. **Expanded Canonical Interstitial Orbit Coverage (`8` $\to$ `10` Systems):**
+   - Evaluates **ALL 5 canonical crystallographic defect orbits** (`Vac-Z12`, `Vac-Z14`, `Int-V1a-16i`, `Int-V1b-24k`, `Int-V2-6c`) $\times$ 2 supercells (`2×2×1` $N \in \{31,33\}$ and `2×2×2` $N \in \{63,65\}$) = **10 systems** (strict superset of the sealed 8-system matrix).
+2. **Higher-Order Lagrange `p4` Resolution Ladder & Plateau-Complex Audit (`V5A-7`):**
+   - For $N \in \{31, 32, 33\}$, `p4/r2` runs cleanly directly on the converged equiangulated `M1/r2` dump.
+   - For $N \in \{63, 64, 65\}$, `p4/r1` (two full `g 80; hessian_seek; hessian_seek;` convergence rounds; resolves `A15 2×2×2` $N=64$ to `5.28833900`) runs alongside `M1/r2`.
+   - Per `V5A-7` and `V5B-6`, `audit_periodic_mesh.py` has been upgraded to enforce `max_vol_rel_err < 1e-12`, `n_gt3_sheet_edges == 0`, AND exact **reduced simple $K_4$ vertex-link adjacency** (`n_k4_junction_verts`, `n_non_k4_junction_verts == 0`, `is_simple_plateau_complex`).
+3. **Post-`V5B` Corrections Applied (`V5B-1`..`V5B-6`):**
+   - `V5B-1`: `cal_s3t_1x1x4_N31` achieved `p4/r2 = 5.2918120676` (`ΔE = +0.1076654`), which is `3.24e-8` below the sealed lower bound `5.29181210` (due to `p4` lowering energy slightly below S2's `p3` `5.29181308`); the 10-system matrix is therefore recorded as executed under the weaker script gate, keeping formal sealed `G0-2` / `PASS`/`KILL` open.
+   - `V5B-2`: In the archived `A15` orientation (`Pm-3n` Hall 520), `(1/4, 0, 1/2)` is occupied **`6c`** and `(0, 1/4, 1/2)` is empty **`6d`** (archived aliases `Vac-Z14` / `Int-V2-6c` retained for file traceability); `16i` `(0.21,0.21,0.21)` and `24k` `(0,0.1575,0.3150)` are rounded interstitial seeds within `2.0e-5` of exact equal-volume dual vertices; `2×2×1` rows are single representatives of anisotropic short-axis sub-orbits.
+   - `V5B-3`..`V5B-5`: `200/200` inner Laguerre solves succeeded while all `200` outer `L-BFGS-B` runs exited at their evaluation cap; `M1/r2`, `M1/r3`, `p4/r1`, `p4/r2` levels are reported separately alongside Codex's `Vac-Z12 N63 b1` `p4/r1 = 5.30196736` (`ΔE = +0.858588`), nonzero PL residual stress (`2.3e-7..8.2e-6` descent on probe), and both changed-cell (`6..14`) and sealed 1-neighbor `N_core` (`24..54`, `Δe_core = 0.0138..0.0314`) counts.
+
+---
+
+## 3. Spec S13 (`S9-B` Audit Closure — Scoped Per `V5A-6`..`V5A-9`)
+
+1. **Part A (`G0-3A` Exact Rational $\mathbb{Q}$ Witness + `A1`/`A2` Locked SE + `V5A-6` Persistence):**
+   - `G0-3A` (`s9b_nr_014`, $N=12$): **proved `[P]`** over exact rational $\mathbb{Q}$ to possess a regular weighted-Delaunay realization at its unwrapped SE-relaxed cell centroids (`min_tet_det_Q = 0.536809`, Schur-complement height margin `+0.23855039`, reversed-side / radical-center power gap `+0.18161709 > 0` across all `53,480` non-incident images).
+   - `A1` (`10` collapsed S9-B topologies) and `A2` (`10` co-adapted topologies): all `20` current dumps strictly preserve signed incidence under `330`-step topology-locked SE (`NO t; NO o; NO u; NO r;`); `19/20` pinch below `min_edge = 1e-4` and/or self-intersect; the sole positive-edge survivor (`A2 nr014`, `S = 5.312587`) is `G0-3A`'s exact $\mathbb{Q}$-regular topology. Note (`V5A-7`): smoothing moved vertices toward wrapped neighbor averages without tangential projection.
+   - Per `V5A-6`, exact adapted coordinates `X_adapted`, periods `P`, `tets_serialized`, sorted active ridge keys, and exact rational $\mathbb{Q}$ (`fractions.Fraction`) Farkas multipliers (`bound_Q < -0.05` on all 10 `A2` placements) have been persisted in `experiments/results/S13_s9b_closure_results.json`.
+2. **Part B (`G0-3B` Repaired Crystallography & `178`-Family Sweep — `V5A-8`, `V5A-9`):**
+   - `G0-3B` verified exact Hall operator sets for all `16` space groups (`#194 P6_3/mmc` with `C14` $S_{\text{r2}} = 5.324283$ matching `S2`'s `5.324284`, `#131 4k`, `#214 24g/24h`, hexagonal/rhombohedral 27-image minimum-image distances, and cross-process SHA-256 catalog determinism).
+   - `178` distinct nominal `4–9` DOF families spanning all `4` crystal systems (`15` eligible space groups; cubic `Ia-3d` requires $\ge 64$ primitive sites for `4` DOFs) yielded `164` usable inner Laguerre solves (`160` unambiguous population matches, `4` orbit-deduplication site drops, `14` failures; `0` TCP recovered from random starts, including nominal $\sigma$ at `5.532`). Measured SE `M1/r2` finalists (`I4_1/amd::16h+16h+16h` `5.307079` simple Plateau Kelvin 24-cell supercell; `P6_3/mmc` collapsed; `Pm-3n` `5.349090` and `R-3m` `5.370806` with 4-sheet edges) yielded zero competitive basins (`< 5.2920` TCP or `< 5.3020` non-TCP).
+   - **Honest Gate Status (`V5A-8`, `V5A-9`):** `V4B B6` and `B8` are **partially addressed** (`[V/C]`); full sealed `G9-B` closure remains **open** pending strict generic-population enforcement, full stage-2/basin-hop exit logging, and a seeded $\sigma$ sensitivity control if a formal Wyckoff `KILL` is ever required.

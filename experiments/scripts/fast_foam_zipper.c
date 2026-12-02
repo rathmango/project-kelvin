@@ -25,9 +25,9 @@
 #include <string.h>
 #include <stdio.h>
 
-#define MAX_N    32
-#define MAX_HF   512
-#define MAX_D    2560
+#define MAX_N    40
+#define MAX_HF   640
+#define MAX_D    3200
 #define MAX_DEG  6
 #define MAX_TYPES 3
 #define MAX_ORBS 40
@@ -91,9 +91,10 @@ typedef struct {
 
     int adj_cnt[MAX_N][MAX_N];
 
-    /* Solutions buffer (mate_hf arrays + b1) */
+    /* Solutions buffer (mate_hf arrays + optional sigma_d arrays + b1) */
     int n_sols;
     int *sol_mates;   /* size max_sols * n_hf */
+    int *sol_sigma;   /* optional, size max_sols * n_d */
     int *sol_b1;      /* size max_sols */
 
     const PolyProto *protos;
@@ -403,9 +404,10 @@ static int collect_cands(ZipperState *S, int h, const int first_unused[MAX_TYPES
         }
     }
 
-    /* 2. Already-used cells: all unglued half-faces of degree k */
+    /* 2. Already-used cells (AND source cell ca itself if unanchored root & !require_cell_simple):
+       all unglued half-faces of degree k */
     for (int c2 = 0; c2 < S->N; c2++) {
-        if (S->hf_used_cnt[c2] == 0) continue;
+        if (S->hf_used_cnt[c2] == 0 && !(c2 == ca && !S->require_cell_simple)) continue;
         if (S->forbid_z12_z12 && cta == 0 && S->cell_type[c2] == 0) continue;
         if (S->require_cell_simple && (ca == c2 || S->adj_cnt[ca][c2] > 0)) continue;
         int h0 = S->cell_hf_off[c2], hc = S->cell_hf_cnt[c2];
@@ -472,6 +474,9 @@ static void dfs(ZipperState *S) {
             else S->n_b1_ge3++;
             if (b1 >= S->min_b1 && S->n_sols < S->max_sols) {
                 memcpy(S->sol_mates + (size_t)S->n_sols * S->n_hf, S->mate_hf, (size_t)S->n_hf * sizeof(int));
+                if (S->sol_sigma) {
+                    memcpy(S->sol_sigma + (size_t)S->n_sols * S->n_d, S->sigma_d, (size_t)S->n_d * sizeof(int));
+                }
                 S->sol_b1[S->n_sols] = b1;
                 S->n_sols++;
             }
@@ -504,8 +509,8 @@ static void dfs(ZipperState *S) {
     }
 }
 
-/* External ctypes entry point */
-int run_zipper_search(
+/* External ctypes entry point (v2: full sigma export + explicit capacity guards) */
+int run_zipper_search_v2(
     const PolyProto *protos,
     int N,
     const int *cell_types,
@@ -515,9 +520,11 @@ int run_zipper_search(
     int max_sols,
     int64_t max_nodes,
     int *out_sol_mates,
+    int *out_sol_sigma,
     int *out_sol_b1,
     int64_t *out_stats /* [nodes, n_manifolds, b1_0, b1_1, b1_2, b1_ge3, n_sols, n_hf] */
 ) {
+    if (N <= 0 || N > MAX_N) return -2;
     ZipperState *S = (ZipperState *)calloc(1, sizeof(ZipperState));
     if (!S) return -1;
     S->protos = protos;
@@ -528,11 +535,16 @@ int run_zipper_search(
     S->max_sols = max_sols;
     S->max_nodes = max_nodes;
     S->sol_mates = out_sol_mates;
+    S->sol_sigma = out_sol_sigma;
     S->sol_b1 = out_sol_b1;
 
     int hf_off = 0, d_off = 0;
     for (int c = 0; c < N; c++) {
         int tp = cell_types[c];
+        if (tp < 0 || tp >= MAX_TYPES) { free(S); return -2; }
+        if (hf_off + protos[tp].n_faces > MAX_HF || d_off + protos[tp].n_darts > MAX_D) {
+            free(S); return -2;
+        }
         S->cell_type[c] = tp;
         S->cell_hf_off[c] = hf_off;
         S->cell_hf_cnt[c] = protos[tp].n_faces;
@@ -567,9 +579,6 @@ int run_zipper_search(
     if (N >= 2 && cell_types[0] == 1 && cell_types[1] == 1) {
         int q0 = S->hf_dart_off[S->cell_hf_off[0]];
         int q1_off = S->hf_dart_off[S->cell_hf_off[1]];
-        /* Up to Z13_iso_0's orientation-preserving order-2 symmetry (180-deg rotation of quad),
-           r=0 and r=2 are equivalent (0-deg), r=1 and r=3 are equivalent (90-deg),
-           but we test all 4 rotations to keep the proof 100% assumption-free! */
         for (int r = 0; r < 4; r++) {
             int saved = 0;
             if (glue_and_prop(S, q0, q1_off + r, &saved)) {
@@ -593,4 +602,24 @@ int run_zipper_search(
     int res = S->n_sols;
     free(S);
     return res;
+}
+
+/* Backward-compatible v1 wrapper */
+int run_zipper_search(
+    const PolyProto *protos,
+    int N,
+    const int *cell_types,
+    int forbid_z12_z12,
+    int require_cell_simple,
+    int min_b1,
+    int max_sols,
+    int64_t max_nodes,
+    int *out_sol_mates,
+    int *out_sol_b1,
+    int64_t *out_stats
+) {
+    return run_zipper_search_v2(
+        protos, N, cell_types, forbid_z12_z12, require_cell_simple,
+        min_b1, max_sols, max_nodes, out_sol_mates, NULL, out_sol_b1, out_stats
+    );
 }

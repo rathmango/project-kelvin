@@ -1,0 +1,35 @@
+{
+  "id": "s12_Int_V2_6d_N65",
+  "name": "A15 2×2×2 + 6d Interstitial Point Defect (N=65, Dilute Reference, V5B)",
+  "family": "A15 0D Point Defect (Dilute Non-TCP Reference, ΔE_def = +0.7049 > 0)",
+  "category": "reference",
+  "space_group": "P1 (2×2×2 A15 supercell + empty 6d interstitial)",
+  "n_cells": 65,
+  "S_cell": 5.2991837780,
+  "S_cell_linear_ub": 5.2993462787,
+  "A_sphere": 1.0957837530,
+  "Q_iso": 0.7600179726,
+  "mean_faces": 13.5384615385,
+  "cell_types_summary": "12×Z12 + 40×Z14 (A15 matrix) + 13 defect core cells (8×Z13(1,10,2) + 4×Z15(1,10,4) + 1×Z12(4,4,4); 16 quad half-faces)",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V5_cycle4_audit.md",
+  "mesh_cells_json": "structures/candidates/s12_Int_V2_6d_N65_cells.json",
+  "geom_audit_json": "experiments/results/S12_Int_V2_6d_N65_r2_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 2,
+      "facets": 35360,
+      "S_cell": 5.299346278699,
+      "max_vol_err": 4.463e-14
+    }
+  ],
+  "convergence_m2": [
+    {
+      "level": 1,
+      "facets": 8840,
+      "S_cell": 5.299183777975,
+      "max_vol_err": 6.1e-14
+    }
+  ],
+  "notes": "Independently verified in V5B (Codex gpt-6.2-sol xhigh): Dilute A15-hosted 0D interstitial point defect at empty 6d site (0, 1/4, 1/2) in 2x2x2 supercell (N=65). Independently audited M1/r2 PL S = 5.299346278699 (0 improper intersections, max vol err 4.6e-14, 375 exact K4 junction links, 0 >3-sheet edges), independent fixed-lattice Lagrange p4/r1 S = 5.299183777975. Positive defect formation energy Delta E_def = +0.70491 > 0 (sealed 1-neighbor N_core = 49, Delta e_core = +0.01439; 6.5x more expensive than 2D s3t stacking fault +0.10767); achieves sub-5.300 global non-TCP S_cell purely via 1/N dilution (H-Art-2 reference, NOT a competitive bulk non-TCP crystal). Nonzero residual PL metric stress (~1.75e-6 descent on probe) disclosed per V5B-4."
+}
