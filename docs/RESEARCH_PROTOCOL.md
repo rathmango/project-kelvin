@@ -17,7 +17,7 @@ This document is the operational runbook for [AGENTS.md](../AGENTS.md).
 
 - **Orca Project / Worktree:** `c2b10acb-5d11-48f8-a637-a3b9c4d6921f::/Users/mingyu/project-kelvin` (`repo:c2b10acb-5d11-48f8-a637-a3b9c4d6921f`)
 - **Repository Path:** `/Users/mingyu/project-kelvin`
-- **Active Research Branch:** `research/cycle1`
+- **Active Research Branch:** `research/cycle2` (branched from `research/cycle1` commit `9177ccd`)
 - **Orchestration Run ID:** `run_4a2574d28cf5`
 
 | Role | Agent | Model | Effort | Language | Dispatch ID | Status |
