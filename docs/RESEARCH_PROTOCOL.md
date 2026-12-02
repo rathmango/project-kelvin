@@ -22,7 +22,7 @@ This document is the operational runbook for [AGENTS.md](../AGENTS.md).
 
 | Role | Agent | Model | Effort | Language | Dispatch ID | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | `ctx_e85879605060` | active (kept open, uncontaminated standby) |
+| Abduction Debate Partner | `antigravity` (`agy`) | `gemini-4-carbon-high` | `high` | English | `ctx_fedb9cd8b8ea` (latest follow-up `ctx_50f6ee675ce0`) | active (kept open, D1 converged) |
 | Independent Verifier (Primary) | `antigravity` (`agy`) | `claude-opus-5-5-high` | `high` | English | `ctx_6c473d394ecc` | stopped (3rd-party quota exhausted at Cycle 1 init) |
 | Independent Verifier (Quota Fallback) | `claude` (Claude Code) | `opus` | `xhigh` | English | `ctx_a009fc2ea813` (latest follow-up `ctx_6f3e054ab1a2`) | active (kept open, primary verifier) |
 
