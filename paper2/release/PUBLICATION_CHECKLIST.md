@@ -9,9 +9,9 @@ This checklist cleanly separates **locally completed & verified artifacts** (on 
 ## 1. GitHub Public Branch & Frozen Release (`v2.0.0-paper2`)
 
 ### Completed Locally
-- Isolated Lean 4 (`v4.36.0`) selected project under `formalization_a15/` (`Challenge.lean` = 289 lines / 27.1 KiB, zero external imports, 7 compared theorems) — **locally verified via Stage A (`palomar_local_check.py --project-path formalization_a15`, all six checkers) and independent 7-pass Stage B (`palomar_a15_review.json`, `outcome: neutral`)**.
-- Pure-`A15` Paper 2 manuscript (`paper2/main.tex`, `paper2/main.pdf`, `paper2/main.bbl`, `paper2/references.bib`, `paper2/figures/fig1..3.{pdf,png}`) — **17 pages, compiled with Tectonic, visually verified page-by-page, `verify_paper2.py` 0 errors, independently audited in `paper2/audit/PAPER2_FACTUAL_AUDIT.md`**.
-- Companion Group 4 archival technical note (`paper2_note/main.pdf`, 6 pages, Zenodo only) + revised Paper 1 `v1.1.0` (`paper/main.pdf`, 23 pages).
+- Isolated Lean 4 (`v4.36.0`) selected project under `formalization_a15/` (`Challenge.lean` = 291 lines / 27.3 kB, zero external imports, 7 compared theorems) — **locally verified via Stage A (`docs/verifications/palomar_a15_mechanical.json`, all six checkers passing with `dirty: false`) and audited via independent 7-pass local Stage B pre-flight (`docs/verifications/palomar_a15_review.json`; confirm `gate_pass: true` and `outcome: neutral` in that pinned review artifact prior to official Palomar submission)**.
+- Pure-`A15` Paper 2 manuscript (`paper2/main.tex`, `paper2/main.pdf`, `paper2/main.bbl`, `paper2/references.bib`, `paper2/figures/fig1..3.{pdf,png}`) — **19 pages, compiled with Tectonic, visually verified, `verify_paper2.py` 0 errors, independently audited in `paper2/audit/PAPER2_FACTUAL_AUDIT.md`**.
+- Companion Group 4 archival technical note (`paper2_note/main.pdf`, 7 pages, Zenodo only) + revised Paper 1 `v1.1.0` (`paper/main.pdf`, 23 pages), with all release archives built and checksum-verified under `paper/release/`, `paper2/release/`, and `paper2_note/release/`.
 
 ### Manual Steps (Mingyu Jeong)
 1. Push branch `paper2-release` (and/or merge into `main`) on `https://github.com/rathmango/project-kelvin` and record the exact immutable 40-char commit SHA.
@@ -39,7 +39,7 @@ This checklist cleanly separates **locally completed & verified artifacts** (on 
 
 ## 3. Palomar Registry Submission (`formalization_a15/` ONLY)
 
-> **Honest Pre-Flight Status:** `formalization_a15/` passed **local** `palomar-preflight` Stage A (6 checkers via `lake comparator --paranoid`) and independent 7-pass Stage B (`outcome: neutral`) against pinned `PalomarPolicy` (`4edd8c6c`). Local pre-flight compliance does **not** guarantee official acceptance and is **not** an issued Palomar Registry ID until officially registered.
+> **Honest Pre-Flight Status:** `formalization_a15/` passed **local** `palomar-preflight` Stage A (`docs/verifications/palomar_a15_mechanical.json`, 6 checkers via `lake comparator --paranoid`, `dirty: false`) against pinned `PalomarPolicy` (`4edd8c6c`). Check the accompanying independent 7-pass local Stage B review record (`docs/verifications/palomar_a15_review.json` and `docs/verifications/palomar_a15_review_summary.md`) at the final pinned commit before submitting. Local pre-flight compliance does **not** guarantee official acceptance and is **not** an issued Palomar Registry ID until officially registered.
 
 ### Manual Steps (Mingyu Jeong)
 1. After pushing the final commit (with Paper 2 DOI stamped if desired) to `https://github.com/rathmango/project-kelvin`, submit the immutable 40-char commit SHA at <https://submit.palomar-registry.org/> with:

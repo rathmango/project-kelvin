@@ -482,8 +482,9 @@ def make_fig4() -> None:
     ax1.set_title(r"(a) Audited SE Hierarchy & S13 Non-Laguerre Closure", pad=8)
 
     # --- Panel (b): S16 148-family sweep + 7 SE finalists ---
+    n_nt_in = sum(1 for p in nontcp_pts if 5 <= p[0] <= 57 and 5.286 <= p[1] <= 5.445)
     ax2.scatter([p[0] for p in nontcp_pts], [p[1] for p in nontcp_pts], s=22, alpha=0.58,
-                color=C_GRAY, edgecolor="none", label=f"S16 non-TCP Laguerre ({len(nontcp_pts)} fam.)", zorder=2)
+                color=C_GRAY, edgecolor="none", label=f"S16 non-TCP Laguerre ({n_nt_in}/{len(nontcp_pts)} in view)", zorder=2)
     ax2.scatter([p[0] for p in tcp_pts], [p[1] for p in tcp_pts], s=48, marker="D",
                 color=C_BLUE, edgecolor="#111111", lw=0.55, label=f"S16 blind TCP ($\\sigma$, {len(tcp_pts)} fam.)", zorder=4)
 
@@ -502,7 +503,7 @@ def make_fig4() -> None:
     ax2.scatter([], [], s=62, marker="*", color=C_TEAL, edgecolor="#111111", lw=0.6,
                 label=r"SE $r{=}2$ blind TCP controls ($\sigma$, $C14$)")
     ax2.scatter([], [], s=46, marker="s", color=C_RED, edgecolor="#111111", lw=0.6,
-                label=r"SE $r{=}2$ top-5 non-TCP finalists ($0 < 5.302$)")
+                label=r"SE $r{=}2$ top-5 non-TCP finalists (0 of 5 $< 5.302$)")
 
     # Direct labels for key finalists
     ax2.annotate(r"blind $\sigma$ ($5.29431$)", xy=(30, 5.294305), xytext=(33.5, 5.2915),
@@ -521,12 +522,12 @@ def make_fig4() -> None:
     ax2.text(55.5, 5.3005, "S16 non-TCP threshold ($5.3020$)", ha="right", va="top", fontsize=7.0, color=C_RED)
 
     ax2.set_xlabel(r"Primitive cell count $N_{\mathrm{prim}}$")
-    ax2.set_ylabel(r"Specific area $S_{\mathrm{Lag}}$ (148 fam.) $\rightarrow$ $S_{M1/r2}$ (7 finalists)")
+    ax2.set_ylabel(r"Specific area $S_{\mathrm{Lag}}$ (zoom: 15/148) $\rightarrow$ $S_{M1/r2}$ (7 fin.)")
     ax2.set_xlim(5, 57)
     ax2.set_ylim(5.286, 5.445)
     ax2.grid(True, zorder=0)
-    ax2.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=7.1)
-    ax2.set_title(r"(b) Blind-$\sigma$-Calibrated $4$–$9$ DOF Wyckoff Sweep ($148$ Fam.)", pad=8)
+    ax2.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=7.0)
+    ax2.set_title(r"(b) S16 Wyckoff Sweep (Low-Area Zoom: 15/148 Fam. in View)", pad=8)
 
     fig.tight_layout(w_pad=2.1)
     save_fig(fig, "fig4_s13_s16_landscape")

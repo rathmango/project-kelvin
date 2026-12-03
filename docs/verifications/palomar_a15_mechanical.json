@@ -1,6 +1,6 @@
 {
   "schema": "palomar-local-preflight-v1",
-  "checked_at": "2026-12-03T08:11:36Z",
+  "checked_at": "2026-12-03T09:10:03Z",
   "status": "pass",
   "upstream_pins": {
     "PalomarPolicy": "4edd8c6c26840049501177ee876baa45d4cb998b",
@@ -10,14 +10,14 @@
   "source": {
     "repo_root": "/Users/mingyu/project-kelvin",
     "project_path": "formalization_a15",
-    "commit": "58ef9d566c517eaab2d6537868a04c96e65ee949",
+    "commit": "b9a587cea8deb295e3e0f880a247cb0e5ded0aab",
     "branch": "paper2-release",
-    "dirty": true
+    "dirty": false
   },
   "checks": {
     "repository_hygiene": {
-      "files_scanned": 528,
-      "total_bytes": 97696671,
+      "files_scanned": 543,
+      "total_bytes": 98134002,
       "compiled_artifacts": [],
       "lfs_files": [],
       "submodule_errors": []
@@ -41,7 +41,7 @@
         ],
         "bwrap_sandbox": false,
         "returncode": 0,
-        "stdout": "orry`\nBuild completed successfully (4 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry, KelvinA15.A15UC.unique_hex_waist_belt_p2, KelvinA15.A15UC.a15Inf_is_valid_model_p2, KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2, KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2, KelvinA15.A15UC.a15Inf_covering_hom_unique_p2, KelvinA15.A15UC.meridional_waist_sharpness_counterexample, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge\nBuilding Solution\nBuild completed successfully (14 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry, KelvinA15.A15UC.unique_hex_waist_belt_p2, KelvinA15.A15UC.a15Inf_is_valid_model_p2, KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2, KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2, KelvinA15.A15UC.a15Inf_covering_hom_unique_p2, KelvinA15.A15UC.meridional_waist_sharpness_counterexample, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution\nRunning Lean paranoid kernel on solution\nLean paranoid kernel accepts the solution\nRunning lean4lean kernel on solution\n[anonymous]:thmDecl KelvinA15.z14_tables_valid: lean4lean took 1127\n[anonymous]:thmDecl KelvinA15.A15UC.z12Aut_valid_bool: lean4lean took 17311\n[anonymous]:thmDecl _private.KelvinA15.A15Bridge.0.KelvinA15.A15UC.lobell8_tree_axioms: lean4lean took 2050\n[anonymous]:thmDecl KelvinA15.A15UC.a15_npt_eq_bool: lean4lean took 3496\n[anonymous]:thmDecl KelvinA15.A15UC.a15_same_cell_npt_bool: lean4lean took 4638\n[anonymous]:thmDecl KelvinA15.A15UC.z14Aut_valid_bool: lean4lean took 7438\n[anonymous]:thmDecl KelvinA15.A15UC.a15_shift_anti_bool: lean4lean took 1380\n[anonymous]:thmDecl KelvinA15.A15UC.a15_edge_3cycle_bool: lean4lean took 3081\n[anonymous]:thmDecl KelvinA15.A15UC.a15_sigma_rev_next_bool: lean4lean took 2144\n[anonymous]:thmDecl KelvinA15.A15UC.a15_sigma_deg_bool: lean4lean took 3342\n[anonymous]:thmDecl KelvinA15.A15UC.z12Comp_valid_bool: lean4lean took 3221\n[anonymous]:thmDecl KelvinA15.A15UC.z14_m1_m2_twin_hex_bool: lean4lean took 1029\n[anonymous]:thmDecl KelvinA15.A15UC.sigmaCanon_valid_bool: lean4lean took 4970\n[anonymous]:thmDecl KelvinA15.A15UC.z14Comp_valid_bool: lean4lean took 3382\n[anonymous]:thmDecl KelvinA15.A15UC.words_endpoint_check: lean4lean took 3674\n[anonymous]:thmDecl KelvinA15.A15UC.a15Inf_localWord_reaches_all: lean4lean took 1422\n[anonymous]:thmDecl KelvinA15.A15UC.same_hf_is_nextN_bool: lean4lean took 1434\n[anonymous]:thmDecl KelvinA15.A15UC.faceGroup3_ok: lean4lean took 2342\n[anonymous]:thmDecl KelvinA15.A15UC.faceGroup4_ok: lean4lean took 2561\n[anonymous]:thmDecl KelvinA15.A15UC.faceGroup5_ok: lean4lean took 3353\n[anonymous]:thmDecl KelvinA15.A15UC.faceGroup0_ok: lean4lean took 4140\n[anonymous]:thmDecl KelvinA15.A15UC.a15Inf_universal_covering_local_cell_bij: lean4lean took 2542\n[anonymous]:thmDecl KelvinA15.A15UC.a15_iso_mer_bool: lean4lean took 2133\nchecked 3326 declarations\nlean4lean kernel accepts the solution\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning con-leche kernel on solution\ncon-leche: accepted 3325 declarations (--verified)\ncon-leche kernel accepts the solution\nRunning con-ron kernel on solution\ncon-ron: accepted 3325 declarations (--verified)\ncon-ron kernel accepts the solution\nRunning Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!\n",
+        "stdout": "ing: Challenge.lean:274:8: declaration uses `sorry`\nwarning: Challenge.lean:282:8: declaration uses `sorry`\nwarning: Challenge.lean:286:8: declaration uses `sorry`\nBuild completed successfully (4 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry, KelvinA15.A15UC.unique_hex_waist_belt_p2, KelvinA15.A15UC.a15Inf_is_valid_model_p2, KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2, KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2, KelvinA15.A15UC.a15Inf_covering_hom_unique_p2, KelvinA15.A15UC.meridional_waist_sharpness_counterexample, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge\nBuilding Solution\nBuild completed successfully (14 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry, KelvinA15.A15UC.unique_hex_waist_belt_p2, KelvinA15.A15UC.a15Inf_is_valid_model_p2, KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2, KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2, KelvinA15.A15UC.a15Inf_covering_hom_unique_p2, KelvinA15.A15UC.meridional_waist_sharpness_counterexample, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution\nRunning Lean paranoid kernel on solution\nLean paranoid kernel accepts the solution\nRunning lean4lean kernel on solution\n[anonymous]:thmDecl KelvinA15.z14_tables_valid: lean4lean took 1160\n[anonymous]:thmDecl KelvinA15.A15UC.z12Aut_valid_bool: lean4lean took 18418\n[anonymous]:thmDecl _private.KelvinA15.A15Bridge.0.KelvinA15.A15UC.lobell8_tree_axioms: lean4lean took 1938\n[anonymous]:thmDecl KelvinA15.A15UC.a15_npt_eq_bool: lean4lean took 3106\n[anonymous]:thmDecl KelvinA15.A15UC.a15_same_cell_npt_bool: lean4lean took 4809\n[anonymous]:thmDecl KelvinA15.A15UC.z14Aut_valid_bool: lean4lean took 6232\n[anonymous]:thmDecl KelvinA15.A15UC.a15_edge_3cycle_bool: lean4lean took 2300\n[anonymous]:thmDecl KelvinA15.A15UC.a15_sigma_rev_next_bool: lean4lean took 1483\n[anonymous]:thmDecl KelvinA15.A15UC.a15_sigma_deg_bool: lean4lean took 2359\n[anonymous]:thmDecl KelvinA15.A15UC.z12Comp_valid_bool: lean4lean took 2308\n[anonymous]:thmDecl KelvinA15.A15UC.sigmaCanon_valid_bool: lean4lean took 3850\n[anonymous]:thmDecl KelvinA15.A15UC.z14Comp_valid_bool: lean4lean took 2684\n[anonymous]:thmDecl KelvinA15.A15UC.words_endpoint_check: lean4lean took 3203\n[anonymous]:thmDecl KelvinA15.A15UC.a15Inf_localWord_reaches_all: lean4lean took 1217\n[anonymous]:thmDecl KelvinA15.A15UC.same_hf_is_nextN_bool: lean4lean took 1280\n[anonymous]:thmDecl KelvinA15.A15UC.faceGroup3_ok: lean4lean took 2283\n[anonymous]:thmDecl KelvinA15.A15UC.faceGroup4_ok: lean4lean took 1978\n[anonymous]:thmDecl KelvinA15.A15UC.faceGroup5_ok: lean4lean took 2449\n[anonymous]:thmDecl KelvinA15.A15UC.faceGroup0_ok: lean4lean took 3106\n[anonymous]:thmDecl KelvinA15.A15UC.a15Inf_universal_covering_local_cell_bij: lean4lean took 1930\n[anonymous]:thmDecl KelvinA15.A15UC.a15_iso_mer_bool: lean4lean took 1985\nchecked 3326 declarations\nlean4lean kernel accepts the solution\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning con-leche kernel on solution\ncon-leche: accepted 3325 declarations (--verified)\ncon-leche kernel accepts the solution\nRunning con-ron kernel on solution\ncon-ron: accepted 3325 declarations (--verified)\ncon-ron kernel accepts the solution\nRunning Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!\n",
         "stderr": "WARNING: Sandbox disabled, this run is not trustworthy.\ncon-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
       },
       "axiom_audit": {
@@ -87,7 +87,6 @@
   },
   "errors": [],
   "warnings": [
-    "Working tree has uncommitted changes; official Palomar verifies an immutable 40-char Git commit.",
     "Ran `lake comparator` with `--inadvisably-no-sandbox` on macOS (bwrap requires Linux namespaces); all kernels still checked the exported proof, and official Palomar Linux CI adds bwrap isolation."
   ],
   "lean_toolchain": "leanprover/lean4:v4.36.0",
@@ -121,9 +120,9 @@
   "challenge": {
     "path": "formalization_a15/Challenge.lean",
     "module": "Challenge",
-    "sha256": "e590c6905ee2b409019e244bae47a479f4291e822e1df46b94ca7d89209c3ee8",
-    "lines": 289,
-    "bytes": 27071,
+    "sha256": "c0dcfdb6b09f551df70b8fa2d915afed3b161d9118b64bf6a9944451297e6144",
+    "lines": 291,
+    "bytes": 27309,
     "direct_imports": [],
     "trust_level": "high"
   },
@@ -140,7 +139,7 @@
   },
   "formalization": {
     "path": "formalization_a15/formalization.yaml",
-    "sha256": "d04518b204744f89ff614ff73c876dd49f0701b9eea6f82cf621db15059e48d6",
+    "sha256": "ee4a0cc3d5fbc36e0936bacdb5a5f536c38e8ab6c3d8b4d7525ad7f0b854aaaa",
     "valid": true,
     "project_name": "Project Kelvin (A15): Kernel-Checked Universal-Cover Combinatorial Rigidity of the Weaire-Phelan Foam",
     "declared_license": "Apache-2.0",
@@ -175,8 +174,8 @@
             }
           ],
           "relationship": "formalizes",
-          "location": "https://github.com/rathmango/project-kelvin/blob/paper2-release/paper2/main.tex",
-          "note": "Companion Project Kelvin Paper 2 manuscript. This isolated selected-project Palomar submission (formalization_a15/) formalizes strictly the Lean 4 universal-cover rigidity, stoichiometry, and sharpness theorems of Section 3 (KelvinA15.*). Exact-rational Laguerre Hessian LDL^T certificates (Section 2), Surface Evolver curved shear/stability and 0D point-defect spectroscopy (Sections 2 and 4), and Python/C Bieberbach quotient and N <= 12 periodic zipper enumerations (Section 3) are verified outside Lean and are intentionally excluded from Challenge.lean.",
+          "location": "In-repository companion manuscript paper2/main.tex (branch paper2-release)",
+          "note": "Companion Project Kelvin Paper 2 manuscript (tracked directly in this repository at paper2/main.tex on the reviewed commit). This isolated selected-project Palomar submission (formalization_a15/) formalizes strictly the Lean 4 universal-cover rigidity, stoichiometry, and sharpness theorems of Section 3 (KelvinA15.*). Exact-rational Laguerre Hessian LDL^T certificates (Section 2), Surface Evolver curved shear/stability and 0D point-defect spectroscopy (Sections 2 and 4), and Python/C Bieberbach quotient samples and N <= 12 periodic zipper enumerations (Section 3) are verified outside Lean and are intentionally excluded from Challenge.lean.",
           "license": "Apache-2.0",
           "author_endorsement": "participated",
           "type": "preprint"
@@ -198,6 +197,22 @@
           "type": "paper"
         },
         {
+          "title": "Complex alloy structures regarded as sphere packings. I. Definitions and basic principles",
+          "authors": [
+            {
+              "name": "F. C. Frank"
+            },
+            {
+              "name": "J. S. Kasper"
+            }
+          ],
+          "relationship": "background",
+          "identifier": "doi:10.1107/S0365110X58000487",
+          "location": "Acta Crystallographica 11, 184-190 (1958)",
+          "note": "Foundational Part I definitions and basic principles of tetrahedrally close-packed (TCP) coordination polyhedra and major-skeleton geometry.",
+          "type": "paper"
+        },
+        {
           "title": "Complex alloy structures regarded as sphere packings. II. Analysis and classification of representative structures",
           "authors": [
             {
@@ -209,8 +224,8 @@
           ],
           "relationship": "background",
           "identifier": "doi:10.1107/S0365110X59001499",
-          "location": "Acta Crystallographica 12, 483-499 (1959); Part I: Acta Cryst. 11, 184-190 (1958)",
-          "note": "Foundational classification of tetrahedrally close-packed (TCP) polyhedra and -72-degree major-skeleton disclination geometry motivating IsolatedZ12 and MeridionalHexWaist.",
+          "location": "Acta Crystallographica 12, 483-499 (1959)",
+          "note": "Part II analysis and classification of representative TCP structures and -72-degree major-skeleton disclination geometry motivating IsolatedZ12 and MeridionalHexWaist.",
           "type": "paper"
         },
         {
@@ -229,7 +244,7 @@
           "relationship": "background",
           "identifier": "doi:10.1107/S0108767310022932",
           "location": "Acta Crystallographica Section A 66(5), 602-615 (2010)",
-          "note": "Delaney-Dress tiling enumeration of 84 Frank-Kasper space fullerenes with <= 20 cells per reduced fundamental domain (A15 is the sole {Z12, Z14} entry in that bounded catalog).",
+          "note": "Delaney-Dress tiling enumeration of 84 orientable, no-self-adjacency Frank-Kasper space-fullerene complexes (allowing repeated face adjacency between distinct cells, with qualified computational completeness up to <= 20 cells per reduced fundamental domain), in which A15 is the sole {Z12, Z14} entry observed within that bounded catalog.",
           "type": "paper"
         },
         {
