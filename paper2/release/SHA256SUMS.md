@@ -1,7 +1,7 @@
 # Paper 2 Release Archive Checksums (SHA-256)
 
-- `hexagon_submission.zip` (0.23 MiB): `8484eff9145cc9f3aa37dcc539e759c4adec8f911cbb3d6bb20d8f8e4f8f70cd`
-- `arxiv_submission.tar.gz` (0.22 MiB): `c1e8c2ecbb4721024a9b9d521fb99703641e7ae85628b72ec773a4b3a166a5d9`
-- `overleaf_project.zip` (0.23 MiB): `8ce253985000d0289ebfa424b2068773907fc8e7a864c10f39cffc2ffad68c6c`
-- `journal_submission.zip` (0.69 MiB): `f879cca52042e0916b5f753bb05e232837ad59e091a1bbc4690fcbcaf7611210`
-- `zenodo_paper2_package.zip` (30.26 MiB): `386d0e7c220a9154054ed2d4294645f7cba387c257e519d124fc60e147ef7d1b`
+- `hexagon_submission.zip` (0.23 MiB): `53fb955e01ae500380469ebdcefa4cfc896286fdf3fc4a84c1a4716ba14e15e0`
+- `arxiv_submission.tar.gz` (0.22 MiB): `5deb0e8a4e1d1df438f178a1a5ae4ae5d16012d8013660a94924cb3c7cee31c1`
+- `overleaf_project.zip` (0.23 MiB): `6dd1acf87ed3ccb09d4db32a9be5a1db5cd1e5f26687dc8bb803dcd16405daf7`
+- `journal_submission.zip` (0.69 MiB): `c41c03fbac8876bcae2f3515fcf01da2ae4fabc7b915db7d43d017c8077044cb`
+- `zenodo_paper2_package.zip` (30.26 MiB): `6abd2574a462f9fc727281bf9ea909bbc7864d8383b6ac4b1479dd9ac2c97413`

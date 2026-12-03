@@ -35,6 +35,6 @@ Thank you for your time and consideration.
 
 Sincerely,  
 **Mingyu Jeong**  
-Independent Researcher, Seoul, South Korea  
+Independent Researcher, South Korea  
 ORCID: `0009-0004-7781-2004`  
 Email: `rathmango9@gmail.com`
