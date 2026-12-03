@@ -57,12 +57,12 @@ Independent mathematical, computational, and formal-combinatorial research on th
 
 ## Reproducibility & Verification Commands
 
-### 1. Lean 4 Formalization & 6-Kernel Palomar Verification (`~15 seconds`, zero Mathlib)
+### 1. Lean 4 Formalization & 6-Checker Palomar Verification (`~15 seconds`, zero Mathlib)
 ```bash
 # Build KelvinFoam, Challenge, and Solution on Lean v4.36.0
 lake build
 
-# Verify all 15 theorems across all 6 kernels (Linux with bwrap; add --inadvisably-no-sandbox on macOS)
+# Verify all 15 theorems across six accepting checkers in total (Linux with bwrap; add --inadvisably-no-sandbox on macOS)
 lake comparator --config comparator.json --paranoid
 ```
 
@@ -103,5 +103,5 @@ python3 -m http.server 8765 --directory dashboard
 - `docs/debates/` — Logged Two-Stage Unanchored Abduction debates (`D1`–`D5`).
 - `docs/verifications/` — Independent adversarial audit reports (`V1`–`V4B`).
 - `docs/specs/` — Sealed pre-registered experimental specifications and amendment logs.
-- `AGENTS.md`, `docs/RESEARCH_PROTOCOL.md` — Multi-agent research governance protocol and Publication–Research Context Firewall.
+- `docs/RESEARCH_PROTOCOL.md` — Multi-agent research governance protocol and Publication–Research Context Firewall.
 - **License:** [Apache-2.0](LICENSE) · **Citation:** [`CITATION.cff`](CITATION.cff)

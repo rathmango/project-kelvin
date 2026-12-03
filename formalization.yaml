@@ -69,20 +69,19 @@ sources:
   - title: "Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial Z13 Halo Obstructions"
     authors:
       - "Mingyu Jeong"
-    id: "doi:10.5281/zenodo.24756008"
+    id: "doi:10.5281/zenodo.24779895"
     type: "preprint"
-    location: "https://github.com/rathmango/project-kelvin/blob/main/paper/main.tex"
+    location: "https://zenodo.org/records/24779895"
     relationship: "formalizes"
     note: >-
-      Companion archived v1.0.0 preprint (Section 5 presents the Lean 4 combinatorial theorems
-      formalized here). This Palomar submission covers strictly Section 5's Lean 4 theorems
-      (KelvinFoam.Z13Unique and KelvinFoam.Z13Halo); the exact-rational Python PL upper bounds
-      (Section 4), Surface Evolver continuum computations (Section 3), and Laguerre search
-      (Section 6) of paper/main.tex are verified outside Lean and are intentionally excluded from
-      Challenge.lean. Note on archived v1.0.0 preprint prose: Section 5 of the immutable v1.0.0
-      Zenodo PDF did not yet cite Gabbrielli's 2009 PhD dissertation §4.2 alongside his 2009
-      journal article and informally described PureCellSimpleFoam as a cell-simple periodic foam
-      cover; this metadata record and Challenge.lean clarify both points accurately.
+      Companion v1.1.0 preprint (Section 5 presents the Lean 4 combinatorial theorems formalized
+      here; concept DOI 10.5281/zenodo.24756007). This Palomar submission covers strictly Section
+      5's Lean 4 theorems (KelvinFoam.Z13Unique and KelvinFoam.Z13Halo); the exact-rational Python
+      PL upper bounds (Section 4), Surface Evolver continuum computations (Section 3), and Laguerre
+      search (Section 6) of paper/main.tex are verified outside Lean and are intentionally excluded
+      from Challenge.lean. Both v1.1.0 paper/main.tex and this metadata record cite Gabbrielli's
+      2009 PhD dissertation §4.2 as a substantive antecedent and describe PureCellSimpleFoam as an
+      abstract finite incidence record separate from the PureFoamFaceAccounting interface.
     license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "On the division of space with minimum partitional area"
@@ -242,7 +241,7 @@ automation:
         wall_time: "iterative development and independent audit"
         spend_usd: "subscription-based"
         hardware: "local Apple Silicon macOS workstation + cloud model APIs"
-      prompting_notes: "All 15 compared formal proofs checked mechanically by six accepting checkers in total via lake comparator --paranoid (Lean default, Lean paranoid, plus four independent reimplementations: lean4lean, nanoda, con-leche, and con-ron). Earlier audit V4A (docs/verifications/V4A_cycle3a_audit.md) audited Z13Unique.lean and the pre-bridge Z13Halo.lean; the post-V4A derived pentagon-cap theorem foam_z13_halo_pent_cap_derived was subsequently verified mechanically by all six checkers and reviewed in local Palomar Stage B."
+      prompting_notes: "All 15 compared formal proofs checked mechanically by six accepting checkers in total via lake comparator --paranoid (Lean default, Lean paranoid, plus four independent reimplementations: lean4lean, nanoda, con-leche, and con-ron). Earlier audit V4A (docs/verifications/V4A_cycle3a_audit.md) audited Z13Unique.lean and the pre-bridge Z13Halo.lean; the post-V4A derived pentagon-cap theorem foam_z13_halo_pent_cap_derived was subsequently verified mechanically by all six checkers, and all five documentation/attribution findings from the pre-remediation local Stage B audit (docs/verifications/palomar_paper1_review.json on v1.0.0) were addressed in v1.1.0."
   spend_usd: "subscription-based"
   notes: >-
     Human-directed, AI-assisted mathematical formalization. Every declared Lean theorem uses pure
@@ -290,9 +289,10 @@ review:
     z13_cell_z12_pents_le_8 and foam_z13_halo_pent_cap_derived were added afterward and verified
     mechanically across six accepting checkers in total (Lean default, Lean paranoid, plus four
     independent reimplementations: lean4lean, nanoda, con-leche, and con-ron) via
-    lake comparator --config comparator.json --paranoid, and independently reviewed in the local
-    7-pass Palomar Stage B audit (docs/verifications/palomar_paper1_review.json). Not yet human
-    journal peer-reviewed.
+    lake comparator --config comparator.json --paranoid. An earlier local 7-pass Palomar Stage B
+    audit on the v1.0.0 draft (docs/verifications/palomar_paper1_review.json) requested five
+    documentation and prior-work attribution revisions, all of which were applied in v1.1.0 prior
+    to this submission. Not yet human journal peer-reviewed.
 
 alignment:
   namespace: "KelvinFoam"
