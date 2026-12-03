@@ -27,8 +27,10 @@ project:
     target predicate); and (7) sharpness of MeridionalHexWaist via an explicit dart-connected
     8-cell pure-Z14 CellCompleteFoam (Fin 8) witness (n12 = 0, hence vacuously satisfying
     IsolatedZ12 while violating n14 = 3 * n12) with zero cell self-contacts and exactly 2 distinct
-    shared face orbits per unordered pair of distinct cells (a 3-cells-per-edge, K4-vertex-link
-    foam complex distinct from Lobell's 1931 4-cells-per-edge right-angled hyperbolic 3-manifold).
+    shared face orbits per unordered pair of distinct cells (a 3-cells-per-edge foam complex
+    distinct from Lobell's 1931 4-cells-per-edge right-angled hyperbolic 3-manifold; full K4 vertex
+    links and H1 = Z / b1 = 1 homology of this witness are verified separately outside Lean in
+    V5A-2).
     Scope boundary: bare FoamHom commutes only with the four dart operators (neither Mathlib
     IsCoveringMap nor Euclidean metric realization is formalized), and companion non-Lean
     computations in paper2/main.tex (exact-rational Laguerre Hessian certificates, Surface Evolver
@@ -123,7 +125,7 @@ sources:
     type: "paper"
     location: "Berichte über die Verhandlungen der Sächsischen Akademie der Wissenschaften zu Leipzig, Mathematisch-Physische Klasse 83, 167-174 (1931)"
     relationship: "background"
-    note: "Classical 8-cell closed hyperbolic 3-manifold built from 14-hedral hexagonal barrels meeting 4 per edge at right angles; explicitly contrasted against our 3-cells-per-edge ((tau o sigma)^3 = id, K4-link, b1 = 1) pure-Z14 sharpness witness in Theorem 7."
+    note: "Classical 8-cell closed hyperbolic 3-manifold built from 14-hedral hexagonal barrels meeting 4 per edge at right angles; explicitly contrasted against our 3-cells-per-edge ((tau o sigma)^3 = id) pure-Z14 sharpness witness in Theorem 7 (whose b1 = 1 homology and K4 vertex links are verified separately outside Lean in V5A-2)."
 
 status:
   scope: >-
@@ -228,10 +230,11 @@ fidelity:
     complex is performed outside Lean (documented in paper2/main.tex Section 3 and independently
     verified across all 552 darts in V6A).
     3. Theorem 7 (meridional_waist_sharpness_counterexample): The 8-cell pure-Z14 witness has
-    n12 = 0, so IsolatedZ12 holds vacuously; it is a 3-cells-per-edge ((tau o sigma)^3 = id,
-    K4-link) foam complex in which every pair of distinct cells shares 2 distinct face orbits
+    n12 = 0, so IsolatedZ12 holds vacuously; it is a 3-cells-per-edge ((tau o sigma)^3 = id) foam
+    complex in which every pair of distinct cells shares 2 distinct face orbits
     (sharedZ14Faces M c1 c2 = 2, hence failing distinct-neighbor cell simplicity), and is distinct
-    from Lobell's (1931) 4-cells-per-edge right-angled hyperbolic 3-manifold. Because sigma_rev_next
+    from Lobell's (1931) 4-cells-per-edge right-angled hyperbolic 3-manifold (its full K4 vertex
+    links and H1 = Z / b1 = 1 homology are verified separately outside Lean in V5A-2). Because sigma_rev_next
     conjugates nextD to prevD, counting representative face-start darts z14FaceStarts mapped into
     c2 equals the exact count of distinct shared face orbits.
     4. Companion non-Lean results: Exact-rational Laguerre Hessian certificates, Surface Evolver

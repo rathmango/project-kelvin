@@ -1,35 +1,19 @@
-# Independent Palomar Stage B review of the A15 formalization
+# Independent Palomar Stage B review of `formalization_a15/`
 
-**Outcome `revision_required`.** The seven selected Lean statements match Paper 2, Section 3. The submission checklist directs authors to paste a standalone arXiv abstract that omits the nonempty and dart-connected target hypotheses for covering existence. That copy needs a scope correction before submission. [Stage B JSON](palomar_a15_review.json) · [Factual closure audit](../../paper2/audit/PAPER2_FACTUAL_AUDIT.md)
+**Local outcome `revision_required`.** The gate remains blocked by one correctable attribution issue. The manuscript abstract and result ledger include the eight-cell witness’s first Betti number in the Lean claim. Section 3 of the manuscript and the arXiv form already attribute it to the independent homology calculation. Apply that attribution in the manuscript abstract, result ledger and selected-project README, then rebuild the affected release artifacts.
 
-[V] This local review covers `formalization_a15/` at `e7ca8f7836bda2b77f7f911f365177c0952ce606`, using PalomarPolicy `4edd8c6c26840049501177ee876baa45d4cb998b`. The JSON timestamp is the review's as-of date. The locally supplied Stage A record gives the reviewed commit with `dirty: false`. Its six input digests match the Git blobs for the Lakefile, comparator, Challenge, Solution, licence and metadata, and the Challenge has 291 physical lines. The report records acceptance by Lean default, Lean paranoid, lean4lean, NanoDa, con-leche and con-ron, with `propext`, `Classical.choice` and `Quot.sound` for all seven Solution declarations. I checked the report and its input identities. The checker executions are taken from Stage A, which also records that macOS execution used no Bubblewrap sandbox. [Stage A report](palomar_a15_mechanical.json)
+**Evidence scope [V].** As of `2026-12-03T10:22:07Z`, reviewed source commit `eb62ec046f219f5fc6b14774c3aa0c675efc70b1` on `paper2-release` with PalomarPolicy `4edd8c6c26840049501177ee876baa45d4cb998b`. This was a fresh independent editorial review. The pinned Lean project is identical to the previous reviewed commit. The supplied [Stage A report](palomar_a15_mechanical.json) records `dirty: false` at the reviewed commit, and its six input hashes match the corresponding Git blobs. The SHA-256 of the supplied report is `980f0b2de56233dafc909e9db99fb89dbdf4ea05d4545d5869520b36d5c1c989`. The report was a pre-existing working-tree update and records all six comparator acceptances with the standard axiom allowlist. Its macOS run used the documented fallback with Bubblewrap disabled.
 
-| Ordered pass | Outcome | Audit evidence |
-|:--|:--|:--|
-| 0. Classification | Neutral | All eight codes fit the mathematical subject or verification methods. The coverage manifest preserves metadata order. |
-| 1. Metadata | Neutral | The human authorship and maintenance fields are consistent with the companion manuscript. The AI contributions are disclosed. The source resolves at the pinned commit. The revised checklist makes the local Stage B result a condition before official submission and supplies no predetermined outcome. |
-| 2. Statement alignment | Failure | The seven selected declarations agree with the Challenge documentation, metadata, selected-project README and Section 3. The checklist-linked arXiv abstract extends covering existence to arbitrary complexes satisfying the two local predicates. It also puts the witness's first Betti number in the Lean result clause. |
-| 3. Definition fidelity | Neutral | The core-only Challenge has an inspectable finite prototype and periodic table. Typed chart bounds, table lengths and checked destination ranges exclude the material default branches. The face-start list indexes fourteen distinct hexagonal-barrel face orbits. |
-| 4. Literature and notability | Neutral | Exact local forcing, an all-size conditional combinatorial cover, and a concrete sharpness example form a specialist research contribution for readers in combinatorial tilings and Frank–Kasper cellular topology. The bounded space-fullerene catalog and the classical foam and flat-manifold literature provide the relevant comparison. |
-| 5. Proof account | Neutral | The selected proofs implement local belt and screw forcing, exact dart and chart identities, aligned-root construction with translation before local evaluation, uniqueness from word reachability, and the explicit eight-cell witness. |
-| 6. Synthesis | Revision required | Correct the standalone statement and homology attribution. The review requests one change. |
+| Pass | Result and evidence |
+|:--|:--|
+| 0 · Classification | Neutral. All three arXiv and five MSC2020 codes admit a concrete connection to the mathematics or proof methods. The JSON records them in metadata order. |
+| 1 · Metadata | Neutral. The human author and maintainer roles, agent assistance, earlier independent audits, companion-paper provenance and selected project scope are stated in the structured metadata and pinned sources. |
+| 2 · Statement alignment | Failure. The web-form abstract now gives Theorem 5’s complete domain and correctly attributes the sharpness witness’s homology. Section 3 states all seven compared declarations accurately. The manuscript abstract and result ledger still credit homology within the Lean result, and the README’s verified-theorems table needs explicit external attribution. Challenge lines 285–288 contain no homology assertion. |
+| 3 · Definition fidelity | Neutral, high trust. The Challenge uses Lean Init and is self-contained. Finite chart bounds exclude reachable defaults in the prototypes, periodic gluing and face-count representatives. An independent enumeration checked the 552 periodic darts and the 56 ordered distinct witness cell pairs. |
+| 4 · Literature and notability | Neutral. The local waist rule, arbitrary-target combinatorial covering and sharpness example form a plausible research note for researchers in combinatorial tilings and discrete geometry. The prior Frank–Kasper search has an explicitly qualified reduced-domain bound. Löbell’s account describes a right-angled construction. The Frank–Kasper publisher records were accessible, with the original full texts behind a paywall. [Dutour Sikirić et al., enumeration discussion](https://micheldeza.altervista.org/tomyaccount/SpaceFullJCr.pdf#page=1) · [Löbell’s account](https://publikationen.badw.de/en/003383830/003383830.pdf#page=3) |
+| 5 · Proof account | Neutral. Traced all seven declarations from the Solution re-export. The finite count uses the sigma involution and the 60/20 dart counts. The covering uses an aligned root, signed X/Y/Z words, the local word and verified rewrites. Uniqueness transports the same canonical words. The witness uses finite table checks. |
+| 6 · Synthesis | Revision required. Correct the witness attribution across the release prose. The validator accepted the report and blocked the local gate. |
 
-## Basis for the requested change
+The eight-cell dart table independently gives `(V,E,F,N) = (48,96,56,8)` and rational boundary ranks 47 and 48, hence `b1 = 96 − 47 − 48 = 1`. This calculation corroborates the external result in V5A-2. The reviewed Lean theorem specifies the witness’s cell types, connectivity, local predicates, absence of self-contacts and pairwise face counts.
 
-[P] The empty target satisfies both predicates and has no possible dart image for the canonical A15 root. For a nonempty counterexample, the disjoint union of two A15 dart complexes satisfies both local predicates on each component. Since the four dart operators preserve each component, a homomorphism from the connected source can reach only one component and cannot be dart-surjective. Theorem 5 explicitly takes both a witness of nonemptiness and a dart-connectivity hypothesis. Section 3 gives that domain correctly and attributes the witness's homology to the separate V5A replay. The arXiv abstract must carry those distinctions on its own. [Challenge](../../formalization_a15/Challenge.lean#L271) · [Section 3](../../paper2/main.tex#L265) · [arXiv template](../../paper2/release/ARXIV_METADATA.txt#L26) · [Checklist](../../paper2/release/PUBLICATION_CHECKLIST.md#L63)
-
-[V] Independent finite-table checks traversed both cell prototypes and all 552 periodic A15 darts, checking valid target indices, reciprocal shifts, face reversal and the translated three-step edge identity. The A15 table satisfies the two local predicates, and all six Z14 charts have twenty darts facing Z12 charts. A separate parse of the 576-entry witness gave one dart component, 32 equatorial waist violations, zero cell self-contacts, and two face orbits for each of the 56 ordered distinct cell pairs. The finite checks support the exposed definitions. The proof transport, generic covering construction and uniqueness are traced to the pinned Solution and its imports. [A15 bridge](../../formalization_a15/KelvinA15/A15Bridge.lean) · [Universal-cover proof](../../formalization_a15/KelvinA15/A15UniversalCoverTheorem.lean) · [V5A](V5_cycle4_audit.md) · [V6A](V6_cycle5_audit.md)
-
-## Validation
-
-The pinned Draft 2020-12 review schema passed, including URI and date-time format checks. The synthesis copies the finding in order and binds the fresh Stage A report by SHA-256. The requested `validate_review_json.py` command returned exit code `2`. Its complete output was:
-
-```json
-{
-  "valid": true,
-  "outcome": "revision_required",
-  "gate_pass": false,
-  "errors": [],
-  "warnings": []
-}
-```
+The [review JSON](palomar_a15_review.json) passed validation with exit code `2`, `valid: true`, `gate_pass: false` and no validator errors or warnings. The report contains one requested change. This verdict is a local pre-flight result.
