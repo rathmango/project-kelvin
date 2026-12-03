@@ -20,7 +20,7 @@
 
 #define MAX_FACES 96
 #define MAX_VERTS 40
-#define MAX_N 96
+#define MAX_N 256
 
 typedef struct {
     int n_verts;
@@ -580,16 +580,23 @@ int solve_equal_volume_laguerre_c(
     w_mean /= (double)N;
     for (int i = 0; i < N; i++) w[i] -= w_mean;
 
-    double J[MAX_N * MAX_N];
+    double *J = (double *)malloc((size_t)(N * N) * sizeof(double));
+    double *J_try = (double *)malloc((size_t)(N * N) * sizeof(double));
+    double *A = (double *)malloc((size_t)(N * N) * sizeof(double));
+    if (!J || !J_try || !A) {
+        free(J); free(J_try); free(A);
+        return 0;
+    }
     int gon[16];
     int any_empty = 0, any_box = 0;
     if (!eval_diagram_internal(N, sites, P, w, v_target, vols_out, areas_out, fcounts_out, J, gon, &any_empty, &any_box)) {
+        free(J); free(J_try); free(A);
         return 0;
     }
 
     int it = 0;
     double max_rel = 1e9;
-    double vols_try[MAX_N], areas_try[MAX_N], J_try[MAX_N * MAX_N];
+    double vols_try[MAX_N], areas_try[MAX_N];
     int fc_try[MAX_N], gon_try[16];
 
     for (it = 0; it < max_iter; it++) {
@@ -606,7 +613,7 @@ int solve_equal_volume_laguerre_c(
         if (N == 1) break;
 
         double norm0 = sqrt(norm2);
-        double A[MAX_N * MAX_N], rhs[MAX_N], dw[MAX_N];
+        double rhs[MAX_N], dw[MAX_N];
         double reg = 1.0 / (double)N;
         for (int r = 0; r < N; r++) {
             rhs[r] = -err[r];
@@ -666,6 +673,9 @@ int solve_equal_volume_laguerre_c(
     *max_vol_rel_err_out = max_rel;
     *newton_iters_out = it;
     for (int k = 0; k < 16; k++) gon_hist16_out[k] = gon[k] / 2;
+    free(J);
+    free(J_try);
+    free(A);
 
     return (max_rel < tol && !any_empty && !any_box) ? 1 : 0;
 }

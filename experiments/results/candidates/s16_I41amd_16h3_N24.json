@@ -1,0 +1,27 @@
+{
+  "id": "s16_I41amd_16h3_N24",
+  "name": "I4_1/amd::16h+16h+16h Top Generic Non-TCP Wyckoff (N=24, V6A)",
+  "family": "4–9 DOF Wyckoff Sweep Top Non-TCP (N=24, 7 DOFs)",
+  "category": "candidate",
+  "space_group": "I4_1/amd (#141, 16h+16h+16h, 7 DOFs)",
+  "n_cells": 24,
+  "S_cell": 5.3069001284,
+  "S_cell_linear_ub": 5.3069001284,
+  "A_sphere": 1.0973793676,
+  "Q_iso": 0.7567079067,
+  "mean_faces": 14.0,
+  "cell_types_summary": "24 × Z14(0, 6, 0, 8, 0, 0) (Kelvin-like 6-quad 8-hex topology; 144 quad half-faces)",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V6_cycle5_audit.md",
+  "mesh_cells_json": "structures/candidates/s16_I41amd_16h3_N24_cells.json",
+  "geom_audit_json": "experiments/results/S16_I41amd_16h3_N24_r2_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 2,
+      "facets": 13440,
+      "S_cell": 5.306900128357,
+      "max_vol_err": 2.0e-14
+    }
+  ],
+  "notes": "Independently verified in V6A (Codex gpt-6.2-sol xhigh): Lowest-area strictly generic non-TCP family across all 178 4-9 DOF Wyckoff families in Spec S16 (148 converged generic families, 0 site drops, calibrated on blind sigma & C14). SE M1/r2 S = 5.306900128357 (max vol err 2.0e-14, 0 improper intersections, 0 >3-sheet edges, 144 exact reduced simple-K4 links) — strictly above Kelvin (5.30628) and s10_N12_f13_0_stressfree (5.30325)."
+}

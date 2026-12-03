@@ -1,0 +1,35 @@
+{
+  "id": "s15_Int_V2_6d_N65_sf",
+  "name": "A15 2×2×2 + 6d Interstitial Stress-Free (N=65, V6B)",
+  "family": "A15 0D Point Defect (Stress-Free Dilute Non-TCP Reference, ΔE_p4 = +0.7048)",
+  "category": "reference",
+  "space_group": "P1 (2×2×2 A15 supercell + empty 6d interstitial, ||G_S||_F = 2.28e-6)",
+  "n_cells": 65,
+  "S_cell": 5.2991815946,
+  "S_cell_linear_ub": 5.2993442196,
+  "A_sphere": 1.0957833015,
+  "Q_iso": 0.7600189122,
+  "mean_faces": 13.5384615385,
+  "cell_types_summary": "12×Z12 + 40×Z14 (A15 matrix) + 13 defect core cells (8×Z13(1,10,2) + 4×Z15(1,10,4) + 1×Z12(4,4,4); 16 quad half-faces)",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V6_cycle5_audit.md",
+  "mesh_cells_json": "structures/candidates/s15_Int_V2_6d_N65_sf_cells.json",
+  "geom_audit_json": "experiments/results/S15_Int_V2_6d_N65_sf_r2_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 2,
+      "facets": 35360,
+      "S_cell": 5.299344219644,
+      "max_vol_err": 4.69e-14
+    }
+  ],
+  "convergence_m2": [
+    {
+      "level": 1,
+      "facets": 8840,
+      "S_cell": 5.299181594639,
+      "max_vol_err": 6.1e-14
+    }
+  ],
+  "notes": "Independently verified in V6B (Codex gpt-6.2-sol xhigh): 5D analytic PL stress-relaxed (||G_S||_F = 2.28e-6 < 1e-5) A15 2x2x2 + empty 6d interstitial (N=65). Exact rational volume error 4.69e-14, 0 improper intersections, 0 >3-sheet edges, 375 exact reduced simple-K4 multigraph links, matched Lagrange p4/r1 S = 5.299181594639 (Delta E_p4 = +0.70477 > 0, sealed 1-hop N_core = 49, Delta e_core = +0.01438; 16 surviving quad half-faces). Matched 3x3x3 supercell N=217 gives Delta E_PL = +0.70937."
+}

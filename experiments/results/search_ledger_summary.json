@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-03T00:45:00Z",
+  "updated_utc": "2026-12-03T04:18:00Z",
   "s2_fk_and_intergrowth_evals": 17,
   "s3_distinct_topologies_discovered": 153,
   "s3_se_evaluated_topologies": 14,
@@ -11,6 +11,10 @@
   "s9b_nonregular_se_evaluated": 52,
   "s9b_wyckoff_converged_nominal": 152,
   "s9b_wyckoff_dof_compliant_usable": 76,
-  "total_evaluated_extra": 648,
-  "notes": "Audited total_evaluated_extra = 444 (Cycles 1-3A audited) + 52 (S9B Part 2 SE-evaluated Tier-1 non-regular barycentric duals across N=8..16; 51 flagged unzip/collapse, 1 embedded survivor s9b_nr_014 at 5.312526) + 152 (S9B Part 3 nominal converged Wyckoff families in N=16..60; per V4B B8, 95/171 nominal attempts met the 4-DOF floor and 76 usable remained after excluding buggy #194/#131 4k entries) = 648."
+  "s12_defect_basins_se_audited": 26,
+  "s13_locked_se_and_wyckoff_converged": 184,
+  "s15b_stressfree_and_3x3x3_se_audited": 13,
+  "s16_softsphere_wyckoff_generic_converged": 148,
+  "total_evaluated_extra": 1019,
+  "notes": "Audited total_evaluated_extra = 648 (Cycles 1-3B audited) + 26 (S12 SE-audited A15 point-defect basins) + 20 (S13A locked-SE replays) + 164 (S13B Wyckoff inner-converged) + 13 (S15B stress-free & 3x3x3 SE-audited pairs) + 148 (S16 128-start soft-sphere strictly generic converged Wyckoff families across 522 chambers) = 1019."
 }
