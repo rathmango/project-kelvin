@@ -203,14 +203,12 @@ def build_paper2() -> None:
         (ROOT / "experiments" / "results" / "S14_g0_universal_and_bieberbach.json", "experiments/results/S14_g0_universal_and_bieberbach.json"),
         (ROOT / "experiments" / "results" / "S14_partB_zipper_3m.json", "experiments/results/S14_partB_zipper_3m.json"),
         (ROOT / "experiments" / "results" / "S8B_local_and_torus_sat_results.json", "experiments/results/S8B_local_and_torus_sat_results.json"),
-        # Independent audits & Palomar preflight records
+        # Independent research audits (immutable Cycle 3B-5 verification logs;
+        # commit-pinned preflight reports live in Git at docs/verifications/palomar_a15_*
+        # and paper2/audit/PAPER2_FACTUAL_AUDIT.md to avoid circular archive self-hashing)
         (ROOT / "docs" / "verifications" / "V4B_cycle3b_audit.md", "docs/verifications/V4B_cycle3b_audit.md"),
         (ROOT / "docs" / "verifications" / "V5_cycle4_audit.md", "docs/verifications/V5_cycle4_audit.md"),
         (ROOT / "docs" / "verifications" / "V6_cycle5_audit.md", "docs/verifications/V6_cycle5_audit.md"),
-        (ROOT / "docs" / "verifications" / "palomar_a15_mechanical.json", "docs/verifications/palomar_a15_mechanical.json"),
-        (ROOT / "docs" / "verifications" / "palomar_a15_review.json", "docs/verifications/palomar_a15_review.json"),
-        (ROOT / "docs" / "verifications" / "palomar_a15_review_summary.md", "docs/verifications/palomar_a15_review_summary.md"),
-        (PAPER2 / "audit" / "PAPER2_FACTUAL_AUDIT.md", "paper2/audit/PAPER2_FACTUAL_AUDIT.md"),
     ]
     for f in FIG_PDFS:
         zen_files.append((FIGS / f, f"paper2/figures/{f}"))

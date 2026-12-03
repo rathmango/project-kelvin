@@ -1,45 +1,56 @@
 {
   "schema_version": 3,
-  "submission_id": "3d57588d86c7",
+  "submission_id": "82ca5fb87fa0",
   "source": {
     "repository": "rathmango/project-kelvin",
-    "commit": "b9a587cea8deb295e3e0f880a247cb0e5ded0aab"
+    "commit": "e7ca8f7836bda2b77f7f911f365177c0952ce606"
   },
-  "mechanical_report": "urn:sha256:3d57588d86c76434e347a278793b35207ec87ac044afc17d46eca82395250a66",
+  "mechanical_report": "urn:sha256:82ca5fb87fa0ebe8030e21bb6e300aea0a8b55ba2fa004b360c4cac759ee7aaa",
   "policy_commit": "4edd8c6c26840049501177ee876baa45d4cb998b",
-  "reviewed_at": "2026-12-03T09:30:21Z",
+  "reviewed_at": "2026-12-03T09:57:59Z",
   "reviewer_models": [
     "Codex independent local reviewer"
   ],
   "outcome": "revision_required",
-  "summary": "The selected combinatorial results are aligned with the formal statements and companion proof account. The selected submission's release checklist needs an accurate record of the local editorial outcome.",
+  "summary": "The selected A15 formalization matches the theorem and proof account in Section 3. Correct the standalone submission abstract to give the actual domain of covering existence and the source of the homology calculation.",
   "scores": {
-    "statement_alignment": 4,
+    "statement_alignment": 2,
     "definition_fidelity": 5,
     "notability": 4,
     "literature": 4,
     "clarity": 4
   },
   "warnings": [
-    "The selected A15 submission checklist states that the local editorial review already returned neutral. The supplied Stage A record establishes a local mechanical pass, and the editorial record requires revision. Correct the checklist and any accompanying submission material to report the actual outcome for the reviewed revision."
+    "The copy-ready arXiv abstract linked from the release checklist claims covering existence for arbitrary dart complexes satisfying the two local predicates. An empty complex satisfies both predicates and cannot receive a map from the nonempty A15 dart set. The compared existence theorem requires a nonempty, dart-connected target. State those hypotheses in the standalone abstract and attribute the witness’s first Betti number to its independent homology calculation outside Lean."
   ],
   "requested_changes": [
-    "Update the selected A15 submission checklist and associated release copy to distinguish the local six-checker Stage A pass from this revision-required Stage B result. Cite the actual review record at the reviewed revision."
+    "In the standalone arXiv abstract, state that covering existence from A15 applies to nonempty dart-connected targets satisfying both predicates. Attribute the witness’s first Betti number to the independent non-Lean homology audit or omit that number from the abstract."
   ],
   "checks": [
     {
       "step": "classification",
       "outcome": "neutral",
-      "summary": "The submitted classifications fit the selected geometry, combinatorics and formal proof.",
+      "summary": "The submitted classifications fit the selected mathematics and verification methods.",
       "findings": [],
       "scores": {
-        "classification": 5
+        "classification": 5,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
       },
       "trust_level": null,
       "sources_checked": [
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/formalization.yaml",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/Challenge.lean",
-        "urn:sha256:3d57588d86c76434e347a278793b35207ec87ac044afc17d46eca82395250a66"
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/Challenge.lean",
+        "urn:sha256:82ca5fb87fa0ebe8030e21bb6e300aea0a8b55ba2fa004b360c4cac759ee7aaa",
+        "PalomarRegistry/PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:taxonomies/classification-guide.md",
+        "https://arxiv.org/category_taxonomy",
+        "PalomarRegistry/PalomarSubmission@351a8fde2398f75215fc3e4ada37061d0ef4f151:taxonomies/msc2020-codes.json"
       ],
       "declarations_checked": [],
       "codes_checked": [
@@ -54,72 +65,90 @@
       ],
       "internal_notes": [
         {
-          "evidence": "formalization.yaml classification; Challenge.lean:161\u2013172,252\u2013288",
-          "message": "The domains include tilings and polyhedral maps (math.MG, 52C17, 52C22, 52B10), combinatorial dart systems (math.CO), a covering problem (57M10), and theorem-prover formalization (cs.LO, 68V20)."
+          "evidence": "formalization.yaml classification and the pinned taxonomies",
+          "message": "Metric geometry and combinatorics cover the foam incidence results. Three-dimensional polytopes, tilings, packing and covering, and low-dimensional covering spaces all fit the subject. cs.LO and 68V20 fit the formal verification methods. The codes were screened before inspecting Solution proof architecture."
         }
       ]
     },
     {
       "step": "metadata",
-      "outcome": "failure",
-      "summary": "The selected source and mechanical record resolve locally. The release checklist gives an incorrect editorial status.",
-      "findings": [
-        {
-          "severity": "error",
-          "evidence": "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:paper2/release/PUBLICATION_CHECKLIST.md:12,42 and the local Stage B record for this revision",
-          "message": "The selected A15 submission checklist states that the local editorial review already returned neutral. The supplied Stage A record establishes a local mechanical pass, and the editorial record requires revision. Correct the checklist and any accompanying submission material to report the actual outcome for the reviewed revision."
-        }
-      ],
+      "outcome": "neutral",
+      "summary": "The metadata identifies the responsible human author, the source manuscript, the disclosed automation, and the local review status.",
+      "findings": [],
       "scores": {
+        "classification": null,
         "clarity": 4,
-        "provenance": 2
+        "provenance": 4,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
       },
       "trust_level": null,
       "sources_checked": [
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/formalization.yaml",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/Challenge.lean",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/README.md",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:paper2/main.tex",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:paper2/release/PUBLICATION_CHECKLIST.md",
-        "urn:sha256:3d57588d86c76434e347a278793b35207ec87ac044afc17d46eca82395250a66",
-        "https://api.github.com/repos/rathmango/project-kelvin/branches/paper2-release",
-        "https://api.github.com/repos/rathmango/project-kelvin/commits/b9a587cea8deb295e3e0f880a247cb0e5ded0aab"
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/Challenge.lean",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/README.md",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:paper2/main.tex",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:paper2/release/PUBLICATION_CHECKLIST.md",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:docs/verifications/V5_cycle4_audit.md",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:docs/verifications/V6_cycle5_audit.md",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:LICENSE",
+        "urn:sha256:82ca5fb87fa0ebe8030e21bb6e300aea0a8b55ba2fa004b360c4cac759ee7aaa"
       ],
       "declarations_checked": [],
       "codes_checked": [],
       "internal_notes": [
         {
-          "evidence": "formalization.yaml project, automation, review and alignment",
-          "message": "Human-only author and maintainer fields, AI implementation and verification roles, and the separate V5A, V6A and packaging stages are explicit. The author-endorsed formalizes source is in the same pinned tree and Section 3 resolves."
+          "evidence": "formalization.yaml project, sources, automation, review and fidelity; Paper 2 §§3 and 5.3",
+          "message": "The same named human is credited for authorship and maintenance. Model contributions are described as automation or independent agent review. The companion preprint resolves at the reviewed commit and is substantively developed here. Scope separates local verification, geometric and numerical work outside Lean, and pending official registration and human peer review."
         },
         {
-          "evidence": "Stage A SHA-256 3d57588d86c76434e347a278793b35207ec87ac044afc17d46eca82395250a66",
-          "message": "The supplied refresh reports this exact commit and dirty=false. The five recorded hashes matched local Git blobs. In particular the YAML SHA-256 is ee4a0cc3d5fbc36e0936bacdb5a5f536c38e8ab6c3d8b4d7525ad7f0b854aaaa and Challenge has 291 lines. This review uses the fresh report rather than the older report stored at the pin."
+          "evidence": "Fresh Stage A JSON and git show at e7ca8f7836bda2b77f7f911f365177c0952ce606",
+          "message": "The supplied local report records a clean source and six kernel acceptances. Its six recorded input hashes and Challenge length match the pinned Git blobs. It was already a working-tree update and has an independent content digest. No new hosted registration or submission authorization was asserted or tested."
         },
         {
-          "evidence": "paper2/main.tex:485\u2013493; GitHub branch and commit API controls",
-          "message": "The public branch returned 404 and the pinned commit query returned 422. The companion manuscript explicitly describes the public push as pending. The local source pin is inspectable and sufficient for the local review. The affirmative neutral statement in the release checklist is a separate, contradictory claim."
+          "evidence": "Publication checklist §§1 and 3",
+          "message": "The revised checklist requests confirmation of Stage B before official submission and makes no claim that the gate already passed. The pinned distribution file counts and the prior-pin archived reports are documented in the separate factual audit."
         }
       ]
     },
     {
       "step": "statement_alignment",
-      "outcome": "neutral",
-      "summary": "The compared declarations express the combinatorial results in the selected project and companion theorem statements.",
-      "findings": [],
+      "outcome": "failure",
+      "summary": "The seven theorem statements match Section 3. The standalone arXiv abstract overstates the domain of the covering existence result.",
+      "findings": [
+        {
+          "severity": "error",
+          "evidence": "paper2/release/ARXIV_METADATA.txt:27; paper2/release/PUBLICATION_CHECKLIST.md §5; formalization_a15/Challenge.lean:271–280 and 285–288",
+          "message": "The copy-ready arXiv abstract linked from the release checklist claims covering existence for arbitrary dart complexes satisfying the two local predicates. An empty complex satisfies both predicates and cannot receive a map from the nonempty A15 dart set. The compared existence theorem requires a nonempty, dart-connected target. State those hypotheses in the standalone abstract and attribute the witness’s first Betti number to its independent homology calculation outside Lean."
+        }
+      ],
       "scores": {
-        "statement_alignment": 4
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": 2,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
       },
       "trust_level": null,
       "sources_checked": [
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/Challenge.lean",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/formalization.yaml",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/README.md",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:paper2/main.tex",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/comparator.json",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/lakefile.toml",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/lean-toolchain",
-        "urn:sha256:3d57588d86c76434e347a278793b35207ec87ac044afc17d46eca82395250a66"
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/Challenge.lean",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/README.md",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/comparator.json",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:paper2/main.tex",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:paper2/release/PUBLICATION_CHECKLIST.md",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:paper2/release/ARXIV_METADATA.txt",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/lakefile.toml",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/lean-toolchain",
+        "urn:sha256:82ca5fb87fa0ebe8030e21bb6e300aea0a8b55ba2fa004b360c4cac759ee7aaa"
       ],
       "declarations_checked": [
         "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
@@ -133,40 +162,48 @@
       "codes_checked": [],
       "internal_notes": [
         {
-          "evidence": "Challenge.lean:213\u2013217,263\u2013267; paper2/main.tex:253\u2013263",
-          "message": "Declarations 1 and 2 require both predicates. Stoichiometry is an integer assertion, including Fin 0. Its mean-face corollary uses N>0, an ordinary reading of a mean over cells. The shorter table's belt line is read under the hypotheses at the numbered theorem."
+          "evidence": "Challenge.lean 212–217, 254–268; Paper 2 Theorems 3.1 and 3.2(i)",
+          "message": "The finite theorem quantifies over Fin N and assumes both local predicates. The integer equalities hold at N = 0. The companion mean is restricted to N > 0. The belt covers six darts and the three distinct cyclic rotations of the repeated motif. The two A15 validity statements distinguish existence from transport of both predicates to any realization with the specified cell types and dart table."
         },
         {
-          "evidence": "Challenge.lean:269\u2013280; paper2/main.tex:265\u2013281",
-          "message": "Declarations 3 and 4 require correspondence of the cell typing and the shifted gluing. The existence proof in Declaration 5 uses a target cell witness c0 and dart connectivity, and constructs a type-preserving, dart-surjective map inducing a bijection on each source cell chart. None of those three clauses is included as a separate field of FoamHom."
+          "evidence": "Challenge.lean 220–235, 271–284; Paper 2 Theorem 3.2(ii)–(iii) and Remark 3.3",
+          "message": "The cover goes from the fixed periodic A15 source. The typed witness c0 rules out the empty target and hConn enables surjectivity. The map preserves types, covers every target dart, and is a bijection on each source cell chart onto its image chart. Uniqueness compares two maps agreeing at the transported source root and assumes neither target predicate nor target connectivity."
         },
         {
-          "evidence": "Challenge.lean:282\u2013288; paper2/main.tex:272,286\u2013297",
-          "message": "Declaration 6 quantifies over any target M and two homomorphisms from the explicit A15 source, with equality at a15Root. It needs neither local predicate, target nonemptiness as a separate hypothesis, nor connectivity of M. Declaration 7 supplies the all-Z14 witness, isolation by vacuity, a violation of the meridional rule, no self-contacts, and two shared face orbits for every pair of distinct cells. The K4 and integral homology of the explicit witness are separately attributed to V5A."
+          "evidence": "Challenge.lean 247–252, 285–288; Paper 2 Theorem 3.4 and following remark",
+          "message": "The witness is connected, pure Z14, isolated vacuously and meridionally invalid. The statement also gives zero self-contact and two shared face orbits per distinct pair. The manuscript’s following remark attributes H1 to V5A-2."
         },
         {
-          "evidence": "paper2/main.tex:321\u2013334,478; formalization.yaml status and fidelity",
-          "message": "General realization and geometric deck recognition are open. The conditional cubic exclusion assumes an actual Euclidean quotient with proper cubic holonomy. The 266+1 examples come from separate verified geometric computations."
+          "evidence": "Challenge.lean 225–231, 271–280; arXiv abstract and checklist §5",
+          "message": "A disjoint sum of two explicit A15 copies inherits the local predicates summand by summand. Evaluation of any source word from its root maps to the same target summand because each of the four operators preserves summands. The connected source therefore cannot cover both. The web form is a standalone mathematical claim about the selected project, and the checklist directs it to be submitted as supplied."
         }
       ]
     },
     {
       "step": "definition_fidelity",
       "outcome": "neutral",
-      "summary": "The finite dart encodings and the effective domains of all compared declarations are auditable.",
+      "summary": "The core-only definitions specify auditable combinatorial dart operations, and the compared statements use them on their effective domains.",
       "findings": [],
       "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
         "definition_fidelity": 5,
-        "auditability": 5
+        "auditability": 5,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
       },
       "trust_level": "high",
       "sources_checked": [
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/Challenge.lean",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/formalization.yaml",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/README.md",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/comparator.json",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/lake-manifest.json",
-        "urn:sha256:3d57588d86c76434e347a278793b35207ec87ac044afc17d46eca82395250a66"
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/Challenge.lean",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/README.md",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/comparator.json",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:paper2/main.tex",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/lake-manifest.json",
+        "urn:sha256:82ca5fb87fa0ebe8030e21bb6e300aea0a8b55ba2fa004b360c4cac759ee7aaa"
       ],
       "declarations_checked": [
         "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
@@ -180,42 +217,51 @@
       "codes_checked": [],
       "internal_notes": [
         {
-          "evidence": "Challenge.lean:29\u201377,128\u2013172,234\u2013247; independent array scan",
-          "message": "Prototype Fin bounds and audited 60/72-entry tables exclude getD fallback. Every input to a15SigmaRaw indexes one of 552 rows via its typed chart. The mate indices all lie in [0,552); their decoded cell and local dart are in range and no fallback branch applies. The independent scan checks all reciprocal gains, face degrees, orientation reversal and translated edge cycles."
+          "evidence": "Challenge.lean 30–57, 128–176 and 202–211",
+          "message": "Independent prototype traversal found twelve pentagonal face cycles and 20 trivalent vertices for Z12, and twelve pentagons, two hexagons and 24 trivalent vertices for Z14. next and prev are inverses, and tau is a free involution. Fin indexing and prototype table bounds exclude the default values in the material uses of getD."
         },
         {
-          "evidence": "Challenge.lean:161\u2013172,225\u2013231,250\u2013257",
-          "message": "Tau and sigma are involutions and sigma d != tau d excludes all fixed points of tau\u2218sigma, giving three-dart cycles from its cube identity. These are incidence cycles, compatible with repeated cell labels under quotient identifications. Face reversal conjugates next to prev across an entire face, so any one representative determines the target cell. The Z14 list is exactly the set of starts of the 14 next-orbits. The shared-face function is used on all-Z14 cells."
+          "evidence": "Challenge.lean 161–172 and 220–245",
+          "message": "The axioms encode opposite face orientations, face degree and exact three-step edge cycles. sigma_ne_tau rules out period one for tau after sigma. The implicit Init definitions and tables leave the model inspectable. Offsets 0, 60, 120, 192, 264, 336, 408 and 480 give inputs 0 through 551. Independently checked 552-entry targets preserve degrees and mate orientation, cancel shifts on reciprocal darts and on edge triples, and have valid target chart indices. Thus no reachable fallback branch supplies a gluing value."
         },
         {
-          "evidence": "Challenge.lean:107\u2013120,263\u2013288; mechanical challenge dependencies",
-          "message": "WaistClass, the two premises and the rotated belt Boolean are explicit. The model validity and sharpness declarations have concrete witnesses. Cell typing and the gluing action are independently inspectable. The self-contained Challenge has no project imports and uses only Lean core."
+          "evidence": "Challenge.lean 115–120, 231, 247–252 and 271–288",
+          "message": "The predicates test actual type adjacency and oriented waist incidence. The face-start list hits each Z14 face orbit once, and reversing next preserves face orbits. Source zero-dart representatives exist by positive chart size. The theorem premises exclude the vacuous empty target of DartConnected in the existence result."
+        },
+        {
+          "evidence": "Stage A challenge and solution records, Challenge.lean and Lake dependency manifest",
+          "message": "The Challenge is self-contained with no explicit imports, 291 physical lines and 27,309 bytes. Review of the informal proof is handled separately. The report logs standard axioms for all selected Solution declarations."
         }
       ]
     },
     {
       "step": "literature_notability",
       "outcome": "neutral",
-      "summary": "The local-to-global dart theorem and sharpness example support a specialist research note in combinatorial tilings.",
+      "summary": "The local forcing, covering theorem, and explicit sharpness example support a specialist paper or note in combinatorial tilings and Frank–Kasper cellular topology.",
       "findings": [],
       "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
         "notability": 4,
-        "literature": 4
+        "literature": 4,
+        "proof_alignment": null
       },
       "trust_level": null,
       "sources_checked": [
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/formalization.yaml",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/README.md",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/Challenge.lean",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:paper2/main.tex",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:paper2/references.bib",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:docs/verifications/V5_cycle4_audit.md",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:docs/verifications/V6_cycle5_audit.md",
-        "https://micheldeza.altervista.org/tomyaccount/SpaceFullJCr.pdf#page=7",
-        "https://journals.iucr.org/paper?buy=yes&cnor=eo5006",
-        "https://api.crossref.org/works/10.1107/S0365110X58000487",
-        "https://journals.iucr.org/paper?buy=yes&cnor=a02569",
-        "https://doi.org/10.1080/09500839408241577",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/Challenge.lean",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/README.md",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/comparator.json",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:paper2/main.tex",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:paper2/references.bib",
+        "https://www.tandfonline.com/doi/abs/10.1080/09500839408241577",
+        "https://journals.iucr.org/paper?S0365110X58000487",
+        "https://journals.iucr.org/paper?S0365110X59001499",
+        "https://journals.iucr.org/paper?S0108767310022932",
         "https://arxiv.org/abs/math/0311476"
       ],
       "declarations_checked": [
@@ -230,40 +276,55 @@
       "codes_checked": [],
       "internal_notes": [
         {
-          "evidence": "Challenge.lean:213\u2013217,263\u2013288; Dutour Sikiri\u0107 et al., \u00a7\u00a73\u20134",
-          "message": "The count and waist constraints are supporting local rigidity results. The covering theorem obtains arbitrary cardinality and permits repeated adjacencies, without a preset ratio, specified geometric period or catalogue cutoff. The connected 8-cell sharpness witness gives a concrete obstruction when one premise is removed. These results are of interest to researchers studying periodic and aperiodic tilings, local rules and Frank\u2013Kasper cellular topology."
+          "evidence": "Challenge.lean 212–217 and 254–260; Paper 2 Theorem 3.1",
+          "message": "The exact incidence ratio for arbitrary finite complexes under the two local conditions uses structural forcing of a six-dart waist belt and an antipodal relative phase. It goes beyond counting faces in a known A15 unit cell and plausibly supports a note on local constraints for Frank–Kasper tilings."
         },
         {
-          "evidence": "Dutour Sikiri\u0107 et al. \u00a74; paper2/main.tex:99,235; formalization.yaml sources",
-          "message": "The primary catalog explicitly limits the enumerated complexes to orientable cases without self-adjacency, permits repeated adjacency and admits possible missed cases. The revision reports the sole A15 occurrence inside the bounded catalog. Frank\u2013Kasper 1958 and 1959 are distinct references. The search also surfaced earlier bounded Delaney orbit enumeration referenced in the 2010 article, which does not establish the same unbounded local-hypothesis assertion."
+          "evidence": "Challenge.lean 263–284; Paper 2 Theorem 3.2",
+          "message": "An explicit infinite source and phase-aligned cover for every admissible connected target supply an all-size local-to-global characterization in the combinatorial category. Root uniqueness and the periodic validity checks support the same result group. The audience includes specialists in incidence complexes and periodic cellular structures."
         },
         {
-          "evidence": "formalization.yaml L\u00f6bell source; paper2/main.tex:296\u2013297",
-          "message": "The original 1931 text was not independently obtained in this pass. The paper identifies the different edge valence and assigns the concrete witness homology to V5A. No novelty credit depends on the inability to inspect the original."
+          "evidence": "Challenge.lean 285–288; Paper 2 Theorem 3.4 and following remark",
+          "message": "A small connected all-Z14 counterexample separates the two hypotheses in an explicit face-glued model. The valence comparison with Löbell and the repeated adjacencies explain why the example matters for the scope of the rigidity theorem."
+        },
+        {
+          "evidence": "Publisher records and independent literature search",
+          "message": "Frank–Kasper motivates the cell alphabet and disclination model, and Weaire–Phelan supplies the periodic example. The bounded Delaney–Dress enumeration is a distinct comparison. The publisher landing page and linked catalog resources were visible; its full PDF was access-restricted and the author-hosted PDF presented a certificate error. The bound and exact inventory comparison were read in the pinned manuscript and prior audit. The search for earlier A15/Z12/Z14 rigidity results yielded no primary source establishing the same unbounded conditional cover. No priority claim rests on that absence. Conway–Rossetti is background for flat quotients discussed outside Lean."
         }
       ]
     },
     {
       "step": "proof_account",
       "outcome": "neutral",
-      "summary": "The informal account tracks the construction and finite certificates in the solution.",
+      "summary": "The proof account in Section 3 follows the finite incidence checks, phase-aligned construction, and explicit counterexample in the Solution dependencies.",
       "findings": [],
       "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
         "proof_alignment": 4
       },
       "trust_level": null,
       "sources_checked": [
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/Challenge.lean",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/formalization.yaml",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/README.md",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:paper2/main.tex",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/Solution.lean",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/KelvinA15/A15Bridge.lean",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/KelvinA15/A15UniversalCover.lean",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/KelvinA15/A15UniversalCoverTheorem.lean",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/KelvinA15/A15UniversalCoverData.lean",
-        "rathmango/project-kelvin@b9a587cea8deb295e3e0f880a247cb0e5ded0aab:formalization_a15/KelvinA15/A15NoZ12Z12Rigidity.lean",
-        "urn:sha256:3d57588d86c76434e347a278793b35207ec87ac044afc17d46eca82395250a66"
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/Challenge.lean",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/README.md",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/comparator.json",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:paper2/main.tex",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/Solution.lean",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/KelvinA15/A15Bridge.lean",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/KelvinA15/A15UniversalCover.lean",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/KelvinA15/A15UniversalCoverTheorem.lean",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/KelvinA15/A15NoZ12Z12Rigidity.lean",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:formalization_a15/KelvinA15/A15UniversalCoverData.lean",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:docs/verifications/V5_cycle4_audit.md",
+        "rathmango/project-kelvin@e7ca8f7836bda2b77f7f911f365177c0952ce606:docs/verifications/V6_cycle5_audit.md",
+        "urn:sha256:82ca5fb87fa0ebe8030e21bb6e300aea0a8b55ba2fa004b360c4cac759ee7aaa"
       ],
       "declarations_checked": [
         "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
@@ -277,20 +338,24 @@
       "codes_checked": [],
       "internal_notes": [
         {
-          "evidence": "A15UniversalCover.lean:317,418,551,651; A15NoZ12Z12Rigidity.lean:687; bridge:559\u2013581",
-          "message": "The antipodal relation and local table force 20 Z12-facing darts per Z14. The finite dart involution matches these to 60 per Z12. The waist-belt proof excludes a prohibited adjacent slot via the distance-three constraint and checks three rotated words. The bridge exports model validity and the predicates for the explicit table, rewriting any matching input model to a15Inf."
+          "evidence": "A15NoZ12Z12Rigidity.lean 687–710; A15UniversalCover.lean 317 and 651 onward",
+          "message": "Six separately admissible oriented waist adjacencies and the complete cycle check yield the belt. The screw/slot forcing yields twenty opposite-type darts per Z14. The involution pairs those with sixty per Z12 on the complete finite dart list."
         },
         {
-          "evidence": "A15UniversalCoverTheorem.lean:953\u2013964,1795,1857,2066\u20132092,2234,2597,2830\u20132915",
-          "message": "A15PhaseOK is a prototype automorphism and phase witness. A target cell yields a Z14, whose belt yields a compatible root slot. Phi evaluates X then Y then Z on that root, followed by localWordOf d at the translated base. Finite rewrite soundness and phase preservation give commutation. Prototype automorphisms give local bijections and connectivity gives pointwise dart surjectivity."
+          "evidence": "A15Bridge.lean 77–174 and 570–581",
+          "message": "The bridge checks equality of array reads and the corresponding balanced tree reads on the exact finite domain. The validity theorem selects a15Inf, then proof irrelevance and matching operators yield equality of any other realization with the canonical model for transport of the predicates."
         },
         {
-          "evidence": "A15UniversalCoverTheorem.lean:2567; bridge:596\u2013636",
-          "message": "Every source dart is reached by a canonical word and agrees under two homomorphisms agreeing at the root. An independent decode of the 576-entry witness checked orientation, exact three-dart cycles, dart connectivity, the equatorial violation at dart 1, no cell self-contact, and exactly two shared faces for each of the 56 ordered distinct pairs."
+          "evidence": "A15UniversalCoverTheorem.lean 953–964, 1813–1815, 2066–2078, 2234 onward and 2830–2916",
+          "message": "Certificate checking uses local rewrites and a phase invariant. Phi evaluates X, Y and Z before the local chart word. The root is constructed from a nonempty cell and waist slots. Compatibility with source words extends the homomorphism, target connectivity supplies surjectivity, and chart phase automorphisms supply bijectivity."
         },
         {
-          "evidence": "Stage A lean_execution",
-          "message": "The supplied report records acceptance by Lean default, Lean paranoid, lean4lean, NanoDa, con-leche and con-ron, alongside only propext, Classical.choice and Quot.sound for each declared result. It records that Bubblewrap was disabled. The Challenge sorries are theorem placeholders. This editorial re-review used the report and did not repeat the six-checker execution."
+          "evidence": "A15UniversalCoverTheorem.lean 2567 onward; A15Bridge.lean 596–607",
+          "message": "Homomorphisms preserve the evaluations of source words. The source has a reachability word from the canonical root for every dart, so agreement there determines each value for arbitrary targets."
+        },
+        {
+          "evidence": "A15Bridge.lean 179, 203–253, 430–517 and 610–638",
+          "message": "Independent traversal of all 576 table entries gives one dart component, 32 equatorial violations, no cell self-contact, and two face orbits for each of 56 ordered distinct pairs. The proof’s explicit dart 1 maps under tau and sigma to global index 224, whose local index is 8 and waist class is wEq. The Betti number is a separate V5A computation."
         }
       ]
     }
