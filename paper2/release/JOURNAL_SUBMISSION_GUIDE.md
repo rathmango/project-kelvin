@@ -1,8 +1,8 @@
 # Journal Submission Guide & Cover Letter — Project Kelvin Paper 2
 
 **Manuscript:** *Certified Multi-Cell Laguerre Local Optimality, Kernel-Checked Universal-Cover Rigidity, and Point-Defect Spectroscopy of the Weaire–Phelan (`A15`) Foam*  
-**Author:** Mingyu Jeong (ORCID: `0009-0004-7781-2004`, `mingyu@enhanz.io`)  
-**Archive:** `paper2/release/journal_submission.zip` (LaTeX source, compiled 17-page `main.pdf`, 3 vector PDF figures, BibTeX)
+**Author:** Mingyu Jeong (ORCID: `0009-0004-7781-2004`, `rathmango9@gmail.com`)  
+**Archive:** `paper2/release/journal_submission.zip` (LaTeX source, compiled 19-page `main.pdf`, 3 vector PDF figures, BibTeX)
 
 ---
 

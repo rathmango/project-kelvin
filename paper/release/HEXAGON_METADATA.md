@@ -12,7 +12,7 @@
 Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial $Z_{13}$ Halo Obstructions
 
 ## Contributors
-- **Mingyu Jeong** — ORCID: `0009-0004-7781-2004` (`https://orcid.org/0009-0004-7781-2004`), Independent Researcher, Seoul, South Korea (`mingyu@enhanz.io`)
+- **Mingyu Jeong** — ORCID: `0009-0004-7781-2004` (`https://orcid.org/0009-0004-7781-2004`), Independent Researcher, Seoul, South Korea (`rathmango9@gmail.com`)
 *(AI systems are NOT listed as contributors per Hexagon policy; full AI provenance is disclosed below and in `HEXAGON_AI_DISCLOSURE.md`.)*
 
 ## Classification

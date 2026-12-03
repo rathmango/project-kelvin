@@ -1,7 +1,7 @@
 # AI Usage, Provenance, and Independent Verification Disclosure (Supplementary File for Hexagon — Paper 2)
 
 **Manuscript:** *Certified Multi-Cell Laguerre Local Optimality, Kernel-Checked Universal-Cover Rigidity, and Point-Defect Spectroscopy of the Weaire–Phelan (`A15`) Foam*  
-**Human Author & Sole Contributor:** Mingyu Jeong (ORCID: `0009-0004-7781-2004`, `mingyu@enhanz.io`)  
+**Human Author & Sole Contributor:** Mingyu Jeong (ORCID: `0009-0004-7781-2004`, `rathmango9@gmail.com`)  
 **Repository:** `https://github.com/rathmango/project-kelvin` (branch `paper2-release`, anchored to audited Cycle 5 commit `58ef9d5`; isolated Lean 4 `v4.36.0` selected project under `formalization_a15/`)
 
 ---

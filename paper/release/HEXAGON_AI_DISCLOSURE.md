@@ -1,7 +1,7 @@
 # AI Usage, Provenance, and Independent Verification Disclosure (Supplementary File for Hexagon)
 
 **Manuscript:** *Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial $Z_{13}$ Halo Obstructions*  
-**Human Author & Sole Contributor:** Mingyu Jeong (ORCID: `0009-0004-7781-2004`, `mingyu@enhanz.io`)  
+**Human Author & Sole Contributor:** Mingyu Jeong (ORCID: `0009-0004-7781-2004`, `rathmango9@gmail.com`)  
 **Repository:** `https://github.com/rathmango/project-kelvin` (Paper 1 revised `v1.1.0`, anchored to Cycle 3A commit `5a68e12`, with companion Lean `v4.36.0` formalization at repository root)
 
 ---

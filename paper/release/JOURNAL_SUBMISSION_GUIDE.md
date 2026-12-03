@@ -37,4 +37,4 @@ Sincerely,
 **Mingyu Jeong**  
 Independent Researcher, Seoul, South Korea  
 ORCID: `0009-0004-7781-2004`  
-Email: `mingyu@enhanz.io`
+Email: `rathmango9@gmail.com`
