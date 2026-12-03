@@ -2,7 +2,7 @@
 
 **Manuscript:** *Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial $Z_{13}$ Halo Obstructions*  
 **Human Author & Sole Contributor:** Mingyu Jeong (ORCID: `0009-0004-7781-2004`, `mingyu@enhanz.io`)  
-**Repository:** `https://github.com/rathmango/project-kelvin` (frozen Paper 1 baseline anchored to Cycle 3A commit `5a68e12`, Lean `v4.36.0` Palomar formalization at repository root)
+**Repository:** `https://github.com/rathmango/project-kelvin` (Paper 1 revised `v1.1.0`, anchored to Cycle 3A commit `5a68e12`, with companion Lean `v4.36.0` formalization at repository root)
 
 ---
 
@@ -21,14 +21,14 @@ Three AI model roles operated under a pre-registered, adversarial multi-agent wo
 
 No mathematical proof claim `[P]` relies on trusting LLM reasoning:
 - **Proposition I (`[P]`, Exact-Rational Periodic PL Upper Bounds):** Verified in pure Python `fractions.Fraction` exact arithmetic across all six git-tracked witness bundles (`structures/certificates/*.json.gz`), independently re-implemented from scratch in `V4A` (`0` shared code lines, `5/5` adversarial corruption tests rejected).
-- **Section 5 Combinatorial Theorems (`[P]`, Lean 4 `v4.36.0`):** All 15 declared theorems in `Challenge.lean` / `Solution.lean` (`KelvinFoam.Z13Unique` and `KelvinFoam.Z13Halo`) contain zero `sorry`, zero `native_decide`, zero external dependencies, and use only constructive standard axioms (`[propext, Quot.sound]`). All 15 declarations pass `lake comparator --config comparator.json --paranoid` across six independent Lean kernels: Lean default, Lean paranoid, `lean4lean`, `nanoda`, `con-leche`, and `con-ron`.
+- **Section 5 Combinatorial Theorems (`[P]`, Lean 4 `v4.36.0`):** All 15 declared theorems in `Challenge.lean` / `Solution.lean` (`KelvinFoam.Z13Unique` and `KelvinFoam.Z13Halo`) contain zero `sorry`, zero `native_decide`, zero external dependencies, and use only constructive standard axioms (`[propext, Quot.sound]`). All 15 declarations pass `lake comparator --config comparator.json --paranoid` across six checkers in total: Lean's default and paranoid checkers plus four independent reimplementations (`lean4lean`, `nanoda`, `con-leche`, and `con-ron`). Scope: root-code symmetry count `4` (`autCountAtQuad`), abstract `PureCellSimpleFoam` halo pentagon caps, and separate unbridged `PureFoamFaceAccounting` arithmetic discharging inequalities.
 - **Propositions II–III & `S9-A` (`[V]` Numerical Claims):** Independently reproduced using Brakke's Surface Evolver `2.70a`, independent periodic triangle intersection checks, Ritz eigenvalue stability verification, and bit-exact seed replay (`3/3` seeds matched to `10^-15`).
-- **Bibliographic Integrity:** All 31 entries in `references.bib` were audited against primary sources (`0` fabricated or unverified references).
+- **Bibliographic Integrity:** All 32 entries in `references.bib` (including Gabbrielli's 2009 Bath PhD thesis, §4.2) were audited against primary sources (`0` fabricated or unverified references).
 
 ---
 
 ## 3. Scope Boundaries & Honest Limitations
 
 - **Open Problem:** The 3D Kelvin problem remains open; none of our foams beats Weaire–Phelan (`5.28833899`).
-- **Lean 4 / Palomar Scope:** Strictly limited to the 15 pure-alphabet `{Z12(0,12,0), Z13_iso_0(1,10,2), Z14(0,12,2)}` combinatorial theorems in Section 5; the Python exact-rational PL certificates, Surface Evolver continuum estimates, `plantri 5.5` cross-validation of enumerator completeness, and `S9-A` Laguerre search are verified outside Lean.
+- **Lean 4 Companion Scope:** Strictly limited to the 15 pure-alphabet `{Z12(0,12,0), Z13_iso_0(1,10,2), Z14(0,12,2)}` combinatorial theorems in Section 5 (not submitted for Palomar Registry listing; the dedicated Palomar candidate is Paper 2's `formalization_a15/`); the Python exact-rational PL certificates, Surface Evolver continuum estimates, `plantri 5.5` cross-validation of enumerator completeness, and `S9-A` Laguerre search are verified outside Lean.
 - **Full Audit Trail:** Complete debate transcripts (`docs/debates/`), sealed pre-registrations & amendment logs (`docs/specs/`), and adversarial verification reports (`docs/verifications/V1`–`V4A`) are permanently archived in the public repository.

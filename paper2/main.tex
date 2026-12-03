@@ -1,0 +1,500 @@
+\ifx\XeTeXversion\undefined\ifdefined\pdfoutput\pdfoutput=1\fi\fi
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2em
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\allowbreak}
+\newcommand{\code}[1]{\textup{\texttt{#1}}}
+
+\graphicspath{{figures/}}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Convenience macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Scell}{S_{\mathrm{cell}}}
+\newcommand{\SLag}{S_{\mathrm{Lag}}}
+\newcommand{\SSE}{S_{\mathrm{SE}}}
+\newcommand{\SPL}{S_{\mathrm{PL}}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Apure}{\mathcal{A}_{\mathrm{pure}}}
+\newcommand{\Atcp}{\mathcal{A}_{12,14}}
+\newcommand{\tagP}{\textnormal{\texttt{[P]}}}
+\newcommand{\tagV}{\textnormal{\texttt{[V]}}}
+\newcommand{\tagE}{\textnormal{\texttt{[E]}}}
+\newcommand{\tagC}{\textnormal{\texttt{[C]}}}
+\newcommand{\tagU}{\textnormal{\texttt{[U]}}}
+
+\title[Laguerre Local Optimality, Universal-Cover Rigidity, and Point Defects of \texttt{A15}]{%
+  Certified Multi-Cell Laguerre Local Optimality,\\
+  Kernel-Checked Universal-Cover Rigidity,\\
+  and Point-Defect Spectroscopy of the Weaire--Phelan (\texttt{A15}) Foam}
+
+\author{Mingyu Jeong}
+\address{Independent Researcher, Seoul, South Korea (ORCID: \href{https://orcid.org/0009-0004-7781-2004}{0009-0004-7781-2004})}
+\email{mingyu@enhanz.io}
+\date{December 2026}
+
+\subjclass[2020]{Primary 52C17, 49Q05; Secondary 52B10, 52C22, 57M10, 65G20, 68V20}
+\keywords{Kelvin problem, Weaire--Phelan foam, A15 structure, Laguerre diagram, local optimality, universal-cover rigidity, Lean~4 formalization, platycosms, point-defect spectroscopy}
+
+\begin{document}
+
+\begin{abstract}
+The three-dimensional Kelvin problem---minimizing interfacial area per unit volume among equal-volume partitions of $\R^3$---remains open, with the eight-cell cubic Weaire--Phelan (\texttt{A15}, $Pm\bar{3}n$) foam holding the best known area ($\Scell = 5.28833899 \pm 10^{-8}$ in audited Surface Evolver benchmarks) since 1994. We investigate \texttt{A15} across three perturbation scales while strictly separating exact-arithmetic or proof-assistant certificates $\tagP$, independently audited computations $\tagV$, numerical estimates $\tagE$, conditional inferences $\tagC$, and unresolved gaps $\tagU$.
+
+First, at the infinitesimal Laguerre scale, we prove $\tagP$ that equal-volume \texttt{A15} is a strictly isolated local minimum of $\SLag$ in both the $26$-DOF unit cell ($N{=}8$, physical reduced-Hessian lower bound $\lambda_{\min}^{\mathrm{phys}} \ge 175585783/500000000 = 0.351171566$) and the $194$-DOF $2{\times}2{\times}2$ supercell ($N{=}64$, all eight $\Z_2^3$ Bloch sectors, global intensive lower bound $17768659/1000000000 = 0.017768659$, or $0.142149272$ per $8$-cell unit, set by the three $X_{x,y,z}$ sectors whose lowest floating-point eigenmode is a twofold longitudinal pseudo-gauge doublet), via the exact cubic root $\Delta w^* = 5/4 - 2^{1/3}$, $Pm\bar{3}n$ Reynolds stationarity, an exhaustive power-gap certificate ($\ge 0.4801579$), and exact-$\Q$ $LDL^\top$ factorizations with outward-rounded intervals. Curved Surface Evolver \texttt{Lagrange} $p{=}4/r{=}2$ strain probes reveal strong shear softening ($-28.9\%$ in $E_g$, $-44.5\%$ in $T_{2g}$) and a Zener flip ($A_Z: 1.22863 \to 0.95912$ $\tagV/\tagE$, reproducing Kraynik--Reinelt's soap-film $\bar{\mu}_{\mathrm{KR}}=0.8684$ to four digits), with an explicit disclosure of a reloaded ASCII dump drift ($-6.78\times 10^{-6}$).
+
+Second, at the global combinatorial scale, we present an isolated zero-dependency Lean~4 (\texttt{v4.36.0}, \code{formalization\_a15\slash}, $291$-line \code{Challenge.lean}, $7$ compared theorems passing six checkers via \code{lake comparator --paranoid}) formalization over arbitrary pure-$\{Z_{12}(0,12,0), Z_{14}(0,12,2)\}$ simple $3$-manifold dart complexes (\code{CellCompleteFoam}). Assuming both \code{IsolatedZ12} and \code{MeridionalHexWaist}, we prove $\tagP$: unconditional finite $1{:}3$ stoichiometry ($n_{14}=3n_{12}$, $N=4n_{12}$); hexagonal waist-belt rigidity; existence of a type-preserving, dart-surjective, chart-bijective covering \code{FoamHom} from infinite \texttt{A15} onto every nonempty dart-connected model obeying both predicates; root-determined uniqueness of \code{FoamHom}; and sharpness via a dart-connected $8{\times}Z_{14}$ $3$-per-edge witness ($n_{12}=0$, $b_1=1$, distinct from L\"obell's $4$-per-edge hyperbolic manifold). Outside Lean, we audit $266{+}1$ sampled Belt-$0$ geometric platycosm covers across $\mathcal{G}_1,\mathcal{G}_2,\mathcal{G}_3,\mathcal{G}_4,\mathcal{G}_6$ (conditional $\mathcal{G}_5=0$ exclusion for Euclidean quotients of $\texttt{A15}_\infty$, including a $16$-cell Hantzsche--Wendt leaf), establish an uncapped $b_1\ge 3$ zipper horizon at $N^*=12$ ($168$ $\{Z_{12},Z_{14}\}$ and $161$ $n_{13}{>}0$ tuples; $1{,}172{,}708$ pure-$Z_{14}$ leaves with zero $b_1\ge 3$), and report local-ball $Z_{13}$ SAT/RUP boundaries.
+
+Third, at the $0\text{D}$ point-defect scale, stress-free PL and matched fixed-lattice $p{=}4$ spectroscopy across $N = 31,33,63,65,215,217$ ($13/13$ audited simple-$K_4$ PL meshes $\tagV$) shows large positive formation energies across all nine tested canonical basins ($\Delta E_{p4} \in [+0.6904, +0.8580]$ at $N\le 65$; $\Delta E_{\mathrm{PL}} = +0.73022$ at $N{=}215$, $+0.70937$ at $N{=}217$) retaining $8$--$18$ quad half-faces---qualitatively consistent with Gr\"unbaum--Motzkin's $(0,12,1)=0$ obstruction and an Eshelby shear-inclusion analogy in matched $2A$ units ($+0.579$ curved to $+0.949$ flat), leaving $\Delta E_\infty$ and untested topologies open $\tagU$. Companion non-\texttt{A15} datasets are archived in a separate technical note.
+\end{abstract}
+
+\maketitle
+
+% ============================================================================
+\section{Introduction, Literature Context, and Epistemic Discipline}\label{sec:intro}
+% ============================================================================
+
+Lord Kelvin's 1887 foam problem~\cite{kelvin1887} asks for the partition of Euclidean space $\R^3$ into cells of equal unit volume minimizing total interfacial area per unit volume,
+\begin{equation}\label{eq:norm}
+  \Scell \;=\; \frac{2 A_{\mathrm{int}}}{N V_0^{2/3}} \;=\; \frac{2 A_{\mathrm{int}}}{N^{1/3} |\det P|^{2/3}},
+\end{equation}
+where $P \in \mathrm{GL}_3(\R)$ generates the periodic lattice $\Lambda = \Z^3 P$, $V_0 = |\det P|/N$ is the mean cell volume, and $A_{\mathrm{int}}$ is the unshared interfacial area per fundamental domain (so that every two-sided interface counts twice in $\sum_{i=1}^N \mathcal{H}^2(\partial C_i) = 2 A_{\mathrm{int}}$; when $|\det P| = N$ and $V_i \equiv 1$, $\Scell = (2/N) A_{\mathrm{int}}$). By Almgren~\cite{almgren1976} and Taylor~\cite{taylor1976}, smooth area-minimizing soap films obey Plateau's laws: constant-mean-curvature faces meeting in threes at $120^\circ$ along smooth triple curves and in fours at tetrahedral $K_4$ junctions ($\arccos(-1/3) \approx 109.47122^\circ$). For more than a century Kelvin's curved body-centered cubic (BCC) truncated octahedron ($\Scell = 5.30627602 \pm 10^{-8}$ $\tagV$ in modern benchmarks) stood unbeaten until Weaire and Phelan~\cite{weaire_phelan1994} introduced the eight-cell cubic \texttt{A15} ($Pm\bar{3}n$) foam composed of two pentagonal dodecahedra $Z_{12}(0,12,0)$ and six hexagonal barrels $Z_{14}(0,12,2)$, beating Kelvin by roughly $0.3\%$ in Brakke's Surface Evolver~\cite{brakke1992} and achieving $\Scell = 5.28833899 \pm 10^{-8}$ $\tagV$ ($-0.338\%$ below Kelvin) in our audited modern quartic benchmarks, with its flat equal-volume Laguerre model analyzed by Kusner and Sullivan~\cite{kusner_sullivan1996} ($\SLag(\texttt{A15}) \approx 5.2969504173$ in our exact-cubic archive).
+
+Recent mathematical breakthroughs have sharpened the boundary between solved single-cell convex problems and the open multi-cell Kelvin landscape. Cesaroni and Novaga established existence and regularity for equal-cell periodic foams~\cite{cesaroni_novaga2023} and proved strict local minimality of the truncated octahedron among $3\text{D}$ lattice Voronoi cells~\cite{cesaroni_novaga2026a}. In September 2026 preprints, Hales and Song~\cite{hales_song2026} resolved K.~Bezdek's Truncated Octahedral Conjecture globally among single-cell convex translational parallelohedra ($\iota_3 \ge 3(1+2\sqrt{3})/4^{2/3} \approx 5.3147397$), followed by a separate global proof by Cesaroni and Novaga~\cite{cesaroni_novaga2026b} and local stability analysis by Song~\cite{song2026}. In the multi-cell regime, however, both global optimality and even \emph{certified local optimality} of Weaire--Phelan (\texttt{A15}) have remained open.
+
+In Paper~1 of Project Kelvin~\cite{jeong2026_paper1} (Zenodo concept DOI \texttt{10.5281/zenodo.24756007}, published \texttt{v1.0.0} version DOI \texttt{10.5281/zenodo.24756008}, with revised \texttt{v1.1.0} prepared locally for archival deposit), we introduced a library-free exact-rational periodic PL certifier, characterized the primitive $12$-cell non-TCP Kelvin counterexample \texttt{s10\_N12\_f13\_0\_stressfree} ($\Scell = 5.3032499 \pm 10^{-7}$ $\tagV$, beating our $C2/c$ reconstruction of Gabbrielli's \texttt{P42a}~\cite{gabbrielli2009}), formalized pure-alphabet $Z_{13}(1,10,2)$ halo obstructions in Lean~4 (building on Gabbrielli's prior polyhedron census and dimer analysis~\cite{gabbrielli2009_thesis}), and audited a $936$-start $N{=}12\dots 16$ Laguerre campaign. Paper~1 left three foundational questions directly governing \texttt{A15} wide open:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2.0em]
+  \item \textbf{Infinitesimal multi-cell stability:} Is \texttt{A15} a \emph{rigorously certified} strict local minimum among multi-cell equal-volume Laguerre foams---not merely in its $N=8$ unit cell, but against zone-boundary supercell instabilities in $2{\times}2{\times}2$ ($N=64$)---and how do its flat Laguerre shear moduli compare quantitatively to curved Plateau elasticity~\cite{kraynik1996_cec,kraynik1996_jcis}?
+  \item \textbf{Global combinatorial uniqueness beyond bounded catalogs:} Dutour Sikiri\'c, Delgado-Friedrichs, and Deza~\cite{dutour_sikiric2010} enumerated $84$ orientable Frank--Kasper space-fullerenes (excluding cell self-adjacency while permitting repeated adjacency between distinct cells) with $\le 20$ cells per reduced fundamental domain via Delaney--Dress tiling theory (with completeness explicitly qualified in their catalog discussion; expanded to $136$ entries in Kim's catalog \texttt{v1.3.0}~\cite{kim2026_tcp}), in which \texttt{A15} is the sole $\{Z_{12}(0,12,0), Z_{14}(0,12,2)\}$ entry. Does \texttt{A15} enjoy an \emph{arbitrary-$N$ universal-cover rigidity theorem} from local Frank--Kasper disclination rules~\cite{frank_kasper1958,frank_kasper1959,sadoc_mosseri1999}, which flat $3$-manifold quotients (platycosms~\cite{conway2003}) arise from its universal cover, and what happens when the local meridional rule is dropped?
+  \item \textbf{Macroscopic $0\text{D}$ point-defect energetics:} Prior $2\text{D}$ planar-defect studies of \texttt{A15}---square-triangle $s^k t$ intergrowths~\cite{sadoc_mosseri2016,cox2017,jeong2026_paper1}---showed strictly positive wall insertion cost. What is the exact stress-free formation energy and topological signature of localized $0\text{D}$ point defects (vacancies and interstitials) in \texttt{A15}, and can a dilute point defect ever lower area below \texttt{A15} via a non-TCP ($f_4 > 0$) relaxation mechanism?
+\end{enumerate}
+
+The present paper resolves these three questions as a unified multi-scale investigation of \texttt{A15} (Sections~\ref{sec:level5}--\ref{sec:defects}). Companion exploratory datasets from Cycles~3B--5 outside the \texttt{A15} spine---exact-rational $4\text{D}$ Aurenhammer lifting Farkas certificates for non-regular triangulations, Tier-$3$ regularity of \texttt{s9b\_nr\_014}, independent \texttt{N56} ($N_{\mathrm{prim}}=38$) verification, and a blind-$\sigma$-calibrated $178$-family Wyckoff soft-sphere survey---are archived separately in a companion technical note~\cite{jeong2026_group4_note} so that the present manuscript remains strictly focused on \texttt{A15}.
+
+\subsection*{Epistemic Tagging and Verification Discipline}
+Every headline statement below carries an explicit epistemic tag: $\tagP$ for exact-rational, interval-arithmetic, RUP, or Lean~4 kernel-checked proofs within their stated formal model; $\tagV$ for independently audited and replayed high-precision computations (Surface Evolver, C/Python search replays, independent geometry checks); $\tagE$ for numerical extrapolations or discrete finite-difference estimates; $\tagC$ for conditional inferences scoped to a finite tested set; and $\tagU$ for explicitly open mathematical or archival items. All Cycle~3B--5 results were audited by an independent adversarial verifier (\texttt{V4B}, \texttt{V5A}, \texttt{V5B}, \texttt{V6A}, \texttt{V6B}); every audit caveat is disclosed inline alongside the theorem or table it governs.
+
+% ============================================================================
+\section{Certified Multi-Cell Laguerre Local Optimality and Shear Softening of \texttt{A15}}\label{sec:level5}
+% ============================================================================
+
+We first analyze infinitesimal perturbations of equal-volume \texttt{A15} in the periodic power (Laguerre) diagram model~\cite{aurenhammer1987} at both $N=8$ ($26$ reduced degrees of freedom) and the $2{\times}2{\times}2$ supercell $N=64$ ($194$ reduced degrees of freedom), before contrasting flat Laguerre elasticity against curved Surface Evolver \texttt{Lagrange} $p{=}4$ relaxation.
+
+\subsection{Exact Equal-Volume Cubic, $Pm\bar{3}n$ Stationarity, and Open Laguerre Chamber}
+Work in conventional cubic lattice coordinates $P = 2I_3$ ($|\det P| = 8$, so unit cell volume is $V_0 = 1$) with the eight \texttt{A15} sites placed at Wyckoff positions $2a = \{(0,0,0), (1,1,1)\}$ ($Z_{12}$ cells, weight $w_{12} = 0$) and $6c = \{(1/2,0,1), (3/2,0,1), (1,1/2,0), (1,3/2,0), (0,1,1/2), (0,1,3/2)\}$ ($Z_{14}$ cells, weight $w_{14} = \Delta w$). Each power bisector between weighted sites $(x_i, w_i)$ and $(x_j, w_j)$ is the hyperplane $\{y \in \R^3 : \|y - x_i\|^2 - w_i = \|y - x_j\|^2 - w_j\}$.
+
+\begin{theorem}[Exact Equal-Volume Root, Symmetry Stationarity, and Open Chamber $\tagP$]\label{thm:s15_chamber}
+For the periodic equal-volume Laguerre diagram of \texttt{A15} at $P = 2I_3$ (\code{S15\_partA\_a15\_level5\_cert.json}, independently re-proved in \code{V6A}):
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.0em]
+  \item \textbf{Exact equal-volume cubic:} Summing exact oriented pyramid volumes over the $12$ pentagonal faces of $Z_{12}$ gives the closed-form polynomial identity
+  \begin{equation}\label{eq:v12_cubic}
+    V_{12}(\Delta w) \;=\; 4\Bigl(\frac{5}{8} - \frac{\Delta w}{2}\Bigr)^3,
+    \qquad
+    p_3(\Delta w) \;:=\; V_{12}(\Delta w) - 1 \;=\; -\frac{1}{2}\Delta w^3 + \frac{15}{8}\Delta w^2 - \frac{75}{32}\Delta w - \frac{3}{128}.
+  \end{equation}
+  Its unique physical real root is $\Delta w^* = \frac{5}{4} - 2^{1/3} \approx -0.009921049894873164767\dots$, certified inside an exact rational bracket $[\Delta w_{\mathrm{lo}}, \Delta w_{\mathrm{hi}}]$ of width $4.1582 \times 10^{-112}$ with $p_3(\Delta w_{\mathrm{lo}}) > 0 > p_3(\Delta w_{\mathrm{hi}})$ and strictly negative derivative $p_3'(\Delta w) = -6(5/8 - \Delta w/2)^2 < 0$ throughout the bracket. By exact torus volume partition and $Pm\bar{3}n$ orbit transitivity, $V_i \equiv 1$ for all eight cells, yielding the high-precision flat area approximation $\SLag(\texttt{A15}) \approx 5.296950417263704482$ (evaluated at $80$-digit interval precision matching the analytic flat model of Kusner--Sullivan~\cite{kusner_sullivan1996}; the archived JSON exports $50$-digit nearest-formatted endpoints).
+  \item \textbf{Exact $Pm\bar{3}n$ stationarity:} The order-$48$ space group $Pm\bar{3}n$ (IT No.~223) preserves the weighted $2a \cup 6c$ orbit. Its exact rational Reynolds averaging projectors vanish identically on both the $24$-dimensional Cartesian site displacement space and the $5$-dimensional trace-free symmetric strain space $\mathrm{Sym}^2_0(\R^3)$ (invariant tangent dimension identically $0$). In the $2{\times}2{\times}2$ supercell ($N=64$), all seven nontrivial $\Z_2^3$ translation characters likewise carry zero invariant vector; hence $\nabla_\theta \SLag(\texttt{A15}) \equiv 0$ identically at both $N=8$ and $N=64$.
+  \item \textbf{Open fixed-incidence Laguerre chamber:} Across the bracket $[\Delta w_{\mathrm{lo}}, \Delta w_{\mathrm{hi}}]$, the $8$-cell complex consists of exactly $46$ simple degree-$4$ radical vertex orbits ($20$ per $Z_{12}$, $24$ per $Z_{14}$) and $54$ physical face orbits. Checking every non-incident periodic site image in the exhaustive shift box $[-2,3]^3$ at both bracket endpoints certifies a strictly positive power gap
+  \begin{equation}\label{eq:power_gap}
+    g_{\min} \;\ge\; 0.4801579002102536 \;>\; 0
+  \end{equation}
+  (while every site outside $[-2,3]^3$ satisfies $\|y - x\|^2 \ge 12.25$, hence power gap $> 11.25$ against the maximum incident power $< 0.5292$). By continuity and simple-vertex transversality, there exists an open neighborhood of \texttt{A15} in both the $N=8$ and $N=64$ equal-volume Laguerre manifolds on which combinatorial incidence is constant and $\SLag$ is real-analytic.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Sealed Cubic-Sign Disclosure (\texttt{V6A-3})]
+The pre-registered gate wording for \texttt{G0-15} inadvertently wrote a positive-derivative sign for $p_3 = V_{12} - 1$; as equation~\eqref{eq:v12_cubic} shows, $p_3(\Delta w)$ is strictly decreasing on the bracket since $p_3'(\Delta w) = -6(5/8 - \Delta w/2)^2 < 0$ (with $p_3'(\Delta w)$ negative and increasing toward $0$ on the bracket, giving $p_3(\mathrm{lo}) > 0 > p_3(\mathrm{hi})$). The executable code and independent audit both use the true decreasing sign.
+\end{remark}
+
+\subsection{Volume-Constrained Reduced Hessian and Exact-$\Q$ $LDL^\top$ Certification}
+Let $\theta = (x, \varepsilon) \in \R^{d}$ denote the reduced geometric parameters modulo rigid translations ($3$ zero modes removed by centering $\sum_i \delta x_i = 0$) and infinitesimal rotations ($3$ antisymmetric strain modes removed by restricting to the $5$-dimensional trace-free symmetric strain basis $\mathrm{Sym}^2_0(\R^3)$ via $P(\varepsilon) = P_0 \exp(\varepsilon)$), giving $d = 3(N-1) + 5 = 26$ for $N=8$ and $d = 3(64-1) + 5 = 194$ for $N=64$. Along the equal-volume constraint manifold $V(\theta, w(\theta)) \equiv \mathbf{1}$ (fixing the constant weight gauge $\sum_i w_i = 0$), differentiating $V_\theta + V_w w_\theta = 0$ and selecting the Lagrange multiplier $\lambda = V_w^{-\top} S_w$ so that the weight gradient of $\mathcal{L}(\theta, w, \lambda) = S(\theta, w) - \lambda^\top (V(\theta, w) - \mathbf{1})$ vanishes gives the exact reduced Hessian
+\begin{equation}\label{eq:reduced_hessian}
+  H_{\mathrm{red}} \;=\; T^\top \nabla^2_{(\theta,w)} \mathcal{L} \, T,
+  \qquad
+  T \;=\; \begin{pmatrix} I_d \\ -V_w^{-1} V_\theta \end{pmatrix},
+\end{equation}
+where $V_w$ is the weighted connected foam dual graph Laplacian with edge conductivity $A_{ij}/(2\|x_i - x_j\|)$, strictly invertible on the zero-sum weight subspace. Crucially, equation~\eqref{eq:reduced_hessian} never inverts $S_{ww}$ (only $V_w$), and at $\texttt{A15}$ the $194 \times 194$ supercell matrix block-diagonalizes cleanly under the discrete $\Z_2^3$ subcell-translation Fourier transform into one $26\times 26$ zone-center sector ($\Gamma$) and seven $24\times 24$ zone-boundary site-displacement sectors ($X_x, X_y, X_z, M_{xy}, M_{xz}, M_{yz}, R$).
+
+To certify strict positive definiteness without floating-point rounding risk, we evaluate all first and second analytic derivatives of $S$ and $V$ in outward-rounded high-precision interval arithmetic ($80$-digit precision, independently cross-checked against direct $80$-digit centered volume-constrained finite differences at $h = 10^{-17}$ to max absolute error $8.31 \times 10^{-32}$, and against independent $82$-digit differences in \texttt{V6A} to $4.4 \times 10^{-32}$), bound $V_w^{-1}$ rigorously via an exact Neumann-series inverse (contraction residuals $\eta_8 = 2.43 \times 10^{-78}$ and $\eta_{64} = 1.24 \times 10^{-77}$; interval gradient enclosure sizes bounded by $6.74 \times 10^{-78}$ around zero), extract exact dyadic rational midpoint matrices $H_{\mathrm{mid}} \in \Q^{m\times m}$ and exact entrywise rational radius bounds $R_q$ together with all $194$ rational off-block row bounds ($\rho_{\mathrm{off}} = 3 \times 10^{-30}$, regenerated $< 6.25 \times 10^{-74}$), and verify exact rational $LDL^\top$ factorizations $H_{\mathrm{mid}} - \rho I - \mu G = L D L^\top$ with strictly positive rational diagonal $D > 0$ using a zero-dependency standard-library Python verifier (\code{verify\_s15\_rational\_ldl.py}), where $G = \mathrm{diag}(g_k)$ is the exact rational diagonal Gram matrix converting raw basis vectors to physical orthonormal coordinates ($g_k = 8$ for $N{=}8$ sites and nonzero-character $N{=}64$ sites; $g_k = 64$ for $N{=}64$ $\Gamma$ sites; $g_k \in \{2, 6, 2, 2, 2\}$ for the five orthogonal strain generators).
+
+\begin{theorem}[Certified Local Optimality of \texttt{A15} in $N=8$ and $N=64$ Laguerre Spaces $\tagP$]\label{thm:s15_level5}
+For the intensive unit-volume equal-volume Laguerre area $\SLag = (2/N) A_{\mathrm{int}}$ at $|\det P| = N$:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.0em]
+  \item \textbf{Unit cell ($N=8$, $26$-DOF):} Every physical orthonormal eigenvalue of $H_{\mathrm{red}}^{(8)}$ satisfies
+  \begin{equation}\label{eq:lb_n8}
+    \lambda_{\min}^{\mathrm{phys}}\bigl(H_{\mathrm{red}}^{(8)}\bigr) \;\ge\; \frac{175585783}{500000000} \;=\; 0.351171566 \;>\; 0
+  \end{equation}
+  (floating-point minimum $0.351171576356$, raw $\rho = 4.51861 \times 10^{-24}$).
+  \item \textbf{$2{\times}2{\times}2$ Supercell ($N=64$, $194$-DOF):} All eight $\Z_2^3$ Bloch sectors are simultaneously certified strictly positive definite (Table~\ref{tab:s15_bloch}), yielding the global intensive lower bound
+  \begin{equation}\label{eq:lb_n64}
+    \lambda_{\min}^{\mathrm{phys}}\bigl(H_{\mathrm{red}}^{(64)}\bigr) \;\ge\; \frac{17768659}{1000000000} \;=\; 0.017768659 \;>\; 0
+  \end{equation}
+  (equivalently $0.142149272$ per conventional $8$-cell \texttt{A15} unit, or $1.137194176$ in total $2A_{\mathrm{int}}$ over all $64$ cells).
+\end{enumerate}
+Combined with Theorem~\ref{thm:s15_chamber}, \texttt{A15} is a strictly isolated local minimum of $\SLag$ modulo rigid translations and rotations in both the $N=8$ ($26$-DOF) and $N=64$ ($194$-DOF) equal-volume Laguerre manifolds.
+\end{theorem}
+
+\begin{table}[t]
+  \centering
+  \caption{Exact-$\Q$ $LDL^\top$ certified physical lower bounds for the equal-volume Laguerre reduced Hessian of \texttt{A15} at $N=8$ ($26$-DOF) and across all eight $\Z_2^3$ Bloch sectors of the $2{\times}2{\times}2$ supercell $N=64$ ($194$-DOF; \code{S15\_partA\_a15\_level5\_cert.json}, re-proved in \code{V6A/V6B}). All values are in intensive normalization $\SLag = 2A_{\mathrm{int}}/N$; multiplying $N{=}64$ entries by $8$ converts to energy per $8$-cell \texttt{A15} unit.}
+  \label{tab:s15_bloch}
+  \scriptsize
+  \begin{tabular}{@{}l c c c c c@{}}
+    \toprule
+    Sector & Dim & Interval $\rho$ & Certified $\lambda_{\min}^{\mathrm{phys}}$ LB $\in \Q$ & Decimal LB $\tagP$ & Float $\lambda_{\min}^{\mathrm{phys}}$ \\
+    \midrule
+    $N{=}8$ full ($1{\times}1{\times}1$) & 26 & $4.519{\times}10^{-24}$ & $175585783 / 500000000$ & $0.351171566$ & $0.351171576$ \\
+    \midrule
+    $N{=}64$ $\Gamma$ $(0,0,0)$ & 26 & $4.519{\times}10^{-24}$ & $43896437 / 1000000000$ & $0.043896437$ & $0.043896447$ \\
+    $N{=}64$ $X_x, X_y, X_z$ (each) & 24 & $3.554{\times}10^{-24}$ & $17768659 / 1000000000$ & $\mathbf{0.017768659}$ & $0.017768669$ \\
+    $N{=}64$ $M_{xy}, M_{xz}, M_{yz}$ (each) & 24 & $2.910{\times}10^{-24}$ & $22198781 / 500000000$ & $0.044397562$ & $0.044397573$ \\
+    $N{=}64$ $R$ $(1,1,1)$ & 24 & $1.595{\times}10^{-24}$ & $66721191 / 1000000000$ & $0.066721191$ & $0.066721201$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}[Physical Origin of the Soft $X$-Point Mode and Exact Certificate Completeness]
+As shown in Figure~\ref{fig:level5}(a), the lowest supercell eigenvalue across the entire Brillouin zone of the $2{\times}2{\times}2$ supercell lies at the three symmetry-equivalent $X$ points ($0.142149$ per $8$-cell unit, a factor $2.47\times$ softer than $\Gamma$'s $0.351172$ and $2.72\times$ below the next transverse $X$ doublet at $0.386988$ per $8$-cell unit). Eigenvector inspection identifies this twofold $X$ branch as a longitudinal Aurenhammer pseudo-gauge mode: alternating displacement of parallel $Z_{14}$ column chains along the chain axis shifts radical planes along the column direction, which is partially compensated by equal-volume weight readjustment without breaking local tetrahedral close packing. Regarding archival provenance (\texttt{V6A-3}), the initial Cycle~5 archive omitted the exact $R_q$ and $L_{\mathrm{pos}}$ witness matrices; these were subsequently backfilled into \code{S15\_partA\_a15\_level5\_cert.json} and independently re-checked by \code{V6B} via both exact rational $LDL^\top$ verification and a fresh dyadic interval replay enclosing every saved radius and off-block row bound. Note strictly that Theorem~\ref{thm:s15_level5} certifies \emph{local} optimality in the $N=8$ and $N=64$ flat Laguerre spaces only; it does not address longer-wavelength supercells or global optimality among curved Plateau foams.
+\end{remark}
+
+\subsection{Flat-vs-Curved 5D Shear Softening, Zener Anisotropy Flip, and Curved Stability}
+Because Theorem~\ref{thm:s15_level5} establishes local optimality strictly in the flat-faced Laguerre class, we compare its $5\text{D}$ volume-preserving strain Hessian directly against curved Plateau equilibria computed in Surface Evolver~\cite{brakke1992} at \texttt{Lagrange} $p{=}4$, refinement $r{=}2$ ($S_{p4/r2} = 5.288338996350$, volume residual $3.55 \times 10^{-15}$). Under a unit-Frobenius trace-free symmetric strain $\varepsilon$ ($\|\varepsilon\|_F = 1$, $P(s) = P_0 \exp(s\,\varepsilon)$), cubic $Pm\bar{3}n$ symmetry splits the $5\times 5$ strain Hessian $H_{\mathrm{strain}} = d^2\Scell/ds^2$ into a twofold tetragonal shear irreducible representation $E_g$ ($H_{E_g}$) and a threefold rhombohedral shear representation $T_{2g}$ ($H_{T_{2g}}$). For linear elasticity with single-interface energy density $W_A = A_{\mathrm{int}}/N$, $\Delta W_A = G_A \|\varepsilon\|_F^2 = G_A s^2 + O(s^3)$, so the double-counted specific area $\Scell = 2 A_{\mathrm{int}}/N$---equivalently the physical soap-film energy per unit cell volume $E_{\mathrm{film}} = 2\gamma A_{\mathrm{int}}/N = \gamma \Scell$ for a liquid soap film with two air--liquid interfaces of tension $\gamma$ (film tension $2\gamma$, the exact normalization used by Kraynik and Reinelt~\cite{kraynik1996_cec,kraynik1996_jcis})---expands as $\Delta \Scell = 2 G_A s^2 + O(s^3) = G_{\mathrm{film}} s^2 + O(s^3)$, giving $H = 4 G_A = 2 G_{\mathrm{film}}$. Thus the single-interface cubic shear coefficients are $C' = H_{E_g}/4$ and $C_{44} = H_{T_{2g}}/4$ (Zener anisotropy ratio $A_Z = C_{44}/C' = H_{T_{2g}}/H_{E_g}$), while the soap-film ($2A / 2\gamma$) moduli are $C'_{\mathrm{film}} = 2 C' = H_{E_g}/2$ and $C_{44,\mathrm{film}} = 2 C_{44} = H_{T_{2g}}/2$, with Voigt isotropic shear average $\bar{\mu}_{\mathrm{KR}} = \frac{1}{5}(2 C'_{\mathrm{film}} + 3 C_{44,\mathrm{film}}) = \frac{2}{5}(2 C' + 3 C_{44})$ (dimensionless ratio $G_{\mathrm{film}}/(\gamma V_0^{-1/3})$).
+
+\begin{proposition}[Curvature-Driven Shear Softening and Zener Flip $\tagV/\tagE$]\label{prop:shear_flip}
+Comparing the flat equal-volume Laguerre $5\text{D}$ strain Hessian of \texttt{A15} (Schur-complement site-relaxed vs.\ clamped sites) against curved Surface Evolver \code{Lagrange} $p{=}4/r{=}2$ finite-strain probes ($\varepsilon \in \{2\times 10^{-3}, 5\times 10^{-3}\}$, Table~\ref{tab:shear_flip} and Figure~\ref{fig:level5}(b)) yields:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.0em]
+  \item \textbf{Negligible internal Laguerre compliance:} Relaxing internal site coordinates and weights softens the flat Laguerre moduli by less than $0.15\%$ ($H_{E_g}: 2.502691 \to 2.502667$, $-0.001\%$; $H_{T_{2g}}: 3.079266 \to 3.074855$, $-0.143\%$), leaving flat \texttt{A15} rhombohedrally stiffer than tetragonally ($A_Z^{\mathrm{Lag}} = 1.228632 > 1$).
+  \item \textbf{Strong curvature softening and Zener anisotropy flip:} Allowing faces and triple lines to curve into Plateau equilibrium softens $H_{E_g}$ by $-28.86\%$ ($2.502667 \to 1.780400$) and $H_{T_{2g}}$ by $-44.47\%$ ($3.074855 \to 1.707616$), flipping the Zener anisotropy ratio across unity from $A_Z^{\mathrm{Lag}} = 1.228632$ to $A_Z^{\mathrm{SE}} = 0.959120$ ($\varepsilon = 2\times 10^{-3}$; $0.959075$ at $\varepsilon = 5\times 10^{-3}$; independently reproduced by \texttt{V6A} at $0.959065$ and $0.959070$).
+  \item \textbf{Four-digit agreement with Kraynik--Reinelt (1996):} The curved single-interface moduli $C' = 0.445100$ and $C_{44} = 0.426904$ give soap-film Voigt isotropic average $\bar{\mu}_{\mathrm{KR}} = \frac{2}{5}(2 C' + 3 C_{44}) = 0.868365 \approx 0.8684$, matching Kraynik and Reinelt's classic Surface Evolver benchmark ($0.8684$~\cite{kraynik1996_cec,kraynik1996_jcis}) to four significant figures.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[t]
+  \centering
+  \caption{Flat equal-volume Laguerre vs.\ curved Surface Evolver (\code{Lagrange} $p{=}4/r{=}2$) $5\text{D}$ strain Hessian eigenvalues ($H_{E_g}, H_{T_{2g}}$), single-interface shear moduli ($C' = H_{E_g}/4$, $C_{44} = H_{T_{2g}}/4$), Zener anisotropy ratio $A_Z = C_{44}/C'$, and soap-film ($2A$) Voigt average $\bar{\mu}_{\mathrm{KR}} = \frac{2}{5}(2C' + 3C_{44})$ of \texttt{A15} (\code{S15\_partA\_a15\_level5\_cert.json}, independently verified in \code{V6A}).}
+  \label{tab:shear_flip}
+  \scriptsize
+  \begin{tabular}{@{}l c c c c c c@{}}
+    \toprule
+    Model & $H_{E_g}$ & $H_{T_{2g}}$ & $C'$ & $C_{44}$ & $A_Z = C_{44}/C'$ & $\bar{\mu}_{\mathrm{KR}}$ \\
+    \midrule
+    Flat Laguerre (clamped sites $\tagP/\tagV$) & $2.502691$ & $3.079266$ & $0.625673$ & $0.769816$ & $1.230382$ & $1.424318$ \\
+    Flat Laguerre (relaxed sites $\tagP/\tagV$) & $2.502667$ & $3.074855$ & $0.625667$ & $0.768714$ & $\mathbf{1.228632}$ & $1.422990$ \\
+    Curved SE $p{=}4/r{=}2$ ($\varepsilon = 2{\times}10^{-3}$ $\tagV/\tagE$) & $1.780400$ & $1.707616$ & $0.445100$ & $0.426904$ & $\mathbf{0.959120}$ & $\mathbf{0.868365}$ \\
+    Curved SE $p{=}4/r{=}2$ ($\varepsilon = 5{\times}10^{-3}$ $\tagV/\tagE$) & $1.780465$ & $1.707599$ & $0.445116$ & $0.426900$ & $0.959075$ & $0.868373$ \\
+    Independent \code{V6A} probe ($\varepsilon = 2{\times}10^{-3}$) & $1.780571$ & $1.707684$ & $0.445143$ & $0.426921$ & $0.959065$ & $0.86842$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_a15_level5_spectrum.pdf}
+  \caption{(a)~Certified exact-$\Q$ $LDL^\top$ intensive per-cell reduced-Hessian lower bounds $\lambda_{\min}^{\mathrm{orth}}$ across all eight $\Z_2^3$ Bloch sectors of the $2{\times}2{\times}2$ supercell ($N=64$, $194$-DOF), compared against the rescaled $N=8$ $\Gamma$ reference ($0.351171566/8 = 0.043896$); the three $X_{x,y,z}$ sectors (whose lowest floating-point eigenmode is a twofold longitudinal Aurenhammer pseudo-gauge doublet) set the global intensive lower bound $0.017768659$ ($0.142149272$ per $8$-cell \texttt{A15} unit). (b)~Flat Laguerre analytic $5\text{D}$ strain Hessian eigenvalues ($H_{E_g}$, $H_{T_{2g}}$) vs.\ curved Surface Evolver \code{Lagrange} $p{=}4/r{=}2$ finite-strain estimates, demonstrating $-28.9\%$ / $-44.5\%$ curvature softening and the Zener anisotropy flip $A_Z: 1.22863 \to 0.95912$ (matching Kraynik--Reinelt's soap-film Voigt modulus $\bar{\mu}_{\mathrm{KR}}=0.8684$ to four digits).}
+  \label{fig:level5}
+\end{figure}
+
+\subsubsection*{Curved Surface Evolver Stability and Honest \texttt{V6A-4} Disclosures}
+Complementing the flat Laguerre proof, we audited the discrete normal-restricted Surface Evolver Hessian (\code{hessian\_normal on}) of \texttt{A15} across reloaded PL meshes $M_1/r{=}2$ ($S = 5.2884609641$, $46$ exact $K_4$ links, $0$ intersections) and $M_1/r{=}3$ ($S = 5.2883692937$, $46$ exact $K_4$ links, $0$ intersections), as well as a fresh \code{Lagrange} $p{=}4/r{=}2$ run ($S = 5.2883389963$, run under a $1{,}000$-iteration convergence cap). On all three audited runs (reloaded PL $M_1/r{=}2, r{=}3$ and fresh $p{=}4/r{=}2$), zero-shift inertia confirms $0$ negative eigenvalues, with three near-zero modes inside the $10^{-4}$ audit band ($+4.95\times 10^{-5}$ at $M_1/r{=}2$, $+6.67\times 10^{-6}$ at $M_1/r{=}3$, and $+7.764\times 10^{-7}$ at fresh $p{=}4/r{=}2$; note that $M_1/r{=}2$ exceeds the older $10^{-5}$ near-zero threshold while sitting inside the $10^{-4}$ threshold used in \texttt{S15}) separated by a wide positive gap from the fourth Ritz eigenvalue ($+0.034178$, $+0.008933$, and $+2.3256\times 10^{-3}$ respectively). Following \texttt{V6A-4}, we disclose four open limitations on the curved side $\tagE/\tagU$: (i)~reloading the saved ASCII $p{=}4/r{=}2$ dump shifts the three near-zero modes slightly negative to $-6.782\times 10^{-6}$ with fourth Ritz eigenvalue $+2.1976\times 10^{-3}$ (zero-shift inertia reports $3$ negatives, whereas shift $-10^{-4}$ reports $0$ and $+10^{-3}$ reports $3$; attributing this shift to ASCII truncation remains an unverified diagnostic hypothesis rather than a proved cause); (ii)~eigenvector projections onto exact translation generators were not computed to certify the identity of the soft triplet; (iii)~the quartic volume-only check is separate from the PL/corner-projection check (the corner-projected skeleton does not reproduce quartic cell volumes); and (iv)~zero-intersection checks were executed on the audited PL meshes and corner-projected skeleton rather than via a certified curved-polynomial facet intersection predicate. These caveats affect only the curved Surface Evolver diagnostics and leave the certified flat Laguerre theorems (Theorems~\ref{thm:s15_chamber}--\ref{thm:s15_level5}) completely unaffected.
+
+% ============================================================================
+\section{Kernel-Checked Universal-Cover Rigidity, Platycosms, and Zipper Horizon}\label{sec:rigidity}
+% ============================================================================
+
+We now pass from infinitesimal perturbations to global combinatorial topology over the pure two-cell Frank--Kasper alphabet $\Atcp = \{Z_{12}(0,12,0), Z_{14}(0,12,2)\}$. In Frank and Kasper's classification of tetrahedrally close-packed (TCP) structures~\cite{frank_kasper1958,frank_kasper1959,sadoc_mosseri1999}, $Z_{14}(0,12,2)$ barrels stack hexagon-to-hexagon along orthogonal $-72^\circ$ major-skeleton disclination lines that separate $Z_{12}(0,12,0)$ icosahedra, preventing both direct $Z_{12}\text{--}Z_{12}$ face contacts and equatorial $Z_{14}$ waist edges on $Z_{14}\text{--}Z_{14}$ hexagons. Earlier Delaney--Dress tiling enumerations~\cite{dutour_sikiric2010} cataloged $84$ orientable space-fullerenes without cell self-adjacency (permitting repeated neighbor pairs) up to $\le 20$ cells per reduced fundamental domain---with completeness explicitly qualified in the original discussion---and found \texttt{A15} to be the sole $\{Z_{12}, Z_{14}\}$ entry there. Here we prove an arbitrary-$N$ (including infinite aperiodic) combinatorial universal-cover rigidity theorem in Lean~4, establish sharpness via an explicit $8$-cell counterexample, audit sampled Belt-$0$ geometric platycosm covers (together with a conditional cubic-holonomy exclusion of $\mathcal{G}_5$), and map the uncapped periodic zipper horizon without local hypotheses.
+
+\subsection{The Isolated Lean~4 Formalization (\texttt{formalization\_a15\slash})}
+To guarantee complete auditability and zero external trust dependencies, all combinatorial rigidity theorems in this section are formalized in an isolated standalone Lean~4 (\texttt{v4.36.0}) selected project under \code{formalization\_a15\slash} (zero external libraries, pure core \code{Init} only, zero \code{sorry} in \code{Solution}, zero \code{native\_decide}, standard Lean axioms strictly within $\{\code{propext}, \code{Quot.sound}, \code{Classical.choice}\}$). The specification file \code{formalization\_a15\slash Challenge.lean} is self-contained ($291$ lines, $27.3$~kB), and all seven compared theorems pass \code{lake comparator --config comparator.json --paranoid} across six checkers in total (Lean's default and paranoid checkers plus four independent re-implementations: \code{lean4lean}, \code{nanoda}, \code{con-leche}, and \code{con-ron}; Table~\ref{tab:lean_theorems}).
+
+We model an orientable simple $3$-manifold foam over $\Atcp$ on an arbitrary (finite or infinite) cell index type $C$ as a \emph{cell-complete combinatorial dart complex} \code{CellCompleteFoam C}:
+\begin{itemize}[leftmargin=1.6em]
+  \item Each cell $c : C$ has type $\code{cellTypeOf } c \in \{\code{Z12}, \code{Z14}\}$ and carries the exact oriented boundary dart chart $\mathrm{Fin}(60)$ (for $Z_{12}$) or $\mathrm{Fin}(72)$ (for $Z_{14}$) equipped with kernel-verified prototype maps $\code{nextD}$, $\code{prevD}$, and within-cell twin involution $\code{tau}$ (satisfying exact $3$-valent corners and face degrees $5$ or $6$).
+  \item Faces are glued by a cross-face dart involution $\sigma : \code{M.Dart} \to \code{M.Dart}$ obeying $\sigma^2 = \mathrm{id}$, $\sigma(d) \neq d$, $\sigma(d) \neq \tau(d)$, face-orientation reversal $\sigma(\code{nextD } d) = \code{prevD}(\sigma d)$, face-degree preservation, and the $3$-cells-per-edge Plateau triple-line cycle $(\tau \circ \sigma)^3 = \mathrm{id}$. Crucially, \code{CellCompleteFoam C} does \emph{not} assume periodicity, finiteness, Euclidean embedding, or distinct-neighbor cell simplicity (two distinct cells may share multiple faces, and quotient self-gluing of different faces of one cell is permitted).
+\end{itemize}
+Around any dart $a$ on a hexagonal face ($\deg a = 6$) of a $Z_{14}$ cell, its \emph{waist dart} $\code{waistDart}(a) := \sigma(\tau a)$ lies on the third cell meeting the triple edge of $a$. Classifying prototype pentagon--pentagon edges of $Z_{12}$ and $Z_{14}$ splits waist darts into four disjoint classes: $\code{wZ12}$ (on a $Z_{12}$ cell), $\code{wM1}$ / $\code{wM2}$ (the two oriented meridional edges of $Z_{14}$ whose head or tail borders a hexagon), and $\code{wEq}$ (the equatorial belt edges of $Z_{14}$ bordering pentagons at both endpoints). Motivated by Frank--Kasper disclination geometry, we define two purely local predicates:
+\begin{align}
+  \code{IsolatedZ12}(M) &:\iff \forall d,\; \code{cellTypeOf}(d.1) = \code{Z12} \implies \code{cellTypeOf}((\sigma d).1) = \code{Z14}, \label{eq:iso_z12} \\
+  \code{MeridionalHexWaist}(M) &:\iff \forall a,\; \deg(a) = 6 \implies \code{waistClass}(\sigma(\tau a)) \neq \code{wEq}. \label{eq:mer_waist}
+\end{align}
+
+\subsection{Stoichiometry, Waist-Belt Rigidity, Universal Covering, and Sharpness}
+
+\begin{theorem}[Waist-Belt Rigidity and Unconditional Finite $1{:}3$ Stoichiometry $\tagP$]\label{thm:a15_stoich}
+Let $M : \code{CellCompleteFoam } C$ satisfy $\code{IsolatedZ12}(M)$ and $\code{MeridionalHexWaist}(M)$ (\code{formalization\_a15\slash}, Lean~4 \code{v4.36.0}):
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.0em]
+  \item \textbf{Hexagonal waist-belt rigidity (\code{unique\_hex\_waist\_belt\_p2}):} For every dart $a$ on any hexagonal face ($\deg a = 6$), consecutive waist darts cannot carry classes $(\code{wM2}, \code{wM1})$ because a distance-$3$ waist-pentagon adjacency forces an impossible $(6,6)$ adjacent-hexagon collision in $\Atcp$; combined with \eqref{eq:iso_z12}--\eqref{eq:mer_waist}, the six cyclic waist classes around the hexagon are uniquely forced to be a cyclic shift of $(\code{wZ12}, \code{wM1}, \code{wM2}, \code{wZ12}, \code{wM1}, \code{wM2})$.
+  \item \textbf{Unconditional finite $1{:}3$ stoichiometry (\code{unconditional\_finite\_a15\_stoichiometry}):} For any finite $N$ and any $M : \code{CellCompleteFoam } (\mathrm{Fin}\,N)$ satisfying \eqref{eq:iso_z12}--\eqref{eq:mer_waist}, the antipodal hexagon $4_2$-screw forcing lemma (\code{antipodal\_hex\_screw90\_forced}) proves unconditionally that every $Z_{14}$ cell has exactly $4$ pentagonal faces ($20$ darts) glued to $Z_{12}$ cells, while every $Z_{12}$ cell has all $12$ pentagonal faces ($60$ darts) glued to $Z_{14}$ cells. Counting the involution $\sigma$ across $Z_{12}$--$Z_{14}$ darts immediately yields
+  \begin{equation}\label{eq:stoich}
+    n_{14} \;=\; 3\, n_{12} \qquad \text{and} \qquad N \;=\; 4\, n_{12},
+  \end{equation}
+  hence $4 \mid N$ and exact mean face count $\langle F \rangle = 13.5$ with zero assumed periodicity or distinct-neighbor premises (discharging \texttt{V5A-1}).
+\end{enumerate}
+\end{theorem}
+
+Let $\code{A15Cell} := \Z \times \Z \times \Z \times \mathrm{Fin}\,8$ carry the explicit $552$-dart periodic gluing table \code{a15SigmaRaw} of the infinite Weaire--Phelan complex (independently verified against the Euclidean $Pm\bar{3}n$ Laguerre cell complex across all $552$ darts in \texttt{V6A}), with canonical root dart $\code{a15Root} = ((0,0,0,2), 0)$. A \code{FoamHom A M} is a dart map $f : \code{A.Dart} \to \code{M.Dart}$ commuting with $\code{nextD}$, $\code{prevD}$, $\code{tau}$, and $\sigma$; $M$ is \code{DartConnected} if any two darts are joined by a finite word in $\{\code{N}, \code{P}, \code{T}, \code{S}\}$.
+
+\begin{theorem}[Combinatorial Universal-Cover Rigidity of Infinite \texttt{A15} $\tagP$]\label{thm:a15_uc}
+In Lean~4 (\code{v4.36.0}, \code{formalization\_a15\slash}):
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.0em]
+  \item \textbf{Existence and local predicates:} There exists a valid \code{CellCompleteFoam A15Cell} realizing \code{a15SigmaRaw} (\code{a15Inf\_is\_valid\_model\_p2}), and every such realization satisfies both \code{IsolatedZ12} and \code{MeridionalHexWaist} (\code{a15Inf\_isolated\_and\_meridional\_p2}).
+  \item \textbf{Unpointed universal covering:} Every nonempty dart-connected $M : \code{CellCompleteFoam } C$ satisfying both \code{IsolatedZ12} and \code{MeridionalHexWaist} admits a bare dart homomorphism $f : \code{FoamHom A M}$ from any \code{CellCompleteFoam A15Cell} realizing \code{a15SigmaRaw} (\code{every\_nonempty\_connected\_model\_covered\_by\_a15Inf\_p2}) satisfying three explicit additional properties beyond bare \code{FoamHom}: cell-type preservation ($\code{M.cellTypeOf}(f(u).1) = \code{A.cellTypeOf}(u.1)$), global dart surjectivity, and bijectivity on every individual cell dart chart $c \in \code{A15Cell}$.
+  \item \textbf{Root-determined uniqueness:} For any target $M : \code{CellCompleteFoam } C$ (requiring neither \code{IsolatedZ12} nor \code{MeridionalHexWaist}), any two bare homomorphisms $\Phi, \Psi : \code{FoamHom A M}$ agreeing at \code{a15Root} coincide on every dart $u : \code{A.Dart}$ (\code{a15Inf\_covering\_hom\_unique\_p2}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Exact Formal Scope of \code{FoamHom} and Root Alignment (\texttt{V6A-1})]\label{rem:uc_scope}
+The constructive proof of Theorem~\ref{thm:a15_uc}(ii) first proves existence of an aligned root dart $m_0$ in $M$ (whose hexagon's waist belt begins with $\code{wZ12}$ and satisfies the automorphism/phase compatibility invariant \code{A15PhaseOK}), then evaluates the three commuting integer translation words on $m_0$ \emph{first} and applies the finite local chart word \emph{second}:
+\[
+  \Phi(x,y,z,d) \;=\; \code{evalWord}\bigl(\code{localWordOf } d\bigr)\!\Bigl(\code{wordZ}^z\!\bigl(\code{wordY}^y(\code{wordX}^x m_0)\bigr)\Bigr),
+\]
+verifying soundness of compact homotopy rewrite certificates (\code{cellEq}, \code{cancelFace}, \code{expandFace3C}) that preserve \code{A15PhaseOK} across all $552$ darts of the fundamental domain. As noted in \texttt{V6A-1}, a pointed version fixing \code{a15Root} to map to an \emph{arbitrary} hex dart of $M$ is false (since \code{a15Root} sees $\code{Z12}$ across $\sigma\tau$ while its next dart sees $\code{Z14}$); the unpointed Theorem~\ref{thm:a15_uc}(ii) selects a phase-aligned image root in $M$ automatically. We also emphasize strictly that a bare \code{FoamHom} records only commutation with \code{nextD}, \code{prevD}, \code{tau}, and $\sigma$ (with cell-type preservation, dart surjectivity, and local chart bijectivity proved as separate conjuncts in Theorem~\ref{thm:a15_uc}(ii)), and is neither Mathlib's topological \code{IsCoveringMap} nor a Euclidean metric realizability theorem.
+\end{remark}
+
+Can the hypothesis \code{MeridionalHexWaist} be dropped from Theorems~\ref{thm:a15_stoich}--\ref{thm:a15_uc}? The following kernel-checked counterexample proves that it cannot.
+
+\begin{theorem}[Sharpness of \code{MeridionalHexWaist} $\tagP$]\label{thm:sharpness}
+In Lean~4 (declaration \code{meridional\_waist\_sharpness\_counterexample} in \code{formalization\_a15\slash}), there exists a dart-connected $8$-cell complex $M : \code{CellCompleteFoam (Fin 8)}$ consisting exclusively of $Z_{14}(0,12,2)$ cells ($\forall c,\, \code{cellTypeOf } c = \code{Z14}$, so $n_{12} = 0$ and $n_{14} = 8 \neq 3 n_{12}$) such that:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.0em]
+  \item \code{IsolatedZ12} holds \emph{vacuously} (since there are no $Z_{12}$ cells);
+  \item \code{MeridionalHexWaist} fails (explicit equatorial \code{wEq} waist darts occur on hexagons);
+  \item every dart glues across two distinct cells ($(\sigma d).1 \neq d.1$, zero cell self-contacts); and
+  \item every distinct pair $c_1 \neq c_2 \in \mathrm{Fin}\,8$ shares exactly two face orbits ($\code{sharedZ14Faces}\,M\,c_1\,c_2 = 2$, counted over canonical representatives of the $14$ disjoint \code{nextD}-orbits of $Z_{14}$ and preserved bijectively by \code{sigma\_rev\_next}), so $M$ fails distinct-neighbor cell simplicity.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Valence Contrast Against L\"obell (1931) and Homology Reconciliation (\texttt{V5A-2})]\label{rem:lobell_contrast}
+Independent homology verification (\texttt{V5A-2}) of the $576$-dart witness behind Theorem~\ref{thm:sharpness} gives $(V, E, F, N) = (48, 96, 56, 8)$, full tetrahedral $K_4$ vertex links, and $H_1 = \Z$ ($b_1 = 1$). Crucially, although the $Z_{14}(0,12,2)$ hexagonal barrel is combinatorially identical to the $14$-hedron used in Frank L\"obell's classical 1931 hyperbolic $3$-manifold~\cite{lobell1931}, L\"obell's right-angled hyperbolic space glues \emph{four} barrels per edge (dihedral angle $\pi/2$, sum $2\pi$), whereas our witness is a \emph{three-cells-per-edge} ($(\tau\circ\sigma)^3 = \mathrm{id}$, $K_4$-link) foam complex (which cannot carry a right-angled hyperbolic metric since $3\pi/2 < 2\pi$). Furthermore, its homology $b_1 = 1 < 3$ reconciles cleanly with our uncapped $b_1 \ge 3$ periodic zipper below: pure-$Z_{14}$ closed $3$-per-edge gluings proliferate abundantly at $b_1 \in \{0, 1, 2\}$ yet never reach $b_1 \ge 3$ for $N \le 12$.
+\end{remark}
+
+\begin{table}[t]
+  \centering
+  \caption{All seven compared Lean~4 (\code{v4.36.0}) theorems in the isolated selected project \code{formalization\_a15\slash} (\code{Challenge.lean} = $291$ lines, $27.3$~kB; zero external imports; accepted by all six checkers via \code{lake comparator --paranoid}; axioms: \code{p}=\code{propext}, \code{C}=\code{Classical.choice}, \code{Q}=\code{Quot.sound}).}
+  \label{tab:lean_theorems}
+  \scriptsize
+  \begin{tabular}{@{}c p{5.4cm} c p{7.1cm}@{}}
+    \toprule
+    \# & Declaration (\code{KelvinA15.A15UC.*}) & Axioms & Formalized Statement Summary \\
+    \midrule
+    1 & \code{CellCompleteFoam.unconditional\_finite\_a15\_stoichiometry} & \code{[p,C,Q]} & Finite \code{IsolatedZ12} $\wedge$ \code{MeridionalHexWaist} $\Rightarrow n_{14}=3n_{12} \wedge N=4n_{12}$. \\
+    2 & \code{unique\_hex\_waist\_belt\_p2} & \code{[p,C,Q]} & Every hex waist belt is a cyclic shift of $(\code{wZ12},\code{wM1},\code{wM2})^2$. \\
+    3 & \code{a15Inf\_is\_valid\_model\_p2} & \code{[p,C,Q]} & Explicit $552$-dart periodic \code{a15SigmaRaw} defines a \code{CellCompleteFoam A15Cell}. \\
+    4 & \code{a15Inf\_isolated\_and\_meridional\_p2} & \code{[p,C,Q]} & Every \code{a15SigmaRaw} model satisfies \code{IsolatedZ12} $\wedge$ \code{MeridionalHexWaist}. \\
+    5 & \code{every\_nonempty\_connected\_model\_covered\_by\_a15Inf\_p2} & \code{[p,C,Q]} & Nonempty dart-connected model with both predicates admits type-preserving, dart-surjective, chart-bijective \code{FoamHom} from \texttt{A15}. \\
+    6 & \code{a15Inf\_covering\_hom\_unique\_p2} & \code{[p,C,Q]} & Any two \code{FoamHom} maps agreeing at \code{a15Root} coincide on all darts (no target predicates needed). \\
+    7 & \code{meridional\_waist\_sharpness\_counterexample} & \code{[p,C,Q]} & Dart-connected $8{\times}Z_{14}$ witness ($n_{12}=0$, $\neg$\code{MeridionalHexWaist}, $2$ faces/pair). \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Belt-0 Platycosm Quotients, Hantzsche--Wendt Leaf, and the \texorpdfstring{$N^*=12$}{N*=12} Zipper Horizon}
+While Theorem~\ref{thm:a15_uc} proves that every nonempty dart-connected \code{CellCompleteFoam} satisfying \eqref{eq:iso_z12}--\eqref{eq:mer_waist} admits a combinatorial covering \code{FoamHom} from $\texttt{A15}_\infty$, passing from an arbitrary combinatorial target to a topological $3$-manifold realization whose deck transformations act as Euclidean symmetries of $Pm\bar{3}n$ is external to Lean and remains open in general $\tagU$. Conditionally on a finite quotient being realized geometrically as $\R^3/\Gamma$ for a torsion-free finite-index Euclidean subgroup $\Gamma \le Pm\bar{3}n$---corresponding to the six orientable flat $3$-manifolds (platycosms / Bieberbach groups $\mathcal{G}_1,\dots,\mathcal{G}_6$, where the space-group labels below follow our representative conventions rather than Conway and Rossetti's internal names~\cite{conway2003})---the cubic proper point group $O$ (order $24$, proper signed permutations) contains rotations of orders $1, 2, 3, 4$ and \emph{no} order-$6$ proper rotation; hence the hexacosm $\mathcal{G}_5$ ($P6_1$) is algebraically excluded for any Euclidean quotient of $\texttt{A15}_\infty$, whereas $\mathcal{G}_1$ ($P1$), $\mathcal{G}_2$ ($P2_1$), $\mathcal{G}_3$ ($P3_1$), $\mathcal{G}_4$ ($P4_1$), and $\mathcal{G}_6$ (Hantzsche--Wendt, $P2_12_12_1$) are realizable $\tagP/\tagC$.
+
+To test this geometric quotient structure empirically (\code{S14\_g0\_universal\_and\_bieberbach.json}, independently verified in \texttt{V6A-2}; Figure~\ref{fig:rigidity}(a)):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Fresh-extension local ball growth:} Growing Belt-$0$ shells from a fixed aligned root without forced identifications yields unique shell populations $22$, $84$, and $216$ cells ($52\,Z_{12} + 164\,Z_{14}$ at shell~$3$, $215$ DFS nodes, zero additional fresh-cell branches) injecting isomorphically into $\texttt{A15}_\infty$ (disclosing \texttt{V6A-2}: the DFS branches only over fresh cells and does not enumerate non-forced identifications of already-developed cells, and Theorem~\ref{thm:a15_uc} governs global quotients rather than enumerating arbitrary non-forced finite patch identifications).
+  \item \textbf{Explicit $16$-cell Hantzsche--Wendt ($P2_12_12_1$) C leaf $\tagP/\tagV$:} The first closed C Belt-$0$ leaf has $(V, E, F, N) = (92, 184, 108, 16)$ ($4\,Z_{12} + 12\,Z_{14}$) and integral first homology $H_1 = \Z/4 \oplus \Z/4$ ($b_1 = 0$). Independent reconstruction in \texttt{V6A} proved that it is covered $4$-to-$1$ by the $2{\times}2{\times}2$ translation torus of \texttt{A15} ($N=64$, $4{,}416$ darts, $H_1 = \Z^3$) with explicit orientation-preserving Klein-four screw deck motions modulo $2\Z^3$:
+  \begin{equation}\label{eq:hw_deck}
+    \begin{aligned}
+      \bigl\{&(I,(0,0,0)),\; (\mathrm{diag}(-1,-1,1),(0,1,1)),\\
+             &(\mathrm{diag}(-1,1,-1),(1,1,0)),\; (\mathrm{diag}(1,-1,-1),(1,0,1))\bigr\},
+    \end{aligned}
+  \end{equation}
+  each nonidentity lift squaring to an odd-shifted axial translation of length $2$, uniquely identifying this leaf with the Hantzsche--Wendt manifold $\mathcal{G}_6$ ($P2_12_12_1$).
+  \item \textbf{Belt-$0$ Python platycosm sample ($\mathbf{266}$ leaves $\tagV/\tagP$):} Replaying the bounded Belt-$0$ closed-leaf sampler ($N \le 24$, $3{,}257$ search nodes) yielded $266$ closed leaves (plus the separate $16$-cell C leaf = $267$ verified covers with multiplicity): every single leaf ($266/266$) admits a verified geometric covering from $\texttt{A15}_\infty$, partitioned by integral homology into $8$ in $\mathcal{G}_1$ ($\Z^3$), $98$ in $\mathcal{G}_2$ ($\Z \oplus (\Z/2)^2$), $32$ in $\mathcal{G}_3$ ($\Z \oplus \Z/3$), $56$ in $\mathcal{G}_4$ ($\Z \oplus \Z/2$), $\mathbf{0}$ in $\mathcal{G}_5$, and $72$ in $\mathcal{G}_6$ ($(\Z/4)^2$, plus $1$ C leaf $= 73$). Following \texttt{V6A-2}, we disclose that these $266$ leaves are a repeated search sample (not an isomorphism census or the sealed $1{,}000$-C-leaf target), the Python leaf guard was effectively inoperative, the \code{S14} archive originally retained the homology histogram plus the single raw C leaf (while full merged zipper tuples require the \code{S11} archive), and the named pre-Lean fail-fast timestamp is unverified.
+\end{itemize}
+
+Finally, what happens when \code{MeridionalHexWaist} is \emph{removed} completely and we instead impose the necessary periodic $3$-torus modular-rank guard $b_1 \ge 3$? Combining our Cycle~3B--5 exact C periodic-zipper campaigns (\code{S8B}, \code{S11}, \code{S14\_partB\_zipper\_3m.json}; Figure~\ref{fig:rigidity}(b) and Table~\ref{tab:zipper}):
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.0em]
+  \item \textbf{Exact uncapped $\{Z_{12}, Z_{14}\}$ horizon at $N^* = 12$ $\tagV$:} Merging the inherited \code{S11} low-$N$ rows (already independently replayed in \texttt{V5A} at the declared $3{,}000{,}000$-node / $4$-solution budgets with zero caps through $N=12$) with $22$ higher-$N$ reruns ($9$ restricted and $13$ unrestricted at $3\text{M}$), every composition tuple $(n_{12}, n_{14})$ with $N \le 12$ terminates uncapped in both modes: $78/78$ tuples without $Z_{12}\text{--}Z_{12}$ contacts (with the $12$ pure-$Z_{12}$ tuples excluded analytically by \code{IsolatedZ12}) and $90/90$ unrestricted tuples. Across all $168$ uncapped tuples, \texttt{A15} at $(2,6)$ yields $3$ equivalent raw representatives in each mode corresponding to a single topological type ($H_1 = \Z^3$, independently confirmed on prior replay to develop geometrically to Euclidean \texttt{A15}; note that the zipper's modular $b_1 \ge 3$ guard is a necessary exclusion filter and does not by itself certify $3$-torus geometry). At $N=13$ and $N=14$, $1$ and $3$ restricted tuples ($2$ and $3$ unrestricted tuples) remain capped with zero $b_1 \ge 3$ hits across all $22$ rerun tuples.
+  \item \textbf{Pure-$Z_{14}$ Betti-number cliff $\tagV$:} Across $N = 1 \dots 12$, the pure-$Z_{14}$ ($n_{12}=0$) zipper enumerates $1{,}172{,}708$ closed orientable $3$-per-edge search-tree leaves (without global isomorphism deduplication), binned by modular rank into $1{,}118{,}254$ ($b_1=0$), $53{,}952$ ($b_1=1$, compatible with the $N=8$ witness of Theorem~\ref{thm:sharpness}, whose $576$-dart table was matched by dart isomorphism to the separate Belt-$128$ control in \texttt{V5A}), $502$ ($b_1=2$), and $\mathbf{0}$ ($b_1 \ge 3$)---quantifying why low-$b_1$ pure-$Z_{14}$ gluings never reach $b_1 \ge 3$ at $N \le 12$. (Additionally, in flat Laguerre twin-slab tests \texttt{V5A-5} along $(100)$, $(110)$, and $(210)$ up to $N=40$, $19/19$ geometrically non-coincident twin-slab faults generated quadrilateral faces, alongside $4$ coalesced twin seeds and $2$ pristine controls $\tagV$.)
+  \item \textbf{Companion $Z_{13}$ pure-alphabet boundaries (\texttt{S8-B} $\tagP/\tagV$):} Extending Paper~1's pure alphabet $\Apure = \{Z_{12}, Z_{13,\mathrm{iso}_0}, Z_{14}(0,12,2)\}$, all $161/161$ positive-even-$n_{13}$ periodic tuples at $N \le 12$ are exhaustively UNSAT for modular rank $b_1 \ge 3$ (\texttt{Sweep 2A} $\tagV$; $N=13,14$ retain capped tuples, and the other \texttt{S8-B} sweeps are non-exhaustive including some $N \le 12$ cases). Locally in $\R^3$, however, no purely combinatorial three-shell obstruction exists without forbidding $Z_{12}\text{--}Z_{12}$ contacts: we constructed an explicit PL $3$-ball witness with $94$ \emph{complete interior} cells ($80\,Z_{12} + 2\,Z_{13,\mathrm{iso}_0} + 12\,Z_{14}$, $634$ oriented tetrahedra, and $54$ truncated boundary-sphere carriers, independently certified collapsible to a point in \texttt{V4B} $\tagP/\tagV$; distinct from infinite or metric extension), whereas under the distinct-Shell-$2$-label encoding both the isolated-dimer no-$Z_{12}\text{--}Z_{12}$ subcase (\texttt{1B}: $148$ vars, $1{,}138$ clauses, $100$ RUP additions, $81$ deletions) and the all-$Z_{14}$ Shell-$2$ subcase (\texttt{1C}: $120$ vars, $656$ clauses, $71$ RUP additions, $58$ deletions) admit independently verified RUP UNSAT proofs $\tagP$ on the deposited CNF files. Disclosing \texttt{V4B} B1--B4: the CNF encodings fix Shell-$1$ configurations and exclude both simultaneous non-core Shell-$2$ label mergers and possible cap mergers (which single-merger checks do not close), and the raw local-ball file and CNF variable/option mappings were not archived separately.
+\end{enumerate}
+
+\begin{table}[t]
+  \centering
+  \caption{Summary of Belt-$0$ platycosm covers (\code{S14}, \code{V6A-2}) and uncapped $N \le 12$ periodic zipper horizons (\code{S8B}, \code{S11}, \code{S14 Part B}). Pure-$Z_{14}$ leaf counts are search-tree gluing leaves without global isomorphism deduplication, binned by modular rank.}
+  \label{tab:zipper}
+  \scriptsize
+  \begin{tabular}{@{}p{3.9cm} p{2.5cm} c p{5.5cm} c@{}}
+    \toprule
+    Campaign / Category & Scope & Checked & Verified Outcome & Status \\
+    \midrule
+    Belt-$0$ Python sample + C leaf & $N \le 24$, fixed belt & $266 + 1$ & $\mathcal{G}_1{:}8,\;\mathcal{G}_2{:}98,\;\mathcal{G}_3{:}32,\;\mathcal{G}_4{:}56,\;\mathcal{G}_5{:}0,\;\mathcal{G}_6{:}73$ & $\tagP/\tagV$ \\
+    Hantzsche--Wendt C leaf ($\mathcal{G}_6$) & $N{=}16$ ($4\,Z_{12}{+}12\,Z_{14}$) & $1{,}104$ darts & $H_1{=}(\Z/4)^2$, $4$-fold cover $= 2{\times}2{\times}2$ \texttt{A15} & $\tagP/\tagV$ \\
+    $\{Z_{12}, Z_{14}\}$ zipper (restricted) & $N \le 12$ ($3\text{M}$ cap) & $78/78$ & Unique $b_1 \ge 3$ type: \texttt{A15} ($3$ equiv.\ reps at $(2,6)$) & $\tagV$ \\
+    $\{Z_{12}, Z_{14}\}$ zipper (unrestricted) & $N \le 12$ ($3\text{M}$ cap) & $90/90$ & Unique $b_1 \ge 3$ type: \texttt{A15} ($3$ equiv.\ reps at $(2,6)$) & $\tagV$ \\
+    Pure-$Z_{14}$ ($n_{12}=0$) leaves & $N = 1\dots 12$ & $1{,}172{,}708$ & Mod.\ $b_1{=}0{:}\,1{,}118{,}254;\; 1{:}\,53{,}952;\; 2{:}\,502;\; \ge 3{:}\,\mathbf{0}$ & $\tagV$ \\
+    $\Apure$ ($n_{13}>0$ even) Sweep~2A & $N \le 12$ & $161/161$ & Zero modular $b_1 \ge 3$ hits ($N{=}13,14$ capped) & $\tagV$ \\
+    \code{S8-B} local ball (\code{1A}/\code{1B}/\code{1C}) & Shells $1$--$3$ & $94$ int.\ / RUP & Collapsible PL $3$-ball / $1{,}138$c UNSAT / $656$c UNSAT & $\tagP/\tagV$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_a15_rigidity_bieberbach.pdf}
+  \caption{(a)~Integral-homology distribution of the $266$ sampled Belt-$0$ platycosm leaves ($N \le 24$, with multiplicity) plus the independently verified $16$-cell Hantzsche--Wendt ($P2_12_12_1$) C leaf across flat $3$-manifold classes $\mathcal{G}_1$--$\mathcal{G}_6$: all $267/267$ are geometric quotients of $\texttt{A15}_\infty$, with $\mathcal{G}_5 = 0$ excluded conditionally for Euclidean quotients of $\texttt{A15}_\infty$ by cubic $O$ symmetry. (b)~Unrestricted $\{Z_{12}, Z_{14}\}$ periodic zipper horizon ($3{\times}10^6$-node cap; uncapped tuples shown in blue, capped tuples at $N=13,14$ in red): every tuple terminates uncapped through $N^* = 12$ ($90/90$ unrestricted plotted; $78/78$ restricted and $161/161$ $n_{13}>0$ Sweep~2A tuples also uncapped), with \texttt{A15} at $(2,6)$ ($3$ equivalent representatives, independently developed to $\T^3$) the unique modular $b_1 \ge 3$ closure.}
+  \label{fig:rigidity}
+\end{figure}
+
+% ============================================================================
+\section{Stress-Free 0D Point-Defect Spectroscopy of \texttt{A15} (\texorpdfstring{$N = 31 \dots 217$}{N = 31..217})}\label{sec:defects}
+% ============================================================================
+
+Having established infinitesimal Laguerre optimality (§\ref{sec:level5}) and global pure-$\{Z_{12},Z_{14}\}$ combinatorial rigidity (§\ref{sec:rigidity}), we now probe macroscopic topological perturbations of \texttt{A15}: inserting or deleting a single cell ($0\text{D}$ vacancies and interstitials) inside periodic \texttt{A15} supercells of size $2{\times}2{\times}1$ ($N = 31, 33$), $2{\times}2{\times}2$ ($N = 63, 65$), and $3{\times}3{\times}3$ ($N = 215, 217$). Because deleting or inserting a cell breaks the exact $1{:}3$ stoichiometry ($4 \nmid N$), Theorem~\ref{thm:a15_stoich} rules out any pure-$\{Z_{12},Z_{14}\}$ healing obeying both \code{IsolatedZ12} and \code{MeridionalHexWaist} (while leaving predicate-violating or higher-hexagon topologies logically open). We quantify both the resulting extensive formation energy
+\begin{equation}\label{eq:formation_energy}
+  \Delta E(N) \;:=\; N\,\bigl(S_{\mathrm{defect}}(N) - S_{\mathrm{ref}}\bigr)
+\end{equation}
+and the normalized one-hop core quotient $\Delta e_{\mathrm{core}} := \Delta E / N_{\mathrm{core}}$ (where $N_{\mathrm{core}}$ counts all face-vector non-\texttt{A15} cells plus their face-sharing neighbors), enforcing $5\text{D}$ stress-free lattice relaxation ($\|G_S\|_F < 10^{-5}$ on the PL stress tensor $G_S = -(2/N)(N/|\det P|)^{2/3} \sum_t A_t (n_t n_t^\top - \frac{1}{3}I)$) and strict simple-$K_4$ embedded geometry checks on every saved PL substrate.
+
+\subsection{Calibration Gate (\texttt{G0-2-v2}) and Planar \texorpdfstring{$s^3t$}{s3t} Wall Benchmark}
+Before evaluating $0\text{D}$ defects, we validated our stress-free supercell pipeline on three pristine/planar benchmarks (\code{S15\_partB\_s12\_closure.json}, independently replayed in \texttt{V6B}; note historically that the earlier Cycle~4 \code{S12} execution failed the original tighter calibration tolerances in \texttt{V5B-1} before \code{G0-2-v2} was prospectively amended to $2\times 10^{-8}$ for pristine $p{=}4$ references and $5\times 10^{-7}$ / $1.5\times 10^{-5}$ for the $s^3t$ wall area and stress tolerances):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Pristine \texttt{A15} supercells:} $2{\times}2{\times}1$ ($N=32$) converges to fixed-lattice $S_{p4/r2} = 5.288338994633$ (error $4.63 \times 10^{-9} < 2\times 10^{-8}$ vs.\ locked \texttt{A15} $5.28833899$, PL $\|G_S\|_F = 2.34 \times 10^{-6}$, $184$ exact $K_4$ links); $2{\times}2{\times}2$ ($N=64$) converges to $S_{p4/r1} = 5.288338996809$ (error $6.81 \times 10^{-9} < 2\times 10^{-8}$, PL $\|G_S\|_F = 1.06 \times 10^{-7}$, $368$ exact $K_4$ links); and $3{\times}3{\times}3$ ($N=216$) gives matched PL reference $S_{\mathrm{PL},r2} = 5.288453377628$ ($\|G_S\|_F = 1.25 \times 10^{-7}$, $1{,}242$ exact $K_4$ links).
+  \item \textbf{Planar $s^3t$ ($N=31$) intergrowth benchmark:} Relaxing the $1{\times}1{\times}4$-compatible $s^3t$ TCP intergrowth to stress-free PL equilibrium ($\|G_S\|_F = 9.03 \times 10^{-6} < 1.5\times 10^{-5}$, $178$ exact $K_4$ links, $0$ quadrilaterals; face-vector inventory $9\,Z_{12} + 20\,Z_{14}(0,12,2) + 2\,Z_{15}$) gives fixed-lattice $S_{p4/r2} = 5.291811732417$ (matching our Cycle~1 benchmark within $3.38 \times 10^{-7} < 5\times 10^{-7}$) and positive planar wall-insertion energy $\Delta E_{\mathrm{wall}} = 31(S_{s^3t} - 5.28833899) = +0.10765501$, passing the prospectively sealed \texttt{G0-2-v2} gate (superseding \texttt{V5B-1} for the amended gate).
+\end{itemize}
+
+\subsection{Stress-Free PL and Fixed-Lattice Matched-\texorpdfstring{$p{=}4$}{p=4} Spectroscopy (\texorpdfstring{$N=31\dots 217$}{N=31..217})}
+We probe four representative parent-orbit $0\text{D}$ defect types of \texttt{A15} ($Pm\bar{3}n$): deleting a $Z_{12}$ cell at occupied Wyckoff site $2a$ (\code{Vac-Z12-2a}), deleting a $Z_{14}$ barrel at occupied site $6c = (1/4, 0, 1/2)$ (\code{Vac-Z14-6c}), inserting a cell at the empty tetrahedral-interstice site $6d = (0, 1/4, 1/2)$ (\code{Int-V2-6d}), and inserting a cell at a rounded off-axis $24k$-type void (\code{Int-V1b-24k})---sampling representative canonical basins rather than an exhaustive anisotropic enumeration (and retaining inherited $200$-iteration outer budget exits on fixed selected seeds). Table~\ref{tab:defects} and Figure~\ref{fig:defects} compile all $13$ independently audited PL substrates (all $13/13$ final PL dumps passing exact-decimal signed volume error $\le 1.55 \times 10^{-13}$, while paired \code{.fe} input files reach up to $8.38 \times 10^{-13}$; full multigraph-contracted $K_4$ vertex links, $0$ edges with $>3$ sheets, and $0$ detected periodic triangle intersections $\tagP/\tagV$) together with matched fixed-lattice \texttt{Lagrange} $p{=}4$ formation energies for the seven $N \in \{31, 33, 63, 65\}$ basins and matched PL formation energies for the two $3{\times}3{\times}3$ supercells ($N=215, 217$). Stress-free norms ($\|G_S\|_F < 10^{-5}$), $K_4$ links, quad counts, and core inventories apply directly to the audited PL substrates.
+
+\begin{table}[t]
+  \centering
+  \caption{Complete stress-free PL and fixed-lattice matched-$p{=}4$ $0\text{D}$ point-defect spectroscopy and pristine/planar controls in \texttt{A15} (\code{S15\_partB\_s12\_closure.json}, all $13/13$ PL meshes independently audited in \code{V6B}). Matched fixed-lattice $p{=}4$ formation energies subtract $5.28833899$ ($r{=}2$ for $N{=}31,33$; $r{=}1$ for $N{=}63,65$); $3{\times}3{\times}3$ matched PL formation energies subtract the pristine $N{=}216$ PL reference $5.288453377628$. ``Non-\texttt{A15}'' counts cells whose face vector differs from $Z_{12}(0,12,0)$ or $Z_{14}(0,12,2)$ (for $s^3t$, the archived inventory is $9\,Z_{12} + 20\,Z_{14}(0,12,2) + 2\,Z_{15}$, giving $2$ non-\texttt{A15} face vectors distinct from crystallographic wall identity).}
+  \label{tab:defects}
+  \scriptsize
+  \begin{tabular}{@{}l c c c c c c c c@{}}
+    \toprule
+    Structure & $N$ & PL $\|G_S\|_F$ & $S_{\mathrm{PL},r2}$ & Fixed-lat.\ $S_{p4}$ & $\Delta E$ & Quads & Non-\texttt{A15} & $N_{\mathrm{core}}$ \\
+    \midrule
+    \texttt{A15} ($2{\times}2{\times}1$) & 32 & $2.34{\times}10^{-6}$ & $5.28846047$ & $5.28833899$ ($r2$) & $0$ & 0 & 0 & 0 \\
+    \texttt{A15} ($2{\times}2{\times}2$) & 64 & $1.06{\times}10^{-7}$ & $5.28846062$ & $5.28833900$ ($r1$) & $0$ & 0 & 0 & 0 \\
+    $s^3t$ planar wall & 31 & $9.03{\times}10^{-6}$ & $5.29192896$ & $5.29181173$ ($r2$) & $+0.10766$ ($p4$) & 0 & 2 & --- \\
+    \midrule
+    \code{Vac-Z14-6c} \code{b0} & 31 & $8.66{\times}10^{-6}$ & $5.31080531$ & $5.31060904$ ($r2$) & $+0.69037$ ($p4$) & 12 & 11 & 29 \\
+    \code{Int-V2-6d} \code{b0} & 33 & $4.57{\times}10^{-6}$ & $5.30978563$ & $5.30958560$ ($r2$) & $+0.70114$ ($p4$) & 16 & 10 & 28 \\
+    \code{Vac-Z12-2a} \code{b1} & 63 & $7.91{\times}10^{-6}$ & $5.30213087$ & $5.30195813$ ($r1$) & $+0.85801$ ($p4$) & 8 & 6 & 40 \\
+    \code{Vac-Z14-6c} \code{b0} & 63 & $5.22{\times}10^{-6}$ & $5.30009261$ & $5.29991639$ ($r1$) & $+0.72938$ ($p4$) & 18 & 14 & 53 \\
+    \code{Int-V1b-24k} \code{b0} & 65 & $8.44{\times}10^{-6}$ & $5.30051031$ & $5.30034921$ ($r1$) & $+0.78066$ ($p4$) & 10 & 8 & 41 \\
+    \code{Int-V1b-24k} \code{b1} & 65 & $5.66{\times}10^{-6}$ & $5.30042487$ & $5.30025295$ ($r1$) & $+0.77441$ ($p4$) & 16 & 12 & 50 \\
+    \code{Int-V2-6d} \code{b0} & 65 & $2.28{\times}10^{-6}$ & $5.29934422$ & $5.29918159$ ($r1$) & $\mathbf{+0.70477}$ ($p4$) & 16 & 13 & 49 \\
+    \midrule
+    \texttt{A15} ($3{\times}3{\times}3$ ref) & 216 & $1.25{\times}10^{-7}$ & $5.28845338$ & --- & $0$ & 0 & 0 & 0 \\
+    \code{Vac-Z14-6c} ($3{\times}3{\times}3$) & 215 & $2.63{\times}10^{-6}$ & $5.29184975$ & --- & $+0.73022$ (PL) & 18 & 14 & 64 \\
+    \code{Int-V2-6d} ($3{\times}3{\times}3$) & 217 & $9.47{\times}10^{-7}$ & $5.29172236$ & --- & $\mathbf{+0.70937}$ (PL) & 16 & 13 & 61 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_s15_point_defects.pdf}
+  \caption{(a)~Tested $0\text{D}$ point-defect formation energies $\Delta E = N(S_{\mathrm{defect}} - S_{\mathrm{ref}})$ across $2{\times}2{\times}1$ ($N=31,33$, fixed-lattice $p{=}4/r{=}2$), $2{\times}2{\times}2$ ($N=63,65$, fixed-lattice $p{=}4/r{=}1$), and $3{\times}3{\times}3$ ($N=215,217$, stress-free PL $r{=}2$) supercells of \texttt{A15}, showing all nine tested basins clustered in $[+0.690, +0.858]$---more than $6\times$ above the planar $s^3t$ TCP wall cost ($+0.1077$) and consistent in order of magnitude with the curved Eshelby shear-inclusion analogy in matched $2A$ units ($\frac{2}{3}\bar{\mu}_{\mathrm{SE}} \approx +0.579$; flat Laguerre $\frac{2}{3}\bar{\mu}_{\mathrm{Lag}} \approx +0.949$). (b)~Illustrative finite-size area overlay comparing $S_{\mathrm{A15},p4} + \Delta E/N$ against fixed-lattice $p{=}4$ defect points and $3{\times}3{\times}3$ PL $r{=}2$ points (noting the $+1.14\times 10^{-4}$ PL-vs-$p{=}4$ reference offset). Among the tested $N \le 65$ basins, \code{Vac-Z14} at $N=63$ ($5.29992$) and \code{Int-V2} at $N=65$ ($5.29918$) fall below $5.3000$ via \texttt{A15} bulk dilution, while both \code{Int-V1b} $N=65$ basins remain above $5.3000$ ($5.30025$--$5.30035$).}
+  \label{fig:defects}
+\end{figure}
+
+Four concrete findings emerge across the tested basins in Table~\ref{tab:defects} and Figure~\ref{fig:defects}:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2.0em]
+  \item \textbf{Large positive formation energies across all nine tested basins ($\sim 6.5$--$8\times$ planar TCP walls):} All nine tested canonical vacancy and interstitial basins carry large positive formation energies $\Delta E \in [+0.69037, +0.85801]$, more than six times larger than the planar $s^3t$ TCP wall cost ($+0.10766$). Matched fixed-lattice $p{=}4/r{=}1$ relaxation also resolves the \texttt{V5B} ranking ambiguity on \code{Int-V1b-24k} ($N=65$): basin \code{b1} ($5.30025295$, $16$ quads) beats \code{b0} ($5.30034921$, $10$ quads) by $-9.626\times 10^{-5}$ per cell ($-0.00626$ in $\Delta E$).
+  \item \textbf{Finite-size agreement from $N=63,65$ to $3{\times}3{\times}3$ ($N=215,217$):} Using like-for-like matched PL references at each supercell size ($N=32, 64, 216$; noting that the initial $2{\times}2{\times}1$ periodic image geometry differs from the cubic supercells), \code{Vac-Z14-6c} traces $\Delta E_{\mathrm{PL}} = +0.69269 \;(N{=}31) \to +0.73282 \;(N{=}63) \to +0.73022 \;(N{=}215)$, and \code{Int-V2-6d} traces $+0.70373 \;(N{=}33) \to +0.70743 \;(N{=}65) \to +0.70937 \;(N{=}217)$---varying by less than $0.003$ between $2{\times}2{\times}2$ and $3{\times}3{\times}3$ while maintaining identical localized face-vector defect-core sizes ($14$ non-\texttt{A15} cells and $18$ quad half-faces for \code{Vac-Z14} at both $N=63$ and $N=215$; $13$ non-\texttt{A15} cells and $16$ quad half-faces for \code{Int-V2} at both $N=65$ and $N=217$). Outward-rounded exact-interval evaluation of the printed PL meshes in \texttt{V6B} confirms $\Delta E_{\mathrm{PL}} > +0.60$ (at the retained finite mesh volumes) to interval width $< 2.4\times 10^{-23}$ at both $N=215$ and $N=217$.
+  \item \textbf{Qualitative topological-elastic heuristics (Gr\"unbaum--Motzkin + Eshelby analogy):} Why do all nine tested canonical basins retain $8$--$18$ quadrilateral half-faces and exhibit formation energies in $[+0.690, +0.858]$? Two qualitative heuristics illuminate the tested basins without claiming a global topological or energetic proof. Topologically, Theorem~\ref{thm:a15_stoich} excludes pure $\{Z_{12}, Z_{14}\}$ healing obeying both \code{IsolatedZ12} and \code{MeridionalHexWaist} when $4 \nmid N$, and Gr\"unbaum and Motzkin's theorem~\cite{grunbaum1963} excludes any convex trivalent polyhedron with face vector $(0,12,1)$; while neither result globally excludes predicate-violating or higher-hexagon topologies without quadrilaterals, every tested relaxation relieved the terminated $-72^\circ$ disclination line via localized quadrilateral-bearing $Z_{13}(1,10,2)$/$Z_{14}(1,10,3)$/$Z_{14}(2,8,4)$ cores. Elastically, by continuum analogy with Eshelby's incompressible spherical dilatation formula~\cite{eshelby1957}, $\Delta E_{\mathrm{Esh}} = \frac{2}{3} G \, (\Delta V)^2 / V_{\mathrm{inc}}$: under the unit-volume modeling assumption $|\Delta V| = V_{\mathrm{inc}} = 1$ and working consistently in our measured $2A$ (soap-film) energy units ($\bar{\mu}_{\mathrm{SE}} \approx 0.8684$ curved vs.\ $\bar{\mu}_{\mathrm{Lag}} \approx 1.4230$ flat from Table~\ref{tab:shear_flip}), the continuum shear scale spans $\frac{2}{3}\bar{\mu}_{\mathrm{SE}} \approx +0.579$ (curved) to $\frac{2}{3}\bar{\mu}_{\mathrm{Lag}} \approx +0.949$ (flat)---equivalently $+0.289$ to $+0.474$ in single-interface $A$ units---bracketing the measured $[+0.690, +0.858]$ band in order of magnitude. This continuum analogy does not provide a spatial energy decomposition; likewise, the normalized core quotient $\Delta e_{\mathrm{core}} = \Delta E / N_{\mathrm{core}} \in [0.0114, 0.0250]$ simply averages the entire domain excess over the one-hop neighborhood.
+  \item \textbf{Diluted vs.\ undiluted non-TCP accounting:} Because a localized non-TCP core of $13$--$14$ cells dilutes inside a $215$- or $217$-cell \texttt{A15} matrix, the resulting $N=215, 217$ foams achieve $S_{\mathrm{PL},r2} = 5.29185$ ($N=215$) and $5.29172$ ($N=217$)---strictly below Kelvin ($5.30628$), $\sigma$ ($5.29420$), and the matched PL area of the $s^3t$ planar wall ($5.29193$ PL), while against the quartic $s^3t$ value ($5.29181$ $p{=}4$) $N=215$ PL sits slightly above and $N=217$ PL sits slightly below (both remaining $+0.0033$ above \texttt{A15}). This underscores a critical conceptual distinction for Kelvin-problem rankings: a macroscopic diluted defect inside an \texttt{A15} supercell inherits \texttt{A15}'s low bulk area via the exact fixed-$N$ identity $S(N) = S_{\mathrm{ref}} + \Delta E(N)/N$ (without establishing an asymptotic $O(1/N)$ law for untested $N$) while carrying strictly positive local core cost $\Delta E > 0$, unlike an undiluted primitive non-TCP phase such as Paper~1's $N=12$ \texttt{s10\_N12\_f13\_0\_stressfree} ($100\%$ non-TCP unit cell).
+\end{enumerate}
+
+\subsubsection*{Transparent \texttt{V6B-1}--\texttt{V6B-4} Procedural and Scope Disclosures}
+Following our strict audit discipline (\texttt{V6B}), we disclose four explicit caveats on Section~\ref{sec:defects}:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Local vs.\ full-site Laguerre polish at $N=215, 217$ (\texttt{V6B-1}):} For the $3{\times}3{\times}3$ supercells, the Laguerre seed optimization polished the $16$ near-core sites followed by the $32$ shell sites jointly with the $5\text{D}$ metric (moving $32$ sites while leaving the outer $183$/$185$ bulk sites at canonical fractional coordinates before full-mesh Surface Evolver PL + $5\text{D}$ stress relaxation), rather than executing a full-$215$/$217$-site Laguerre polish; provenance for the capacity change and several auxiliary fields (optimized weights, minimum site separation, and raw L-BFGS-B exit records) were not persisted (though \texttt{V6B} independently recovered the exact primal placements from the saved FE decks and reproduced the raw areas to $5.4 \times 10^{-15}$).
+  \item \textbf{Restart provenance and pass Boolean (\texttt{V6B-2}):} Six of the seven $N \in \{31,33,63,65\}$ basins reused warm-start stress-free checkpoints from Cycle~4 (total cumulative strains $5.98 \times 10^{-4}$ to $5.18 \times 10^{-3}$ independently verified by \texttt{V6B}), while the seventh basin (\code{Int-V1b-24k b1}) likewise warm-started from an earlier checkpoint rather than a fresh cold start; full pre-checkpoint trial logs are not archived, and the script's combined pass Boolean omits several explicit sub-checks verified separately by \texttt{V6B}.
+  \item \textbf{Fixed-lattice quartic mesh scope (\texttt{V6B-3}):} The matched $p{=}4$ evaluations held the stress-free PL lattice fixed, checked scalar area convergence ($\le 5.24 \times 10^{-9}$ final round change) and volume residuals ($\le 1.04 \times 10^{-13}$), and recorded intermediate Surface Evolver warnings; the script's convergence matcher accepted a nonempty prefix (whereas \texttt{V6B} independently replayed all four rounds), and curved $p{=}4$ dumps, curved-facet intersection checks, and curved-stress tests were not persisted $\tagU$.
+  \item \textbf{Infinite-volume limit open (\texttt{V6B-4}):} While all nine tested finite basins through $N=215, 217$ exceed $+0.69$, three finite lattice sizes (with differing initial $2{\times}2{\times}1$ periodic image geometry) establish finite-size agreement on the tested basins rather than a controlled proof of $\Delta E_\infty > +0.60$, which remains open $\tagU$.
+\end{itemize}
+
+% ============================================================================
+\section{Consolidated Epistemic Ledger, Open Problems, and Reproducibility}\label{sec:discussion}
+% ============================================================================
+
+\subsection{Consolidated Epistemic Ledger}
+Table~\ref{tab:ledger} synthesizes every major claim of this manuscript alongside its exact epistemic tag, independent verification source, and explicit boundary of validity. Taken together, our three scales paint a coherent picture of why Weaire--Phelan (\texttt{A15}) is so difficult to improve upon: infinitesimally, it sits at a certified strictly isolated local minimum of the equal-volume Laguerre energy even against zone-boundary $2{\times}2{\times}2$ perturbations (with a soft twofold longitudinal $X$-point mode and dramatic curvature-driven shear softening that flips its Zener ratio across unity); combinatorially, any nonempty dart-connected pure $\{Z_{12}, Z_{14}\}$ simple $3$-manifold foam obeying Frank--Kasper isolation and meridional hex-waist rules is universally covered by infinite \texttt{A15} via a type-preserving, dart-surjective, chart-bijective \code{FoamHom}, forcing exact $1{:}3$ stoichiometry and conditionally excluding $\mathcal{G}_5$ among Euclidean quotients of $\texttt{A15}_\infty$ (confirmed across $266{+}1$ sampled Belt-$0$ covers); and macroscopically, all nine tested canonical $0\text{D}$ vacancy and interstitial basins in \texttt{A15} incur large positive formation energies ($+0.69$--$+0.86$) retaining $8$--$18$ quadrilateral half-faces, qualitatively consistent with Gr\"unbaum--Motzkin frustration and an incompressible Eshelby shear-inclusion analogy in matched $2A$ units.
+
+\begin{table}[t]
+  \centering
+  \caption{Consolidated epistemic ledger for Project Kelvin Paper~2 (strictly separating $\tagP$, $\tagV$, $\tagE$, $\tagC$, and $\tagU$). Companion non-\texttt{A15} studies (\code{S9-B}, \code{S13}, \code{S16}) are archived in~\cite{jeong2026_group4_note}.}
+  \label{tab:ledger}
+  \scriptsize
+  \begin{tabular}{@{}p{5.5cm} c c p{6.2cm}@{}}
+    \toprule
+    Result & Tag & Audit & Scope Boundary / Disclosure \\
+    \midrule
+    \texttt{A15} $N{=}8$ ($26$-DOF) \& $N{=}64$ ($194$-DOF) Laguerre local opt. & $\tagP$ & \code{V6A/B} & Flat equal-volume Laguerre only; longer supercells/curved open. \\
+    Curved SE $p{=}4/r{=}2$ shear softening \& Zener flip ($A_Z{:}1.229{\to}0.959$) & $\tagV/\tagE$ & \code{V6A} & Finite-strain probes ($\varepsilon{=}2,5{\times}10^{-3}$); matches~\cite{kraynik1996_cec} $\bar{\mu}_{\mathrm{KR}}{=}0.8684$. \\
+    Curved SE zero-shift inertia ($0$ neg., gap $2.33{\times}10^{-3}$) & $\tagV/\tagE/\tagU$ & \code{V6A/B} & Reloaded ASCII $p{=}4$ drift $-6.78{\times}10^{-6}$; eigenvectors/curved SAT open. \\
+    Lean~4 \code{formalization\_a15\slash} (7 theorems, 6 checkers) & $\tagP$ & \code{V5A/V6A} & Combinatorial \code{FoamHom} ($291$-line \code{Challenge}); Euclidean realization open. \\
+    Sharpness $8{\times}Z_{14}$ witness ($b_1{=}1$, $2$ faces/pair, $3$/edge) & $\tagP$ & \code{V5A/V6A} & Vacuous \code{IsolatedZ12}; distinct from L\"obell (1931) $4$/edge manifold. \\
+    Belt-$0$ platycosms ($266{+}1$ covers; $N{=}16$ Hantzsche--Wendt) & $\tagP/\tagV/\tagC$ & \code{V6A} & Sampled leaves (not census); conditional $\mathcal{G}_5{=}0$ by cubic $O$ symmetry. \\
+    Uncapped $b_1 \ge 3$ zipper horizon $N^*{=}12$ ($168$ + $161$ tuples) & $\tagV$ & \code{V4B/V5/V6} & $N \ge 13$ retains capped tuples; modular $b_1 \ge 3$ guard; pure-$Z_{14}$ $0$. \\
+    \code{S8-B} $94$-interior-cell PL $3$-ball SAT / \code{1B},\code{1C} RUP UNSAT & $\tagP/\tagV$ & \code{V4B} & Fixed Shell-$1$, distinct Shell-$2$ labels (\code{V4B} B1--B4). \\
+    $13/13$ stress-free PL defect meshes ($N{=}31\dots 217$, $K_4$, $0$ int.) & $\tagP/\tagV$ & \code{V6B} & Local $16{+}32$-site Laguerre polish at $N{=}215,217$ (\code{V6B-1}). \\
+    $7/7$ fixed-lat.\ $p{=}4$ $\Delta E \in [+0.690,+0.858]$; $3{\times}3{\times}3$ $+0.730,+0.709$ & $\tagV/\tagC/\tagU$ & \code{V6B} & Tested canonical basins only; $p{=}4$ dumps unpersisted; $\Delta E_\infty$ open $\tagU$. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Open Problems}
+Four concrete mathematical problems remain open directly from the results of this paper:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2.0em]
+  \item \textbf{Arbitrary-wavelength Bloch stability and curved local optimality of \texttt{A15}:} Can our exact-$\Q$ $LDL^\top$ certification of Theorem~\ref{thm:s15_level5} be extended continuously across the entire first Brillouin zone $k \in [-\pi,\pi]^3$ of the equal-volume Laguerre Hessian (proving all-period local optimality of flat \texttt{A15}), and can a rigorous PDE or boundary-integral stability proof be established for the curved Plateau surface of \texttt{A15} (closing the \texttt{V6A-4} curved-spectrum gap)?
+  \item \textbf{Removing \code{MeridionalHexWaist} under a Euclidean $3$-torus hypothesis:} Does every periodic simple foam embedded in the Euclidean $3$-torus $\T^3$ (in particular having integral homology $H_1 = \Z^3$, though homology alone does not certify $\T^3$ embeddability) over $\{Z_{12}(0,12,0), Z_{14}(0,12,2)\}$ automatically satisfy \code{MeridionalHexWaist}, thereby closing the gap between Theorem~\ref{thm:a15_uc} and unconditional arbitrary-$N$ uniqueness of \texttt{A15} on $\{Z_{12}, Z_{14}\}$?
+  \item \textbf{Formalizing topological covering and metric realization in Lean~4:} Bridging our combinatorial \code{FoamHom} (Theorem~\ref{thm:a15_uc}) to a formal geometric realization and topological covering-space theorem inside Lean~4 (e.g.\ via Mathlib)---and proving externally or formally when deck groups of arbitrary finite combinatorial quotients act by Euclidean symmetries of $Pm\bar{3}n$---would directly formalize the Bieberbach classification $\mathcal{G}_1,\dots,\mathcal{G}_6$.
+  \item \textbf{Asymptotic $0\text{D}$ defect limit and complex topological defects:} Establishing a controlled continuum bound on $\Delta E_\infty$ (with full-site Laguerre optimization and persisted curved $p{=}4$ stress relaxation) and exploring extended $1\text{D}$ disclination dipoles or higher-genus non-Laguerre foam constructions outside the Aurenhammer cone~\cite{jeong2026_group4_note} remain open directions for attacking the global Kelvin problem.
+\end{enumerate}
+
+\subsection{AI Assistance, Independent Verification, and Reproducibility}
+This research was directed, curated, and verified by the author (Mingyu Jeong, ORCID \href{https://orcid.org/0009-0004-7781-2004}{0009-0004-7781-2004}) under a human-directed multi-agent research protocol (\code{AGENTS.md} and \code{docs\slash RESEARCH\_PROTOCOL.md}) enforcing strict two-stage unanchored abduction debates, sealed experimental pre-registrations, independent adversarial audits (\texttt{V4B}, \texttt{V5A}, \texttt{V5B}, \texttt{V6A}, \texttt{V6B}), and complete isolation between manuscript preparation and ongoing discovery sessions. Large language model agents (Gemini~4 Neon XHigh for lead coding, optimization, and Lean proof engineering; Gemini~4 Carbon High for unanchored abduction debates; and Codex \code{gpt-6.2-sol} / Claude Opus for independent adversarial audits and local Palomar pre-flight editorial reviews) assisted with software implementation, proof construction, and manuscript drafting. No AI system is listed as an author; the human author bears full scholarly responsibility for all mathematical statements, proofs, computations, and citations. Every exact proof claim $\tagP$ is mechanically verified independently of any LLM output---via zero-dependency exact-rational Python arithmetic (\code{verify\_s15\_rational\_ldl.py}), independent RUP checking, or six checkers in total via \code{lake comparator --paranoid}.
+
+All artifacts for this manuscript are prepared in the local \code{paper2-release} branch of the Project Kelvin repository (\href{https://github.com/rathmango/project-kelvin}{\texttt{github.com\slash rathmango\slash project-kelvin}}, branched off audited Cycle~5 commit \code{58ef9d5}, pending public GitHub push, Zenodo archival deposit, and official Palomar Registry submission):
+%% DOI_LINE_START %%
+The archival release package for Paper~2 is prepared for Zenodo deposit (to receive a permanent Zenodo DOI upon publication, linked to Paper~1 concept DOI \href{https://doi.org/10.5281/zenodo.24756007}{\texttt{10.5281/zenodo.24756007}}, published \texttt{v1.0.0} version DOI \href{https://doi.org/10.5281/zenodo.24756008}{\texttt{10.5281/zenodo.24756008}}).
+%% DOI_LINE_END %%
+Specifically:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Isolated Lean~4 formalization (\code{formalization\_a15\slash}):} Self-contained Lean~4 (\code{v4.36.0}) selected project (\code{Challenge.lean}, \code{Solution.lean}, \code{KelvinA15\slash}, \code{README.md}, \code{comparator.json}, \code{formalization.yaml}) audited locally against the open-source Palomar mechanical gate (all six checkers) and local $7$-pass editorial pre-flight standard (reported honestly as local pre-flight verification prior to public push and official Palomar Registry submission).
+  \item \textbf{Exact Laguerre certificate and Surface Evolver artifacts:} \code{experiments\slash results\slash S15\_partA\_\allowbreak a15\_level5\_cert.json}, zero-dependency verifier \code{experiments\slash scripts\slash verify\_s15\_\allowbreak rational\_ldl.py}, \code{S15\_partB\_\allowbreak s12\_closure.json}, \code{S14\_g0\_\allowbreak universal\_and\_bieberbach.json}, \code{S14\_partB\_\allowbreak zipper\_3m.json}, \code{S8B\_local\_\allowbreak and\_torus\_sat\_results.json}, and all audited \texttt{.fe}/\texttt{.dmp} meshes under \code{structures\slash cycle5\slash s15\slash}.
+  \item \textbf{Manuscript verification and figures:} \code{paper2\slash scripts\slash generate\_figures.py}, \code{paper2\slash scripts\slash verify\_paper2.py}, independent audit logs \code{docs\slash verifications\slash V4B}--\code{V6}, and companion non-\texttt{A15} archival technical note~\cite{jeong2026_group4_note} (\code{paper2\_note\slash main.pdf}).
+\end{itemize}
+
+\renewcommand{\bibliofont}{\footnotesize}
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -6,7 +6,7 @@ public import KelvinFoam.Z14Unique
 
 /-!
 # Arbitrary-N Universal Combinatorial Rigidity of Weaire–Phelan (`A15`)
-# in `{Z12(0,12,0), Z14(0,12,2)}` & Sharpness via the 8-Cell Löbell `R(6)` Manifold
+# in `{Z12(0,12,0), Z14(0,12,2)}` & Sharpness via an 8-Cell Pure-`Z14` Foam Complex
 
 Zero external dependencies, zero `sorry`, zero `native_decide` (pure Lean 4 kernel proofs only).
 
@@ -32,9 +32,12 @@ not assumed cell-simple!) oriented simple 3-manifold foam dart map `F : SimpleFo
    (20 `Z12`-facing darts out of 72) and every `Z12` cell has 12 `Z14` faces (60 `Z14`-facing
    darts), forcing `3 * nDartsZ12 * 1 = ...` => exact `n14 = 3 * n12` (hence `4 ∣ N` and mean
    face count `13.5` for arbitrary finite `N`).
-8. `lobell_8cell_sharpness_counterexample`: Explicit closed 8-cell (`0×Z12 + 8×Z14`, 576 darts,
-   cell-simple!) Löbell `R(6)` hyperbolic 3-manifold satisfying all `SimpleFoamMap` axioms and
-   `IsolatedZ12` while violating `MeridionalHexWaist` and `n14 = 3 * n12` — proving sharpness!
+8. `lobell_8cell_satisfies_foam_axioms` / `lobell_8cell_violates_meridional_waist`: Explicit closed
+   8-cell (`0×Z12 + 8×Z14`, 576 darts, 3 cells per edge, `K4` vertex links, `b1 = 1`, zero
+   self-contacts, every distinct cell pair sharing 2 faces) foam complex satisfying all
+   `SimpleFoamMap` axioms and vacuously `IsolatedZ12` while violating `MeridionalHexWaist` and
+   `n14 = 3 * n12` — proving sharpness! (Note: this 3-per-edge foam complex is distinct from
+   Löbell's 1931 4-per-edge right-angled hyperbolic 3-manifold.)
 -/
 
 namespace KelvinFoam
@@ -71,7 +74,7 @@ def z12Deg  : Array Nat := #[
   5, 5, 5, 5, 5, 5
 ]
 
-/-- Exact 72-dart tables for `Z14_dual` (hexagonal barrel / Löbell `R(6)`, matching `Z13Unique.lean`). -/
+/-- Exact 72-dart tables for `Z14_dual` (hexagonal barrel / 14-hedron `Z14(0,12,2)`). -/
 def z14Next : Array Nat := #[
   1, 2, 3, 4, 5, 0, 7, 8, 9, 10, 6, 12, 13, 14, 15, 11, 17, 18,
   19, 20, 16, 22, 23, 24, 25, 21, 27, 28, 29, 30, 26, 32, 33, 34, 35, 31,
@@ -209,10 +212,8 @@ theorem no_hex_hex_proto (tp : FoamCellType) (i : Nat) (hi : i < protoDarts tp) 
     simp [h1, h2] at hp
 
 /-- Every dart of `Z12` has degree 5 (never a hexagon). -/
-theorem z12_deg_eq_5 (i : Nat) (hi : i < 60) : protoDeg .Z12 i = 5 := by
-  have hp := all_range_spec z12_tables_valid hi
-  simp only [Bool.and_eq_true, beq_iff_eq] at hp
-  exact hp.1.2
+theorem z12_deg_eq_5 (i : Nat) (hi : i < 60) : protoDeg .Z12 i = 5 :=
+  beq_iff_eq.mp ((Bool.and_eq_true _ _).mp ((Bool.and_eq_true _ _).mp (all_range_spec z12_tables_valid hi)).1).2
 
 /-- Every hexagon dart of `Z14` has twin degree 5 and satisfies the exact vertex-link identity
     `tau (prev (tau a)) = next (tau (next a))` AND `next^6 a = a`. -/
@@ -904,11 +905,13 @@ def lobell8Sig  (d : Nat) : Nat := lobell8Sigma.getD d 0
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 1200000 in
-/-- Complete kernel-checked verification that the 8-cell Löbell `R(6)` manifold satisfies ALL
-    `SimpleFoamMap` axioms (fixed-point-free involution, face-orientation reversal, degree
-    preservation, exact `(tau o sigma)^3 = id` 3-cycles, `K4` vertex links, cell simplicity,
-    and vacuously `IsolatedZ12` since `n12 = 0`), while violating `MeridionalHexWaist` at its
-    equatorial waist darts (`wEq`) and violating `n14 = 3 * n12` (`8 ≠ 0`). -/
+/-- Complete kernel-checked verification that the 8-cell pure-`Z14` 3-per-edge foam complex
+    satisfies ALL `SimpleFoamMap` axioms (fixed-point-free involution, face-orientation reversal,
+    degree preservation, exact `(tau o sigma)^3 = id` 3-cycles, `K4` vertex links, zero
+    self-contacts, and vacuously `IsolatedZ12` since `n12 = 0`), while violating `MeridionalHexWaist`
+    at its equatorial waist darts (`wEq`) and violating `n14 = 3 * n12` (`8 ≠ 0`). Note: distinct
+    from Löbell's 1931 4-per-edge right-angled hyperbolic 3-manifold, and every pair of distinct
+    cells shares 2 faces (so it is not distinct-neighbor cell-simple). -/
 theorem lobell_8cell_satisfies_foam_axioms :
     lobell8Sigma.size == 576 &&
     (List.range 576).all (fun d =>
@@ -924,15 +927,15 @@ theorem lobell_8cell_satisfies_foam_axioms :
       let a2 := lobell8Tau (lobell8Sig a1)
       let a3 := lobell8Tau (lobell8Sig a2)
       a3 == d &&
-      -- Cell-simple: no face glues a cell to itself!
+      -- Zero self-contacts: no face glues a cell to itself
       (d / 72) != (s / 72)) = true := by
   decide
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 800000 in
-/-- The 8-cell Löbell `R(6)` manifold genuinely uses equatorial `Z14` waist edges (`wEq`),
-    proving `MeridionalHexWaist` is strictly necessary for `unique_hex_waist_belt_A15` and `1:3`
-    stoichiometry! -/
+/-- The 8-cell pure-`Z14` 3-per-edge foam complex genuinely uses equatorial `Z14` waist edges
+    (`wEq`), proving `MeridionalHexWaist` is strictly necessary for `unique_hex_waist_belt_A15`
+    and `1:3` stoichiometry. -/
 theorem lobell_8cell_violates_meridional_waist :
     (List.range 576).any (fun a =>
       lobell8Deg a == 6 &&

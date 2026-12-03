@@ -39,13 +39,25 @@ theorem proto_bounds (tp : FoamCellType) (i : Nat) (hi : i < protoDarts tp) :
     protoTau tp i < protoDarts tp := by
   cases tp with
   | Z12 =>
-    have h := all_range_spec z12_tables_valid hi
-    simp only [Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h
-    exact ⟨h.1.1.1.1.1.1.1.1, h.1.1.1.1.1.1.1.2, h.1.1.1.1.1.1.2⟩
+    have h8 := ((Bool.and_eq_true _ _).mp (all_range_spec z12_tables_valid hi)).1
+    have h7 := ((Bool.and_eq_true _ _).mp h8).1
+    have h6 := ((Bool.and_eq_true _ _).mp h7).1
+    have h5 := ((Bool.and_eq_true _ _).mp h6).1
+    have h4 := ((Bool.and_eq_true _ _).mp h5).1
+    have h3 := ((Bool.and_eq_true _ _).mp h4).1
+    have h2 := (Bool.and_eq_true _ _).mp h3
+    have h1 := (Bool.and_eq_true _ _).mp h2.1
+    exact ⟨of_decide_eq_true h1.1, of_decide_eq_true h1.2, of_decide_eq_true h2.2⟩
   | Z14 =>
-    have h := all_range_spec z14_tables_valid hi
-    simp only [Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h
-    exact ⟨h.1.1.1.1.1.1.1.1, h.1.1.1.1.1.1.1.2, h.1.1.1.1.1.1.2⟩
+    have h8 := ((Bool.and_eq_true _ _).mp (all_range_spec z14_tables_valid hi)).1
+    have h7 := ((Bool.and_eq_true _ _).mp h8).1
+    have h6 := ((Bool.and_eq_true _ _).mp h7).1
+    have h5 := ((Bool.and_eq_true _ _).mp h6).1
+    have h4 := ((Bool.and_eq_true _ _).mp h5).1
+    have h3 := ((Bool.and_eq_true _ _).mp h4).1
+    have h2 := (Bool.and_eq_true _ _).mp h3
+    have h1 := (Bool.and_eq_true _ _).mp h2.1
+    exact ⟨of_decide_eq_true h1.1, of_decide_eq_true h1.2, of_decide_eq_true h2.2⟩
 
 theorem proto_invs (tp : FoamCellType) (i : Nat) (hi : i < protoDarts tp) :
     protoPrev tp (protoNext tp i) = i ∧
@@ -53,13 +65,21 @@ theorem proto_invs (tp : FoamCellType) (i : Nat) (hi : i < protoDarts tp) :
     protoTau tp (protoTau tp i) = i := by
   cases tp with
   | Z12 =>
-    have h := all_range_spec z12_tables_valid hi
-    simp only [Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h
-    exact ⟨h.1.1.1.1.1.2, h.1.1.1.1.2, h.1.1.1.2⟩
+    have h8 := ((Bool.and_eq_true _ _).mp (all_range_spec z12_tables_valid hi)).1
+    have h7 := ((Bool.and_eq_true _ _).mp h8).1
+    have h6 := ((Bool.and_eq_true _ _).mp h7).1
+    have h5 := (Bool.and_eq_true _ _).mp h6
+    have h4 := (Bool.and_eq_true _ _).mp h5.1
+    have h3 := (Bool.and_eq_true _ _).mp h4.1
+    exact ⟨beq_iff_eq.mp h3.2, beq_iff_eq.mp h4.2, beq_iff_eq.mp h5.2⟩
   | Z14 =>
-    have h := all_range_spec z14_tables_valid hi
-    simp only [Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h
-    exact ⟨h.1.1.1.1.1.2, h.1.1.1.1.2, h.1.1.1.2⟩
+    have h8 := ((Bool.and_eq_true _ _).mp (all_range_spec z14_tables_valid hi)).1
+    have h7 := ((Bool.and_eq_true _ _).mp h8).1
+    have h6 := ((Bool.and_eq_true _ _).mp h7).1
+    have h5 := (Bool.and_eq_true _ _).mp h6
+    have h4 := (Bool.and_eq_true _ _).mp h5.1
+    have h3 := (Bool.and_eq_true _ _).mp h4.1
+    exact ⟨beq_iff_eq.mp h3.2, beq_iff_eq.mp h4.2, beq_iff_eq.mp h5.2⟩
 
 def protoNextFin (tp : FoamCellType) (i : Fin (protoDarts tp)) : Fin (protoDarts tp) :=
   ⟨protoNext tp i.val, (proto_bounds tp i.val i.isLt).1⟩
@@ -119,6 +139,32 @@ def nextN : Nat → M.Dart → M.Dart
   | 0, d => d
   | k + 1, d => M.nextD (nextN k d)
 
+theorem hex_vlink_aux : ∀ d : M.Dart, protoDeg (M.cellTypeOf d.1) d.2.val = 6 →
+    M.tau (M.prevD (M.tau d)) = M.nextD (M.tau (M.nextD d)) := by
+  rintro ⟨c, i⟩ hd
+  let iv : Nat := i.val
+  cases htp : M.cellTypeOf c with
+  | Z12 =>
+    have hi : iv < 60 := Eq.mp (congrArg (fun tp => iv < protoDarts tp) htp) i.isLt
+    have h5 := z12_deg_eq_5 iv hi
+    have hd' : protoDeg .Z12 iv = 6 := Eq.mp (congrArg (fun tp => protoDeg tp iv = 6) htp) hd
+    cases (h5.symm.trans hd')
+  | Z14 =>
+    have hi : iv < 72 := Eq.mp (congrArg (fun tp => iv < protoDarts tp) htp) i.isLt
+    have hd' : protoDeg .Z14 iv = 6 := Eq.mp (congrArg (fun tp => protoDeg tp iv = 6) htp) hd
+    have hp := all_range_spec z14_hex_identities_bool hi
+    rw [hd'] at hp
+    have hp' : (protoTwinDeg .Z14 iv == 5 &&
+        protoTau .Z14 (protoPrev .Z14 (protoTau .Z14 iv)) == protoNext .Z14 (protoTau .Z14 (protoNext .Z14 iv)) &&
+        protoNext .Z14 (protoNext .Z14 (protoNext .Z14 (protoNext .Z14 (protoNext .Z14 (protoNext .Z14 iv))))) == iv &&
+        waistClassOf .Z14 (protoPrev .Z14 (protoTau .Z14 iv)) == .wM1) = true := hp
+    have h1 := ((Bool.and_eq_true _ _).mp ((Bool.and_eq_true _ _).mp ((Bool.and_eq_true _ _).mp hp').1).1).2
+    apply cellDart_ext_same
+    change protoTau (M.cellTypeOf c) (protoPrev (M.cellTypeOf c) (protoTau (M.cellTypeOf c) iv)) =
+      protoNext (M.cellTypeOf c) (protoTau (M.cellTypeOf c) (protoNext (M.cellTypeOf c) iv))
+    rw [htp]
+    exact beq_iff_eq.mp h1
+
 def toSimpleFoamMap : SimpleFoamMap M.Dart where
   cellType d := M.cellTypeOf d.1
   localDart d := d.2.val
@@ -132,31 +178,10 @@ def toSimpleFoamMap : SimpleFoamMap M.Dart where
   next_local _ := rfl
   prev_local _ := rfl
   tau_local _ := rfl
-  next_prev := by
-    rintro ⟨c, i⟩
-    exact cellDart_ext_same (proto_invs (M.cellTypeOf c) i.val i.isLt).2.1
-  prev_next := by
-    rintro ⟨c, i⟩
-    exact cellDart_ext_same (proto_invs (M.cellTypeOf c) i.val i.isLt).1
-  tau_invol := by
-    rintro ⟨c, i⟩
-    exact cellDart_ext_same (proto_invs (M.cellTypeOf c) i.val i.isLt).2.2
-  hex_vlink := by
-    rintro ⟨c, i⟩ hd
-    cases htp : M.cellTypeOf c with
-    | Z12 =>
-      have hi : i.val < 60 := by simpa [htp, protoDarts] using i.isLt
-      have h5 := z12_deg_eq_5 i.val hi
-      have hd' : protoDeg .Z12 i.val = 6 := by simpa [htp] using hd
-      omega
-    | Z14 =>
-      have hi : i.val < 72 := by simpa [htp, protoDarts] using i.isLt
-      have hd' : protoDeg .Z14 i.val = 6 := by simpa [htp] using hd
-      have hp := all_range_spec z14_hex_identities_bool hi
-      simp [hd'] at hp
-      apply cellDart_ext_same
-      simp only [tau, prevD, nextD, protoTauFin, protoPrevFin, protoNextFin, htp]
-      exact hp.1.1.2
+  next_prev := fun ⟨c, i⟩ => cellDart_ext_same (proto_invs (M.cellTypeOf c) i.val i.isLt).2.1
+  prev_next := fun ⟨c, i⟩ => cellDart_ext_same (proto_invs (M.cellTypeOf c) i.val i.isLt).1
+  tau_invol := fun ⟨c, i⟩ => cellDart_ext_same (proto_invs (M.cellTypeOf c) i.val i.isLt).2.2
+  hex_vlink := M.hex_vlink_aux
   sigma := M.sigma
   sigma_invol := M.sigma_invol
   sigma_ne_self := M.sigma_ne_self

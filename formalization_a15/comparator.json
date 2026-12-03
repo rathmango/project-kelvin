@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
+    "KelvinA15.A15UC.unique_hex_waist_belt_p2",
+    "KelvinA15.A15UC.a15Inf_is_valid_model_p2",
+    "KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2",
+    "KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2",
+    "KelvinA15.A15UC.a15Inf_covering_hom_unique_p2",
+    "KelvinA15.A15UC.meridional_waist_sharpness_counterexample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

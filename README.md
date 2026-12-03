@@ -21,10 +21,10 @@ Independent mathematical, computational, and formal-combinatorial research on th
    | **Kelvin (`BCC`)** | 2 | $r=5$ | $\le \mathbf{5.306285973407985}$ | $5.30627602 \pm 10^{-8}$ | `kelvin_r5_cert.json.gz` |
 
 2. **Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample (`[V]`):**
-   `s10_N12_f13_0_stressfree` ($N=12$, centrosymmetric $P\bar{1}$ within $3\times 10^{-5}$, inventory `1×Z12(0,12,0) + 2×Z13_iso_0(1,10,2) + 4×Z14(0,12,2) + 5×Z14(2,8,4)`, $\langle F \rangle = 13.6667$) is a strictly locally stable (`r3` Ritz gap $+3.724\times 10^{-3}$ above 3 translations) and strain-stable (positive-definite 5D strain Hessian `1.49–1.80`, remaining strain gain `9.0×10⁻⁹`) periodic equal-volume foam lying **`-3.0261×10⁻³`** (`-0.0570%`) below Kelvin and **`-1.183×10⁻⁴ ± 6×10⁻⁷`** (`~200σ`) below our $C2/c$ reconstruction of Gabbrielli (2009) `P42a`. To our knowledge, it is the lowest-area verified stable non-TCP periodic equal-volume foam (it does not beat Weaire–Phelan or numerous TCP foams).
+   `s10_N12_f13_0_stressfree` ($N=12$, centrosymmetric $P\bar{1}$ within $3\times 10^{-5}$, inventory `1×Z12(0,12,0) + 2×Z13_iso_0(1,10,2) + 4×Z14(0,12,2) + 5×Z14(2,8,4)`, $\langle F \rangle = 13.6667$) is numerically locally stable in the audited model (`r3` Ritz gap $+3.724\times 10^{-3}$ above 3 translations) and strain-stable (positive-definite 5D strain Hessian `1.49–1.80`, remaining strain gain `9.0×10⁻⁹`), lying **`-3.0261×10⁻³`** (`-0.0570%`) below Kelvin and **`-1.183×10⁻⁴ ± 6×10⁻⁷`** (nearly `200×` the combined numerical discretization/replay budget) below our $C2/c$ reconstruction of Gabbrielli (2009) `P42a`. To our knowledge, it is the lowest-area verified stable non-TCP periodic equal-volume foam (it does not beat Weaire–Phelan or numerous TCP foams).
 
 3. **Zero-Dependency Lean 4 Formalization (`v4.36.0`, Palomar-Compatible — Strictly Combinatorial Scope `[P]`):**
-   15 compared theorems in [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) across [`KelvinFoam/Z13Unique.lean`](KelvinFoam/Z13Unique.lean) and [`KelvinFoam/Z13Halo.lean`](KelvinFoam/Z13Halo.lean) (zero external dependencies, zero `sorry` in `Solution`, zero `native_decide`, constructive axioms `[propext, Quot.sound]` only, accepted by all **six independent Lean kernels** via `lake comparator --config comparator.json --paranoid`).
+   15 compared theorems in [`Challenge.lean`](Challenge.lean) / [`Solution.lean`](Solution.lean) across [`KelvinFoam/Z13Unique.lean`](KelvinFoam/Z13Unique.lean) and [`KelvinFoam/Z13Halo.lean`](KelvinFoam/Z13Halo.lean) (zero external dependencies, zero `sorry` in `Solution`, zero `native_decide`, constructive axioms `[propext, Quot.sound]` only, accepted by **six checkers in total** via `lake comparator --config comparator.json --paranoid`: Lean's default and paranoid checkers plus four independent reimplementations `lean4lean`, `nanoda`, `con-leche`, and `con-ron`).
 
 4. **Audited $N=12\dots 16$ Laguerre Landscape (`S9-A`, `[V]`):**
    Bit-reproducible 936-start `L-BFGS-B + basin-hopping` Laguerre campaign (`2,281` local minima, `153` persisted deduplicated triangle-free topologies $\le 5.342$, `22` Surface Evolver relaxations) screened by a zero-parameter nullspace-PSD modified-Newton KKT curved-relaxation surrogate ($\rho_\Delta = 0.9286$, $\text{MAE} = 1.44\times 10^{-3}$), finding zero non-FK Laguerre-seeded basins below `5.3000`.
@@ -39,19 +39,19 @@ Independent mathematical, computational, and formal-combinatorial research on th
 | :--- | :--- | :--- | :--- |
 | `KelvinFoam.z13_iso_0_valid` | `Z13Unique.lean` | `[propext]` | `Z13_iso_0` is a valid simple 3-connected planar triangulation on 13v with degrees `(4^1, 5^10, 6^2)`. |
 | `KelvinFoam.z13_iso_0_quad_ring` | `Z13Unique.lean` | `[]` | Neighbor degrees around the unique quad vertex are `[5, 6, 5, 6]`. |
-| `KelvinFoam.z13_iso_0_aut_order` | `Z13Unique.lean` | `[propext]` | Exact automorphism group order $|\mathrm{Aut}(Z_{13,\mathrm{iso}_0})| = 4$. |
+| `KelvinFoam.z13_iso_0_aut_order` | `Z13Unique.lean` | `[propext]` | Rooted-code match count `autCountAtQuad Z13_iso_0 0 = 4` (identifying this count with abstract `|Aut(Z13_iso_0)| = 4` rests on 3-connected planar-map rigidity outside Lean). |
 | `KelvinFoam.z13_disk_peeling_unique` | `Z13Unique.lean` | `[propext]` | Exhaustive 4-wheel disk-peeling run for `(13v: 4^1, 5^10, 6^2)` terminates with zero fuel exhaustion yielding uniquely `Z13_iso_0`. |
 | `KelvinFoam.no_12v_41_510_61` | `Z13Unique.lean` | `[propext]` | Exhaustive 4-wheel disk-peeling run for `(12v: 4^1, 5^10, 6^1)` yields empty `some []`. |
 | `KelvinFoam.no_11v_41_510` | `Z13Unique.lean` | `[propext]` | Exhaustive 4-wheel disk-peeling run for `(11v: 4^1, 5^10)` yields empty `some []`. |
-| `KelvinFoam.z13_quad_glues_to_z13` | `Z13Halo.lean` | `[propext]` | In any `PureCellSimpleFoam N`, every `Z13` quad glues to a distinct `Z13` cell. |
+| `KelvinFoam.z13_quad_glues_to_z13` | `Z13Halo.lean` | `[propext]` | In any abstract incidence record `PureCellSimpleFoam N`, every `Z13` quad glues to a distinct `Z13` cell (`eqNbr`/`pentNbr` self-incidence and geometric foam extraction are outside Lean). |
 | `KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12` | `Z13Halo.lean` | `[propext, Quot.sound]` | Every `Z13` dimer is `90°`-twisted and excludes `Z12` from all 4 equatorial neighbors. |
 | `KelvinFoam.z13_cell_z12_pents_le_8` | `Z13Halo.lean` | `[propext, Quot.sound]` | Derived per-cell bridge: every `Z13` cell has at most 8 `Z12`-touching pentagons. |
 | `KelvinFoam.foam_z13_halo_pent_cap_derived` | `Z13Halo.lean` | `[propext, Quot.sound]` | Derived global bridge: `totalZ13toZ12Pents <= 8 * countZ13`. |
 | `KelvinFoam.exact_hexagon_balance` | `Z13Halo.lean` | `[propext, Quot.sound]` | Exact double-counting-free hexagon balance `n14 + e13_13_hex = n13 + e14_14_hex`. |
 | `KelvinFoam.strict_ring_n14_ge_n13` | `Z13Halo.lean` | `[propext, Quot.sound]` | Strict-ring (`e13_13_hex = 0`) inequality `n13 <= n14`. |
-| `KelvinFoam.global_z12_pentagon_discharging_unconditional` | `Z13Halo.lean` | `[propext, Quot.sound]` | Unconditional discharging bound `12 * n12 <= 2 * e12_12_pent + 8 * n13 + 12 * n14`. |
-| `KelvinFoam.global_z12_pentagon_discharging_strict_ring` | `Z13Halo.lean` | `[propext, Quot.sound]` | Strict-ring sharpened bound `12 * n12 <= 2 * e12_12_pent + 6 * n13 + 12 * n14`. |
-| `KelvinFoam.strict_ring_zero_z12_mean_faces` | `Z13Halo.lean` | `[propext, Quot.sound]` | Strict-ring zero-`Z12` mean-face lower bound `⟨F⟩ >= 13.5`. |
+| `KelvinFoam.global_z12_pentagon_discharging_unconditional` | `Z13Halo.lean` | `[propext, Quot.sound]` | Arithmetic discharging bound `12 * n12 <= 2 * e12_12_pent + 8 * n13 + 12 * n14` in the separate accounting record `PureFoamFaceAccounting` (`z13_halo_pent_cap` is a premise field; no functor from `PureCellSimpleFoam` is formalized). |
+| `KelvinFoam.global_z12_pentagon_discharging_strict_ring` | `Z13Halo.lean` | `[propext, Quot.sound]` | Arithmetic sharpened discharging bound `12 * n12 <= 2 * e12_12_pent + 6 * n13 + 12 * n14` in `PureFoamFaceAccounting` under the separate cross-type pentagon premise `e13_14_pent >= 2 * n13` (distinct from `e13_13_hex = 0`, which alone does not imply this inequality). |
+| `KelvinFoam.strict_ring_zero_z12_mean_faces` | `Z13Halo.lean` | `[propext, Quot.sound]` | Strict-ring (`e13_13_hex = 0`) cross-multiplied mean-face bound `27 * (n13 + n14) <= 2 * (13 * n13 + 14 * n14)` (giving `⟨F⟩ >= 13.5` on nonempty cores). |
 
 ---
 

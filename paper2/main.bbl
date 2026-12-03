@@ -1,0 +1,157 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{almgren1976}
+F.~J. Almgren, \emph{Existence and regularity almost everywhere of solutions to
+  elliptic variational problems with constraints}, Memoirs of the American
+  Mathematical Society \textbf{4} (1976), no.~165.
+
+\bibitem{aurenhammer1987}
+Franz Aurenhammer, \emph{Power diagrams: properties, algorithms and
+  applications}, SIAM Journal on Computing \textbf{16} (1987), no.~1, 78--96.
+
+\bibitem{brakke1992}
+Kenneth~A. Brakke, \emph{The {Surface Evolver}}, Experimental Mathematics
+  \textbf{1} (1992), no.~2, 141--165.
+
+\bibitem{cesaroni_novaga2023}
+Annalisa Cesaroni and Matteo Novaga, \emph{Minimal periodic foams with equal
+  cells}, Anisotropic Isoperimetric Problems and Related Topics, Springer INdAM
+  Series, vol.~62, Springer, 2024, arXiv:2302.07112v2, pp.~15--24.
+
+\bibitem{cesaroni_novaga2026a}
+\bysame, \emph{Local minimality of the truncated octahedron for the
+  isoperimetric problem on parallelohedra}, Bollettino dell'Unione Matematica
+  Italiana (2026), Published online 13 August 2026; arXiv:2603.27221v1.
+
+\bibitem{cesaroni_novaga2026b}
+\bysame, \emph{The truncated octahedron minimizes surface area among
+  parallelohedra of equal volume}, arXiv:2609.02384, 2026, September 2026.
+
+\bibitem{conway2003}
+John~H. Conway and Juan~Pablo Rossetti, \emph{Describing the platycosms},
+  arXiv:math/0311476, 2003.
+
+\bibitem{cox2017}
+S.~J. Cox, F.~Graner, R.~Mosseri, and J.-F. Sadoc, \emph{Quasicrystalline
+  three-dimensional foams}, Journal of Physics: Condensed Matter \textbf{29}
+  (2017), 114001, arXiv:1610.09286v1.
+
+\bibitem{dutour_sikiric2010}
+Mathieu Dutour~Sikiri{\'c}, Olaf Delgado-Friedrichs, and Michel Deza,
+  \emph{Space fullerenes: a computer search for new {Frank--Kasper}
+  structures}, Acta Crystallographica Section A \textbf{66} (2010), no.~5,
+  602--615.
+
+\bibitem{eshelby1957}
+John~D. Eshelby, \emph{The determination of the elastic field of an ellipsoidal
+  inclusion, and related problems}, Proceedings of the Royal Society of London.
+  Series A \textbf{241} (1957), no.~1226, 376--396.
+
+\bibitem{frank_kasper1958}
+F.~C. Frank and J.~S. Kasper, \emph{Complex alloy structures regarded as sphere
+  packings. {I}. {D}efinitions and basic principles}, Acta Crystallographica
+  \textbf{11} (1958), 184--190.
+
+\bibitem{frank_kasper1959}
+\bysame, \emph{Complex alloy structures regarded as sphere packings. {II}.
+  {A}nalysis and classification of representative structures}, Acta
+  Crystallographica \textbf{12} (1959), 483--499.
+
+\bibitem{gabbrielli2009_thesis}
+Ruggero Gabbrielli, \emph{Foam geometry and structural design of porous
+  material}, Ph.D. thesis, University of Bath, 2009.
+
+\bibitem{gabbrielli2009}
+\bysame, \emph{A new counter-example to {Kelvin}'s conjecture on minimal
+  surfaces}, Philosophical Magazine Letters \textbf{89} (2009), no.~8,
+  483--491.
+
+\bibitem{grunbaum1963}
+Branko Gr{\"u}nbaum and Theodore~S. Motzkin, \emph{The number of hexagons and
+  the simplicity of geodesics on certain polyhedra}, Canadian Journal of
+  Mathematics \textbf{15} (1963), 744--751.
+
+\bibitem{hales_song2026}
+Thomas Hales and Lark Song, \emph{The truncated octahedral conjecture},
+  arXiv:2609.00997v2, 2026, 11 September 2026.
+
+\bibitem{jeong2026_paper1}
+Mingyu Jeong, \emph{Certified periodic piecewise-linear foam upper bounds, a
+  stress-free primitive 12-cell non-{TCP} {Kelvin} counterexample, and
+  kernel-checked combinatorial {$Z_{13}$} halo obstructions}, 2026, Project
+  Kelvin, Paper~1 (\texttt{v1.0.0} version DOI
+  \texttt{10.5281/zenodo.24756008}; concept DOI
+  \texttt{10.5281/zenodo.24756007}; revised \texttt{v1.1.0} prepared in
+  repository).
+
+\bibitem{jeong2026_group4_note}
+\bysame, \emph{Exact-rational non-{Laguerre} {4D} lifting certificates,
+  independent {N56} verification, and a blind-$\sigma$-calibrated 178-family
+  {Wyckoff} soft-sphere foam survey}, Companion Archival Technical Note,
+  Project Kelvin repository (\texttt{paper2\_note/main.pdf}), 2026, Companion
+  archival report documenting Cycles~3B--5 non-Laguerre lifting, \texttt{N56}
+  ($N_{\mathrm{prim}}=38$), and Wyckoff soft-sphere search datasets.
+
+\bibitem{kim2026_tcp}
+H.~Kim, \emph{{TCP} foam catalog (v1.3.0)}, Unrefereed public dataset, GitHub
+  \texttt{HyukdongKim/tcp-foam-catalog} (concept DOI
+  \texttt{10.5281/zenodo.24053852}), November 2026.
+
+\bibitem{kraynik1996_cec}
+Andrew~M. Kraynik and Douglas~A. Reinelt, \emph{The linear elastic behavior of
+  a bidisperse {Weaire--Phelan} soap foam}, Chemical Engineering Communications
+  \textbf{148--150} (1996), 409--420.
+
+\bibitem{kraynik1996_jcis}
+\bysame, \emph{Linear elastic behavior of dry soap foams}, Journal of Colloid
+  and Interface Science \textbf{181} (1996), no.~2, 511--520.
+
+\bibitem{kusner_sullivan1996}
+Rob Kusner and John~M. Sullivan, \emph{Comparing the {Weaire--Phelan}
+  equal-volume foam to {Kelvin}'s foam}, Forma \textbf{11} (1996), no.~3,
+  233--242.
+
+\bibitem{lobell1931}
+Frank L{\"o}bell, \emph{Beispiele geschlossener dreidimensionaler
+  {Clifford--Kleinscher} {R\"aume} negativer {Kr\"ummung}}, Berichte {\"u}ber
+  die Verhandlungen der S{\"a}chsischen Akademie der Wissenschaften zu Leipzig,
+  Mathematisch-Physische Klasse \textbf{83} (1931), 167--174.
+
+\bibitem{sadoc_mosseri1999}
+Jean-Fran{\c{c}}ois Sadoc and R{\'e}my Mosseri, \emph{Geometrical frustration},
+  Cambridge University Press, 1999.
+
+\bibitem{sadoc_mosseri2016}
+\bysame, \emph{Quasiperiodic {Frank--Kasper} phases derived from the
+  square-triangle dodecagonal tiling}, arXiv:1609.01624v1, 2016.
+
+\bibitem{song2026}
+Lark Song, \emph{Local stability for the truncated octahedral conjecture},
+  arXiv:2609.03093, 2026, September 2026.
+
+\bibitem{taylor1976}
+Jean~E. Taylor, \emph{The structure of singularities in solutions to
+  ellipsoidal variational problems with constraints in $\mathbb{R}^3$}, Annals
+  of Mathematics \textbf{103} (1976), no.~3, 541--546, See also \emph{Annals of
+  Mathematics} 103:489--539, 1976.
+
+\bibitem{kelvin1887}
+William Thomson, \emph{{LXIII}. on the division of space with minimum
+  partitional area}, The London, Edinburgh, and Dublin Philosophical Magazine
+  and Journal of Science \textbf{24} (1887), no.~151, 503--514, Author also
+  known as Lord Kelvin; see also \emph{Acta Mathematica} 11(1--4):121--134,
+  1887.
+
+\bibitem{weaire_phelan1994}
+Denis Weaire and Robert Phelan, \emph{A counter-example to {Kelvin}'s
+  conjecture on minimal surfaces}, Philosophical Magazine Letters \textbf{69}
+  (1994), no.~2, 107--110.
+
+\end{thebibliography}

@@ -1,0 +1,19 @@
+name = "KelvinA15"
+version = "1.0.0"
+keywords = ["math", "kelvin-problem", "weaire-phelan", "polyhedra", "combinatorics", "foams"]
+defaultTargets = ["KelvinA15", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "KelvinA15"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

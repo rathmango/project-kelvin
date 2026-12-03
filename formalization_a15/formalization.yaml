@@ -1,0 +1,291 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Project Kelvin (A15): Kernel-Checked Universal-Cover Combinatorial Rigidity of the Weaire-Phelan Foam"
+  description: >-
+    Zero-dependency Lean 4 (v4.36.0, pure core Init only) formalization of universal-cover
+    combinatorial rigidity for the Weaire-Phelan (A15) foam structure over the pure two-cell
+    Frank-Kasper alphabet {Z12(0,12,0), Z14(0,12,2)} in arbitrary (finite or infinite, not assumed
+    periodic or cell-simple) simple 3-manifold foam dart complexes (CellCompleteFoam). Motivated by
+    Frank-Kasper (1958, 1959) TCP disclination geometry—where -72-degree major-skeleton lines thread
+    antipodal hexagonal faces of Z14(0,12,2) barrels while separating Z12(0,12,0) icosahedra—the
+    formalization assumes two purely local combinatorial hypotheses: IsolatedZ12 (no Z12-Z12 face)
+    and MeridionalHexWaist (no equatorial Z14 waist edge on any Z14-Z14 hexagonal face). Across 7
+    compared theorems in formalization_a15/Challenge.lean (zero sorry in Solution, zero
+    native_decide, standard axioms [propext, Quot.sound, Classical.choice] only), this project
+    proves: (1) unconditional finite 1:3 stoichiometry n14 = 3 * n12 and N = 4 * n12 under
+    IsolatedZ12 and MeridionalHexWaist; (2) exact hexagonal waist-belt rigidity (wZ12, wM1, wM2,
+    wZ12, wM1, wM2) up to cyclic shift on every hexagonal face under both predicates; (3)-(4)
+    validity and satisfaction of IsolatedZ12 and MeridionalHexWaist for the explicit 552-dart
+    periodic Weaire-Phelan model a15SigmaRaw on A15Cell; (5) from any CellCompleteFoam A15Cell
+    realizing a15SigmaRaw to every nonempty dart-connected target model M satisfying IsolatedZ12
+    and MeridionalHexWaist, existence of a bare dart-complex homomorphism FoamHom A M (commuting
+    with nextD, prevD, tau, sigma) proved as explicit conjuncts to preserve cell types, be
+    dart-surjective, and restrict to a bijection on every cell chart; (6) root-determined
+    uniqueness of any two FoamHom A M maps agreeing at a15Root (for arbitrary M, requiring neither
+    target predicate); and (7) sharpness of MeridionalHexWaist via an explicit dart-connected
+    8-cell pure-Z14 CellCompleteFoam (Fin 8) witness (n12 = 0, hence vacuously satisfying
+    IsolatedZ12 while violating n14 = 3 * n12) with zero cell self-contacts and exactly 2 distinct
+    shared face orbits per unordered pair of distinct cells (a 3-cells-per-edge, K4-vertex-link
+    foam complex distinct from Lobell's 1931 4-cells-per-edge right-angled hyperbolic 3-manifold).
+    Scope boundary: bare FoamHom commutes only with the four dart operators (neither Mathlib
+    IsCoveringMap nor Euclidean metric realization is formalized), and companion non-Lean
+    computations in paper2/main.tex (exact-rational Laguerre Hessian certificates, Surface Evolver
+    curved equilibria and point-defect spectroscopy, and Python/C Bieberbach quotient samples and
+    N <= 12 zipper enumerations) are outside this Lean formalization and are NOT claimed as
+    Palomar-verified results.
+  authors:
+    - "Mingyu Jeong"
+  responsible_maintainers:
+    - "Mingyu Jeong"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.CO"
+    - "cs.LO"
+  msc2020:
+    - "52C22"
+    - "52B10"
+    - "52C17"
+    - "57M10"
+    - "68V20"
+
+sources:
+  - title: "Certified Multi-Cell Laguerre Local Optimality, Kernel-Checked Universal-Cover Rigidity, and Point-Defect Spectroscopy of the Weaire-Phelan (A15) Foam"
+    authors:
+      - "Mingyu Jeong"
+    type: "preprint"
+    location: "In-repository companion manuscript paper2/main.tex (branch paper2-release)"
+    relationship: "formalizes"
+    note: >-
+      Companion Project Kelvin Paper 2 manuscript (tracked directly in this repository at
+      paper2/main.tex on the reviewed commit). This isolated selected-project Palomar submission
+      (formalization_a15/) formalizes strictly the Lean 4 universal-cover rigidity, stoichiometry,
+      and sharpness theorems of Section 3 (KelvinA15.*). Exact-rational Laguerre Hessian LDL^T
+      certificates (Section 2), Surface Evolver curved shear/stability and 0D point-defect
+      spectroscopy (Sections 2 and 4), and Python/C Bieberbach quotient samples and N <= 12
+      periodic zipper enumerations (Section 3) are verified outside Lean and are intentionally
+      excluded from Challenge.lean.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "A counter-example to Kelvin's conjecture on minimal surfaces"
+    authors:
+      - "Denis Weaire"
+      - "Robert Phelan"
+    type: "paper"
+    id: "doi:10.1080/09500839408241577"
+    location: "Philosophical Magazine Letters 69(2), 107-110 (1994)"
+    relationship: "background"
+    note: "Introduces the periodic A15 (2 x Z12 + 6 x Z14) equal-volume foam counterexample to Kelvin."
+  - title: "Complex alloy structures regarded as sphere packings. I. Definitions and basic principles"
+    authors:
+      - "F. C. Frank"
+      - "J. S. Kasper"
+    type: "paper"
+    id: "doi:10.1107/S0365110X58000487"
+    location: "Acta Crystallographica 11, 184-190 (1958)"
+    relationship: "background"
+    note: "Foundational Part I definitions and basic principles of tetrahedrally close-packed (TCP) coordination polyhedra and major-skeleton geometry."
+  - title: "Complex alloy structures regarded as sphere packings. II. Analysis and classification of representative structures"
+    authors:
+      - "F. C. Frank"
+      - "J. S. Kasper"
+    type: "paper"
+    id: "doi:10.1107/S0365110X59001499"
+    location: "Acta Crystallographica 12, 483-499 (1959)"
+    relationship: "background"
+    note: "Part II analysis and classification of representative TCP structures and -72-degree major-skeleton disclination geometry motivating IsolatedZ12 and MeridionalHexWaist."
+  - title: "Space fullerenes: a computer search for new Frank-Kasper structures"
+    authors:
+      - "Mathieu Dutour Sikirić"
+      - "Olaf Delgado-Friedrichs"
+      - "Michel Deza"
+    type: "paper"
+    id: "doi:10.1107/S0108767310022932"
+    location: "Acta Crystallographica Section A 66(5), 602-615 (2010)"
+    relationship: "background"
+    note: "Delaney-Dress tiling enumeration of 84 orientable, no-self-adjacency Frank-Kasper space-fullerene complexes (allowing repeated face adjacency between distinct cells, with qualified computational completeness up to <= 20 cells per reduced fundamental domain), in which A15 is the sole {Z12, Z14} entry observed within that bounded catalog."
+  - title: "Describing the platycosms"
+    authors:
+      - "John H. Conway"
+      - "Juan Pablo Rossetti"
+    type: "preprint"
+    id: "arXiv:math/0311476"
+    location: "arXiv:math/0311476 (2003)"
+    relationship: "background"
+    note: "Background taxonomy of the six orientable flat 3-manifolds (platycosms / Bieberbach groups) relevant to finite periodic quotients of the infinite A15 universal cover."
+  - title: "Beispiele geschlossener dreidimensionaler Clifford-Kleinscher Räume negativer Krümmung"
+    authors:
+      - "Frank Löbell"
+    type: "paper"
+    location: "Berichte über die Verhandlungen der Sächsischen Akademie der Wissenschaften zu Leipzig, Mathematisch-Physische Klasse 83, 167-174 (1931)"
+    relationship: "background"
+    note: "Classical 8-cell closed hyperbolic 3-manifold built from 14-hedral hexagonal barrels meeting 4 per edge at right angles; explicitly contrasted against our 3-cells-per-edge ((tau o sigma)^3 = id, K4-link, b1 = 1) pure-Z14 sharpness witness in Theorem 7."
+
+status:
+  scope: >-
+    All 7 compared theorems in formalization_a15/Challenge.lean are proved unconditionally relative
+    to their explicit combinatorial definitions in formalization_a15/KelvinA15/ (zero sorry in
+    Solution, zero native_decide, zero external package dependencies, standard Lean axioms only).
+    Challenge.lean intentionally contains 7 sorry placeholders for the compared theorem statements.
+    Explicitly NOT formalized in Lean 4: (a) topological covering-space theory (Mathlib
+    IsCoveringMap) or Euclidean/Riemannian metric realization of CellCompleteFoam complexes;
+    (b) Bieberbach/platycosm quotient classification and N <= 12 periodic zipper enumerations;
+    (c) exact-rational Laguerre Hessian LDL^T local-optimality certificates; and (d) Surface
+    Evolver curved shear, stability, and point-defect equilibria. The 3D Kelvin problem remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry"
+      file: "KelvinA15/A15UniversalCover.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinA15.A15UC.unique_hex_waist_belt_p2"
+      file: "KelvinA15/A15Bridge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinA15.A15UC.a15Inf_is_valid_model_p2"
+      file: "KelvinA15/A15Bridge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2"
+      file: "KelvinA15/A15Bridge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2"
+      file: "KelvinA15/A15Bridge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinA15.A15UC.a15Inf_covering_hom_unique_p2"
+      file: "KelvinA15/A15Bridge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "KelvinA15.A15UC.meridional_waist_sharpness_counterexample"
+      file: "KelvinA15/A15Bridge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Human research direction, mathematical scoping, release governance, and final audit review (Mingyu Jeong, ORCID 0009-0004-7781-2004)."
+      cost:
+        wall_time: "multi-cycle iterative research campaign"
+        spend_usd: "not tracked"
+        hardware: "local Apple Silicon macOS workstation"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+        - "gemini-4-carbon-high"
+        - "codex:gpt-6.2-sol"
+      framework: "Antigravity + Orca multi-agent research workflow (AGENTS.md)"
+      tool_setup: >-
+        Lean 4 v4.36.0 (zero external dependencies), Lake, built-in lake comparator (--paranoid
+        running six checkers in total: Lean's default and paranoid checkers plus four independent
+        reimplementations lean4lean, nanoda, con-leche, and con-ron), and independent adversarial
+        verification (V5A on the core A15 modules, followed by independent local Palomar Stage B
+        review on the complete formalization_a15/ package).
+      cost:
+        wall_time: "iterative formalization, homotopy certificate generation, and independent audit"
+        spend_usd: "subscription-based"
+        hardware: "local Apple Silicon macOS workstation + cloud model APIs"
+      prompting_notes: "All 7 compared theorems in formalization_a15/Challenge.lean verified mechanically by six checkers in total via lake comparator --config comparator.json --paranoid (Lean default, Lean paranoid, lean4lean, nanoda, con-leche, and con-ron)."
+  spend_usd: "subscription-based"
+  notes: >-
+    Human-directed, AI-assisted mathematical formalization. Every proof compiles cleanly in Lean 4
+    v4.36.0 with zero sorry in Solution, zero native_decide, and standard Lean axioms only.
+
+fidelity:
+  divergences: >-
+    1. Combinatorial dart-complex homomorphism vs. topological/metric realization: CellCompleteFoam C
+    models an abstract orientable simple 3-manifold foam dart complex (with (tau o sigma)^3 = id
+    and exact Z12/Z14 cell boundary tables). Bare FoamHom A M is a dart map commuting with nextD,
+    prevD, tau, and sigma; Theorem 5 separately proves that the constructed map from A15 to any
+    nonempty dart-connected target M satisfying IsolatedZ12 and MeridionalHexWaist preserves cell
+    types, is surjective on darts, and restricts to a bijection on every cell chart. Neither Mathlib
+    topological IsCoveringMap, nor Euclidean/Riemannian metric realization, nor identification of
+    arbitrary combinatorial deck groups with Euclidean Pm-3n subgroups is formalized inside Lean.
+    2. Explicit periodic A15 table a15SigmaRaw: Theorems 3-6 state universal-cover rigidity relative
+    to any CellCompleteFoam A15Cell realizing the explicit 552-dart gluing table a15SigmaRaw on
+    Z^3 x Fin 8. Checking that a15SigmaRaw matches the geometric Weaire-Phelan Pm-3n Laguerre cell
+    complex is performed outside Lean (documented in paper2/main.tex Section 3 and independently
+    verified across all 552 darts in V6A).
+    3. Theorem 7 (meridional_waist_sharpness_counterexample): The 8-cell pure-Z14 witness has
+    n12 = 0, so IsolatedZ12 holds vacuously; it is a 3-cells-per-edge ((tau o sigma)^3 = id,
+    K4-link) foam complex in which every pair of distinct cells shares 2 distinct face orbits
+    (sharedZ14Faces M c1 c2 = 2, hence failing distinct-neighbor cell simplicity), and is distinct
+    from Lobell's (1931) 4-cells-per-edge right-angled hyperbolic 3-manifold. Because sigma_rev_next
+    conjugates nextD to prevD, counting representative face-start darts z14FaceStarts mapped into
+    c2 equals the exact count of distinct shared face orbits.
+    4. Companion non-Lean results: Exact-rational Laguerre Hessian certificates, Surface Evolver
+    curved equilibria/point-defect spectroscopy, and Python/C Bieberbach quotient samples and
+    N <= 12 zipper enumerations in paper2/main.tex are verified outside Lean and are NOT claimed here.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Codex gpt-6.2-sol xhigh (independent adversarial audits V5A in docs/verifications/V5_cycle4_audit.md and V6A in docs/verifications/V6_cycle5_audit.md, plus independent local PalomarPolicy v10 Stage B pre-flight audit)"
+  notes: >-
+    Chronological scope of verification: (1) V5A (docs/verifications/V5_cycle4_audit.md) audited
+    the four core modules A15NoZ12Z12Rigidity.lean, A15UniversalCoverData.lean,
+    A15UniversalCover.lean, and A15UniversalCoverTheorem.lean (zero sorry, zero native_decide,
+    standard axioms only, and independent verification of the 8-cell pure-Z14 counterexample's
+    b1 = 1 homology and 2-shared-faces-per-pair structure, V5A-2); (2) V6A
+    (docs/verifications/V6_cycle5_audit.md) independently verified the 552-dart periodic A15
+    gluing table against Euclidean Pm-3n A15 and confirmed the unpointed vs. pointed root-alignment
+    scope (V6A-1); (3) A15Bridge.lean, Challenge.lean (291 lines), and the existential
+    CellCompleteFoam (Fin 8) formulation of Theorem 7 were packaged subsequently into the isolated
+    selected project formalization_a15/, verified locally across six checkers in total via
+    lake comparator --paranoid (docs/verifications/palomar_a15_mechanical.json), and audited under
+    local PalomarPolicy v10 Stage B pre-flight review (pending official public Palomar Registry
+    submission and human journal peer review).
+
+alignment:
+  namespace: "KelvinA15.A15UC"
+  statements:
+    - source: "Theorem 3.1(ii) (paper2/main.tex): Unconditional finite 1:3 stoichiometry n14 = 3 * n12 and N = 4 * n12"
+      lean: "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry"
+      module: "KelvinA15.A15UniversalCover"
+      status: "proved"
+      note: "Holds for every finite CellCompleteFoam (Fin N) satisfying IsolatedZ12 and MeridionalHexWaist, without periodicity or distinct-neighbor assumptions."
+    - source: "Theorem 3.1(i) (paper2/main.tex): Exact hexagonal waist-belt rigidity (wZ12, wM1, wM2, wZ12, wM1, wM2)"
+      lean: "KelvinA15.A15UC.unique_hex_waist_belt_p2"
+      module: "KelvinA15.A15Bridge"
+      status: "proved"
+      note: "Holds on every hexagonal face in any (finite or infinite) CellCompleteFoam satisfying IsolatedZ12 and MeridionalHexWaist."
+    - source: "Theorem 3.2(i) (paper2/main.tex): Validity, IsolatedZ12, and MeridionalHexWaist of the periodic A15 dart complex"
+      lean: "KelvinA15.A15UC.a15Inf_is_valid_model_p2"
+      module: "KelvinA15.A15Bridge"
+      status: "proved"
+      note: "Accompanied by KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2."
+    - source: "Theorem 3.2(ii)-(iii) (paper2/main.tex): Universal covering homomorphism existence (from A15 to nonempty connected target under both predicates) and root-determined uniqueness"
+      lean: "KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2"
+      module: "KelvinA15.A15Bridge"
+      status: "proved"
+      note: "Accompanied by KelvinA15.A15UC.a15Inf_covering_hom_unique_p2 (for arbitrary target M agreeing at a15Root). Bare FoamHom commutes with nextD/prevD/tau/sigma; cell-type preservation, dart surjectivity, and local cell bijectivity are proved explicitly as conjuncts in Theorem 5."
+    - source: "Theorem 3.4 (paper2/main.tex): Sharpness of MeridionalHexWaist via a dart-connected 8-cell pure-Z14 3-per-edge foam complex"
+      lean: "KelvinA15.A15UC.meridional_waist_sharpness_counterexample"
+      module: "KelvinA15.A15Bridge"
+      status: "proved"
+      note: "Vacuously satisfies IsolatedZ12 (n12 = 0), violates MeridionalHexWaist and n14 = 3 * n12, has zero self-contacts, and shares 2 distinct face orbits between every pair of distinct cells."
+
+acknowledgements: >-
+  Lean FRO and the Palomar Registry team for the open-source lake comparator multi-checker
+  infrastructure and PalomarPolicy specification.

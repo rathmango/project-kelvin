@@ -1,0 +1,390 @@
+{
+  "schema_version": 3,
+  "submission_id": "7f311b35f390",
+  "source": {
+    "repository": "rathmango/project-kelvin",
+    "commit": "58ef9d566c517eaab2d6537868a04c96e65ee949"
+  },
+  "mechanical_report": "urn:sha256:7f311b35f3908d080261680d60f1cb6a2ac25fff273d6e038d9987990be5e08a",
+  "policy_commit": "4edd8c6c26840049501177ee876baa45d4cb998b",
+  "reviewed_at": "2026-12-03T08:38:45Z",
+  "reviewer_models": [
+    "Codex independent local reviewer"
+  ],
+  "outcome": "revision_required",
+  "summary": "The selected combinatorial rigidity is suitable for a specialist note. Correct the covering scope and proof account, qualify the earlier enumeration, and pin the materials and mechanical evidence for the reviewed release.",
+  "scores": {
+    "statement_alignment": 2,
+    "definition_fidelity": 4,
+    "notability": 4,
+    "literature": 3,
+    "clarity": 3
+  },
+  "warnings": [
+    "The companion formalizes source points to a mutable branch that did not resolve, while the manuscript presents the package as publicly tracked and verified. The recorded mechanical run used a dirty checkout and an earlier metadata digest. Pin the companion text and selected project at an inspectable revision, refresh the corresponding mechanical evidence, and state the release and local review status accurately.",
+    "The opening Challenge account omits the target predicates on the covering result, and the README and metadata describe the additional map properties as if they defined every FoamHom. The README also reverses the direction of the covering in its opening scope section. State that the bare homomorphism commutes with the dart operations and that the theorem supplies a map from the fixed A15 model to a nonempty connected target under both predicates.",
+    "The companion source infers a universal Euclidean Bieberbach classification directly from a dart-complex theorem. The compared statement supplies no geometric or topological realization and no identification of arbitrary deck transformations with Euclidean symmetries. Supply the external argument or restrict the classification to the verified geometric cases and the conditional holonomy exclusion.",
+    "The companion describes the earlier catalog as establishing bounded uniqueness without its no-self-adjacency and orientability restrictions. The original enumeration explicitly allows repeated adjacency and qualifies completeness. State the uniqueness observation within the earlier catalog and compare the local-to-global theorem with that actual scope.",
+    "The displayed covering map applies the local dart word at the root before the translation words. The Lean construction evaluates the integer translation words at the aligned root first and applies localWordOf at the translated base. Replace the formula and describe that order, together with the phase and finite certificate argument."
+  ],
+  "requested_changes": [
+    "Pin the companion source and selected project at an inspectable revision, refresh the mechanical report for that revision, and describe the actual local review status.",
+    "Correct the covering direction, keep both target predicates and nonemptiness in scope, and distinguish bare FoamHom from the properties of the constructed map.",
+    "Supply the external topological and geometric argument for the general quotient classification or limit the claim to the verified quotients and the conditional exclusion.",
+    "Describe the earlier catalog within its orientability, self-adjacency and completeness limits.",
+    "Correct the construction formula so the translation words act on the aligned root before the local dart word."
+  ],
+  "checks": [
+    {
+      "step": "classification",
+      "outcome": "neutral",
+      "summary": "The submitted subject codes are relevant to the mathematical statements or their proof.",
+      "findings": [],
+      "scores": {
+        "classification": 5,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/00-classification.md",
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/materiality.md",
+        "formalization_a15/formalization.yaml",
+        "formalization_a15/Challenge.lean",
+        "docs/verifications/palomar_a15_mechanical.json",
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:taxonomies/classification-guide.md"
+      ],
+      "declarations_checked": [],
+      "codes_checked": [
+        "arxiv:math.MG",
+        "arxiv:math.CO",
+        "arxiv:cs.LO",
+        "msc2020:52C22",
+        "msc2020:52B10",
+        "msc2020:52C17",
+        "msc2020:57M10",
+        "msc2020:68V20"
+      ],
+      "internal_notes": [
+        {
+          "evidence": "Classification in metadata and mechanical report",
+          "message": "Dart-map rigidity, cell boundaries, tiling and quotient theory support the geometric, combinatorial and covering classifications. Kernel-checkable formalization and formal proof verification support cs.LO and 68V20. Exact metadata and mechanical order was retained."
+        }
+      ]
+    },
+    {
+      "step": "metadata",
+      "outcome": "failure",
+      "summary": "The source pointer and mechanical report need to identify the reviewed release snapshot.",
+      "findings": [
+        {
+          "severity": "error",
+          "evidence": "formalization_a15/formalization.yaml sources location; paper2/main.tex:481–487; docs/verifications/palomar_a15_mechanical.json source and metadata digests",
+          "message": "The companion formalizes source points to a mutable branch that did not resolve, while the manuscript presents the package as publicly tracked and verified. The recorded mechanical run used a dirty checkout and an earlier metadata digest. Pin the companion text and selected project at an inspectable revision, refresh the corresponding mechanical evidence, and state the release and local review status accurately."
+        }
+      ],
+      "scores": {
+        "classification": null,
+        "clarity": 3,
+        "provenance": 2,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/01-metadata.md",
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/materiality.md",
+        "formalization_a15/formalization.yaml",
+        "formalization_a15/README.md",
+        "formalization_a15/Challenge.lean",
+        "docs/verifications/palomar_a15_mechanical.json",
+        "formalization_a15/lakefile.toml",
+        "formalization_a15/lean-toolchain",
+        "formalization_a15/lake-manifest.json",
+        "paper2/main.tex",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:docs/verifications/V5_cycle4_audit.md",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:docs/verifications/V6_cycle5_audit.md"
+      ],
+      "declarations_checked": [],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "formalization_a15/formalization.yaml authorship and review",
+          "message": "The author and responsible maintainer fields name a human only. Agent roles are disclosed separately. V5A audited the older core and the original sharpness witness; V6A audited the aligned-root scope and geometric table. The new bridge and existential formulation were packaged later. The review notes correctly make those distinctions. No hosted submission authorization record was supplied for this local review."
+        },
+        {
+          "evidence": "formalization_a15/formalization.yaml main_results and alignment",
+          "message": "All compared named results have exactly propext, Classical.choice and Quot.sound in mechanical order. Theorem 3.1(i)/(ii) names are reversed relative to comparator ordering as expected; 3.2(i) pairs validity and local predicates, 3.2(ii)/(iii) pairs existence and uniqueness, and the intervening Remark 3.3 makes Theorem 3.4 the correct sharpness reference."
+        },
+        {
+          "evidence": "formalization_a15/Challenge.lean and mechanical digest checks",
+          "message": "Challenge, Solution, comparator and Lakefile match recorded digests. The metadata digest does not. The mechanical log records all six acceptances with sandbox disabled. The placeholder proofs belong to the Challenge; the proof modules contain no executable sorry or native_decide. The toolchain is Lean v4.36.0 and the selected manifest contains no package dependencies."
+        }
+      ]
+    },
+    {
+      "step": "statement_alignment",
+      "outcome": "failure",
+      "summary": "The narrative needs to preserve the selected hypotheses and distinguish dart homomorphisms from geometric quotient classification.",
+      "findings": [
+        {
+          "severity": "error",
+          "evidence": "formalization_a15/Challenge.lean:10–16,223–229,272–282; formalization_a15/formalization.yaml fidelity; formalization_a15/README.md scope",
+          "message": "The opening Challenge account omits the target predicates on the covering result, and the README and metadata describe the additional map properties as if they defined every FoamHom. The README also reverses the direction of the covering in its opening scope section. State that the bare homomorphism commutes with the dart operations and that the theorem supplies a map from the fixed A15 model to a nonempty connected target under both predicates."
+        },
+        {
+          "severity": "error",
+          "evidence": "paper2/main.tex:317,321,444; formalization_a15/Challenge.lean:272–278",
+          "message": "The companion source infers a universal Euclidean Bieberbach classification directly from a dart-complex theorem. The compared statement supplies no geometric or topological realization and no identification of arbitrary deck transformations with Euclidean symmetries. Supply the external argument or restrict the classification to the verified geometric cases and the conditional holonomy exclusion."
+        }
+      ],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": 2,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/02-statement-alignment.md",
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/materiality.md",
+        "formalization_a15/formalization.yaml",
+        "formalization_a15/README.md",
+        "formalization_a15/Challenge.lean",
+        "formalization_a15/comparator.json",
+        "paper2/main.tex",
+        "docs/verifications/palomar_a15_mechanical.json",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:docs/verifications/V6_cycle5_audit.md"
+      ],
+      "declarations_checked": [
+        "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
+        "KelvinA15.A15UC.unique_hex_waist_belt_p2",
+        "KelvinA15.A15UC.a15Inf_is_valid_model_p2",
+        "KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2",
+        "KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2",
+        "KelvinA15.A15UC.a15Inf_covering_hom_unique_p2",
+        "KelvinA15.A15UC.meridional_waist_sharpness_counterexample"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "formalization_a15/Challenge.lean:210–215,261–282",
+          "message": "The finite figures use Fin N with both hypotheses and also cover empty and disconnected maps. Multiplicity is by face incidence. The hex belt uses three cyclic shifts. The fixed periodic cellType equality and exact sigma equations govern model existence, the two predicates, and the source of the universal map. The universal map has separate preservation, surjectivity and local chart bijection conjuncts. Uniqueness assumes common root images, is stronger in allowing arbitrary target models, and makes no claim of existence for arbitrary roots."
+        },
+        {
+          "evidence": "formalization_a15/Challenge.lean:283–286 and paper2/main.tex:282–294",
+          "message": "The pure Z14 hypothesis entails n12=0, n14=8 and failure of the 1:3 equation. The isolation premise is vacuous, but the whole theorem is existential and has a concrete model. Homology and full K4 topology of the explicit table are separately audited facts outside the compared signature."
+        }
+      ]
+    },
+    {
+      "step": "definition_fidelity",
+      "outcome": "neutral",
+      "summary": "The audited definitions faithfully specify the bounded dart charts, gluing maps and face count used by the compared statements.",
+      "findings": [],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": 4,
+        "auditability": 4,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": "high",
+      "sources_checked": [
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/03-definition-fidelity.md",
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/materiality.md",
+        "formalization_a15/Challenge.lean",
+        "formalization_a15/formalization.yaml",
+        "formalization_a15/README.md",
+        "formalization_a15/comparator.json",
+        "docs/verifications/palomar_a15_mechanical.json",
+        "paper2/main.tex",
+        "leanprover/lean4@v4.36.0:src/Init/Prelude.lean",
+        "leanprover/lean4@v4.36.0:src/Init/Data/List/Basic.lean",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:docs/verifications/V6_cycle5_audit.md"
+      ],
+      "declarations_checked": [
+        "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
+        "KelvinA15.A15UC.unique_hex_waist_belt_p2",
+        "KelvinA15.A15UC.a15Inf_is_valid_model_p2",
+        "KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2",
+        "KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2",
+        "KelvinA15.A15UC.a15Inf_covering_hom_unique_p2",
+        "KelvinA15.A15UC.meridional_waist_sharpness_counterexample"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "formalization_a15/Challenge.lean:83–125,159–209",
+          "message": "The model is a finite or infinite typed gluing map. Sigma is an involution preserving degree and reversing the face cycles. The tau-sigma product has cube identity and sigma-ne-tau excludes length one, so its dart orbits have size three. These are dart incidences, permitting repeated cell IDs and quotient self-gluing. No metric or separate all-model K4-link field occurs. Read general manifold and Plateau vocabulary within the explicit dart model. The explicit sharpness K4 assertion is independently about its concrete table."
+        },
+        {
+          "evidence": "formalization_a15/Challenge.lean:30–79,126–155,235–258; Lean core Array.getD",
+          "message": "Array.getD reads the actual element when in range and otherwise returns its fallback. Fin 60/72 and valid prototype tables keep the input and next/prev/tau indices admissible. I independently checked array sizes, prototype orbit lengths, all 552 source entries, their in-range permutation values and reciprocal shifts. Offsets sum to 552. For each output j below 552 the piecewise decoder gives cell below 8 and valid local Fin index, so neither default in the A15 chart is reached."
+        },
+        {
+          "evidence": "formalization_a15/Challenge.lean:251–258; Lean core List.countP",
+          "message": "Independent cycle traversal gave exactly the fourteen listed starts for Z14, twelve pentagons and two hexagons. List.countP counts the true representative tests. Sigma-rev-next carries the entire orbit into the target cell and involutivity gives the inverse match, so different starts count different source faces. In the pure Z14 witness all starts are below 72 and Fin equality is exact. The Z12 fallback is outside the specified use."
+        },
+        {
+          "evidence": "formalization_a15/Challenge.lean:218–249; rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:docs/verifications/V6_cycle5_audit.md",
+          "message": "The chart is concrete rather than supplied by a premise asserting the desired global rigidity. The mechanical result checks model realization of that chart. The separately recorded geometrical comparison goes through all darts and gain shifts. Core Init only yields high trust; the 289-line self-contained Challenge stays within the smaller advisory limits."
+        }
+      ]
+    },
+    {
+      "step": "literature_notability",
+      "outcome": "warning",
+      "summary": "The selected local-to-global rigidity merits a specialist research note, with a narrower account of the earlier enumeration.",
+      "findings": [
+        {
+          "severity": "warning",
+          "evidence": "https://micheldeza.altervista.org/tomyaccount/SpaceFullJCr.pdf sections on enumerated C3-complexes; paper2/main.tex:99,235; formalization_a15/formalization.yaml source note",
+          "message": "The companion describes the earlier catalog as establishing bounded uniqueness without its no-self-adjacency and orientability restrictions. The original enumeration explicitly allows repeated adjacency and qualifies completeness. State the uniqueness observation within the earlier catalog and compare the local-to-global theorem with that actual scope."
+        }
+      ],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": 4,
+        "literature": 3,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/04-literature-notability.md",
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/materiality.md",
+        "formalization_a15/formalization.yaml",
+        "formalization_a15/README.md",
+        "formalization_a15/comparator.json",
+        "formalization_a15/Challenge.lean",
+        "paper2/main.tex",
+        "https://micheldeza.altervista.org/tomyaccount/SpaceFullJCr.pdf",
+        "https://journals.iucr.org/paper?S0365110X58000487",
+        "https://journals.iucr.org/paper?buy=yes&cnor=a02569",
+        "https://arxiv.org/pdf/math/0311476",
+        "https://publikationen.badw.de/en/003383830/003383830.pdf#page=3",
+        "https://doi.org/10.1080/09500839408241577"
+      ],
+      "declarations_checked": [
+        "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
+        "KelvinA15.A15UC.unique_hex_waist_belt_p2",
+        "KelvinA15.A15UC.a15Inf_is_valid_model_p2",
+        "KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2",
+        "KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2",
+        "KelvinA15.A15UC.a15Inf_covering_hom_unique_p2",
+        "KelvinA15.A15UC.meridional_waist_sharpness_counterexample"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "https://micheldeza.altervista.org/tomyaccount/SpaceFullJCr.pdf pp. 6–7; formalization_a15/Challenge.lean:210–282",
+          "message": "The 2010 work uses the universal-cover idea in its enumerative model and discusses uniqueness for the A15 fraction in its tested domain. The selected implication from independent, concrete local gluing predicates to a surjective combinatorial map in arbitrary connected maps, without a search size bound and without assuming 1:3, goes beyond that enumeration. The local belt and the finite 1:3 deduction are structural parts of the proof. The explicit validity and local predicate checks make the theorem nonvacuous; root uniqueness supports the same result group."
+        },
+        {
+          "evidence": "formalization_a15/Challenge.lean:283–286; rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:docs/verifications/V5_cycle4_audit.md",
+          "message": "The no-self-contact pure Z14 witness with two distinct face orbits per pair demonstrates that the meridional hypothesis has mathematical content in the larger abstract domain. It belongs to the sharpness note, without a historical priority claim or assertion of geometric realizability."
+        },
+        {
+          "evidence": "FK and space-fullerene primary sources",
+          "message": "Research audience includes mathematicians in combinatorial and discrete geometry studying local-to-global tiling rigidity, face-pairing complexes, incidence systems and formal mathematics in crystallography. The positive notability judgment relies on the precise indexed results. The Laguerre, zipper and defect experiments supply no credit to the compared mathematics. Independent searches did not establish an earlier equivalent two-predicate theorem or formalization. This leaves priority open."
+        }
+      ]
+    },
+    {
+      "step": "proof_account",
+      "outcome": "failure",
+      "summary": "The covering recap misstates the order in which the constructive map evaluates its words.",
+      "findings": [
+        {
+          "severity": "error",
+          "evidence": "paper2/main.tex:277; formalization_a15/KelvinA15/A15UniversalCoverTheorem.lean:2066–2076",
+          "message": "The displayed covering map applies the local dart word at the root before the translation words. The Lean construction evaluates the integer translation words at the aligned root first and applies localWordOf at the translated base. Replace the formula and describe that order, together with the phase and finite certificate argument."
+        }
+      ],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": 2
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/05-proof-account.md",
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:prompts/materiality.md",
+        "formalization_a15/formalization.yaml",
+        "formalization_a15/README.md",
+        "formalization_a15/Challenge.lean",
+        "paper2/main.tex",
+        "formalization_a15/Solution.lean",
+        "formalization_a15/comparator.json",
+        "docs/verifications/palomar_a15_mechanical.json",
+        "formalization_a15/KelvinA15/A15NoZ12Z12Rigidity.lean",
+        "formalization_a15/KelvinA15/A15UniversalCoverData.lean",
+        "formalization_a15/KelvinA15/A15UniversalCover.lean",
+        "formalization_a15/KelvinA15/A15UniversalCoverTheorem.lean",
+        "formalization_a15/KelvinA15/A15Bridge.lean"
+      ],
+      "declarations_checked": [
+        "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
+        "KelvinA15.A15UC.unique_hex_waist_belt_p2",
+        "KelvinA15.A15UC.a15Inf_is_valid_model_p2",
+        "KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2",
+        "KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2",
+        "KelvinA15.A15UC.a15Inf_covering_hom_unique_p2",
+        "KelvinA15.A15UC.meridional_waist_sharpness_counterexample"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "formalization_a15/KelvinA15/A15NoZ12Z12Rigidity.lean:474–509,578–587,660–711",
+          "message": "The adjacent wM2,wM1 contradiction takes three next and prev steps along the shared pentagon and forces a forbidden adjacent 6,6 configuration. Local pair restrictions then feed a kernel-decided finite belt enumeration."
+        },
+        {
+          "evidence": "formalization_a15/KelvinA15/A15UniversalCover.lean:314–328,408–538,651–697",
+          "message": "Antipodal screw forcing and blocking tables establish twenty facing darts. Stoichiometry then counts across the sigma involution against sixty darts per Z12."
+        },
+        {
+          "evidence": "formalization_a15/KelvinA15/A15Bridge.lean:559–607",
+          "message": "The bridge matches the compact data with the public arrays, constructs the explicit A15 model, transfers the local predicates to any realization, and transports the existence and uniqueness results. These are the same selected declarations checked in the mechanical log."
+        },
+        {
+          "evidence": "formalization_a15/KelvinA15/A15UniversalCoverTheorem.lean:953,1606–1670,2066–2080,2343–2356,2567–2592,2597–2827,2830–2917",
+          "message": "The proof maintains phase alignment using cellEq, cancelFace and expandFace3C with finite certificate tables. Signed integer translation words construct the base. The proof supplies local chart automorphisms, global surjectivity by lifting finite words from a phase-aligned root, and root uniqueness by evaluation on canonical words. The root is chosen using the target hypotheses."
+        },
+        {
+          "evidence": "formalization_a15/KelvinA15/A15Bridge.lean:179–257,417–554,609–636",
+          "message": "Constructs pureZ14Foam8 via the 576-entry tree, checks the gluing axioms and finite reachability, and exhibits an equatorial forbidden waist. All ordered pair counts are obtained by finite countP checks with the representative list. The name of the private tree is historical and does not establish a topological identification."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+# Independent Palomar Stage B review of the A15 formalization
+
+**Outcome `revision_required`.** The compared combinatorial rigidity merits a serious specialist note. The release needs corrections to the scope and direction of the covering, the geometric quotient claim, the earlier-catalog comparison, and the constructive proof formula. It also needs a resolvable source revision and corresponding mechanical record.
+
+Applied PalomarPolicy v10 at `4edd8c6c26840049501177ee876baa45d4cb998b`, including the contributor standard, materiality policy, classification guide, report schema and all seven ordered prompts. This is an independent local review of the selected project `formalization_a15/`, with Paper 2 Section 3 as the narrative source. The working tree was based on `58ef9d566c517eaab2d6537868a04c96e65ee949`. That commit contains the earlier audit and proof lineage. The selected subproject and companion manuscript were inspected as local files, since they are absent from the base commit and the metadata's branch URL did not resolve. The JSON uses a deterministic local ID and a digest URI for the supplied Stage A record. These identify local evidence and confer no publicly registered result. [Stage B JSON](palomar_a15_review.json) · [Stage A log](palomar_a15_mechanical.json) · [Parallel factual audit](../../paper2/audit/PAPER2_FACTUAL_AUDIT.md)
+
+## Ordered pass results
+
+| Pass | Outcome | Scope checked |
+|---|---|---|
+| Classification | Neutral | `arxiv:math.MG`, `arxiv:math.CO`, `arxiv:cs.LO`, `msc2020:52C22`, `msc2020:52B10`, `msc2020:52C17`, `msc2020:57M10`, `msc2020:68V20` in metadata order. Each has plausible mathematical or proof relevance. |
+| Metadata | Failure | Human-only role fields, distinct V5A/V6A chronology and subsequent packaging, exact section numbers, mechanical axioms and dependency declarations agree. The public source pointer is unavailable, and the current YAML digest differs from the recorded mechanical input. |
+| Statement alignment | Failure | Audited all seven signatures. Covering direction, local hypotheses and the difference between the definition and properties of the constructed map need consistent wording. The universal quotient classification requires an additional external argument. |
+| Definition fidelity | Neutral | The selected results have concrete, auditable effective domains. The typed gluing map and the exact prototype charts have no hidden fallback cases in the compared domain. High trust from the core-only Challenge. |
+| Literature and notability | Warning | The actual unbounded local-to-global dart theorem, forced ratio and sharpness example support research interest in combinatorial tiling and local rigidity. Qualify the prior bounded Delaney–Dress comparison with the original restrictions. |
+| Proof account | Failure | The local forcing, chart matching, rewrite soundness and explicit witness correspond to the code. The displayed global construction evaluates the words in the wrong order. |
+| Synthesis | Revision required | The changes below address the material findings. The local gate stays closed. |
+
+## Exact scope and proof trace
+
+All seven entries below appear in comparator order. The Stage A log records the axiom list `propext, Classical.choice, Quot.sound` per declaration and acceptance by Lean default, Lean paranoid, lean4lean, NanoDa, con-leche and con-ron. This review inspected source without rerunning the build. The log was from a dirty checkout with Bubblewrap disabled. The Challenge, Solution entry point, comparator and Lakefile hashes match the report, but the local YAML hash does not.
+
+| Compared declaration in `KelvinA15.A15UC` | Inspected statement and proof |
+|---|---|
+| `CellCompleteFoam.unconditional_finite_a15_stoichiometry` | Both predicates on `Fin N` entail `n14 = 3 * n12` and `N = 4 * n12`. The antipodal screw and blocking tables force 20 facing darts for each Z14. The gluing involution counts these against 60 per Z12. Empty and disconnected cases remain within the integer statement. |
+| `unique_hex_waist_belt_p2` | Both local predicates and a hex dart give the three cyclic representatives. The code transports a waist-pentagon match three steps, uses the prototype check to exclude adjacent hexagons, and finishes with the finite belt-word check. |
+| `a15Inf_is_valid_model_p2` | The type and gluing equalities hold for an explicit model. The bridge exports the array version of the statement and proves correspondence with the compact checked chart. |
+| `a15Inf_isolated_and_meridional_p2` | Any model satisfying the same type and gluing equalities inherits the two verified local predicates. Table tests inspect actual gluing entries. |
+| `every_nonempty_connected_model_covered_by_a15Inf_p2` | The target has both local predicates, dart connectivity and a cell witness for nonemptiness. The constructed map commutes with the four dart operations and is type-preserving, onto darts and bijective on individual charts. The proof selects an aligned root, evaluates the translation words at that root, then applies the local dart word. Phase-preserving rewrites and finite certificates justify the commutation relations. |
+| `a15Inf_covering_hom_unique_p2` | Two homomorphisms from the fixed source agreeing at its canonical root agree on every dart, using the canonical-word representation. The result assumes neither target predicate. A second target hex dart on the same face may have incompatible waist phase. |
+| `meridional_waist_sharpness_counterexample` | The concrete `pureZ14Foam8` uses a finite 576-entry pairing, with kernel checks of the gluing axioms, connectivity, the equatorial violation, no self-contact and two faces per pair. Isolation is vacuous on the all-Z14 witness. Homology and the full tetrahedral-link audit are external checks on this concrete construction. |
+
+`CellCompleteFoam` is an abstract index type with exact prototype charts and face gluing. An exact three-cycle on darts follows from the cube identity and exclusion of `sigma d = tau d`. This describes local dart incidences and permits quotient self-gluing and repeated neighbor IDs. The type includes no metric, global Euclidean embedding or independent tetrahedral-link field. The output interpreted here is a `FoamHom` commuting with next, prev, twin and cross-face mate. Surjectivity, type preservation and local bijectivity appear separately in the selected existence theorem. The geometric identification of the fixed array with the Pm-3n Laguerre chart is supported by the independent V6A check, while an arbitrary-target topological covering or Euclidean realization is outside the compared statements.
+
+Independent parsing of the public arrays verified sizes and decoder bounds throughout the 552 representatives, including reciprocal mate shifts and exact 60/72 prototype domains. Finite indexing and the prototype range witnesses exclude `Array.getD` default values in the theorems. Traversing `nextD` gives the listed fourteen distinct Z14 face starts. `sigma_rev_next` carries each cycle to a single target cycle in reverse order, and the involution gives the inverse. Thus `sharedZ14Faces` counts face orbits on its asserted all-Z14 domain. The independent scan of all ordered distinct pairs in the witness returned two for each pair. Its 576 entries match the earlier V5A-audited table, and the public sigma and shift arrays match the V6A-aligned S14 data.
+
+The mathematical interest is the implication from two local predicates to an arbitrary-size combinatorial covering, with no prescribed stoichiometric ratio, original period or distinct-neighbor requirement. The local belt and exact incidence count are substantive parts of this result. The witness delimits the theorem's hypotheses in its abstract class. It is distinct from the classical four-cells-per-edge geometric Löbell gluing. The comparison uses Frank–Kasper's incidence background and the restrictions admitted in the 2010 enumeration, without asserting priority from a search gap. [Frank–Kasper I](https://journals.iucr.org/paper?S0365110X58000487) · [Frank–Kasper II](https://journals.iucr.org/paper?buy=yes&cnor=a02569) · [Dutour Sikirić et al.](https://micheldeza.altervista.org/tomyaccount/SpaceFullJCr.pdf) · [Löbell's retrospective](https://publikationen.badw.de/en/003383830/003383830.pdf#page=3)
+
+## Requested changes
+
+1. Pin the companion source and selected project at an inspectable revision, refresh the mechanical report for that revision, and describe the actual local review status.
+2. Correct the covering direction, keep both target predicates and nonemptiness in scope, and distinguish bare `FoamHom` from the properties of the constructed map.
+3. Supply the external topological and geometric argument for the general quotient classification or limit the claim to the verified quotients and the conditional exclusion.
+4. Describe the earlier catalog within its orientability, self-adjacency and completeness limits.
+5. Correct the construction formula so the translation words act on the aligned root before the local dart word.
+
+**Validation.** The requested local validator reported valid JSON, outcome `revision_required`, zero errors and zero validator warnings, with exit code `2`. The separate Draft 2020-12 validation against the pinned review schema also passed, including URI and date-time formats. Editorial warnings are the finding messages copied in canonical check order. The synthesis uses the supplied passing Stage A report for the checked proof scope.

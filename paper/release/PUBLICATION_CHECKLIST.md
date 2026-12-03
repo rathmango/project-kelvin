@@ -1,4 +1,4 @@
-# Project Kelvin (Paper 1) — Official Publication & Registration Playbook (`v1.0.0-paper1`)
+# Project Kelvin (Paper 1) — Official Publication & Registration Playbook (`v1.1.0` Revised Release)
 
 **Author:** Mingyu Jeong ([ORCID: 0009-0004-7781-2004](https://orcid.org/0009-0004-7781-2004)) · **GitHub:** `rathmango/project-kelvin` · **License:** `Apache-2.0`
 
@@ -34,14 +34,12 @@ This checklist cleanly separates **locally completed & verified artifacts** from
 
 ---
 
-## 3. Palomar Registry Submission (Strictly Lean 4 Scope Only)
+## 3. Palomar Registry Status (Withdraw Paper 1 `9b04380`; Submit Paper 2 `formalization_a15/`)
 
-> **Scope Verification:** `Challenge.lean` and `comparator.json` target **strictly** the 15 pure-alphabet `{Z12, Z13_iso_0, Z14(0,12,2)}` combinatorial theorems in `KelvinFoam.Z13Unique` and `KelvinFoam.Z13Halo`. Python exact-rational PL certificates and Surface Evolver numerics are explicitly excluded.
-
-### Manual Steps (Mingyu Jeong)
-1. After pushing to public `https://github.com/rathmango/project-kelvin`, run **GitHub Actions → Palomar Mechanical Preflight** (`workflow_dispatch` on the immutable commit SHA) to confirm Linux `bwrap` sandbox + 6-kernel Comparator + `formalization.yaml` v0.4 schema + Verso rendering (`status: pass`).
-2. Submit the exact 40-char commit SHA and `comparator_config_path: comparator.json` at <https://submit.palomar-registry.org/> (authorization relationship: `"I am a responsible author or maintainer"`).
-3. Review the automated LLM/editorial review (`review_sha256`), confirm, and obtain the permanent `PALOMAR-2026-...` entry URL.
+> **Governance Decision (`paper2/audit/PUBLICATION_STRATEGY_DEBATE.md`, Architecture E):**
+> Paper 1's core contributions are computational-geometric (exact-$\mathbb{Q}$ periodic PL certification + `s10_N12_f13_0_stressfree` + Laguerre campaign), which lie outside Lean 4; the official Palomar submission (`9b04380`) passed all six mechanical checkers but was declined editorially on notability/bridging grounds.
+> - **Action for Paper 1:** **Withdraw** the pending Paper 1 Palomar submission (`9b04380`) at <https://submit.palomar-registry.org/>. Keep Paper 1's remediated `v1.1.0` Lean package as an honest, locally 6-checker-verified companion artifact on GitHub and Zenodo (new version `v1.1.0` under concept DOI `10.5281/zenodo.24756007`, preserving `v1.0.0` version DOI `10.5281/zenodo.24756008`), and submit the revised `v1.1.0` manuscript to **Zenodo**, **Hexagon**, and **arXiv**.
+> - **Dedicated Palomar Candidate:** Submit **Paper 2's isolated Lean 4 selected project** (`formalization_a15/`, see `paper2/release/PUBLICATION_CHECKLIST.md`) instead!
 
 ---
 

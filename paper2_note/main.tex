@@ -1,0 +1,235 @@
+\ifx\XeTeXversion\undefined\ifdefined\pdfoutput\pdfoutput=1\fi\fi
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\emergencystretch=2em
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\allowbreak}
+\newcommand{\code}[1]{\textup{\texttt{#1}}}
+
+\graphicspath{{figures/}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Scell}{S_{\mathrm{cell}}}
+\newcommand{\SLag}{S_{\mathrm{Lag}}}
+\newcommand{\tagP}{\textnormal{\texttt{[P]}}}
+\newcommand{\tagV}{\textnormal{\texttt{[V]}}}
+\newcommand{\tagE}{\textnormal{\texttt{[E]}}}
+\newcommand{\tagC}{\textnormal{\texttt{[C]}}}
+\newcommand{\tagU}{\textnormal{\texttt{[U]}}}
+
+\title[Non-Laguerre 4D Lifting, \texttt{N56} Verification, and 178-Family Wyckoff Survey]{%
+  Exact-Rational Non-Laguerre 4D Lifting Certificates,\\
+  Independent \texttt{N56} Verification, and a Blind-$\sigma$-Calibrated\\
+  178-Family Wyckoff Soft-Sphere Foam Survey}
+
+\author{Mingyu Jeong}
+\address{Independent Researcher, Seoul, South Korea (ORCID: \href{https://orcid.org/0009-0004-7781-2004}{0009-0004-7781-2004})}
+\email{mingyu@enhanz.io}
+\date{December 2026}
+
+\subjclass[2020]{Primary 52C17; Secondary 52B10, 52C22, 65K05}
+\keywords{Kelvin problem, non-Laguerre triangulations, Aurenhammer lifting, Farkas certificate, Frank--Kasper foam N56, Wyckoff soft-sphere search}
+
+\begin{document}
+
+\begin{abstract}
+This companion archival technical note documents three independently audited non-\texttt{A15} exploratory datasets from Cycles~3B--5 of Project~Kelvin (supporting Paper~1~\cite{jeong2026_paper1} and Paper~2~\cite{jeong2026_paper2}), strictly separating exact-rational proofs $\tagP$, independently audited computations $\tagV$, numerical extrapolations $\tagE$, finite-sample inferences $\tagC$, and unresolved gaps $\tagU$.
+First (\code{S9-B}/\code{S13}), we implement a $4\text{D}$ Aurenhammer affine lifting-height LP with exact-$\Q$ witness and Farkas verification on periodic triangulations, proving Tier-$1$ non-regularity via $12$ exact Farkas multipliers on a $2\text{--}3$ flip control (height bound $\epsilon_{\max} = -0.059873$), proving Tier-$3$ Laguerre realizability of \code{s9b\_nr\_014}---the sole positive-edge survivor among the $20$ strictly topology-locked \code{S13} replays ($N=12$, $S_{\mathrm{locked}} = 5.312586$, exact radical-center power gap $+0.181617 > 0$ across all $53{,}480$ non-incident site images $\tagP$)---and observing $19/20$ strictly topology-locked Surface Evolver pinch collapses (zero Tier-$3$ non-regular survivors below $5.305$ in the executed sample $\tagV/\tagC$).
+Second (\code{S9-B}), we perform an independent primitive-cell ($N_{\mathrm{prim}}=38$, $I4_1/amd$) verification of \texttt{N56} (originally archived as \texttt{N56.cgd} by Dutour Sikiri\'c et al.~\cite{dutour_sikiric2024_data} and evaluated as a foam candidate by Kim~\cite{kim2026_tcp}), confirming $0$ adjacency mismatch against \texttt{N56.cgd}, strict embedded PL geometry ($M_1/r{=}3$: $S = 5.29403454$, $0$ intersections), fixed-lattice quartic area $S_{p4/r2} = 5.29400647$ (1D strain quadratic estimate $\approx 5.294000$ at $c/a \approx 9.422$ $\tagE$), and the strict ordering $s^2t < \texttt{N56} < \sigma$.
+Third (\code{S16}), we audit a blind-$\sigma$-calibrated $4\text{--}9$-DOF crystallographic soft-sphere sweep across $178$ unique Wyckoff families ($15$ space groups, $22{,}784$ starts, $522$ accepted equal-volume Laguerre endpoints in $148$ families), recovering blind $\sigma$ ($5.294305$) and the separate blind \texttt{C14} control ($5.324283$) with zero templates while finding zero non-$\sigma$ TCP foams below $5.2920$ and zero non-TCP finalists below $5.3020$ (best non-TCP: $I4_1/amd$ $N=24$ at $5.306900$, $144$ quads $\tagV/\tagC$), with full procedural caveats (\texttt{V4B}, \texttt{V5A}, \texttt{V6A-5}--\texttt{V6A-7}) disclosed transparently.
+\end{abstract}
+
+\maketitle
+
+% ============================================================================
+\section{Scope and Relation to Project Kelvin Papers~1 and~2}\label{sec:scope}
+% ============================================================================
+
+Project~Kelvin investigates the three-dimensional Kelvin equal-volume foam problem---minimizing $\Scell = 2A_{\mathrm{int}}/(N V_0^{2/3})$ across periodic partitions of $\R^3$---relative to the Weaire--Phelan (\texttt{A15}, $Pm\bar{3}n$, $\Scell = 5.28833899 \pm 10^{-8}$ in our audited Surface Evolver benchmarks) foam~\cite{weaire_phelan1994,brakke1992}. Paper~1~\cite{jeong2026_paper1} (Zenodo concept DOI \texttt{10.5281/zenodo.24756007}, published \texttt{v1.0.0} version DOI \texttt{10.5281/zenodo.24756008}, with revised \texttt{v1.1.0} prepared locally for deposit) established exact-rational periodic PL upper bounds, the primitive $12$-cell non-TCP Kelvin counterexample \texttt{s10\_N12\_f13\_0\_stressfree} ($5.3032499$), and Lean~4 $Z_{13}$ halo obstructions. Paper~2~\cite{jeong2026_paper2} focuses strictly on the multi-scale variational, combinatorial, and point-defect structure of \texttt{A15} itself.
+
+During Cycles~3B--5 we also executed three exploratory studies outside the \texttt{A15} spine: (i)~probing whether non-regular (non-Laguerre) periodic triangulations can yield low-area embedded foams (\code{S9-B}/\code{S13}); (ii)~independently auditing the $N_{\mathrm{prim}}=38$ Frank--Kasper foam \texttt{N56}~\cite{dutour_sikiric2024_data,kim2026_tcp} (\code{S9-B}); and (iii)~running a blind-$\sigma$-calibrated $178$-family crystallographic Wyckoff soft-sphere search for higher-cell-count TCP and non-TCP foams (\code{S16}). To preserve thematic unity in Paper~2 while documenting negative/null outcomes and procedural caveats transparently (including legacy path artifacts retained in older \code{S13} JSON metadata and incomplete earlier exploratory Wyckoff records in \texttt{V4B}/\texttt{V5A}), all three Group~4 datasets and their independent audits (\texttt{V4B}, \texttt{V5A}, \texttt{V6A}) are compiled in this citable technical note.
+
+% ============================================================================
+\section{Exact-Rational 4D Lifting Farkas Certificates and Non-Laguerre Closure (\texttt{S9-B}/\texttt{S13})}\label{sec:s13}
+% ============================================================================
+
+Every periodic power (Laguerre) diagram~\cite{aurenhammer1987} is dual to a \emph{regular} periodic triangulation of $\T^3$ admitting a strictly convex $4\text{D}$ parabolic lifting $h_i = \|x_i\|^2 - w_i$ across all interior triangles (ridges). To test whether escaping the Aurenhammer cone can access lower-area curved Plateau foams, we distinguish \emph{Tier-$1$ regularity} (existence of weights $w$ at fixed primal site coordinates $x$) from \emph{Tier-$3$ regularity} (existence of \emph{some} periodic placement $(x, w)$ realizing the same abstract dual triangulation).
+
+\subsection{Affine 4D Lifting Height-Margin LP and Exact-$\Q$ Certificates (\texttt{V4B})}
+For an embedded periodic oriented triangulation with positive-volume tetrahedra $T = (a,b,c,d)$ and interior ridges $R = (a,b,c)$ shared by opposite apexes $d_1, d_2$, a periodic height lift $h_i = \|x_i\|^2 - w_i$ makes every ridge strictly locally convex iff the oriented $5\times 5$ lifting determinant satisfies
+\[
+  \Delta_R(x, h) \;=\; \det\!\begin{pmatrix}
+    1 & x_a^\top & h_a \\
+    1 & x_b^\top & h_b \\
+    1 & x_c^\top & h_c \\
+    1 & x_{d_1}^\top & h_{d_1} \\
+    1 & x_{d_2}^\top & h_{d_2}
+  \end{pmatrix} \;>\; 0 \quad \text{(with fixed ridge orientation sign)}.
+\]
+Expanding along the last column expresses $\Delta_R(x, h) = \alpha_R^\top h$ where the coefficient of $h_{d_2}$ is the signed tetrahedron volume $V_{T_1} = \det(x_b - x_a, x_c - x_a, x_{d_1} - x_a) > 0$. Dividing the ridge inequality by $V_{T_1}$ expresses strict local convexity in \emph{original affine height units} as $h_{d_2} - \ell_{T_1}(x_{d_2}) \ge \epsilon$ (where $\ell_{T_1}$ is the affine interpolation of $h$ on $T_1$; note that dividing an entire LP row including its margin coefficient leaves $\epsilon$ unchanged). We solve the height-margin LP numerically on rationalized primal coordinates and then verify positive feasible witnesses (for regular controls) or exact dual Farkas multipliers (for infeasible controls) in exact $\Q$ arithmetic (\code{S9-B}, independently audited in \texttt{V4B} §3.1; exactness applies to these rational witness/Farkas checks on rationalized inputs rather than claiming an exact rational LP optimizer):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Positive controls (Laguerre-born calibration checks, Tier-$1$ regular $\tagP$):} \texttt{BCC} ($N=2$, $12$ tets, $\min\det = 1.0$, height margin $\epsilon_{\max} = +0.793700526$), \texttt{A15} ($N=8$, $54$ tets, $\min\det = 0.75$, $\epsilon_{\max} = +0.375000000$), Paper~1's \texttt{N12\_f13\_0\_stressfree} ($N=12$, $70$ tets, $\min\det = 0.904223$, $\epsilon_{\max} = +0.434570874$), and \texttt{P42a\_curvedopt}~\cite{gabbrielli2009} ($N=14$, $82$ tets, $\min\det = 0.797228$, $\epsilon_{\max} = +0.275630328$). (In \texttt{V4B}'s literal determinant-margin normalization without row rescaling, the corresponding optima are $+0.793700526$, $+0.346153846$, $+0.416252389$, and $+0.270612439$.)
+  \item \textbf{Negative $2\text{--}3$ flip control (Tier-$1$ non-regular $\tagP$):} Performing a bistellar $2\text{--}3$ flip on a seed-$20260901$ $N=12$ triangulation ($79$ tets, $\min\det = 0.184159$) yields height upper bound $\epsilon_{\max} = -0.059872988 < 0$ (literal determinant-margin optimum $-0.063832666$), certified infeasible in exact $\Q$ by $12$ strictly positive Farkas multipliers ($\min = 0.0044459$, discharging \texttt{V3 R10} for Tier-$1$ fixed-coordinate primal inputs; exact embedding of the primal triangulation is a prerequisite of the lifting claim).
+\end{itemize}
+
+\subsection{Bistellar Flip Campaign, Tier-3 Regularity of \texttt{s9b\_nr\_014}, and Locked SE Collapse (\texttt{S13}, \texttt{V5A})}
+Across the Cycle~3B \code{S9-B} flip campaign ($96$ LP checks, $61$ distinct combinatorial signatures, $52$ evaluated Surface Evolver runs across $N \in \{8,10,12,13,14,15,16\}$, leaving $9$ signatures unevaluated), $51/52$ evaluated runs remained $\ge 5.30325$, while the sole lower-area run (\code{s9b\_nr\_004}, apparent area $5.292186$) collapsed invalidly ($\min\text{edge} = 3.45\times 10^{-9}$, improper intersections, and changed incidence). Disclosing \texttt{V4B} B5--B6: Cycle~3B checked selected survivors using a proxy validity flag, combinatorial signatures do not certify full isomorphism, KKT scoring was skipped, determinant floors and a barycentric exporter were used, and native post-surgery resolution caveats apply. In the subsequent strictly topology-locked \code{S13} closure ($20$ replays below), the \emph{sole} positive-edge survivor was \code{s9b\_nr\_014} ($N=12$, centroid \code{G0-3A} deck/dump: $292$ vertices / $1{,}120$ edges / $840$ faces, $S_{\mathrm{locked}} = 5.312586254585$ vs.\ post-surgery $5.312525834529$, audit volume error $4.22\times 10^{-15}$, $\min\text{edge} = 0.082424$, $0$ improper intersections across $9{,}195$ AABB pairs, cell inventory $2\,Z_{12} + 5\,Z_{14}(0,12,2) + 2\,Z_{14}(1,10,3) + 3\,Z_{14}(2,8,4)$, $8$ quad half-faces).
+
+\begin{proposition}[Exact-$\Q$ Tier-3 Regularity of \texttt{s9b\_nr\_014} and Locked Collapse $\tagP/\tagV$]\label{prop:s13}
+From \code{S13\_s9b\_closure\_results.json} (independently verified in \texttt{V5A}):
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2.0em]
+  \item \textbf{Tier-$3$ Laguerre realizability of \texttt{s9b\_nr\_014} $\tagP$:} Extracting the dual periodic triangulation of the relaxed \code{s9b\_nr\_014} foam yields $70$ oriented tetrahedra, $140$ ridges, and $12$ spherical vertex links with exact minimum determinant $\min\det_{\Q} = 0.536808643991519$. At the adapted cell centroids, the exact-$\Q$ verified height-lifting LP returns a strictly positive height margin $+0.2385503924055639$ ($+0.1816170921202533$ under the reversed sign convention), and an exhaustive exact-$\Q$ radical-center check certifies a strictly positive power gap $+0.1816170921202533 > 0$ across all $53{,}480$ non-incident periodic site images. Thus the abstract \code{s9b\_nr\_014} topology is \emph{Tier-$3$ regular} (Laguerre-realizable at adapted coordinates).
+  \item \textbf{Strictly topology-locked SE collapse ($\mathbf{19/20}$ pinch $\tagV/\tagC$):} Running strictly topology-locked Surface Evolver evolution (no T1 surgeries) on $10$ \texttt{A1} collapsed placements and $10$ \texttt{A2} co-adapted placements (all $10/10$ \texttt{A2} placements proved Tier-$1$ non-regular on independent \texttt{V5A} replay with exact-$\Q$ Farkas bounds in $[-0.3685, -0.0665]$; all $20$ locked signed incidences remained stable) resulted in $19/20$ pinch collapses ($\min\text{edge} < 10^{-4}$). The sole positive-edge survivor (\texttt{A2} \code{nr014}, $S = 5.31258658$, $\min\text{edge} = 0.082344$) is precisely the Tier-$3$-regular topology of part~(i), leaving $\mathbf{0}$ Tier-$3$ non-regular survivors below $5.305$ in the executed sample (Figure~\ref{fig:group4}(a); finite failed placement searches leave general Tier-$3$ non-regularity open $\tagU$).
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Transparent \texttt{V5A} Disclosures on \code{S13}]
+Following \texttt{V5A}, we record four procedural caveats: (a)~primal-vertex pre-smoothing in \code{A2} lacked tangential projection and used a limited Powell placement search; (b)~the locked SE loop ran $330$ gradient steps rather than the sealed $300$; (c)~while the initial \code{S13} JSON did not persist verbatim \texttt{A2} Tier-$1$ Farkas witnesses, adapted coordinates, tetrahedron arrays, ridge keys, and exact rational multipliers for all $10$ \texttt{A2} placements were subsequently backfilled and spot-checked in \texttt{V5A}; and (d)~signed-incidence stability and mesh-vs-lifted volume checks do not by themselves certify a full simple Plateau complex, leaving the negative outcome specific to the executed sample.
+\end{remark}
+
+% ============================================================================
+\section{Independent Verification of \texttt{N56} ($N_{\mathrm{prim}}=38$) Foam (\texttt{S9-B})}\label{sec:n56}
+% ============================================================================
+
+Kim's public \texttt{TCP Foam Catalog (v1.3.0)}~\cite{kim2026_tcp} (version DOI \texttt{10.5281/zenodo.24111160}, concept DOI \texttt{10.5281/zenodo.24053852}) evaluates $136$ Frank--Kasper space fullerenes~\cite{frank_kasper1959,dutour_sikiric2010}, highlighting the tetragonal structure \texttt{N56} ($I4_1/amd$, IT No.~$141$, Hall $427$ origin~$2$, $N_{\mathrm{conv}} = 76$, $N_{\mathrm{prim}} = 38$, originally distributed as \texttt{N56.cgd} in Dutour Sikiri\'c et al.'s archival dataset~\cite{dutour_sikiric2024_data}) as sitting just below the $\sigma$ phase (our local $\sigma$ benchmark is $5.2941954$, distinct from Kim's catalog $\sigma$ columns). Because unrefereed catalog figures require independent geometry and convergence auditing before entering Kelvin-problem comparisons, we rebuilt \texttt{N56} from scratch in its primitive body-centered cell (\code{S9B\_highsym\_wyckoff\_and\_n56\_results.json}, independently verified in \texttt{V4B} §4.1):
+
+\begin{table}[t]
+  \centering
+  \caption{Independent primitive-cell ($N_{\mathrm{prim}}=38$, $I4_1/amd$) verification of \texttt{N56} (\code{S9B}, \texttt{V4B} §4.1; \texttt{N56.cgd}~\cite{dutour_sikiric2024_data}, Kim \texttt{v1.3.0}~\cite{kim2026_tcp}) against our local $s^2t$ and $\sigma$ benchmarks.}
+  \label{tab:n56}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l c c c p{4.6cm}@{}}
+    \toprule
+    Stage / Reference & $c/a$ & $\Scell$ & Max Vol.\ Err. & Geometry / Audit Notes \\
+    \midrule
+    \texttt{N56} Laguerre (\texttt{N56.cgd} $c/a$) & $9.43866182$ & $5.30235610$ & --- & $0/512$ directed edge diff vs.\ \texttt{N56.cgd} \\
+    \texttt{N56} Laguerre (Wyckoff opt.) & $9.45328348$ & $5.30177051$ & $1.83{\times}10^{-14}$ & FE replay; $12\,Z_{12} + 22\,Z_{14} + 4\,Z_{15}$, $\langle F\rangle = 13.4737$ \\
+    \texttt{N56} SE $M_1/r{=}1$ & $9.45328348$ & $5.29448002$ & $1.55{\times}10^{-11}$ & $256$ physical interfaces ($228$ pent, $28$ hex) \\
+    \texttt{N56} SE $M_1/r{=}2$ & $9.45328348$ & $5.29411979$ & $3.72{\times}10^{-13}$ & \texttt{V4B} $5.29411965$ ($2.25{\times}10^{-12}$, $0/156{,}540$ int.) \\
+    \texttt{N56} SE $M_1/r{=}3$ & $9.45328348$ & $5.29403454$ & $6.04{\times}10^{-14}$ & \texttt{V4B} $5.29403453$ ($9.95{\times}10^{-14}$, $0/565{,}860$ int.) \\
+    \texttt{N56} SE \texttt{Lagrange} $p{=}4/r{=}1$ & $9.45328348$ & $5.29400647$ & $\le 10^{-13}$ & Fixed $c/a$; \texttt{V4B} replay $5.2940064723$ \\
+    \texttt{N56} SE \texttt{Lagrange} $p{=}4/r{=}2$ & $9.45328348$ & $\mathbf{5.29400647}$ & $3.51{\times}10^{-13}$ & Fixed $c/a$; \texttt{V4B} replay $5.2940064677$ \\
+    \texttt{N56} 1D strain quad.\ min.\ $\tagE$ & $\approx 9.4219$ & $\approx 5.294000$ & --- & $a{\mapsto}ae^{-h/2},\,c{\mapsto}ce^{h}$, $h{=}{\pm}10^{-3}$ ($h^*{\approx}{-}0.00222$) \\
+    \midrule
+    Benchmark: $s^2t$ (Paper~1~\cite{jeong2026_paper1}) & --- & $5.2930128$ & $\le 10^{-13}$ & Strictly below \texttt{N56} by $-0.00099$ \\
+    Benchmark: local $\sigma$ ($P4_2/mnm$, $N=30$) & --- & $5.2941954$ & $\le 10^{-13}$ & Local SE ref (distinct from Kim's $\sigma$ col.) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Key verified findings (Table~\ref{tab:n56} and Figure~\ref{fig:group4}(a)):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Combinatorial identity $\tagP/\tagV$:} Using the $8$ primitive orbits of sizes $(4,8,4,2,4,4,4,8)$ (total $38$ cells) from byte-verified \texttt{N56.cgd}~\cite{dutour_sikiric2024_data} (SHA-256 \code{9111700b...009a494}), the equal-volume Laguerre dual matches \texttt{N56.cgd} with $0$ symmetric difference across all $512$ directed periodic adjacency edges. The primitive cell inventory is $12\,Z_{12} + 22\,Z_{14} + 4\,Z_{15}$ ($\langle F \rangle = 512/38 \approx 13.4737$, $256$ physical interfaces comprising $228$ pentagons and $28$ hexagons; note that the JSON key \code{half\_face\_gon\_hist} stores these $256$ physical interfaces rather than $512$ half-faces).
+  \item \textbf{High-precision curved energy and residual tetragonal stress $\tagV/\tagE$:} At the fixed Laguerre-optimal axial ratio $c/a = 9.45328348$, $M_1/r{=}2$ and $M_1/r{=}3$ achieve $5.29411979$ and $5.29403454$ with zero detected triangle intersections across $156{,}540$ and $565{,}860$ periodic AABB pairs respectively, and fixed-lattice \texttt{Lagrange} $p{=}4/r{=}2$ reaches $5.2940064677$ (independent \texttt{V4B} volume error $3.51\times 10^{-13}$; note that the $p{=}4$ runs carry known residual tetragonal stress, higher-order Surface Evolver Hessian warnings, and untested curved-facet validity $\tagU$). A $1\text{D}$ volume-preserving tetragonal strain probe at $h = \pm 0.001$ scaling $a \mapsto a e^{-h/2}$ and $c \mapsto c e^{h}$ (so $c/a \mapsto (c/a) e^{3h/2}$) yields $S_- = 5.2940019240$, $S_0 = 5.2940064723$, $S_+ = 5.2940136654$ (central slope $dS/dh \approx +0.00587$, curvature $\approx 2.64$), giving a quadratic minimum estimate $\approx 5.29399996$ $\tagE$ near $h^* \approx -0.00222$ and predicted relaxed axial ratio $c/a \approx 9.45328348\, e^{1.5(-0.00222)} \approx 9.4219$ (aligning with Kim's SE extrapolation $5.294000$, distinct from Kim's table value $5.294032$). This independently confirms the strict numerical hierarchy
+  \[
+    \texttt{A15}\;(5.288339) \;<\; s^3t\;(5.291812) \;<\; s^2t\;(5.293013) \;<\; \texttt{N56}\;(5.294000\text{--}5.294006) \;<\; \sigma\;(5.294195).
+  \]
+\end{itemize}
+
+% ============================================================================
+\section{Blind-$\sigma$-Calibrated 178-Family Wyckoff Soft-Sphere Survey (\texttt{S16})}\label{sec:s16}
+% ============================================================================
+
+To probe whether medium-to-large primitive cells ($16 \le N_{\mathrm{prim}} \le 60$) in high-symmetry space groups harbor unknown low-area TCP or non-TCP foams without hand-seeded crystallographic templates, \code{S16} coupled a fast C soft-sphere repulsive oracle $\Phi(r) = [1 - \|r\|^2/r_c^2]_+^3$ (inspired by soft-matter Frank--Kasper phase selection~\cite{reddy2018}, verified to $4.5\times 10^{-15}$ energy parity and $8.0\times 10^{-9}$ gradient parity) to equal-volume Laguerre polishing and Surface Evolver $M_1/r{=}2$ refinement (\code{S16\_softsphere\_wyckoff\_results.json}, independently audited in \texttt{V6A} §3).
+
+\subsection{Survey Scope, Blind Calibration Controls, and Finalist Audit}
+After repairing Hall symmetry generators across $15$ eligible crystallographic space groups ($64$ cubic, $52$ tetragonal, $42$ hexagonal, $20$ rhombohedral; note that $Ia\bar{3}d$ requires $\ge 64$ sites to reach $\ge 4$ DOFs), we enumerated $178$ unique $4\text{--}9$-DOF Wyckoff families ($2\text{--}5$ orbits, $16 \le N_{\mathrm{prim}} \le 60$) and launched $128$ SHA-256 deterministic random starts per family ($22{,}784$ total starts: $15{,}532$ generic, $7{,}252$ non-generic):
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Blind unseeded sensitivity controls $\tagV$:} With zero structural templates ($128$ random starts each), the pipeline blindly recovered both the $30$-cell Frank--Kasper $\sigma$ phase ($P4_2/mnm$: $\SLag = 5.30133585$, $S_{M1/r2} = 5.29430539$, $10\,Z_{12} + 16\,Z_{14} + 4\,Z_{15}$, $0$ quads, $172$ exact $K_4$ links) and the $12$-cell Laves \texttt{C14} phase ($P6_3/mmc$: $\SLag = 5.32789932$, $S_{M1/r2} = 5.32428258$, $8\,Z_{12} + 4\,Z_{16}$, $0$ quads, $68$ exact $K_4$ links).
+  \item \textbf{Sweep funnel and strict $K_4$ finalists $\tagV/\tagC$:} The $22{,}784$ starts produced $616$ handoff chambers across $154$ families and $522$ valid equal-volume Laguerre endpoints across $148$ families ($0$ site-drop conflations on \texttt{V6A} Hall replay; $140$ families attained a SciPy status-$0$ stage-2a endpoint, and $89$ attained status-$0$ with zero recorded chamber-wide penalty hits). All $7/7$ Surface Evolver $M_1/r{=}2$ finalists passed strict simple-$K_4$ embedded geometry ($\text{vol\_err} \le 2.9\times 10^{-14}$, $0$ detected intersections; Table~\ref{tab:s16} and Figure~\ref{fig:group4}(b)).
+  \item \textbf{Finite-sample null outcome $\tagV/\tagC$:} Across the entire $178$-family sweep, zero non-$\sigma$ TCP foams reached below $5.2920$ and zero non-TCP foams reached below $5.3020$. The best non-TCP finalist ($I4_1/amd::16h{+}16h{+}16h$, $N_{\mathrm{prim}}=24$) attained $5.30690013$ with $144$ quadrilateral half-faces---slightly above Kelvin ($5.306276$) and $+0.00365$ above Paper~1's $N=12$ non-TCP record ($5.303250$).
+\end{itemize}
+
+\begin{table}[t]
+  \centering
+  \caption{All seven Surface Evolver $M_1/r{=}2$ finalists from \code{S16\_softsphere\_wyckoff\_results.json} (\texttt{V6A} §3; $\SLag$ reports exact \code{S\_Lag\_exact}; all $7/7$ verified strict simple-$K_4$ embedded PL meshes with volume error $\le 2.9\times 10^{-14}$ and $0$ detected intersections; blind \texttt{C14} is a separate control below the catalog's $N_{\mathrm{prim}} \ge 16$ cutoff).}
+  \label{tab:s16}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l c c c c l@{}}
+    \toprule
+    Wyckoff Family & $N_{\mathrm{prim}}$ & $\SLag$ & $S_{M1/r2}$ & Quads & Classification / Audit Note \\
+    \midrule
+    $P4_2/mnm$ (blind $\sigma$ control) & 30 & $5.30133585$ & $5.29430539$ & 0 & TCP: $10\,Z_{12}+16\,Z_{14}+4\,Z_{15}$ ($172$ $K_4$) \\
+    $P6_3/mmc$ (blind \texttt{C14} control) & 12 & $5.32789932$ & $5.32428258$ & 0 & TCP Laves: $8\,Z_{12}+4\,Z_{16}$ ($68$ $K_4$; sep.\ ctrl) \\
+    \midrule
+    $I4_1/amd::16h{+}16h{+}16h$ & 24 & $5.31474046$ & $\mathbf{5.30690013}$ & 144 & Best non-TCP ($> \text{Kelvin}$; fallback, incomp.\ sched.) \\
+    $Pm\bar{3}n::12f{+}16i{+}24k$ & 52 & $5.35719131$ & $5.32687080$ & 260 & Non-TCP (T1/jitter fallback) \\
+    $P6_3/mmc::2d{+}4f{+}6h{+}12k$ & 24 & $5.34548838$ & $5.32777936$ & 100 & Non-TCP (T1/jitter fallback) \\
+    $I4_1/amd::16h{+}16h{+}4b{+}8e$ & 22 & $5.35633017$ & $5.33743037$ & 48 & Non-TCP (T1/jitter fallback) \\
+    $R\bar{3}m::18g{+}18h{+}18h{+}3b$ & 19 & $5.36073601$ & $5.33945457$ & 66 & Non-TCP (jitter; no saved T1 cutoff) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_s13_s16_landscape.pdf}
+  \caption{(a)~Audited Surface Evolver landscape comparing mixed model levels (curved $p{=}4$ benchmarks for \texttt{A15} $5.288339$, $s^3t$ $5.291812$, \texttt{N56} $5.294006$, Paper~2's diluted $N=65$ \code{Int-V2} defect $5.299182$, Paper~1's undiluted $N=12$ non-TCP record $5.303250$, and Kelvin BCC $5.306276$, alongside linear $M_1/r{=}2$ outputs for blind $\sigma$ $5.294305$, best \code{S16} non-TCP $5.306900$, and separate blind \texttt{C14} $5.324283$), with inset summarizing the \code{S13} non-Laguerre closure ($19/20$ locked collapse, $0$ Tier-$3$ non-regular $< 5.305$ in the executed sample). (b)~Blind-$\sigma$-calibrated $4\text{--}9$-DOF Wyckoff sweep showing one accepted Laguerre endpoint ($\SLag$ dot) for each of the $148$ available families, with relaxation arrows to $S_{M1/r2}$ drawn only for the seven SE finalists (including the separate $N=12$ blind \texttt{C14} control) relative to Kelvin ($5.30628$) and the \code{S16} non-TCP threshold ($5.3020$).}
+  \label{fig:group4}
+\end{figure}
+
+\subsection{Mandatory \texttt{V6A-5}--\texttt{V6A-7} Procedural Disclosures}
+To prevent any overstatement of this finite-sample null result, we explicitly record all three audit caveats identified in \texttt{V6A} §3 (plus legacy context from \texttt{V4B} B7--B8 and \texttt{V5A-8/9}):
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=2.0em]
+  \item \textbf{Potential definition, shift bounds, and calibration discrepancies (\texttt{V6A-5}):} The compiled C soft-sphere oracle (our explicit polynomial oracle, motivated physically by~\cite{reddy2018}) summed over all periodic lattice images within a fixed shift box (including the self-image constant offset) rather than the sealed shortest-image convention. Across the audited catalog the required shift never exceeded $3$ (safely below the implementation bound $6$), though clipping can occur on unrestricted skewed lattices. In addition, the blind $\sigma$ ($P4_2/mnm$) family used $8$ DOFs in code versus $6$ in the pre-registered spec wording; the fixed-\texttt{A15} control passed, whereas the sealed perturbed-\texttt{A15} sensitivity test and independent scaling check were omitted.
+  \item \textbf{Inner-endpoint scope, missing stage logs, and chamber metadata (\texttt{V6A-6}):} The $148$ family successes denote usable equal-volume inner Laguerre endpoints rather than guaranteed outer-loop convergence; stage-1, stage-2b, kick statuses, and rejected runs were not persisted verbatim; geometric distinctness of quantized chamber fingerprints was not verified independently; and the aggregate chamber-wide penalty count cannot be assigned to individual stages.
+  \item \textbf{SE fallback deviations and legacy provenance (\texttt{V6A-7}):} All five non-TCP SE finalists departed from the prescribed clean protocol via vertex-jitter or cleanup fallbacks, with discarded attempts overwritten: four cases invoked T1/jitter fallbacks (with the best $N=24$ schedule incomplete), whereas the $R\bar{3}m$ record used vertex jitter with no saved T1 cutoff. Furthermore, while \code{S16} outputs were sanitized in the \texttt{V6} backfill, older \code{S13} paths remain in its JSON, and earlier exploratory Wyckoff campaigns (\texttt{V4B} B7--B8, \texttt{V5A-8/9}) had incomplete legacy Hall/optimizer records with no sealed closure.
+\end{enumerate}
+Consequently, \code{S16} is strictly classified as an informative \emph{finite-sample exploratory null result} $\tagV/\tagC$, and does \emph{not} constitute permanent closure of the high-symmetry Wyckoff search space (\code{G9-B} remains open $\tagU$).
+
+% ============================================================================
+\section{Consolidated Epistemic Ledger and Reproducibility}\label{sec:repro}
+% ============================================================================
+
+\begin{table}[t]
+  \centering
+  \caption{Consolidated epistemic summary of the three Group~4 datasets documented in this archival technical note.}
+  \label{tab:summary}
+  \scriptsize
+  \begin{tabular}{@{}p{4.3cm} c c p{6.8cm}@{}}
+    \toprule
+    Result & Tag & Audit & Scope Boundary / Disclosure \\
+    \midrule
+    Affine 4D lifting LP \& exact-$\Q$ Farkas & $\tagP$ & \texttt{V4B} & Exact-$\Q$ witness/Farkas checks on rationalized primal inputs (\texttt{V3 R10}). \\
+    \code{s9b\_nr\_014} Tier-$3$ regularity ($+0.1816$) & $\tagP$ & \texttt{V5A} & Exhaustive $53{,}480$-image check; sole positive-edge survivor of $20$ locked replays. \\
+    \code{S13} locked SE collapse ($19/20$ pinch) & $\tagV/\tagC$ & \texttt{V5A} & $330$ vs.\ $300$ steps; non-tangential pre-smooth; \texttt{A2} witnesses backfilled/replayed. \\
+    \texttt{N56} ($N_{\mathrm{prim}}=38$) independent verification & $\tagV/\tagE$ & \texttt{V4B} & $0/512$ diff vs.\ \texttt{N56.cgd}; fixed-lat.\ $p{=}4/r{=}2$ $5.2940065$; quad.\ min.\ $\approx 5.294000$ ($c/a{\approx}9.422$). \\
+    \code{S16} $178$-family blind Wyckoff sweep & $\tagV/\tagC/\tagU$ & \texttt{V6A} & Blind $\sigma$/\texttt{C14} recovered; $0$ non-TCP $<5.302$; \texttt{V6A-5}--\texttt{7} caveats; \code{G9-B} open $\tagU$. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+All JSON datasets, verification scripts, Surface Evolver meshes, and independent audit logs (\texttt{V4B}, \texttt{V5A}, \texttt{V6A}) are prepared in the local \code{paper2-release} branch of the Project Kelvin repository (\href{https://github.com/rathmango/project-kelvin}{\texttt{github.com\slash rathmango\slash project-kelvin}}, branched off audited Cycle~5 commit \code{58ef9d5}, pending public GitHub push and Zenodo archival deposit): \code{experiments\slash results\slash S13\_s9b\_closure\_results.json}, \code{S9B\_highsym\_wyckoff\_and\_n56\_results.json}, \code{S16\_softsphere\_wyckoff\_results.json}, and \code{structures\slash candidates\slash s9b\_N56\_primitive.fe}. Research direction, verification curation, and scholarly responsibility rest solely with the human author (ORCID \href{https://orcid.org/0009-0004-7781-2004}{0009-0004-7781-2004}), assisted under the repository's multi-agent protocol (\code{AGENTS.md}) by LLM coding and independent auditing tools.
+
+\renewcommand{\bibliofont}{\footnotesize}
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

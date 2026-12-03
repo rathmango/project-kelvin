@@ -15,18 +15,22 @@ Strictly scoped to combinatorial results proved inside Lean 4's kernel over the 
 alphabet `A_pure = {Z12(0,12,0), Z13_iso_0(1,10,2), Z14(0,12,2)}`:
 1. **Planar triangulation validation & exhaustive 4-wheel disk-peeling run (`Z13Unique`):**
    `Z13_iso_0` is a valid simple 3-connected planar triangulation with degree multiset
-   `(4^1, 5^10, 6^2)`, quad neighbor ring `[5, 6, 5, 6]`, and automorphism order `4`; the
-   explicit disk-peeling enumerator `enumerateDeg4Codes` terminates with zero fuel exhaustion
-   returning uniquely `Z13_iso_0` for `(13v: 4^1, 5^10, 6^2)` and empty for `(12v: 4^1, 5^10, 6^1)`
-   and `(11v: 4^1, 5^10)`. (External completeness cross-validation against `plantri 5.5` is
-   outside Lean.)
-2. **3D Pure-Alphabet Halo, Pentagon Cap & Global Discharging (`Z13Halo`):**
-   Relative to the explicit finite cell-simple incidence structure `PureCellSimpleFoam N` and
-   half-face accounting interface `PureFoamFaceAccounting` over `A_pure`, every `Z13` quad glues
-   to a distinct `Z13` cell in a `90°`-twisted dimer excluding `Z12` from all four equatorial
-   positions, forcing at most `8` `Z12`-touching pentagons per `Z13` cell (and `≤ 8 * countZ13`
-   globally), exact hexagon balance `n14 + e13_13_hex = n13 + e14_14_hex`, strict-ring `n13 ≤ n14`,
-   and global `Z12` discharging bounds.
+   `(4^1, 5^10, 6^2)`, quad neighbor ring `[5, 6, 5, 6]`, and rooted-code match count
+   `autCountAtQuad Z13_iso_0 0 = 4` (identifying this count with abstract `|Aut(G)| = 4` is
+   outside Lean); the explicit disk-peeling enumerator `enumerateDeg4Codes` terminates with zero
+   fuel exhaustion returning uniquely `Z13_iso_0` for `(13v: 4^1, 5^10, 6^2)` and empty for
+   `(12v: 4^1, 5^10, 6^1)` and `(11v: 4^1, 5^10)`. (External completeness cross-validation against
+   `plantri 5.5` is outside Lean.)
+2. **3D Pure-Alphabet Halo, Pentagon Cap & Discharging (`Z13Halo`):**
+   Relative to the abstract finite incidence record `PureCellSimpleFoam N` (no geometric 3D
+   periodic foam realization/extraction and no self-`eqNbr`/`pentNbr` exclusion) over `A_pure`,
+   every `Z13` quad glues to a distinct `Z13` cell in a `90°`-twisted dimer excluding `Z12` from
+   all four equatorial pointers, forcing at most `8` `Z12`-touching pentagons per `Z13` cell
+   (and `≤ 8 * countZ13` globally). Relative to the separate unbridged half-face accounting record
+   `PureFoamFaceAccounting` (which carries `z13_halo_pent_cap` as a premise field without a
+   formalized functor from `PureCellSimpleFoam`), exact hexagon balance
+   `n14 + e13_13_hex = n13 + e14_14_hex`, strict-ring (`e13_13_hex = 0`) `n13 ≤ n14`, unconditional
+   discharging, and sharpened discharging under the separate premise `e13_14_pent ≥ 2 * n13` hold.
 
 **Explicitly excluded from this Lean/Palomar scope:** Python exact-rational periodic PL upper
 bounds, Surface Evolver continuum area/Ritz/strain computations, and Laguerre optimization runs
@@ -483,7 +487,10 @@ def dimerEdgePair (rot k : Fin 4) : Nat × Nat :=
   let kb : Fin 4 := ⟨(rot.val + 4 - k.val) % 4, Nat.mod_lt _ (by decide)⟩
   (z13QuadSideDeg k, z13QuadSideDeg kb)
 
-/-- Finite cell-simple pure-alphabet 3D periodic foam cover over `{Z12, Z13_iso_0, Z14(0,12,2)}`. -/
+/-- Abstract finite incidence record over `{Z12, Z13_iso_0, Z14(0,12,2)}` carrying assumed local
+    quad-partner and equatorial/pentagonal compatibility fields. Note: `quadPartner_ne` forbids
+    self-quad partners, whereas `eqNbr` and `pentNbr` do not forbid self-incidence and no
+    Euclidean/periodic geometric realization or extraction map is encoded inside Lean. -/
 structure PureCellSimpleFoam (N : Nat) where
   ctype : Fin N → CellType
   quadPartner : (c : Fin N) → ctype c = .Z13 → Fin N
@@ -515,7 +522,9 @@ def PureCellSimpleFoam.totalZ13toZ12Pents {N : Nat} (F : PureCellSimpleFoam N) :
   ((List.finRange N).map fun c =>
     if h : F.ctype c = .Z13 then F.z13CellZ12Pents c h else 0).sum
 
-/-- Exact undirected half-face accounting interface for a finite pure `{Z12, Z13_iso_0, Z14}` foam. -/
+/-- Separate arithmetic half-face accounting record over `{Z12, Z13_iso_0, Z14}` carrying
+    `z13_halo_pent_cap` as an explicit premise field (no functor from `PureCellSimpleFoam` is
+    formalized in Lean). -/
 structure PureFoamFaceAccounting where
   n12 : Nat
   n13 : Nat

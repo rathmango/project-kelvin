@@ -10,14 +10,24 @@ project:
     problem). Across 15 compared theorems in Challenge.lean (zero sorry in Solution, zero
     native_decide, constructive standard axioms [propext, Quot.sound] only), this formalization
     proves: (1) planar 3-connected triangulation validation, quad neighbor ring [5,6,5,6],
-    automorphism order 4, and a kernel-checked zero-fuel-exhaustion 4-wheel disk-peeling
+    rooted-code match count autCountAtQuad = 4 (identifying this count with abstract |Aut(G)| = 4
+    is outside Lean), and a kernel-checked zero-fuel-exhaustion 4-wheel disk-peeling
     enumeration run returning uniquely Z13_iso_0 for (13v: 4^1, 5^10, 6^2) and empty for
-    (12v: 4^1, 5^10, 6^1) and (11v: 4^1, 5^10); and (2) relative to explicit cell-simple
-    incidence (PureCellSimpleFoam) and half-face accounting (PureFoamFaceAccounting) interfaces
-    strictly on A_pure, forced 90-degree-twisted quad-to-quad Z13 dimerization, equatorial
-    Z12-exclusion, derived per-cell (<= 8) and global (<= 8 * countZ13) Z13-to-Z12 pentagon
-    caps, exact hexagon balance n14 + e13_13_hex = n13 + e14_14_hex, strict-ring n13 <= n14,
-    global Z12 pentagon discharging bounds, and strict-ring zero-Z12 mean-face bound >= 13.5.
+    (12v: 4^1, 5^10, 6^1) and (11v: 4^1, 5^10); and (2) relative to an abstract finite incidence
+    record (PureCellSimpleFoam, carrying assumed local compatibility fields without encoding
+    geometric realization/extraction or excluding self-equatorial/self-pentagon indices) and a
+    separate unbridged half-face accounting record (PureFoamFaceAccounting, carrying
+    z13_halo_pent_cap as a premise field) strictly on A_pure, forced
+    90-degree-twisted quad-to-quad Z13 dimerization, equatorial Z12-exclusion, derived per-cell
+    (<= 8) and global (<= 8 * countZ13) Z13-to-Z12 pentagon caps, exact hexagon balance
+    n14 + e13_13_hex = n13 + e14_14_hex, strict-ring (e13_13_hex = 0) n13 <= n14 and cross-multiplied
+    mean-face bound (>= 13.5 on nonempty cores), arithmetic unconditional Z12 pentagon discharging,
+    and the sharpened Z12 pentagon discharging bound under the separate premise e13_14_pent >= 2 * n13.
+    Prior-work relationship: Gabbrielli's 2009 PhD dissertation (§4.2, pp. 37-39) is a substantive
+    antecedent for the unique [1-10-2] topology census and aligned vs. quarter-turn Z13 dimer local
+    analysis (in a broader alphabet including [1-10-3]); this formalization contributes a kernel-checked
+    4-wheel rooted-disk-peeling Lean run, pure-A_pure equatorial Z12 exclusion, derived <= 8 pentagon
+    caps, and global half-face discharging inequalities.
     Scope boundary: companion exact-rational periodic PL upper bounds (Python fractions.Fraction),
     Surface Evolver continuum equilibria, and Laguerre searches in paper/main.tex are outside
     this Lean 4 formalization and are NOT claimed as Palomar-verified results.
@@ -40,19 +50,39 @@ classification:
     - "68V20"
 
 sources:
+  - title: "Foam geometry and structural design of porous material"
+    authors:
+      - "Ruggero Gabbrielli"
+    type: "thesis"
+    location: "PhD dissertation, University of Bath (2009), Section 4.2, pp. 37-39 (https://purehost.bath.ac.uk/ws/portalfiles/portal/187956347/UnivBath_PhD_2009_R_Gabbrielli.pdf)"
+    relationship: "adapts"
+    note: >-
+      Substantive prior-work antecedent. Section 4.2 (pp. 37-39) reports the unique [1-10-2]
+      polyhedron topology in a 13-/14-face planar polyhedron census and analyzes aligned vs.
+      quarter-turn Z13 quad-bonded pairs and their adjacent pentagon/hexagon face slots (working
+      over a broader cell alphabet that includes [1-10-3]). This formalization independently
+      produces a Lean 4 kernel-checked 4-wheel disk-peeling run for (13v: 4^1, 5^10, 6^2) and
+      (12v/11v empty cases), restricts the local dimer analysis strictly to the pure three-cell
+      alphabet A_pure = {Z12(0,12,0), Z13_iso_0(1,10,2), Z14(0,12,2)} to deduce equatorial Z12
+      exclusion and the derived <= 8 per-cell/global pentagon cap, and proves the global hexagon
+      balance and Z12 pentagon discharging inequalities.
   - title: "Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial Z13 Halo Obstructions"
     authors:
       - "Mingyu Jeong"
     id: "doi:10.5281/zenodo.24756008"
-    type: "original-proof"
+    type: "preprint"
     location: "https://github.com/rathmango/project-kelvin/blob/main/paper/main.tex"
-    relationship: "other"
+    relationship: "formalizes"
     note: >-
-      Companion manuscript (Section 5 presents the Lean 4 combinatorial theorems formalized here).
-      This Palomar submission covers strictly Section 5's Lean 4 theorems (KelvinFoam.Z13Unique
-      and KelvinFoam.Z13Halo); the exact-rational Python PL upper bounds (Section 4), Surface
-      Evolver continuum computations (Section 3), and Laguerre search (Section 6) of paper/main.tex
-      are verified outside Lean and are intentionally excluded from Challenge.lean.
+      Companion archived v1.0.0 preprint (Section 5 presents the Lean 4 combinatorial theorems
+      formalized here). This Palomar submission covers strictly Section 5's Lean 4 theorems
+      (KelvinFoam.Z13Unique and KelvinFoam.Z13Halo); the exact-rational Python PL upper bounds
+      (Section 4), Surface Evolver continuum computations (Section 3), and Laguerre search
+      (Section 6) of paper/main.tex are verified outside Lean and are intentionally excluded from
+      Challenge.lean. Note on archived v1.0.0 preprint prose: Section 5 of the immutable v1.0.0
+      Zenodo PDF did not yet cite Gabbrielli's 2009 PhD dissertation §4.2 alongside his 2009
+      journal article and informally described PureCellSimpleFoam as a cell-simple periodic foam
+      cover; this metadata record and Challenge.lean clarify both points accurately.
     license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "On the division of space with minimum partitional area"
@@ -204,13 +234,15 @@ automation:
       framework: "Antigravity + Orca multi-agent research workflow (AGENTS.md)"
       tool_setup: >-
         Lean 4 v4.36.0 (zero external dependencies; originally developed on v4.33.1), Lake,
-        built-in lake comparator (--paranoid across Lean kernel, leanchecker-paranoid, lean4lean,
-        nanoda, con-leche, and con-ron), and independent adversarial verification (V4A).
+        built-in lake comparator (--paranoid running six accepting checkers in total: Lean's
+        default and paranoid checkers plus four independent reimplementations lean4lean, nanoda,
+        con-leche, and con-ron), and independent adversarial verification (V4A on the pre-bridge
+        Lean modules).
       cost:
         wall_time: "iterative development and independent audit"
         spend_usd: "subscription-based"
         hardware: "local Apple Silicon macOS workstation + cloud model APIs"
-      prompting_notes: "All formal proofs checked mechanically by Lean 4's kernel and six independent checkers via lake comparator --paranoid; audit report archived in docs/verifications/V4A_cycle3a_audit.md."
+      prompting_notes: "All 15 compared formal proofs checked mechanically by six accepting checkers in total via lake comparator --paranoid (Lean default, Lean paranoid, plus four independent reimplementations: lean4lean, nanoda, con-leche, and con-ron). Earlier audit V4A (docs/verifications/V4A_cycle3a_audit.md) audited Z13Unique.lean and the pre-bridge Z13Halo.lean; the post-V4A derived pentagon-cap theorem foam_z13_halo_pent_cap_derived was subsequently verified mechanically by all six checkers and reviewed in local Palomar Stage B."
   spend_usd: "subscription-based"
   notes: >-
     Human-directed, AI-assisted mathematical formalization. Every declared Lean theorem uses pure
@@ -219,55 +251,72 @@ automation:
 
 fidelity:
   divergences: >-
-    1. z13_disk_peeling_unique, no_12v_41_510_61, and no_11v_41_510 prove inside Lean's kernel
+    1. z13_iso_0_aut_order proves the rooted-code match count autCountAtQuad Z13_iso_0 0 = 4; a
+    formal definition of graph automorphisms and bijection with |Aut(G)| is outside Lean.
+    2. z13_disk_peeling_unique, no_12v_41_510_61, and no_11v_41_510 prove inside Lean's kernel
     that the explicit 4-wheel disk-peeling enumerator enumerateDeg4Codes terminates without fuel
     exhaustion and yields the stated canonical code lists; a formal proof inside Lean that every
     abstract 3-connected planar triangulation with degree multiset (4^1, 5^10, 6^2) is reached
     by enumerateDeg4Codes is not formalized (completeness was independently cross-validated
     outside Lean against plantri 5.5 for n = 11..16).
-    2. PureCellSimpleFoam and PureFoamFaceAccounting model finite cell-simple foams strictly over
-    the pure three-cell alphabet {Z12(0,12,0), Z13_iso_0(1,10,2), Z14(0,12,2)}; they do NOT apply
-    to foams containing Z14(2,8,4) or Z14(1,10,3) cells (such as s10_N12_f13_0_stressfree or P42a).
-    While foam_z13_halo_pent_cap_derived proves totalZ13toZ12Pents <= 8 * countZ13 directly from
-    PureCellSimpleFoam, PureFoamFaceAccounting carries z13_halo_pent_cap as an explicit field
-    separating global half-face arithmetic from the cell-indexed incidence structure.
-    3. Companion Python exact-rational PL upper bounds, Surface Evolver continuum results, and
+    3. PureCellSimpleFoam is an abstract finite incidence record over {Z12(0,12,0), Z13_iso_0(1,10,2),
+    Z14(0,12,2)} carrying assumed local compatibility fields (eqNbr_no_66, eqNbr_has_hex,
+    pentNbr_eq0, pentNbr_eq1). While quadPartner_ne forbids self-quad partners, eqNbr and pentNbr
+    do NOT forbid self-incidence (a concrete 2-cell Z13 instance with eqNbr = pentNbr = self satisfies
+    all structure fields), and no geometric realization or extraction of PureCellSimpleFoam from a
+    periodic Euclidean foam is formalized in Lean. Likewise, neither PureCellSimpleFoam nor
+    PureFoamFaceAccounting applies to foams containing Z14(2,8,4) or Z14(1,10,3) cells (such as
+    s10_N12_f13_0_stressfree or P42a). While foam_z13_halo_pent_cap_derived proves
+    totalZ13toZ12Pents <= 8 * countZ13 directly from PureCellSimpleFoam, PureFoamFaceAccounting
+    retains z13_halo_pent_cap as an explicit premise field without a formalized functor extracting
+    PureFoamFaceAccounting from PureCellSimpleFoam.
+    4. In global_z12_pentagon_discharging_strict_ring, the sharpened bound
+    12 * n12 <= 2 * e12_12_pent + 6 * n13 + 12 * n14 requires the separate cross-type pentagon
+    premise e13_14_pent >= 2 * n13; the hexagon strict-ring condition e13_13_hex = 0 alone is
+    strictly weaker and does NOT imply this inequality inside PureFoamFaceAccounting.
+    5. Companion Python exact-rational PL upper bounds, Surface Evolver continuum results, and
     Laguerre search campaigns in paper/main.tex are outside this Lean formalization.
 
 review:
   status: "agent-reviewed"
   reviewers:
-    - "Claude Opus (independent adversarial formalization audit in docs/verifications/V4A_cycle3a_audit.md)"
+    - "Claude Opus (independent adversarial audit V4A in docs/verifications/V4A_cycle3a_audit.md, covering Z13Unique.lean and the pre-bridge Z13Halo.lean)"
+    - "Codex gpt-6.2-sol xhigh (independent local 7-pass PalomarPolicy v10 editorial review covering all 15 compared declarations including the post-V4A derived pentagon-cap theorem)"
   notes: >-
-    Independently audited in V4A (zero sorry, zero native_decide, constructive axioms only,
-    plantri 5.5 cross-validation of enumerator completeness for n = 11..16, and explicit V4A C7
-    bridge theorem foam_z13_halo_pent_cap_derived) and locally verified on Lean v4.36.0 with
-    lake comparator --config comparator.json --paranoid across six kernels. Not yet human
+    Two distinct independent verification stages apply: (1) V4A (docs/verifications/V4A_cycle3a_audit.md)
+    audited Z13Unique.lean and the pre-bridge Z13Halo.lean (confirming zero sorry, zero native_decide,
+    constructive axioms only, and plantri 5.5 cross-validation for n = 11..16) and identified the
+    missing formal derivation of the <= 8 pentagon cap; (2) the post-V4A bridge theorems
+    z13_cell_z12_pents_le_8 and foam_z13_halo_pent_cap_derived were added afterward and verified
+    mechanically across six accepting checkers in total (Lean default, Lean paranoid, plus four
+    independent reimplementations: lean4lean, nanoda, con-leche, and con-ron) via
+    lake comparator --config comparator.json --paranoid, and independently reviewed in the local
+    7-pass Palomar Stage B audit (docs/verifications/palomar_paper1_review.json). Not yet human
     journal peer-reviewed.
 
 alignment:
   namespace: "KelvinFoam"
   statements:
-    - source: "Theorem 5.1 (paper/main.tex): Valid Z13_iso_0 triangulation, quad ring [5,6,5,6], |Aut|=4, and kernel-checked exhaustive disk-peeling uniqueness run"
+    - source: "Theorem 5.1 (paper/main.tex): Valid Z13_iso_0 triangulation, quad ring [5,6,5,6], rooted-code match count autCountAtQuad = 4, and kernel-checked exhaustive disk-peeling uniqueness run"
       lean: "KelvinFoam.z13_disk_peeling_unique"
       module: "KelvinFoam.Z13Unique"
       status: "proved"
       note: "Accompanied by z13_iso_0_valid, z13_iso_0_quad_ring, z13_iso_0_aut_order, no_12v_41_510_61, and no_11v_41_510."
-    - source: "Theorem 5.2 (paper/main.tex): Forced 90-degree-twisted quad-to-quad Z13 dimerization and equatorial Z12 exclusion on A_pure"
+    - source: "Theorem 5.3(i) (paper/main.tex): Forced 90-degree-twisted quad-to-quad Z13 dimerization and equatorial Z12 exclusion on abstract incidence record PureCellSimpleFoam"
       lean: "KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12"
       module: "KelvinFoam.Z13Halo"
       status: "proved"
-      note: "Accompanied by z13_quad_glues_to_z13."
-    - source: "Theorem 5.3 (paper/main.tex): Derived per-cell (<= 8) and global (<= 8 * countZ13) Z13-to-Z12 pentagon cap"
+      note: "Accompanied by z13_quad_glues_to_z13. (Remark 5.2 in paper/main.tex discusses enumerator completeness scope.)"
+    - source: "Theorem 5.3(ii) (paper/main.tex): Derived per-cell (<= 8) and global (<= 8 * countZ13) Z13-to-Z12 pentagon cap"
       lean: "KelvinFoam.foam_z13_halo_pent_cap_derived"
       module: "KelvinFoam.Z13Halo"
       status: "proved"
-      note: "Derived directly from PureCellSimpleFoam via z13_cell_z12_pents_le_8."
-    - source: "Theorem 5.4 (paper/main.tex): Exact hexagon conservation, strict-ring n13 <= n14, and global Z12 pentagon discharging bounds on PureFoamFaceAccounting"
+      note: "Derived directly from PureCellSimpleFoam via z13_cell_z12_pents_le_8 (post-V4A bridge upgrade)."
+    - source: "Theorem 5.4 (paper/main.tex): Exact hexagon conservation, strict-ring (e13_13_hex = 0) n13 <= n14 and mean-face bound, unconditional Z12 discharging, and sharpened discharging under e13_14_pent >= 2 * n13"
       lean: "KelvinFoam.global_z12_pentagon_discharging_unconditional"
       module: "KelvinFoam.Z13Halo"
       status: "proved"
-      note: "Accompanied by exact_hexagon_balance, strict_ring_n14_ge_n13, global_z12_pentagon_discharging_strict_ring, and strict_ring_zero_z12_mean_faces."
+      note: "Accompanied by exact_hexagon_balance, strict_ring_n14_ge_n13 (premise e13_13_hex = 0), global_z12_pentagon_discharging_strict_ring (separate premise e13_14_pent >= 2 * n13), and strict_ring_zero_z12_mean_faces (premise e13_13_hex = 0)."
 
 acknowledgements: >-
   Lean FRO, Palomar Registry team, and the plantri 5.5 authors (Gunnar Brinkmann and Brendan
