@@ -86,17 +86,16 @@ Thomas Hales and Lark Song, \emph{The truncated octahedral conjecture},
 Mingyu Jeong, \emph{Certified periodic piecewise-linear foam upper bounds, a
   stress-free primitive 12-cell non-{TCP} {Kelvin} counterexample, and
   kernel-checked combinatorial {$Z_{13}$} halo obstructions}, 2026, Project
-  Kelvin, Paper~1 (\texttt{v1.0.0} version DOI
-  \texttt{10.5281/zenodo.24756008}; concept DOI
-  \texttt{10.5281/zenodo.24756007}; revised \texttt{v1.1.0} prepared in
-  repository).
+  Kelvin, Paper~1 (\texttt{v1.1.0} version DOI
+  \texttt{10.5281/zenodo.24779895}; concept DOI
+  \texttt{10.5281/zenodo.24756007}; prior \texttt{v1.0.0} DOI
+  \texttt{10.5281/zenodo.24756008}).
 
 \bibitem{jeong2026_group4_note}
 \bysame, \emph{Exact-rational non-{Laguerre} {4D} lifting certificates,
   independent {N56} verification, and a blind-$\sigma$-calibrated 178-family
-  {Wyckoff} soft-sphere foam survey}, Companion Archival Technical Note,
-  Project Kelvin repository (\texttt{paper2\_note/main.pdf}), 2026, Companion
-  archival report documenting Cycles~3B--5 non-Laguerre lifting, \texttt{N56}
+  {Wyckoff} soft-sphere foam survey}, 2026, Companion Archival Technical Note
+  documenting Cycles~3B--5 non-Laguerre lifting, \texttt{N56}
   ($N_{\mathrm{prim}}=38$), and Wyckoff soft-sphere search datasets.
 
 \bibitem{kim2026_tcp}

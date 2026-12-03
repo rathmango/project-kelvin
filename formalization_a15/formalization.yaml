@@ -60,7 +60,8 @@ sources:
     authors:
       - "Mingyu Jeong"
     type: "preprint"
-    location: "In-repository companion manuscript paper2/main.tex (branch paper2-release)"
+    id: "doi:10.5281/zenodo.24779921"
+    location: "https://doi.org/10.5281/zenodo.24779921"
     relationship: "formalizes"
     note: >-
       Companion Project Kelvin Paper 2 manuscript (tracked directly in this repository at
@@ -197,7 +198,7 @@ automation:
         - "gemini-4-neon-xhigh"
         - "gemini-4-carbon-high"
         - "codex:gpt-6.2-sol"
-      framework: "Antigravity + Orca multi-agent research workflow (AGENTS.md)"
+      framework: "Antigravity + Orca multi-agent research workflow"
       tool_setup: >-
         Lean 4 v4.36.0 (zero external dependencies), Lake, built-in lake comparator (--paranoid
         running six checkers in total: Lean's default and paranoid checkers plus four independent

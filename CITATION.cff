@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Project Kelvin: Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial Z13 Halo Obstructions"
 message: "If you use this software, rational certificates, or Lean 4 formalization, please cite it as below."
 type: software
-version: "1.1.0-rc"
-# date-released: set upon Zenodo v1.1.0 deposit (Zenodo v1.0.0 bibliographic publication date 2026-12-03; record created 2026-12-02T16:41:26Z)
+version: "1.1.0"
+date-released: "2026-12-03"
 authors:
   - family-names: Jeong
     given-names: Mingyu
@@ -17,8 +17,11 @@ identifiers:
     value: "10.5281/zenodo.24756007"
     description: "Zenodo concept DOI (all versions of Paper 1)"
   - type: doi
+    value: "10.5281/zenodo.24779895"
+    description: "Zenodo version DOI for Paper 1 v1.1.0"
+  - type: doi
     value: "10.5281/zenodo.24756008"
-    description: "Zenodo version DOI for published Paper 1 v1.0.0"
+    description: "Zenodo version DOI for Paper 1 v1.0.0"
 abstract: >-
   Certified computational, variational, and formal-combinatorial investigation of the
   three-dimensional Kelvin problem (equal-volume minimal-area periodic partitions of R^3)

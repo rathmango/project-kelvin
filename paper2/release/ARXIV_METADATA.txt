@@ -18,7 +18,7 @@ cs.LO (Logic in Computer Science)
 52C17, 49Q05 (Primary); 52B10, 52C22, 57M10, 65G20, 68V20 (Secondary)
 
 ## Comments
-19 pages, 3 multi-panel vector figures, 6 tables. Accompanied by exact-rational Laguerre Hessian LDL^T certificates (verify_s15_rational_ldl.py), audited Surface Evolver meshes, and the self-contained zero-dependency Lean 4 (v4.36.0) selected project formalization_a15/ (Challenge.lean = 291 lines, 7 compared theorems locally verified across six checkers via lake comparator --paranoid) at https://github.com/rathmango/project-kelvin (branch paper2-release; linked to Paper 1 Zenodo concept DOI 10.5281/zenodo.24756007; AI assistance disclosed in Section 5.3).
+19 pages, 3 multi-panel vector figures, 6 tables. Accompanied by exact-rational Laguerre Hessian LDL^T certificates (verify_s15_rational_ldl.py), audited Surface Evolver meshes, and the self-contained zero-dependency Lean 4 (v4.36.0) selected project formalization_a15/ (Challenge.lean = 291 lines, 7 compared theorems locally verified across six checkers via lake comparator --paranoid) at https://github.com/rathmango/project-kelvin (branch paper2-release; Zenodo DOI 10.5281/zenodo.24779921; linked to Paper 1 concept DOI 10.5281/zenodo.24756007 / v1.1.0 10.5281/zenodo.24779895; AI assistance disclosed in Section 5.3).
 
 ## License
 arXiv.org perpetual, non-exclusive license to distribute (or CC BY 4.0)

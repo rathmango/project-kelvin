@@ -6,16 +6,16 @@ This checklist cleanly separates **locally completed & verified artifacts** from
 
 ---
 
-## 1. GitHub Public Repository & Frozen Paper 1 Release (`v1.0.0-paper1`)
+## 1. GitHub Public Repository & Frozen Paper 1 Release (`v1.1.0-paper1`)
 
 ### Completed Locally
 - Root `LICENSE` (`Apache-2.0`), `CITATION.cff`, `.zenodo.json`, publication-grade `README.md`.
-- Palomar-compatible root Lean 4 (`v4.36.0`) package (`Challenge.lean`, `Solution.lean`, `KelvinFoam.lean`, `KelvinFoam/{Z13Unique,Z13Halo}.lean`, `comparator.json`, `formalization.yaml`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `.github/workflows/palomar-preflight.yml`) — **locally verified across all 6 kernels (`lake comparator --paranoid`)**.
+- Palomar-compatible root Lean 4 (`v4.36.0`) package (`Challenge.lean`, `Solution.lean`, `KelvinFoam.lean`, `KelvinFoam/{Z13Unique,Z13Halo}.lean`, `comparator.json`, `formalization.yaml`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `.github/workflows/palomar-preflight.yml`) — **locally verified across six checkers in total (`lake comparator --paranoid`)**.
 - Paper 1 manuscript (`paper/main.tex`, `paper/main.pdf`, `paper/main.bbl`, `paper/references.bib`, `paper/figures/fig1..4.{pdf,png}`) — **compiled with Tectonic & visually inspected page-by-page, 0 errors**.
 
 ### Manual Steps (Mingyu Jeong)
 1. Create the public GitHub repository `https://github.com/rathmango/project-kelvin` (or run `gh repo create rathmango/project-kelvin --public --source=. --remote=origin`).
-2. Push the clean frozen Paper 1 commit/branch to `main` (Note: to keep Paper 1 strictly frozen to Cycle 3A without Cycle 3B clutter on the `v1.0.0-paper1` release tag, create a clean branch/tag `v1.0.0-paper1` or release directly from the verified Paper 1 commit and attach `paper/main.pdf` + `paper/release/zenodo_paper1_package.zip` + `paper/release/arxiv_submission.tar.gz`).
+2. Push the clean frozen Paper 1 commit/branch to `main` (Note: to keep Paper 1 strictly frozen to Cycle 3A without Cycle 3B clutter on the `v1.0.0-paper1` release tag, create a clean branch/tag `v1.1.0-paper1` or release directly from the verified Paper 1 commit and attach `paper/main.pdf` + `paper/release/zenodo_paper1_package.zip` + `paper/release/arxiv_submission.tar.gz`).
 
 ---
 
@@ -30,7 +30,7 @@ This checklist cleanly separates **locally completed & verified artifacts** from
    ```
    This automatically stamps the exact DOI into `paper/main.tex`, `CITATION.cff`, `formalization.yaml`, `paper/release/ARXIV_METADATA.txt`, `paper/release/HEXAGON_METADATA.md`, and `paper/release/ORCID_WORKS_RECORD.bib`, recompiles `paper/main.pdf` via Tectonic, and rebuilds ALL submission bundles (`hexagon_submission.zip`, `arxiv_submission.tar.gz`, `overleaf_project.zip`, `journal_submission.zip`, `zenodo_paper1_package.zip`).
 4. Upload `paper/main.pdf` and `paper/release/zenodo_paper1_package.zip` to the Zenodo draft, copy metadata from `.zenodo.json`, verify author ORCID `0009-0004-7781-2004`, and click **Publish**.
-5. *(Alternative automatic GitHub–Zenodo webhook)*: Enable `rathmango/project-kelvin` at <https://zenodo.org/account/settings/github/> BEFORE publishing the GitHub Release `v1.0.0-paper1`; Zenodo automatically ingests `.zenodo.json` + `CITATION.cff` and mints Concept + Version DOIs within 1–2 minutes.
+5. *(Alternative automatic GitHub–Zenodo webhook)*: Enable `rathmango/project-kelvin` at <https://zenodo.org/account/settings/github/> BEFORE publishing the GitHub Release `v1.1.0-paper1`; Zenodo automatically ingests `.zenodo.json` + `CITATION.cff` and mints Concept + Version DOIs within 1–2 minutes.
 
 ---
 

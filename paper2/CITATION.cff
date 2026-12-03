@@ -11,7 +11,7 @@ authors:
     affiliation: "Independent Researcher, Seoul, South Korea"
 repository-code: "https://github.com/rathmango/project-kelvin"
 license: Apache-2.0
-# doi: "10.5281/zenodo.PENDING"
+doi: "10.5281/zenodo.24779921"
 abstract: >-
   Unified multi-scale investigation of the Weaire-Phelan (A15, Pm-3n) equal-volume foam in
   the three-dimensional Kelvin problem across infinitesimal, combinatorial-topological, and

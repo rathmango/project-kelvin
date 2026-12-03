@@ -37,17 +37,17 @@ Ruggero Gabbrielli, \emph{A new counter-example to {Kelvin}'s conjecture on
 \bibitem{jeong2026_paper2}
 Mingyu Jeong, \emph{Certified multi-cell {Laguerre} local optimality,
   kernel-checked universal-cover rigidity, and point-defect spectroscopy of the
-  {Weaire--Phelan} ({A15}) foam}, Project Kelvin, Paper~2
-  (\texttt{paper2/main.pdf}), 2026, Companion pure-\texttt{A15} monograph.
+  {Weaire--Phelan} ({A15}) foam}, 2026, Project Kelvin, Paper~2 (companion
+  pure-\texttt{A15} monograph).
 
 \bibitem{jeong2026_paper1}
 \bysame, \emph{Certified periodic piecewise-linear foam upper bounds, a
   stress-free primitive 12-cell non-{TCP} {Kelvin} counterexample, and
   kernel-checked combinatorial {$Z_{13}$} halo obstructions}, 2026, Project
-  Kelvin, Paper~1 (\texttt{v1.0.0} version DOI
-  \texttt{10.5281/zenodo.24756008}; concept DOI
-  \texttt{10.5281/zenodo.24756007}; revised \texttt{v1.1.0} prepared in
-  repository).
+  Kelvin, Paper~1 (\texttt{v1.1.0} version DOI
+  \texttt{10.5281/zenodo.24779895}; concept DOI
+  \texttt{10.5281/zenodo.24756007}; prior \texttt{v1.0.0} DOI
+  \texttt{10.5281/zenodo.24756008}).
 
 \bibitem{kim2026_tcp}
 H.~Kim, \emph{{TCP} foam catalog (v1.3.0)}, Unrefereed public dataset, GitHub

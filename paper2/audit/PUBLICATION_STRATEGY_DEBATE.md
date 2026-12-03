@@ -1,8 +1,8 @@
 # Publication & Palomar Strategy Debate (`Architecture E` Convergence)
 
 **Date:** 2026-12-03  
-**Mode:** Strictly isolated Two-Stage Unanchored Debate (separate from research Carbon High `ctx_ed7c23ab9489` and research Codex `ctx_1630a0e6b157`, preserving the Publication–Research Context Firewall).  
-**Isolated Publication Debate Partner:** `antigravity / gemini-4-carbon-high` (`dispatchId=ctx_da70b2961624` -> `ctx_c2de1b7115c8`).
+**Mode:** Strictly isolated Two-Stage Unanchored Debate (separate from ongoing research sessions, preserving the Publication–Research Context Firewall).  
+**Isolated Publication Debate Partner:** `antigravity / gemini-4-carbon-high` (fresh isolated publication-strategy session).
 
 ## Stage 1 — Unanchored Raw-Facts-Only Divergence
 - **Raw facts provided (zero pre-seeded options or recommendations):** External publication status of Paper 1 (Zenodo v1.0.0 `10.5281/zenodo.24756008`, GitHub `9b04380`, not yet on Hexagon/arXiv/journals), exact 6 official Palomar server findings rejecting `9b04380`, exact Cycle 1–3A and Cycle 3B–5 verified inventories, and author's immediate post-Cycle 5 research pause.
