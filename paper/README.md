@@ -45,7 +45,7 @@ Every claim, theorem, table, and figure in `paper/main.tex` maps directly to imm
 
 ## 3. Reproduction & Verification Commands
 
-Run all commands from the repository root `/Users/mingyu/project-kelvin`:
+Run all commands from the repository root (`project-kelvin/`):
 
 ### A. Regenerate All 4 Figures (PDF + 300-DPI PNG)
 ```bash

@@ -1,0 +1,18 @@
+=== Lean 4 Axiom Audit for Spec S14 (A15 Universal-Cover Rigidity) ===
+'KelvinFoam.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KelvinFoam.A15UC.a15Inf_isolatedZ12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KelvinFoam.A15UC.a15Inf_meridionalHexWaist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KelvinFoam.A15UC.a15Inf_universal_covering_preserves_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KelvinFoam.A15UC.a15Inf_universal_covering_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KelvinFoam.A15UC.a15Inf_universal_covering_local_cell_bij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KelvinFoam.A15UC.a15Inf_universal_covering_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KelvinFoam.A15UC.every_nonempty_connected_model_covered_by_a15Inf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+=== Grep audit for sorry / admit / native_decide / axiom (all occurrences; docstrings only) ===
+KelvinFoam/A15UniversalCoverData.lean:18:/-- Balanced binary tree for `O(log n)` pure-kernel lookup (zero `native_decide`!). -/
+KelvinFoam/A15UniversalCover.lean:11:Zero external dependencies, zero `sorry`, zero `native_decide` (pure Lean 4 kernel proofs only).
+KelvinFoam/A15UniversalCoverTheorem.lean:10:Zero external dependencies, zero `sorry`, zero `native_decide` (pure Lean 4 kernel proofs only).

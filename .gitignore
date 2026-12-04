@@ -32,5 +32,7 @@ vendor/
 # OS / Editor
 .DS_Store
 .vscode/.ropeproject
+
+# Local agent workflow docs (keep untracked in public tree)
 AGENTS.md
 docs/RESEARCH_PROTOCOL.md

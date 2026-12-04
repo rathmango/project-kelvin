@@ -1,0 +1,275 @@
+{
+  "schema": "palomar-local-preflight-v1",
+  "checked_at": "2026-12-03T05:48:47Z",
+  "status": "pass",
+  "upstream_pins": {
+    "PalomarPolicy": "4edd8c6c26840049501177ee876baa45d4cb998b",
+    "PalomarSubmission": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+    "PalomarReviewer": "4acb103d4c37335bd2db9256e4bea2cd2a3d2bdd"
+  },
+  "source": {
+    "repo_root": "/Users/mingyu/project-kelvin",
+    "project_path": "",
+    "commit": "58ef9d566c517eaab2d6537868a04c96e65ee949",
+    "branch": "paper2-release",
+    "dirty": true
+  },
+  "checks": {
+    "repository_hygiene": {
+      "files_scanned": 489,
+      "total_bytes": 94390147,
+      "compiled_artifacts": [],
+      "lfs_files": [],
+      "submodule_errors": []
+    },
+    "lean_sources": {
+      "files_checked": 11,
+      "module_required": true,
+      "maximum_lines": 10000,
+      "issues": []
+    },
+    "lean_execution": {
+      "lake_bin": "/Users/mingyu/.elan/bin/lake",
+      "lake_comparator": {
+        "command": [
+          "/Users/mingyu/.elan/bin/lake",
+          "comparator",
+          "--config",
+          "comparator.json",
+          "--paranoid",
+          "--inadvisably-no-sandbox"
+        ],
+        "bwrap_sandbox": false,
+        "returncode": 0,
+        "stdout": "Resolving dependencies\nBuilding Challenge\n⚠ [2/4] Replayed Challenge\nwarning: Challenge.lean:543:8: declaration uses `sorry`\nwarning: Challenge.lean:545:8: declaration uses `sorry`\nwarning: Challenge.lean:547:8: declaration uses `sorry`\nwarning: Challenge.lean:549:8: declaration uses `sorry`\nwarning: Challenge.lean:552:8: declaration uses `sorry`\nwarning: Challenge.lean:555:8: declaration uses `sorry`\nwarning: Challenge.lean:558:8: declaration uses `sorry`\nwarning: Challenge.lean:561:8: declaration uses `sorry`\nwarning: Challenge.lean:565:8: declaration uses `sorry`\nwarning: Challenge.lean:569:8: declaration uses `sorry`\nwarning: Challenge.lean:572:8: declaration uses `sorry`\nwarning: Challenge.lean:575:8: declaration uses `sorry`\nwarning: Challenge.lean:578:8: declaration uses `sorry`\nwarning: Challenge.lean:581:8: declaration uses `sorry`\nwarning: Challenge.lean:585:8: declaration uses `sorry`\nBuild completed successfully (4 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, KelvinFoam.z13_iso_0_valid, KelvinFoam.z13_iso_0_quad_ring, KelvinFoam.z13_iso_0_aut_order, KelvinFoam.z13_disk_peeling_unique, KelvinFoam.no_12v_41_510_61, KelvinFoam.no_11v_41_510, KelvinFoam.z13_quad_glues_to_z13, KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12, KelvinFoam.z13_cell_z12_pents_le_8, KelvinFoam.foam_z13_halo_pent_cap_derived, KelvinFoam.exact_hexagon_balance, KelvinFoam.strict_ring_n14_ge_n13, KelvinFoam.global_z12_pentagon_discharging_unconditional, KelvinFoam.global_z12_pentagon_discharging_strict_ring, KelvinFoam.strict_ring_zero_z12_mean_faces, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge\nBuilding Solution\nBuild completed successfully (10 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, KelvinFoam.z13_iso_0_valid, KelvinFoam.z13_iso_0_quad_ring, KelvinFoam.z13_iso_0_aut_order, KelvinFoam.z13_disk_peeling_unique, KelvinFoam.no_12v_41_510_61, KelvinFoam.no_11v_41_510, KelvinFoam.z13_quad_glues_to_z13, KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12, KelvinFoam.z13_cell_z12_pents_le_8, KelvinFoam.foam_z13_halo_pent_cap_derived, KelvinFoam.exact_hexagon_balance, KelvinFoam.strict_ring_n14_ge_n13, KelvinFoam.global_z12_pentagon_discharging_unconditional, KelvinFoam.global_z12_pentagon_discharging_strict_ring, KelvinFoam.strict_ring_zero_z12_mean_faces, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution\nRunning Lean paranoid kernel on solution\nLean paranoid kernel accepts the solution\nRunning lean4lean kernel on solution\n[anonymous]:thmDecl KelvinFoam.z13_disk_peeling_unique: lean4lean took 4953\n[anonymous]:thmDecl KelvinFoam.z13_iso_0_valid: lean4lean took 1022\nchecked 1765 declarations\nlean4lean kernel accepts the solution\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning con-leche kernel on solution\ncon-leche: accepted 1764 declarations (--verified)\ncon-leche kernel accepts the solution\nRunning con-ron kernel on solution\ncon-ron: accepted 1764 declarations (--verified)\ncon-ron kernel accepts the solution\nRunning Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!\n",
+        "stderr": "WARNING: Sandbox disabled, this run is not trustworthy.\ncon-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\n"
+      },
+      "axiom_audit": {
+        "declarations": {
+          "KelvinFoam.z13_iso_0_valid": [
+            "propext"
+          ],
+          "KelvinFoam.z13_iso_0_quad_ring": [],
+          "KelvinFoam.z13_iso_0_aut_order": [
+            "propext"
+          ],
+          "KelvinFoam.z13_disk_peeling_unique": [
+            "propext"
+          ],
+          "KelvinFoam.no_12v_41_510_61": [
+            "propext"
+          ],
+          "KelvinFoam.no_11v_41_510": [
+            "propext"
+          ],
+          "KelvinFoam.z13_quad_glues_to_z13": [
+            "propext"
+          ],
+          "KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12": [
+            "propext",
+            "Quot.sound"
+          ],
+          "KelvinFoam.z13_cell_z12_pents_le_8": [
+            "propext",
+            "Quot.sound"
+          ],
+          "KelvinFoam.foam_z13_halo_pent_cap_derived": [
+            "propext",
+            "Quot.sound"
+          ],
+          "KelvinFoam.exact_hexagon_balance": [
+            "propext",
+            "Quot.sound"
+          ],
+          "KelvinFoam.strict_ring_n14_ge_n13": [
+            "propext",
+            "Quot.sound"
+          ],
+          "KelvinFoam.global_z12_pentagon_discharging_unconditional": [
+            "propext",
+            "Quot.sound"
+          ],
+          "KelvinFoam.global_z12_pentagon_discharging_strict_ring": [
+            "propext",
+            "Quot.sound"
+          ],
+          "KelvinFoam.strict_ring_zero_z12_mean_faces": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "Working tree has uncommitted changes; official Palomar verifies an immutable 40-char Git commit.",
+    "Challenge file has 589 lines (> 300 lines mechanical auditability threshold).",
+    "Ran `lake comparator` with `--inadvisably-no-sandbox` on macOS (bwrap requires Linux namespaces); all kernels still checked the exported proof, and official Palomar Linux CI adds bwrap isolation."
+  ],
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "lean_toolchain_minimum": "v4.35.0-rc2",
+  "lakefile": {
+    "path": "lakefile.toml",
+    "format": "toml",
+    "sha256": "c18cbb67d1c692c64c316e37d1d9c70eaa294121852042f068b960b433d7ab00"
+  },
+  "comparator": {
+    "path": "comparator.json",
+    "sha256": "502431bb354eeee3b44d8707b923af6a6941f84462629e96b57494fdce03e1c5",
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+      "KelvinFoam.z13_iso_0_valid",
+      "KelvinFoam.z13_iso_0_quad_ring",
+      "KelvinFoam.z13_iso_0_aut_order",
+      "KelvinFoam.z13_disk_peeling_unique",
+      "KelvinFoam.no_12v_41_510_61",
+      "KelvinFoam.no_11v_41_510",
+      "KelvinFoam.z13_quad_glues_to_z13",
+      "KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12",
+      "KelvinFoam.z13_cell_z12_pents_le_8",
+      "KelvinFoam.foam_z13_halo_pent_cap_derived",
+      "KelvinFoam.exact_hexagon_balance",
+      "KelvinFoam.strict_ring_n14_ge_n13",
+      "KelvinFoam.global_z12_pentagon_discharging_unconditional",
+      "KelvinFoam.global_z12_pentagon_discharging_strict_ring",
+      "KelvinFoam.strict_ring_zero_z12_mean_faces"
+    ],
+    "definition_names": [],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "challenge": {
+    "path": "Challenge.lean",
+    "module": "Challenge",
+    "sha256": "04f51ac441aa5450423dd99dd7b2e25e689595ad144336b99cbe999dc84dcea3",
+    "lines": 589,
+    "bytes": 23099,
+    "direct_imports": [],
+    "trust_level": "high"
+  },
+  "solution": {
+    "path": "Solution.lean",
+    "module": "Solution",
+    "sha256": "06a14b979b4440331ec3a45af99bd4b6f50cf68a9153c30fecd10a66967e1d86"
+  },
+  "license": {
+    "path": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "declared_identifier": "Apache-2.0",
+    "local_check": "match"
+  },
+  "formalization": {
+    "path": "formalization.yaml",
+    "sha256": "415de50d8e590d1049ad18c618c5d85372de2cc20dc0cff151603c19cabd5b86",
+    "valid": true,
+    "project_name": "Project Kelvin: Kernel-Checked Combinatorial Z13 Uniqueness Run and Pure-Alphabet 3D Foam Halo Obstructions",
+    "declared_license": "Apache-2.0",
+    "classification": {
+      "arxiv": [
+        "math.MG",
+        "math.CO",
+        "cs.LO"
+      ],
+      "msc2020": [
+        "52B10",
+        "52B05",
+        "52C17",
+        "05C10",
+        "68V20"
+      ]
+    },
+    "provenance": {
+      "result_origin": "original",
+      "repository_role": "substantive-development",
+      "responsible_maintainers": [
+        {
+          "name": "Mingyu Jeong"
+        }
+      ],
+      "mathematical_sources": [
+        {
+          "title": "Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial Z13 Halo Obstructions",
+          "authors": [
+            {
+              "name": "Mingyu Jeong"
+            }
+          ],
+          "relationship": "other",
+          "identifier": "doi:10.5281/zenodo.24756008",
+          "location": "https://github.com/rathmango/project-kelvin/blob/main/paper/main.tex",
+          "note": "Companion manuscript (Section 5 presents the Lean 4 combinatorial theorems formalized here). This Palomar submission covers strictly Section 5's Lean 4 theorems (KelvinFoam.Z13Unique and KelvinFoam.Z13Halo); the exact-rational Python PL upper bounds (Section 4), Surface Evolver continuum computations (Section 3), and Laguerre search (Section 6) of paper/main.tex are verified outside Lean and are intentionally excluded from Challenge.lean.",
+          "license": "Apache-2.0",
+          "author_endorsement": "participated",
+          "type": "original-proof"
+        },
+        {
+          "title": "On the division of space with minimum partitional area",
+          "authors": [
+            {
+              "name": "William Thomson (Lord Kelvin)"
+            }
+          ],
+          "relationship": "background",
+          "identifier": "doi:10.1080/14786448708628135",
+          "location": "Philosophical Magazine 24(151), 503-514 (1887)",
+          "note": "Poses the 3D Kelvin problem of equal-volume minimal-area space partitioning.",
+          "type": "paper"
+        },
+        {
+          "title": "A counter-example to Kelvin's conjecture on minimal surfaces",
+          "authors": [
+            {
+              "name": "Denis Weaire"
+            },
+            {
+              "name": "Robert Phelan"
+            }
+          ],
+          "relationship": "background",
+          "identifier": "doi:10.1080/09500839408241577",
+          "location": "Philosophical Magazine Letters 69(2), 107-110 (1994)",
+          "note": "Introduces the A15 (2 x Z12 + 6 x Z14) equal-volume foam counterexample to Kelvin.",
+          "type": "paper"
+        },
+        {
+          "title": "A new counter-example to Kelvin's conjecture on minimal surfaces",
+          "authors": [
+            {
+              "name": "Ruggero Gabbrielli"
+            }
+          ],
+          "relationship": "background",
+          "identifier": "doi:10.1080/09500830903022651",
+          "location": "Philosophical Magazine Letters 89(8), 483-491 (2009)",
+          "note": "Constructs the first non-TCP Z13(1,10,2)-bearing Kelvin counterexample (P42a).",
+          "type": "paper"
+        },
+        {
+          "title": "Space fullerenes: a computer search for new Frank-Kasper structures",
+          "authors": [
+            {
+              "name": "Mathieu Dutour Sikirić"
+            },
+            {
+              "name": "Olaf Delgado-Friedrichs"
+            },
+            {
+              "name": "Michel Deza"
+            }
+          ],
+          "relationship": "background",
+          "identifier": "doi:10.1107/S0108767310022932",
+          "location": "Acta Crystallographica Section A 66(5), 602-615 (2010)",
+          "note": "Background taxonomy of Frank-Kasper space fullerenes.",
+          "type": "paper"
+        }
+      ],
+      "related_formalizations": []
+    }
+  }
+}

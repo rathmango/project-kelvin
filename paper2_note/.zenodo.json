@@ -1,0 +1,46 @@
+{
+  "title": "Exact-Rational Non-Laguerre 4D Lifting Certificates, Independent N56 Verification, and a Blind-Sigma-Calibrated 178-Family Wyckoff Soft-Sphere Foam Survey (Project Kelvin \u2014 Group 4 Archival Technical Note)",
+  "upload_type": "publication",
+  "publication_type": "technicalnote",
+  "description": "<p>Standalone companion archival technical note documenting three independently audited non-<code>A15</code> exploratory datasets from Cycles 3B\u20135 of Project Kelvin (supporting Paper 1 Zenodo concept DOI <code>10.5281/zenodo.24756007</code>, published v1.0.0 version DOI <code>10.5281/zenodo.24756008</code>, and Paper 2): (1) affine 4D Aurenhammer lifting-height LP with exact-Q witness &amp; Farkas verification, exact-Q Tier-3 regularity proof of <code>s9b_nr_014</code> (+0.181617 power gap across 53,480 non-incident periodic images), and 19/20 strictly topology-locked Surface Evolver pinch collapse (<code>S9-B</code>/<code>S13</code>, audited in <code>V4B</code>/<code>V5A</code>); (2) independent primitive-cell (<em>N</em><sub>prim</sub> = 38, <em>I</em>4<sub>1</sub>/<em>amd</em>) verification of <code>N56</code> (originally archived as <code>N56.cgd</code> by Dutour Sikiri&#x107; et al. and evaluated as a foam candidate in Kim's catalog v1.3.0; 0/512 directed edge diff vs. <code>N56.cgd</code>, fixed-lattice <em>p</em>=4/<em>r</em>=2 5.29400647, 1D strain quadratic estimate ~5.294000 at <em>c/a</em> ~ 9.422, confirming <em>s</em><sup>2</sup><em>t</em> &lt; <code>N56</code> &lt; &sigma;, audited in <code>V4B</code>); and (3) a blind-&sigma;-calibrated 178-family (4\u20139 DOF) crystallographic Wyckoff soft-sphere survey across 22,784 starts, blindly recovering &sigma; (5.294305) and separate control <code>C14</code> (5.324283) with zero templates while finding zero non-&sigma; TCP foams &lt; 5.2920 and zero non-TCP finalists &lt; 5.3020 (with full <code>V6A-5</code>\u2013<code>V6A-7</code> caveats disclosed).</p>",
+  "creators": [
+    {
+      "name": "Jeong, Mingyu",
+      "affiliation": "Independent Researcher, South Korea",
+      "orcid": "0009-0004-7781-2004"
+    }
+  ],
+  "access_right": "open",
+  "license": "apache-2.0",
+  "keywords": [
+    "Kelvin problem",
+    "non-Laguerre triangulation",
+    "Aurenhammer lifting",
+    "Farkas certificate",
+    "Frank-Kasper foam N56",
+    "Wyckoff soft-sphere search"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/rathmango/project-kelvin",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24779921",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24756007",
+      "relation": "references",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    }
+  ],
+  "language": "eng",
+  "version": "1.0.0",
+  "notes": "Companion archival technical note to Project Kelvin Paper 2 (Zenodo only; intentionally separated from Paper 2 to preserve pure-A15 focus and document exploratory negative/null results transparently)."
+}

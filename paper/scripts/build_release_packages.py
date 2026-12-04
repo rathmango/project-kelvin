@@ -19,6 +19,7 @@ Also verifies:
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import shutil
 import subprocess
@@ -145,11 +146,13 @@ def main() -> None:
 
     # 5. Build arxiv_submission.tar.gz (POSIX tar: main.tex, main.bbl, figures/fig1..4.pdf)
     arxiv_tar = RELEASE / "arxiv_submission.tar.gz"
-    with tarfile.open(arxiv_tar, "w:gz", format=tarfile.USTAR_FORMAT) as tf:
-        add_to_tar(tf, PAPER / "main.tex", "main.tex")
-        add_to_tar(tf, PAPER / "main.bbl", "main.bbl")
-        for f in FIG_PDFS:
-            add_to_tar(tf, FIGS / f, f"figures/{f}")
+    with arxiv_tar.open("wb") as raw_f:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw_f, mtime=1735689600) as gz_f:
+            with tarfile.open(fileobj=gz_f, mode="w", format=tarfile.USTAR_FORMAT) as tf:
+                add_to_tar(tf, PAPER / "main.tex", "main.tex")
+                add_to_tar(tf, PAPER / "main.bbl", "main.bbl")
+                for f in FIG_PDFS:
+                    add_to_tar(tf, FIGS / f, f"figures/{f}")
 
     # 6. Build overleaf_project.zip
     ol_zip = RELEASE / "overleaf_project.zip"

@@ -103,7 +103,10 @@ theorem dimer_no_adj_hex_implies_twisted (rot : Fin 4)
     exact absurd hk (hNo66 k)
   · omega
 
-/-- A finite cell-simple pure-alphabet 3D periodic foam cover over `{Z12, Z13_iso_0, Z14(0,12,2)}`. -/
+/-- Abstract finite incidence record over `{Z12, Z13_iso_0, Z14(0,12,2)}` carrying assumed local
+    quad-partner and equatorial/pentagonal compatibility fields. Note: `quadPartner_ne` forbids
+    self-quad partners, whereas `eqNbr` and `pentNbr` do not forbid self-incidence and no
+    Euclidean/periodic geometric realization or extraction map is encoded inside Lean. -/
 structure PureCellSimpleFoam (N : Nat) where
   ctype : Fin N → CellType
   quadPartner : (c : Fin N) → ctype c = .Z13 → Fin N

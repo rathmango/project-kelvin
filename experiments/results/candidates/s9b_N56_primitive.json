@@ -1,0 +1,53 @@
+{
+  "id": "s9b_N56_primitive",
+  "name": "N56 TCP Foam (I4_1/amd, N=38 prim, V4B Verified)",
+  "family": "Frank-Kasper / TCP (Dutour Sikiric et al. 2010 / Kim 2026)",
+  "category": "candidate",
+  "space_group": "I4_1/amd (#141, origin 2)",
+  "n_cells": 38,
+  "S_cell": 5.2940064677,
+  "S_cell_linear_ub": 5.29403453359,
+  "A_sphere": 1.0947131702579932,
+  "Q_iso": 0.7622525122577743,
+  "mean_faces": 13.473684210526315,
+  "cell_types_summary": "12 \u00d7 Z12, 22 \u00d7 Z14, 4 \u00d7 Z15 (228 pent, 28 hex physical faces)",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V4B_cycle3b_audit.md",
+  "mesh_cells_json": "structures/candidates/s9b_N56_primitive_cells.json",
+  "geom_audit_json": "experiments/results/S9B_N56_primitive_r2_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 1,
+      "facets": 5232,
+      "S_cell": 5.29448002273,
+      "max_vol_err": 1.55e-11
+    },
+    {
+      "level": 2,
+      "facets": 20928,
+      "S_cell": 5.294119652315,
+      "max_vol_err": 2.25e-12
+    },
+    {
+      "level": 3,
+      "facets": 83712,
+      "S_cell": 5.29403453359,
+      "max_vol_err": 9.95e-14
+    }
+  ],
+  "convergence_m2": [
+    {
+      "level": 1,
+      "facets": 5232,
+      "S_cell": 5.294006472261,
+      "max_vol_err": 2.49e-14
+    },
+    {
+      "level": 2,
+      "facets": 20928,
+      "S_cell": 5.294006467714,
+      "max_vol_err": 3.51e-14
+    }
+  ],
+  "notes": "Independently verified in V4B (Codex gpt-6.2-sol xhigh fallback): Exact 512/512 directed periodic contact graph match to Dutour Sikiric et al. (2010) / Kim v1.3 N56.cgd (SHA-256 9111700b...). At archived optimized lattice (c/a = 9.45328348), independent M1/r3 PL = 5.29403453359 (0/565,860 improper intersections, max vol err 9.95e-14), Lagrange p4/r1 = 5.2940064723, p4/r2 = 5.2940064677 (agreement 5e-9). Residual tetragonal stress detected in V4B: volume-preserving strain h = -0.001 drops p4/r1 to 5.2940019240 (quadratic estimate ~5.29399996 [E], consistent with Kim SE extrapolation 5.294000). Confirms ordering s^2t (5.2930128) < N56 (5.29400) < sigma (5.294196); does NOT beat Weaire-Phelan (5.28833899)."
+}

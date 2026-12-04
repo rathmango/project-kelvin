@@ -1,0 +1,6257 @@
+{
+  "spec_id": "S9B_part3_highsym_wyckoff_and_kim_n56",
+  "timestamp_utc": "2026-12-02T14:48:55Z",
+  "elapsed_s": 1466.16,
+  "kim_n56_independent_audit": {
+    "name": "N56",
+    "space_group": "I4_1/amd (#141)",
+    "N_primitive": 38,
+    "N_conventional": 76,
+    "cell_inventory_primitive": {
+      "12": 12,
+      "14": 22,
+      "15": 4
+    },
+    "mean_faces": 13.473684210526315,
+    "half_face_gon_hist": {
+      "5": 228,
+      "6": 28
+    },
+    "cgd_ca_ratio": 9.438661816844514,
+    "opt_ca_ratio": 9.453283484788052,
+    "opt_wyckoff_vec": [
+      9.453283484788052,
+      0.15226836015766387,
+      0.24738584758622706,
+      0.6518332036098702,
+      0.42886612090571874,
+      0.45444355213956844,
+      0.26432816613854715,
+      0.01067766077134897,
+      0.2051847648611187
+    ],
+    "S_Lag_cgd": 5.302356100117178,
+    "S_Lag_opt": 5.301770514708004,
+    "fe_file": "structures/candidates/s9b_N56_primitive.fe",
+    "kim_2026_catalog_reference_S": {
+      "cost_r2": 5.294468,
+      "cost_r3": 5.294202,
+      "cost_r4": 5.294123,
+      "cost_extrapolated": 5.294032
+    },
+    "independent_se_audit": {
+      "se_ok": true,
+      "S_r1": 5.29448002273,
+      "vol_err_r1": 1.55e-11,
+      "S_r2": 5.294119787216,
+      "vol_err_r2": 3.718e-13,
+      "S_r3": 5.294034539656,
+      "vol_err_r3": 6.04e-14,
+      "verify_mesh_geometry_ok": true,
+      "verify_mesh_geometry_line": "VERIFIED out_r3.dmp: S_cell=5.294034539656 A_sphere=1.094718975 doubling=1.999999999999996 maxVerr=4.796e-14 sumVerr=0.000e+00 all_ok=True",
+      "S_p2_r1": 5.294010141248,
+      "vol_err_p2_r1": 1.779e-13,
+      "S_p3_r1": 5.294006587456,
+      "vol_err_p3_r1": 2.407e-13,
+      "S_p4_r1_rd1": 5.294006480732,
+      "vol_err_p4_r1_rd1": 2.176e-14,
+      "S_p4_r1_rd2": 5.294006474257,
+      "vol_err_p4_r1_rd2": 2.087e-14,
+      "S_p4_r1_rd3": 5.294006472734,
+      "vol_err_p4_r1_rd3": 1.11e-14,
+      "p4_rd2_rd3_diff": 1.523000392467111e-09
+    }
+  },
+  "highsym_wyckoff_sweep_N16_to_64": {
+    "n_families_tested": 171,
+    "n_families_converged": 152,
+    "by_system": {
+      "cubic": 77,
+      "tetragonal": 44,
+      "hexagonal": 30,
+      "rhombohedral": 20
+    },
+    "n_tcp_converged": 1,
+    "n_nontcp_converged": 151,
+    "n_se_relaxed": 16,
+    "best_nontcp_se_r2": 5.341646903637,
+    "best_nontcp_family": "I4_1_amd_16f+16f+16h+4b+8e",
+    "best_tcp_se_r2": 5.294307382797,
+    "best_tcp_family": "P4_2_mnm_2a+4f+8i+8i+8j",
+    "n_nontcp_below_53020": 0,
+    "n_tcp_below_52935": 0,
+    "se_polished_candidates": [
+      {
+        "family_id": "P4_2_mnm_2a+4f+8i+8i+8j",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "4f",
+          "8i",
+          "8i",
+          "8j"
+        ],
+        "N_target": 30,
+        "n_dof": 8,
+        "converged": true,
+        "S_Lag": 5.3013377262031955,
+        "is_tcp": true,
+        "z_hist": {
+          "12": 10,
+          "14": 16,
+          "15": 4
+        },
+        "gon_hist": {
+          "5": 180,
+          "6": 22
+        },
+        "mean_faces": 13.466666666666667,
+        "opt_vec": [
+          0.5243131425780373,
+          0.3952420299908357,
+          0.46612927721088004,
+          0.12634139206145883,
+          0.7467489667061502,
+          0.06733306473174772,
+          0.18287551637192426,
+          0.2512167773461844
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.294644806296,
+          "vol_err_r1": 1.069e-13,
+          "S_r2": 5.294307382797,
+          "vol_err_r2": 2.056e-13,
+          "S_r3": 5.29422382418,
+          "vol_err_r3": 8.105e-15,
+          "verify_mesh_geometry_ok": true,
+          "verify_mesh_geometry_line": "VERIFIED out_r3.dmp: S_cell=5.294223824180 A_sphere=1.094758116 doubling=1.999999999999992 maxVerr=1.166e-14 sumVerr=8.290e-16 all_ok=True",
+          "S_p2_r1": 5.294199084237,
+          "vol_err_p2_r1": 2.162e-13,
+          "S_p3_r1": 5.294195847358,
+          "vol_err_p3_r1": 2.975e-14,
+          "S_p4_r1_rd1": 5.29419575219,
+          "vol_err_p4_r1_rd1": 1.721e-14,
+          "S_p4_r1_rd2": 5.294195748001,
+          "vol_err_p4_r1_rd2": 2.254e-14,
+          "S_p4_r1_rd3": 5.294195747014,
+          "vol_err_p4_r1_rd3": 4.052e-14,
+          "p4_rd2_rd3_diff": 9.869998152112203e-10,
+          "saved_fe": "structures/candidates/s9b_wyckoff_P4_2_mnm_2a+4f+8i+8i+8j.fe"
+        }
+      },
+      {
+        "family_id": "I4_1_amd_16f+16f+16h+4b+8e",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16f",
+          "16f",
+          "16h",
+          "4b",
+          "8e"
+        ],
+        "N_target": 30,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.361850955523748,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 8,
+          "14": 18,
+          "16": 4
+        },
+        "gon_hist": {
+          "4": 22,
+          "5": 144,
+          "6": 32,
+          "7": 8
+        },
+        "mean_faces": 13.733333333333333,
+        "opt_vec": [
+          0.8919979319477342,
+          0.1270157679062207,
+          0.37522203201487053,
+          0.5163771393038169,
+          0.2229561511222116,
+          0.6731499904150906
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.342841864671,
+          "vol_err_r1": 1.543e-11,
+          "S_r2": 5.341646903637,
+          "vol_err_r2": 2.065e-12,
+          "verify_mesh_geometry_ok": true,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.341646903637 A_sphere=1.104564426 doubling=1.999999999999993 maxVerr=2.066e-12 sumVerr=9.474e-16 all_ok=True"
+        }
+      },
+      {
+        "family_id": "Im-3_8c+12d+12e",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8c",
+          "12d",
+          "12e"
+        ],
+        "N_target": 16,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.34537933827592,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 6,
+          "13": 6,
+          "18": 4
+        },
+        "gon_hist": {
+          "4": 39,
+          "5": 24,
+          "6": 48
+        },
+        "mean_faces": 13.875,
+        "opt_vec": [
+          0.24741655829920423,
+          0.2555800312287721
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.34345300802,
+          "vol_err_r1": 4.453e-12,
+          "S_r2": 5.342917714693,
+          "vol_err_r2": 1.055e-14,
+          "verify_mesh_geometry_ok": false,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.342917714693 A_sphere=1.104827209 doubling=2.000000000000004 maxVerr=1.155e-14 sumVerr=2.220e-16 all_ok=False"
+        }
+      },
+      {
+        "family_id": "R-3m_18f+18h+6c+6c+9d",
+        "space_group": "R-3m",
+        "system": "rhombohedral",
+        "centering": "R",
+        "orbits": [
+          "18f",
+          "18h",
+          "6c",
+          "6c",
+          "9d"
+        ],
+        "N_target": 19,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.3763340865954765,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 9,
+          "13": 6,
+          "14": 2,
+          "20": 2
+        },
+        "gon_hist": {
+          "4": 3,
+          "5": 108,
+          "6": 16
+        },
+        "mean_faces": 13.368421052631579,
+        "opt_vec": [
+          1.5073625276499198,
+          0.3088149988056316,
+          0.16572203907619787,
+          0.17030076584234283,
+          0.3424561057427432,
+          0.09001211783299952
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.365712667868,
+          "vol_err_r1": 1.227e-10,
+          "S_r2": 5.365229101778,
+          "vol_err_r2": 2.138e-12,
+          "verify_mesh_geometry_ok": true,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.365229101778 A_sphere=1.109440836 doubling=1.999999999999991 maxVerr=2.138e-12 sumVerr=5.610e-16 all_ok=True"
+        }
+      },
+      {
+        "family_id": "Pm-3n_2a+6c+24k",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "6c",
+          "24k"
+        ],
+        "N_target": 32,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.3849510775925005,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 2,
+          "14": 30
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 18,
+          "5": 132,
+          "6": 48
+        },
+        "mean_faces": 13.875,
+        "opt_vec": [
+          0.16689491571387383,
+          0.2892412381456473
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.368637389384,
+          "vol_err_r1": 2.934e-12,
+          "S_r2": 5.366541955854,
+          "vol_err_r2": 1.975e-11,
+          "verify_mesh_geometry_ok": false,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.366541955854 A_sphere=1.109712312 doubling=2.000000000000004 maxVerr=1.975e-11 sumVerr=4.441e-16 all_ok=False"
+        }
+      },
+      {
+        "family_id": "P4_2_mnm_2a+2b+8i+8j",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "2b",
+          "8i",
+          "8j"
+        ],
+        "N_target": 20,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.419664863758923,
+        "is_tcp": false,
+        "z_hist": {
+          "14": 12,
+          "15": 8
+        },
+        "gon_hist": {
+          "4": 40,
+          "5": 64,
+          "6": 20,
+          "7": 16,
+          "8": 4
+        },
+        "mean_faces": 14.4,
+        "opt_vec": [
+          0.9553805391612935,
+          0.1113814804457935,
+          0.401942619668364,
+          0.25368348891279463,
+          0.32405901799417863
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.392791082242,
+          "vol_err_r1": 1.469e-10,
+          "S_r2": 5.390148740788,
+          "vol_err_r2": 5.148e-13,
+          "verify_mesh_geometry_ok": true,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.390148740788 A_sphere=1.114593806 doubling=1.999999999999998 maxVerr=5.274e-13 sumVerr=3.553e-16 all_ok=True"
+        }
+      },
+      {
+        "family_id": "I4_1_amd_8e+16g+16h",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "8e",
+          "16g",
+          "16h"
+        ],
+        "N_target": 20,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.424177760154674,
+        "is_tcp": false,
+        "z_hist": {
+          "13": 8,
+          "14": 8,
+          "15": 4
+        },
+        "gon_hist": {
+          "3": 4,
+          "4": 26,
+          "5": 80,
+          "6": 12,
+          "7": 16
+        },
+        "mean_faces": 13.8,
+        "opt_vec": [
+          1.0162141908665108,
+          0.10531182063870936,
+          0.1881402122863456,
+          0.4304944820692933,
+          0.3863664446416727
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.399315670268,
+          "vol_err_r1": 1.488e-14,
+          "S_r2": 5.39711004696,
+          "vol_err_r2": 2.576e-14,
+          "verify_mesh_geometry_ok": true,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.397110046960 A_sphere=1.116033289 doubling=1.999999999999995 maxVerr=1.354e-14 sumVerr=3.553e-16 all_ok=True"
+        }
+      },
+      {
+        "family_id": "I4_1_amd_8c+8e+16g",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "8c",
+          "8e",
+          "16g"
+        ],
+        "N_target": 16,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.432627244737598,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 8,
+          "13": 4,
+          "16": 4
+        },
+        "gon_hist": {
+          "4": 34,
+          "5": 48,
+          "6": 16,
+          "7": 8
+        },
+        "mean_faces": 13.25,
+        "opt_vec": [
+          0.8531781549434305,
+          0.094090799757453,
+          0.338880425217752
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.404431804121,
+          "vol_err_r1": 3.697e-11,
+          "S_r2": 5.402909647273,
+          "vol_err_r2": 8.987e-13,
+          "verify_mesh_geometry_ok": true,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.402909647273 A_sphere=1.117232551 doubling=2.000000000000001 maxVerr=8.996e-13 sumVerr=4.441e-16 all_ok=True"
+        }
+      },
+      {
+        "family_id": "I4_132_12c+16e+24f",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12c",
+          "16e",
+          "24f"
+        ],
+        "N_target": 26,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.445574871280168,
+        "is_tcp": false,
+        "z_hist": {
+          "14": 18,
+          "16": 8
+        },
+        "gon_hist": {
+          "4": 54,
+          "5": 96,
+          "6": 16,
+          "8": 24
+        },
+        "mean_faces": 14.615384615384615,
+        "opt_vec": [
+          0.4666378716372076,
+          0.40004994468888877
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.413909384476,
+          "vol_err_r1": 7.2e-11,
+          "S_r2": 5.41056460027,
+          "vol_err_r2": 1.452e-12,
+          "verify_mesh_geometry_ok": true,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.410564600270 A_sphere=1.118815469 doubling=1.999999999999998 maxVerr=1.448e-12 sumVerr=1.230e-15 all_ok=True"
+        }
+      },
+      {
+        "family_id": "Ia-3d_16b+24d",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16b",
+          "24d"
+        ],
+        "N_target": 20,
+        "n_dof": 0,
+        "converged": true,
+        "S_Lag": 5.465053016779984,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 12,
+          "17": 8
+        },
+        "gon_hist": {
+          "4": 48,
+          "5": 24,
+          "6": 68
+        },
+        "mean_faces": 14.0,
+        "opt_vec": [],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.429180587261,
+          "vol_err_r1": 3.298e-11,
+          "S_r2": 5.426421591406,
+          "vol_err_r2": 1.403e-11,
+          "verify_mesh_geometry_ok": false,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.426421591406 A_sphere=1.122094433 doubling=1.999999999999999 maxVerr=1.404e-11 sumVerr=1.243e-15 all_ok=False"
+        }
+      },
+      {
+        "family_id": "Im-3_12d+12d+24g+8c",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12d",
+          "12d",
+          "24g",
+          "8c"
+        ],
+        "N_target": 28,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.465677469686882,
+        "is_tcp": false,
+        "z_hist": {
+          "13": 6,
+          "14": 18,
+          "18": 4
+        },
+        "gon_hist": {
+          "4": 63,
+          "5": 84,
+          "6": 24,
+          "7": 24,
+          "8": 6
+        },
+        "mean_faces": 14.357142857142858,
+        "opt_vec": [
+          0.3763533747908069,
+          0.18778929591146454,
+          0.3081831965843442,
+          0.30721423759064415
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.437636110182,
+          "vol_err_r1": 1.324e-08,
+          "S_r2": 5.434483621376,
+          "vol_err_r2": 1.836e-12,
+          "verify_mesh_geometry_ok": true,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.434483621376 A_sphere=1.123761527 doubling=1.999999999999998 maxVerr=1.829e-12 sumVerr=8.882e-16 all_ok=True"
+        }
+      },
+      {
+        "family_id": "I4_132_8a+16e+24f",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8a",
+          "16e",
+          "24f"
+        ],
+        "N_target": 24,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.483286798893116,
+        "is_tcp": false,
+        "z_hist": {
+          "14": 12,
+          "17": 12
+        },
+        "gon_hist": {
+          "3": 36,
+          "4": 48,
+          "5": 12,
+          "6": 62,
+          "8": 24,
+          "12": 4
+        },
+        "mean_faces": 15.5,
+        "opt_vec": [
+          0.31260393164279643,
+          0.3735085011809119
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.443779381655,
+          "vol_err_r1": 1.987e-14,
+          "S_r2": 5.437367635339,
+          "vol_err_r2": 3.142e-14,
+          "verify_mesh_geometry_ok": false,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.437367635339 A_sphere=1.124357894 doubling=1.999999999999999 maxVerr=2.487e-14 sumVerr=5.921e-16 all_ok=False"
+        }
+      },
+      {
+        "family_id": "I4_1_amd_16h+16h+8c+8e",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16h",
+          "16h",
+          "8c",
+          "8e"
+        ],
+        "N_target": 24,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.518574481060556,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 4,
+          "15": 8,
+          "16": 4,
+          "17": 8
+        },
+        "gon_hist": {
+          "3": 40,
+          "4": 24,
+          "5": 32,
+          "6": 48,
+          "7": 24,
+          "8": 16
+        },
+        "mean_faces": 15.333333333333334,
+        "opt_vec": [
+          2.5121164681767336,
+          0.5044860595667695,
+          0.1694181728348927,
+          0.4073212048227308,
+          0.43836242554767746,
+          0.05793877748154305
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.459434649857,
+          "vol_err_r1": 2.121e-14,
+          "S_r2": 5.455024634594,
+          "vol_err_r2": 1.954e-14,
+          "verify_mesh_geometry_ok": false,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.455024634594 A_sphere=1.128009070 doubling=1.999999999999994 maxVerr=2.587e-14 sumVerr=1.480e-15 all_ok=False"
+        }
+      },
+      {
+        "family_id": "P4_2_mnm_2b+4c+4f+4g+8j",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "2b",
+          "4c",
+          "4f",
+          "4g",
+          "8j"
+        ],
+        "N_target": 22,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.506452677822302,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 4,
+          "12": 6,
+          "16": 12
+        },
+        "gon_hist": {
+          "4": 40,
+          "5": 56,
+          "6": 54,
+          "7": 4
+        },
+        "mean_faces": 14.0,
+        "opt_vec": [
+          1.3659853217630786,
+          0.2529631063896467,
+          0.11762025211201474,
+          0.13989863514198625,
+          0.259160371180323
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.458392401243,
+          "vol_err_r1": 5.843e-13,
+          "S_r2": 5.455180107065,
+          "vol_err_r2": 5.44e-15,
+          "verify_mesh_geometry_ok": true,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.455180107065 A_sphere=1.128041219 doubling=1.999999999999993 maxVerr=6.106e-15 sumVerr=4.845e-16 all_ok=True"
+        }
+      },
+      {
+        "family_id": "P4_2_mnm_4f+4g+8j",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4f",
+          "4g",
+          "8j"
+        ],
+        "N_target": 16,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.498351295237355,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 4,
+          "15": 8,
+          "17": 4
+        },
+        "gon_hist": {
+          "4": 40,
+          "5": 32,
+          "6": 36,
+          "8": 8
+        },
+        "mean_faces": 14.5,
+        "opt_vec": [
+          1.6871433895997443,
+          0.31519538053242385,
+          0.11172867847161119,
+          0.1691646630882483,
+          0.2283294356388878
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.460618526843,
+          "vol_err_r1": 1.887e-15,
+          "S_r2": 5.455234302831,
+          "vol_err_r2": 3.664e-15,
+          "verify_mesh_geometry_ok": false,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.455234302831 A_sphere=1.128052426 doubling=2.000000000000004 maxVerr=5.107e-15 sumVerr=2.220e-16 all_ok=False"
+        }
+      },
+      {
+        "family_id": "I4_1_amd_16g+16h+4b+8e",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16g",
+          "16h",
+          "4b",
+          "8e"
+        ],
+        "N_target": 22,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.512573661257697,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 2,
+          "14": 8,
+          "15": 12
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 32,
+          "5": 56,
+          "6": 40,
+          "7": 16
+        },
+        "mean_faces": 14.181818181818182,
+        "opt_vec": [
+          1.0553024578257912,
+          0.3055613175480197,
+          0.5462500757206392,
+          0.12985995844609594,
+          0.10327982139851694
+        ],
+        "se_relaxation": {
+          "se_ok": true,
+          "S_r1": 5.462204454185,
+          "vol_err_r1": 2.776e-14,
+          "S_r2": 5.458258291249,
+          "vol_err_r2": 2.554e-14,
+          "verify_mesh_geometry_ok": true,
+          "verify_mesh_geometry_line": "VERIFIED out_r2.dmp: S_cell=5.458258291249 A_sphere=1.128677737 doubling=2.000000000000008 maxVerr=2.509e-14 sumVerr=3.230e-16 all_ok=True"
+        }
+      }
+    ],
+    "all_families": [
+      {
+        "family_id": "Fd-3m_16c+16d+32e",
+        "space_group": "Fd-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "16c",
+          "16d",
+          "32e"
+        ],
+        "N_target": 16,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 5.832176023297543,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 8,
+          "18": 8
+        },
+        "gon_hist": {
+          "4": 48,
+          "6": 60
+        },
+        "mean_faces": 13.5,
+        "opt_vec": [
+          0.29858814257743155
+        ]
+      },
+      {
+        "family_id": "Fd-3m_16c+16d+8b+96g",
+        "space_group": "Fd-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "16c",
+          "16d",
+          "8b",
+          "96g"
+        ],
+        "N_target": 34,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.728085988636848,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 4,
+          "10": 24,
+          "18": 4,
+          "28": 2
+        },
+        "gon_hist": {
+          "4": 132,
+          "5": 36,
+          "6": 32
+        },
+        "mean_faces": 11.764705882352942,
+        "opt_vec": [
+          0.20437658448899354,
+          0.3634878128836619
+        ]
+      },
+      {
+        "family_id": "Fd-3m_16c+32e+8b+96g",
+        "space_group": "Fd-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "16c",
+          "32e",
+          "8b",
+          "96g"
+        ],
+        "N_target": 38,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.703888145327838,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 24,
+          "12": 6,
+          "15": 8
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 48,
+          "5": 120,
+          "6": 12,
+          "7": 12
+        },
+        "mean_faces": 11.368421052631579,
+        "opt_vec": [
+          0.1964960448324393,
+          0.3249843114128007,
+          0.18730702492462253
+        ]
+      },
+      {
+        "family_id": "Fd-3m_16c+32e+96g+96g",
+        "space_group": "Fd-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "16c",
+          "32e",
+          "96g",
+          "96g"
+        ],
+        "N_target": 60,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.6228101106018995,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 4,
+          "12": 48,
+          "15": 8
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 132,
+          "5": 144,
+          "6": 60
+        },
+        "mean_faces": 12.0,
+        "opt_vec": [
+          0.29866142189748357,
+          0.17731393427849668,
+          0.4265074012129077,
+          0.4958139149124404,
+          0.1304450059108904
+        ]
+      },
+      {
+        "family_id": "Fd-3m_16d+48f+8a+96g",
+        "space_group": "Fd-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "16d",
+          "48f",
+          "8a",
+          "96g"
+        ],
+        "N_target": 42,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.616329456835634,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 24,
+          "12": 18
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 96,
+          "5": 96,
+          "6": 12
+        },
+        "mean_faces": 10.857142857142858,
+        "opt_vec": [
+          0.49418598870323216,
+          0.19529923163900076,
+          0.3330244427696971
+        ]
+      },
+      {
+        "family_id": "Fd-3m_32e+32e+8b+96g",
+        "space_group": "Fd-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "32e",
+          "32e",
+          "8b",
+          "96g"
+        ],
+        "N_target": 42,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.597738213391385,
+        "is_tcp": false,
+        "z_hist": {
+          "13": 32,
+          "16": 2,
+          "19": 8
+        },
+        "gon_hist": {
+          "4": 96,
+          "5": 120,
+          "6": 68,
+          "7": 12,
+          "12": 4
+        },
+        "mean_faces": 14.285714285714286,
+        "opt_vec": [
+          0.2672722785645032,
+          0.03850239793462595,
+          0.42530050455532153,
+          0.5666059356463802
+        ]
+      },
+      {
+        "family_id": "Fd-3m_32e+32e+96g",
+        "space_group": "Fd-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "32e",
+          "32e",
+          "96g"
+        ],
+        "N_target": 40,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.972067952738209,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 32,
+          "18": 8
+        },
+        "gon_hist": {
+          "3": 48,
+          "4": 72,
+          "5": 48,
+          "6": 40,
+          "7": 24
+        },
+        "mean_faces": 11.6,
+        "opt_vec": [
+          0.3056686146742057,
+          0.012505632974599213,
+          0.48607389184388683,
+          0.03783572155027971
+        ]
+      },
+      {
+        "family_id": "Fd-3m_32e+48f+48f+48f",
+        "space_group": "Fd-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "32e",
+          "48f",
+          "48f",
+          "48f"
+        ],
+        "N_target": 44,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.81573387204583,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 8,
+          "15": 24,
+          "18": 12
+        },
+        "gon_hist": {
+          "4": 144,
+          "5": 144,
+          "6": 24,
+          "10": 24
+        },
+        "mean_faces": 15.272727272727273,
+        "opt_vec": [
+          0.25001011394707495,
+          0.2419378180532089,
+          0.5081713788454283,
+          0.3750606335195781
+        ]
+      },
+      {
+        "family_id": "Fd-3m_32e+8a+8b+96g",
+        "space_group": "Fd-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "32e",
+          "8a",
+          "8b",
+          "96g"
+        ],
+        "N_target": 36,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 6.061681755687823,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 24,
+          "12": 2,
+          "20": 2,
+          "22": 8
+        },
+        "gon_hist": {
+          "3": 48,
+          "4": 72,
+          "5": 36,
+          "6": 52,
+          "7": 12,
+          "12": 8
+        },
+        "mean_faces": 12.666666666666666,
+        "opt_vec": [
+          0.20512197784415637,
+          0.3375059819062747,
+          0.21725718168390995
+        ]
+      },
+      {
+        "family_id": "Fd-3m_32e+96g+96g",
+        "space_group": "Fd-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "32e",
+          "96g",
+          "96g"
+        ],
+        "N_target": 56,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.695676081146027,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 24,
+          "12": 24,
+          "16": 8
+        },
+        "gon_hist": {
+          "4": 192,
+          "5": 96,
+          "6": 28
+        },
+        "mean_faces": 11.285714285714286,
+        "opt_vec": [
+          0.4378513150997617,
+          0.26320031296273494,
+          0.14961192196657705,
+          0.1804363534636902,
+          0.3907299142516779
+        ]
+      },
+      {
+        "family_id": "Fd-3m_48f+48f+8a+8b",
+        "space_group": "Fd-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "48f",
+          "48f",
+          "8a",
+          "8b"
+        ],
+        "N_target": 28,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.697101210009452,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 4,
+          "14": 24
+        },
+        "gon_hist": {
+          "4": 120,
+          "5": 48,
+          "8": 12
+        },
+        "mean_faces": 12.857142857142858,
+        "opt_vec": [
+          0.47062283425626367,
+          0.2794411180455535
+        ]
+      },
+      {
+        "family_id": "Fm-3m_24d+24e+48g+48h+4b",
+        "space_group": "Fm-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "24d",
+          "24e",
+          "48g",
+          "48h",
+          "4b"
+        ],
+        "N_target": 36,
+        "n_dof": 3,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Fm-3m_24d+24e+48h+8c",
+        "space_group": "Fm-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "24d",
+          "24e",
+          "48h",
+          "8c"
+        ],
+        "N_target": 26,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.9218059345261045,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 12,
+          "12": 6,
+          "16": 6,
+          "18": 2
+        },
+        "gon_hist": {
+          "3": 60,
+          "4": 48,
+          "5": 24,
+          "6": 12,
+          "8": 12
+        },
+        "mean_faces": 12.0,
+        "opt_vec": [
+          0.28882776728559545,
+          0.3791606226640539
+        ]
+      },
+      {
+        "family_id": "Fm-3m_24d+32f+48g+8c",
+        "space_group": "Fm-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "24d",
+          "32f",
+          "48g",
+          "8c"
+        ],
+        "N_target": 28,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 7.075170162724463,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 12,
+          "10": 10,
+          "14": 6
+        },
+        "gon_hist": {
+          "3": 20,
+          "4": 96,
+          "6": 24
+        },
+        "mean_faces": 10.0,
+        "opt_vec": [
+          0.12047123842862362,
+          0.16697671386430085
+        ]
+      },
+      {
+        "family_id": "Fm-3m_24d+48i+96k",
+        "space_group": "Fm-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "24d",
+          "48i",
+          "96k"
+        ],
+        "N_target": 42,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.842303993843886,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 12,
+          "10": 30
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 180
+        },
+        "mean_faces": 9.714285714285714,
+        "opt_vec": [
+          0.37644111731175434,
+          0.39238031157677317,
+          0.23627188732877985
+        ]
+      },
+      {
+        "family_id": "Fm-3m_32f+48g+48i",
+        "space_group": "Fm-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "32f",
+          "48g",
+          "48i"
+        ],
+        "N_target": 32,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 6.6378701086626535,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 12,
+          "9": 20
+        },
+        "gon_hist": {
+          "3": 36,
+          "4": 96,
+          "6": 6
+        },
+        "mean_faces": 8.625,
+        "opt_vec": [
+          0.3184879281730615,
+          0.06737310056827121,
+          0.15141176752002747
+        ]
+      },
+      {
+        "family_id": "Fm-3m_32f+48g+96k",
+        "space_group": "Fm-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "32f",
+          "48g",
+          "96k"
+        ],
+        "N_target": 44,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.863603518546507,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 24,
+          "9": 8,
+          "11": 12
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 120,
+          "5": 36,
+          "6": 6
+        },
+        "mean_faces": 8.454545454545455,
+        "opt_vec": [
+          0.06485085844999555,
+          0.4342292819119351,
+          0.46088883401556735,
+          0.31114057449247046
+        ]
+      },
+      {
+        "family_id": "Fm-3m_48g+48h+96k",
+        "space_group": "Fm-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "48g",
+          "48h",
+          "96k"
+        ],
+        "N_target": 48,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.739094912004713,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 24,
+          "10": 12,
+          "11": 12
+        },
+        "gon_hist": {
+          "3": 72,
+          "4": 120,
+          "5": 24,
+          "6": 6
+        },
+        "mean_faces": 9.25,
+        "opt_vec": [
+          0.3926413540567514,
+          0.13774205916900872,
+          0.4171522582376515,
+          0.2957018002324828
+        ]
+      },
+      {
+        "family_id": "Fm-3m_4b+24d+48i",
+        "space_group": "Fm-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "4b",
+          "24d",
+          "48i"
+        ],
+        "N_target": 18,
+        "n_dof": 1,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Fm-3m_4b+24e+48i",
+        "space_group": "Fm-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "4b",
+          "24e",
+          "48i"
+        ],
+        "N_target": 18,
+        "n_dof": 2,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Fm-3m_4b+32f+48g",
+        "space_group": "Fm-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "4b",
+          "32f",
+          "48g"
+        ],
+        "N_target": 20,
+        "n_dof": 2,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Fm-3m_8c+24d+32f",
+        "space_group": "Fm-3m",
+        "system": "cubic",
+        "centering": "F",
+        "orbits": [
+          "8c",
+          "24d",
+          "32f"
+        ],
+        "N_target": 16,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 6.11801108492684,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 8,
+          "10": 2,
+          "14": 6
+        },
+        "gon_hist": {
+          "3": 20,
+          "4": 48,
+          "6": 12
+        },
+        "mean_faces": 10.0,
+        "opt_vec": [
+          0.3915059487137603
+        ]
+      },
+      {
+        "family_id": "I4_132_12c+12d+24g",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12c",
+          "12d",
+          "24g"
+        ],
+        "N_target": 24,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 5.604784750060844,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 6,
+          "12": 6,
+          "15": 12
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 84,
+          "5": 36,
+          "6": 24
+        },
+        "mean_faces": 13.0,
+        "opt_vec": [
+          0.3675840266042724
+        ]
+      },
+      {
+        "family_id": "I4_132_12c+16e+24f",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12c",
+          "16e",
+          "24f"
+        ],
+        "N_target": 26,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.445574871280168,
+        "is_tcp": false,
+        "z_hist": {
+          "14": 18,
+          "16": 8
+        },
+        "gon_hist": {
+          "4": 54,
+          "5": 96,
+          "6": 16,
+          "8": 24
+        },
+        "mean_faces": 14.615384615384615,
+        "opt_vec": [
+          0.4666378716372076,
+          0.40004994468888877
+        ]
+      },
+      {
+        "family_id": "I4_132_16e+16e+24g",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16e",
+          "16e",
+          "24g"
+        ],
+        "N_target": 28,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.8072653272261485,
+        "is_tcp": false,
+        "z_hist": {
+          "14": 8,
+          "17": 8,
+          "20": 12
+        },
+        "gon_hist": {
+          "3": 68,
+          "4": 60,
+          "5": 24,
+          "6": 24,
+          "7": 24,
+          "8": 12,
+          "9": 4,
+          "10": 24,
+          "12": 4
+        },
+        "mean_faces": 17.428571428571427,
+        "opt_vec": [
+          0.3256662893671036,
+          0.18409954765537842,
+          0.3433750753785416
+        ]
+      },
+      {
+        "family_id": "I4_132_24f+24f+24h",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "24f",
+          "24f",
+          "24h"
+        ],
+        "N_target": 36,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.909976527176933,
+        "is_tcp": false,
+        "z_hist": {
+          "15": 12,
+          "16": 24
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 108,
+          "5": 96,
+          "7": 36,
+          "8": 6,
+          "10": 12
+        },
+        "mean_faces": 15.666666666666666,
+        "opt_vec": [
+          0.3336800864575235,
+          0.03732610302982094,
+          0.3241729804546585
+        ]
+      },
+      {
+        "family_id": "I4_132_8a+12c+16e",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8a",
+          "12c",
+          "16e"
+        ],
+        "N_target": 18,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 6.369934650338626,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 4,
+          "18": 6,
+          "20": 8
+        },
+        "gon_hist": {
+          "3": 24,
+          "5": 96,
+          "6": 8,
+          "8": 24,
+          "9": 4
+        },
+        "mean_faces": 17.333333333333332,
+        "opt_vec": [
+          0.3155793515536368
+        ]
+      },
+      {
+        "family_id": "I4_132_8a+12c+24f+24g",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8a",
+          "12c",
+          "24f",
+          "24g"
+        ],
+        "N_target": 34,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.720492920708297,
+        "is_tcp": false,
+        "z_hist": {
+          "15": 24,
+          "16": 6,
+          "21": 4
+        },
+        "gon_hist": {
+          "3": 48,
+          "4": 84,
+          "5": 36,
+          "6": 54,
+          "8": 36,
+          "10": 12
+        },
+        "mean_faces": 15.882352941176471,
+        "opt_vec": [
+          0.36082774123336725,
+          0.423870007010519
+        ]
+      },
+      {
+        "family_id": "I4_132_8a+16e+24f",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8a",
+          "16e",
+          "24f"
+        ],
+        "N_target": 24,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.483286798893116,
+        "is_tcp": false,
+        "z_hist": {
+          "14": 12,
+          "17": 12
+        },
+        "gon_hist": {
+          "3": 36,
+          "4": 48,
+          "5": 12,
+          "6": 62,
+          "8": 24,
+          "12": 4
+        },
+        "mean_faces": 15.5,
+        "opt_vec": [
+          0.31260393164279643,
+          0.3735085011809119
+        ]
+      },
+      {
+        "family_id": "I4_132_8a+16e+24g",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8a",
+          "16e",
+          "24g"
+        ],
+        "N_target": 24,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.787476927535434,
+        "is_tcp": false,
+        "z_hist": {
+          "14": 4,
+          "17": 20
+        },
+        "gon_hist": {
+          "3": 8,
+          "4": 90,
+          "5": 12,
+          "6": 60,
+          "8": 24,
+          "12": 4
+        },
+        "mean_faces": 16.5,
+        "opt_vec": [
+          0.4096032792011076,
+          0.2918420473881014
+        ]
+      },
+      {
+        "family_id": "I4_132_8a+16e+24h",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8a",
+          "16e",
+          "24h"
+        ],
+        "N_target": 24,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.786162059637931,
+        "is_tcp": false,
+        "z_hist": {
+          "13": 8,
+          "14": 12,
+          "23": 4
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 36,
+          "5": 60,
+          "6": 68,
+          "10": 6
+        },
+        "mean_faces": 15.166666666666666,
+        "opt_vec": [
+          0.27007751451490414,
+          0.25173584781786024
+        ]
+      },
+      {
+        "family_id": "I4_132_8a+8b+16e",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8a",
+          "8b",
+          "16e"
+        ],
+        "N_target": 16,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 5.892746097444443,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 8,
+          "20": 8
+        },
+        "gon_hist": {
+          "4": 84,
+          "7": 24,
+          "9": 16
+        },
+        "mean_faces": 15.5,
+        "opt_vec": [
+          0.2500256529281421
+        ]
+      },
+      {
+        "family_id": "I4_132_8a+8b+24g+24h",
+        "space_group": "I4_132",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8a",
+          "8b",
+          "24g",
+          "24h"
+        ],
+        "N_target": 32,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.818862607343267,
+        "is_tcp": false,
+        "z_hist": {
+          "14": 4,
+          "17": 12,
+          "20": 12,
+          "23": 4
+        },
+        "gon_hist": {
+          "3": 96,
+          "4": 72,
+          "6": 38,
+          "7": 24,
+          "8": 12,
+          "9": 24,
+          "10": 30
+        },
+        "mean_faces": 18.5,
+        "opt_vec": [
+          0.4353626087398313,
+          0.1291927936287196
+        ]
+      },
+      {
+        "family_id": "I4_1_amd_16f+16f+16h+4b+8e",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16f",
+          "16f",
+          "16h",
+          "4b",
+          "8e"
+        ],
+        "N_target": 30,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.361850955523748,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 8,
+          "14": 18,
+          "16": 4
+        },
+        "gon_hist": {
+          "4": 22,
+          "5": 144,
+          "6": 32,
+          "7": 8
+        },
+        "mean_faces": 13.733333333333333,
+        "opt_vec": [
+          0.8919979319477342,
+          0.1270157679062207,
+          0.37522203201487053,
+          0.5163771393038169,
+          0.2229561511222116,
+          0.6731499904150906
+        ]
+      },
+      {
+        "family_id": "I4_1_amd_16f+16f+4b+8d",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16f",
+          "16f",
+          "4b",
+          "8d"
+        ],
+        "N_target": 22,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 6.085872151461156,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 16,
+          "14": 4,
+          "20": 2
+        },
+        "gon_hist": {
+          "3": 20,
+          "4": 40,
+          "5": 56,
+          "6": 8,
+          "7": 8,
+          "8": 8,
+          "10": 4
+        },
+        "mean_faces": 13.090909090909092,
+        "opt_vec": [
+          1.0023865083653574,
+          0.17635380855735772,
+          0.2668092017998833
+        ]
+      },
+      {
+        "family_id": "I4_1_amd_16f+16g",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16f",
+          "16g"
+        ],
+        "N_target": 16,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 6.000000000606306,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 16
+        },
+        "gon_hist": {
+          "4": 48
+        },
+        "mean_faces": 6.0,
+        "opt_vec": [
+          4.000065620509066,
+          0.2499887138980945,
+          0.2499989958756646
+        ]
+      },
+      {
+        "family_id": "I4_1_amd_16f+16h+4a+4b",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16f",
+          "16h",
+          "4a",
+          "4b"
+        ],
+        "N_target": 20,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.564872735884048,
+        "is_tcp": false,
+        "z_hist": {
+          "13": 8,
+          "14": 2,
+          "16": 8,
+          "18": 2
+        },
+        "gon_hist": {
+          "4": 48,
+          "5": 56,
+          "6": 16,
+          "7": 24,
+          "8": 4
+        },
+        "mean_faces": 14.8,
+        "opt_vec": [
+          0.8168186509810822,
+          0.37168041910907695,
+          0.004057540690528952,
+          0.14493131881620708
+        ]
+      },
+      {
+        "family_id": "I4_1_amd_16g+16h+4b+8e",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16g",
+          "16h",
+          "4b",
+          "8e"
+        ],
+        "N_target": 22,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.512573661257697,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 2,
+          "14": 8,
+          "15": 12
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 32,
+          "5": 56,
+          "6": 40,
+          "7": 16
+        },
+        "mean_faces": 14.181818181818182,
+        "opt_vec": [
+          1.0553024578257912,
+          0.3055613175480197,
+          0.5462500757206392,
+          0.12985995844609594,
+          0.10327982139851694
+        ]
+      },
+      {
+        "family_id": "I4_1_amd_16g+16h+8c+8d",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16g",
+          "16h",
+          "8c",
+          "8d"
+        ],
+        "N_target": 24,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.566682361102701,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 8,
+          "12": 4,
+          "13": 8,
+          "14": 4
+        },
+        "gon_hist": {
+          "3": 16,
+          "4": 16,
+          "5": 88,
+          "6": 24
+        },
+        "mean_faces": 12.0,
+        "opt_vec": [
+          2.180527337375133,
+          0.31248668705798655,
+          -0.01176731098688976,
+          0.1824577900576825
+        ]
+      },
+      {
+        "family_id": "I4_1_amd_16h+16h+8c+8e",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16h",
+          "16h",
+          "8c",
+          "8e"
+        ],
+        "N_target": 24,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.518574481060556,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 4,
+          "15": 8,
+          "16": 4,
+          "17": 8
+        },
+        "gon_hist": {
+          "3": 40,
+          "4": 24,
+          "5": 32,
+          "6": 48,
+          "7": 24,
+          "8": 16
+        },
+        "mean_faces": 15.333333333333334,
+        "opt_vec": [
+          2.5121164681767336,
+          0.5044860595667695,
+          0.1694181728348927,
+          0.4073212048227308,
+          0.43836242554767746,
+          0.05793877748154305
+        ]
+      },
+      {
+        "family_id": "I4_1_amd_16h+4b+8c+8d",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16h",
+          "4b",
+          "8c",
+          "8d"
+        ],
+        "N_target": 18,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.523847766706699,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 4,
+          "11": 8,
+          "14": 4,
+          "20": 2
+        },
+        "gon_hist": {
+          "4": 36,
+          "5": 64,
+          "6": 8,
+          "7": 4
+        },
+        "mean_faces": 12.444444444444445,
+        "opt_vec": [
+          3.5089623474762273,
+          0.01640010819963625,
+          0.1579176437785366
+        ]
+      },
+      {
+        "family_id": "I4_1_amd_8c+8e+16g",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "8c",
+          "8e",
+          "16g"
+        ],
+        "N_target": 16,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.432627244737598,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 8,
+          "13": 4,
+          "16": 4
+        },
+        "gon_hist": {
+          "4": 34,
+          "5": 48,
+          "6": 16,
+          "7": 8
+        },
+        "mean_faces": 13.25,
+        "opt_vec": [
+          0.8531781549434305,
+          0.094090799757453,
+          0.338880425217752
+        ]
+      },
+      {
+        "family_id": "I4_1_amd_8d+16f+16f",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "8d",
+          "16f",
+          "16f"
+        ],
+        "N_target": 20,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 6.1780867692385755,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 16,
+          "16": 4
+        },
+        "gon_hist": {
+          "4": 88,
+          "6": 4,
+          "8": 20
+        },
+        "mean_faces": 11.2,
+        "opt_vec": [
+          1.0983817642322653,
+          0.1683488268619889,
+          0.2639685400761666
+        ]
+      },
+      {
+        "family_id": "I4_1_amd_8e+16g+16h",
+        "space_group": "I4_1/amd",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "8e",
+          "16g",
+          "16h"
+        ],
+        "N_target": 20,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.424177760154674,
+        "is_tcp": false,
+        "z_hist": {
+          "13": 8,
+          "14": 8,
+          "15": 4
+        },
+        "gon_hist": {
+          "3": 4,
+          "4": 26,
+          "5": 80,
+          "6": 12,
+          "7": 16
+        },
+        "mean_faces": 13.8,
+        "opt_vec": [
+          1.0162141908665108,
+          0.10531182063870936,
+          0.1881402122863456,
+          0.4304944820692933,
+          0.3863664446416727
+        ]
+      },
+      {
+        "family_id": "I4_mmm_16m+16m",
+        "space_group": "I4/mmm",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16m",
+          "16m"
+        ],
+        "N_target": 16,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 6.000607833588837,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 16
+        },
+        "gon_hist": {
+          "4": 48
+        },
+        "mean_faces": 6.0,
+        "opt_vec": [
+          3.8898649898625637,
+          0.2495153950596676,
+          0.2644970331568142,
+          0.24403470066170915,
+          0.4678403174373059
+        ]
+      },
+      {
+        "family_id": "I4_mmm_16m+2b+4d+8h+8i",
+        "space_group": "I4/mmm",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16m",
+          "2b",
+          "4d",
+          "8h",
+          "8i"
+        ],
+        "N_target": 18,
+        "n_dof": 5,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "I4_mmm_16m+4e+8f+8g+8g",
+        "space_group": "I4/mmm",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16m",
+          "4e",
+          "8f",
+          "8g",
+          "8g"
+        ],
+        "N_target": 22,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.808435153366521,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 4,
+          "12": 12,
+          "14": 4,
+          "20": 2
+        },
+        "gon_hist": {
+          "3": 8,
+          "4": 48,
+          "5": 32,
+          "6": 36,
+          "8": 8
+        },
+        "mean_faces": 12.0,
+        "opt_vec": [
+          2.7208800131872994,
+          0.2510592999482206,
+          0.41811603187455515,
+          0.25539480451281116,
+          0.4433750939665455,
+          0.16694829776978115
+        ]
+      },
+      {
+        "family_id": "I4_mmm_16m+8f+8g+8h",
+        "space_group": "I4/mmm",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16m",
+          "8f",
+          "8g",
+          "8h"
+        ],
+        "N_target": 20,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.864666995541911,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 8,
+          "10": 4,
+          "12": 4,
+          "14": 4
+        },
+        "gon_hist": {
+          "4": 50,
+          "5": 48,
+          "8": 2
+        },
+        "mean_faces": 10.0,
+        "opt_vec": [
+          1.7180971551365802,
+          0.35514677594497335,
+          0.43717702970904226,
+          0.39307019597270065,
+          0.31789302826418125
+        ]
+      },
+      {
+        "family_id": "I4_mmm_16n+4c+8i+8j",
+        "space_group": "I4/mmm",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "16n",
+          "4c",
+          "8i",
+          "8j"
+        ],
+        "N_target": 18,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.886998080323477,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 4,
+          "11": 12,
+          "12": 2
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 32,
+          "5": 24,
+          "6": 12,
+          "7": 8,
+          "8": 4
+        },
+        "mean_faces": 10.222222222222221,
+        "opt_vec": [
+          1.2585174963159824,
+          0.16496109298255351,
+          0.21105753865402038,
+          0.1231568656523333,
+          0.3503796212061672
+        ]
+      },
+      {
+        "family_id": "I4_mmm_4d+16m+16n",
+        "space_group": "I4/mmm",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "4d",
+          "16m",
+          "16n"
+        ],
+        "N_target": 18,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.731675286889507,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 8,
+          "10": 8,
+          "12": 2
+        },
+        "gon_hist": {
+          "4": 48,
+          "5": 36,
+          "6": 4
+        },
+        "mean_faces": 9.777777777777779,
+        "opt_vec": [
+          1.4596399472408157,
+          0.32988766230946276,
+          0.3609047970073539,
+          0.26296200387807056,
+          0.4004863519079772
+        ]
+      },
+      {
+        "family_id": "I4_mmm_4e+16m+16n",
+        "space_group": "I4/mmm",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "4e",
+          "16m",
+          "16n"
+        ],
+        "N_target": 18,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.825670919460674,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 10,
+          "11": 8
+        },
+        "gon_hist": {
+          "4": 33,
+          "5": 52,
+          "6": 4
+        },
+        "mean_faces": 9.88888888888889,
+        "opt_vec": [
+          0.9607307998392609,
+          0.3719044968554397,
+          0.11621570374160822,
+          0.03911371817606085,
+          0.23053950543187135,
+          0.4121458987597697
+        ]
+      },
+      {
+        "family_id": "I4_mmm_8h+8h+16n",
+        "space_group": "I4/mmm",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "8h",
+          "8h",
+          "16n"
+        ],
+        "N_target": 16,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.750419299389185,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 4,
+          "10": 8,
+          "15": 4
+        },
+        "gon_hist": {
+          "4": 40,
+          "5": 36,
+          "6": 8,
+          "7": 4
+        },
+        "mean_faces": 11.0,
+        "opt_vec": [
+          0.6929711830783871,
+          0.31419193658651523,
+          0.09283355790764392,
+          0.293521178295586,
+          0.10482577558128525
+        ]
+      },
+      {
+        "family_id": "I4_mmm_8h+8h+8h+8i+8i",
+        "space_group": "I4/mmm",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "8h",
+          "8h",
+          "8h",
+          "8i",
+          "8i"
+        ],
+        "N_target": 20,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.8219331581444385,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 8,
+          "16": 4,
+          "18": 4,
+          "19": 4
+        },
+        "gon_hist": {
+          "3": 16,
+          "4": 56,
+          "5": 12,
+          "6": 40,
+          "7": 8,
+          "8": 2,
+          "10": 8
+        },
+        "mean_faces": 14.2,
+        "opt_vec": [
+          0.3515961244148754,
+          0.27687276533415056,
+          0.10153547123135778,
+          0.41511795171484933,
+          0.2472224884836535,
+          0.46329004503114757
+        ]
+      },
+      {
+        "family_id": "I4_mmm_8i+8j+16m",
+        "space_group": "I4/mmm",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "8i",
+          "8j",
+          "16m"
+        ],
+        "N_target": 16,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.574614375686189,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 8,
+          "14": 4,
+          "17": 4
+        },
+        "gon_hist": {
+          "3": 16,
+          "4": 32,
+          "5": 20,
+          "6": 30,
+          "7": 8,
+          "8": 4
+        },
+        "mean_faces": 13.75,
+        "opt_vec": [
+          0.7336838521574239,
+          0.23844947917446802,
+          0.13647553459867362,
+          0.34661604300060755,
+          0.13488689490847672
+        ]
+      },
+      {
+        "family_id": "I4_mmm_8j+8j+16m",
+        "space_group": "I4/mmm",
+        "system": "tetragonal",
+        "centering": "I",
+        "orbits": [
+          "8j",
+          "8j",
+          "16m"
+        ],
+        "N_target": 16,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.72778969169737,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 4,
+          "12": 8,
+          "14": 4
+        },
+        "gon_hist": {
+          "4": 56,
+          "5": 28,
+          "6": 4,
+          "8": 10
+        },
+        "mean_faces": 12.25,
+        "opt_vec": [
+          0.7743924094337042,
+          0.11713393175222192,
+          0.3292151372665971,
+          0.3345132027792964,
+          0.3605232322812576
+        ]
+      },
+      {
+        "family_id": "Ia-3d_16a+16b",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16a",
+          "16b"
+        ],
+        "N_target": 16,
+        "n_dof": 0,
+        "converged": true,
+        "S_Lag": 5.89274608742565,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 8,
+          "20": 8
+        },
+        "gon_hist": {
+          "4": 84,
+          "7": 24,
+          "9": 16
+        },
+        "mean_faces": 15.5,
+        "opt_vec": []
+      },
+      {
+        "family_id": "Ia-3d_16a+24c",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16a",
+          "24c"
+        ],
+        "N_target": 20,
+        "n_dof": 0,
+        "converged": true,
+        "S_Lag": 5.845672661231179,
+        "is_tcp": false,
+        "z_hist": {
+          "14": 12,
+          "18": 8
+        },
+        "gon_hist": {
+          "4": 60,
+          "5": 48,
+          "7": 48
+        },
+        "mean_faces": 15.6,
+        "opt_vec": []
+      },
+      {
+        "family_id": "Ia-3d_16a+24d",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16a",
+          "24d"
+        ],
+        "N_target": 20,
+        "n_dof": 0,
+        "converged": true,
+        "S_Lag": 5.777661456588924,
+        "is_tcp": false,
+        "z_hist": {
+          "14": 12,
+          "20": 8
+        },
+        "gon_hist": {
+          "4": 108,
+          "6": 8,
+          "8": 48
+        },
+        "mean_faces": 16.4,
+        "opt_vec": []
+      },
+      {
+        "family_id": "Ia-3d_16a+32e",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16a",
+          "32e"
+        ],
+        "N_target": 24,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 6.525678189349825,
+        "is_tcp": false,
+        "z_hist": {
+          "20": 24
+        },
+        "gon_hist": {
+          "4": 144,
+          "6": 72,
+          "12": 24
+        },
+        "mean_faces": 20.0,
+        "opt_vec": [
+          0.39796227145118185
+        ]
+      },
+      {
+        "family_id": "Ia-3d_16a+48f",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16a",
+          "48f"
+        ],
+        "N_target": 32,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 5.931216779479814,
+        "is_tcp": false,
+        "z_hist": {
+          "20": 32
+        },
+        "gon_hist": {
+          "3": 192,
+          "6": 32,
+          "8": 12,
+          "10": 72,
+          "12": 12
+        },
+        "mean_faces": 20.0,
+        "opt_vec": [
+          0.4601262096263067
+        ]
+      },
+      {
+        "family_id": "Ia-3d_16b+24c",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16b",
+          "24c"
+        ],
+        "N_target": 20,
+        "n_dof": 0,
+        "converged": true,
+        "S_Lag": 6.545797731206788,
+        "is_tcp": false,
+        "z_hist": {
+          "17": 8,
+          "24": 12
+        },
+        "gon_hist": {
+          "3": 48,
+          "4": 48,
+          "5": 48,
+          "6": 32,
+          "8": 12,
+          "12": 24
+        },
+        "mean_faces": 21.2,
+        "opt_vec": []
+      },
+      {
+        "family_id": "Ia-3d_16b+24d",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16b",
+          "24d"
+        ],
+        "N_target": 20,
+        "n_dof": 0,
+        "converged": true,
+        "S_Lag": 5.465053016779984,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 12,
+          "17": 8
+        },
+        "gon_hist": {
+          "4": 48,
+          "5": 24,
+          "6": 68
+        },
+        "mean_faces": 14.0,
+        "opt_vec": []
+      },
+      {
+        "family_id": "Ia-3d_16b+32e",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16b",
+          "32e"
+        ],
+        "N_target": 24,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 6.498705263846337,
+        "is_tcp": false,
+        "z_hist": {
+          "17": 8,
+          "20": 16
+        },
+        "gon_hist": {
+          "4": 84,
+          "5": 120,
+          "12": 24
+        },
+        "mean_faces": 19.0,
+        "opt_vec": [
+          0.06323050688455073
+        ]
+      },
+      {
+        "family_id": "Ia-3d_16b+48g",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16b",
+          "48g"
+        ],
+        "N_target": 32,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 5.563363691649237,
+        "is_tcp": false,
+        "z_hist": {
+          "13": 24,
+          "20": 8
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 84,
+          "6": 104,
+          "8": 24
+        },
+        "mean_faces": 14.75,
+        "opt_vec": [
+          0.28957169479377665
+        ]
+      },
+      {
+        "family_id": "Ia-3d_24c+24d",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "24c",
+          "24d"
+        ],
+        "N_target": 24,
+        "n_dof": 0,
+        "converged": true,
+        "S_Lag": 5.694982088239148,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 24
+        },
+        "gon_hist": {
+          "3": 96,
+          "4": 24
+        },
+        "mean_faces": 10.0,
+        "opt_vec": []
+      },
+      {
+        "family_id": "Ia-3d_24c+32e",
+        "space_group": "Ia-3d",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "24c",
+          "32e"
+        ],
+        "N_target": 28,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 6.5647054461420336,
+        "is_tcp": false,
+        "z_hist": {
+          "17": 16,
+          "26": 12
+        },
+        "gon_hist": {
+          "3": 56,
+          "4": 60,
+          "5": 120,
+          "6": 8,
+          "11": 48
+        },
+        "mean_faces": 20.857142857142858,
+        "opt_vec": [
+          0.3351276985842634
+        ]
+      },
+      {
+        "family_id": "Im-3_12d+12d+24g+8c",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12d",
+          "12d",
+          "24g",
+          "8c"
+        ],
+        "N_target": 28,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.465677469686882,
+        "is_tcp": false,
+        "z_hist": {
+          "13": 6,
+          "14": 18,
+          "18": 4
+        },
+        "gon_hist": {
+          "4": 63,
+          "5": 84,
+          "6": 24,
+          "7": 24,
+          "8": 6
+        },
+        "mean_faces": 14.357142857142858,
+        "opt_vec": [
+          0.3763533747908069,
+          0.18778929591146454,
+          0.3081831965843442,
+          0.30721423759064415
+        ]
+      },
+      {
+        "family_id": "Im-3_12d+12e+12e+16f+16f",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12d",
+          "12e",
+          "12e",
+          "16f",
+          "16f"
+        ],
+        "N_target": 34,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 6.016038851293083,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 8,
+          "14": 12,
+          "15": 6,
+          "20": 8
+        },
+        "gon_hist": {
+          "3": 36,
+          "4": 63,
+          "5": 60,
+          "6": 56,
+          "7": 12,
+          "10": 6,
+          "12": 4
+        },
+        "mean_faces": 13.941176470588236,
+        "opt_vec": [
+          0.22563826387798952,
+          0.3209356215508412,
+          0.15357218363690606,
+          0.4367529070867787,
+          0.31234077976455454
+        ]
+      },
+      {
+        "family_id": "Im-3_12d+12e+16f+16f+16f",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12d",
+          "12e",
+          "16f",
+          "16f",
+          "16f"
+        ],
+        "N_target": 36,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 6.826261187473177,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 8,
+          "14": 16,
+          "17": 6,
+          "24": 6
+        },
+        "gon_hist": {
+          "3": 108,
+          "4": 3,
+          "5": 12,
+          "6": 108,
+          "7": 24,
+          "12": 8
+        },
+        "mean_faces": 14.61111111111111,
+        "opt_vec": [
+          0.3908238980948159,
+          0.25580908691388626,
+          0.23054642604759779,
+          0.33752395415557224,
+          0.11777755467062023
+        ]
+      },
+      {
+        "family_id": "Im-3_12e+16f+24g",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12e",
+          "16f",
+          "24g"
+        ],
+        "N_target": 26,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.620213228163245,
+        "is_tcp": false,
+        "z_hist": {
+          "13": 26
+        },
+        "gon_hist": {
+          "4": 60,
+          "5": 66,
+          "6": 28,
+          "7": 12,
+          "8": 3
+        },
+        "mean_faces": 13.0,
+        "opt_vec": [
+          0.39081312570852944,
+          0.34450356572794605,
+          0.37192989787903097,
+          0.24767970507126624
+        ]
+      },
+      {
+        "family_id": "Im-3_16f+16f+24g+24g",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16f",
+          "16f",
+          "24g",
+          "24g"
+        ],
+        "N_target": 40,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.631675573209702,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 8,
+          "11": 20,
+          "16": 12
+        },
+        "gon_hist": {
+          "4": 72,
+          "5": 120,
+          "6": 54
+        },
+        "mean_faces": 12.3,
+        "opt_vec": [
+          0.20117080356858685,
+          0.39530380362362805,
+          0.3350261733076152,
+          0.22882818703858354,
+          0.10767526597433408,
+          0.33383008964575567
+        ]
+      },
+      {
+        "family_id": "Im-3_16f+16f+2a+8c",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16f",
+          "16f",
+          "2a",
+          "8c"
+        ],
+        "N_target": 20,
+        "n_dof": 2,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Im-3_24g+24g",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "24g",
+          "24g"
+        ],
+        "N_target": 24,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.658288112867635,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 12,
+          "14": 12
+        },
+        "gon_hist": {
+          "4": 102,
+          "5": 30,
+          "7": 6,
+          "8": 12
+        },
+        "mean_faces": 12.5,
+        "opt_vec": [
+          0.2201263596131832,
+          0.1792570640222953,
+          0.39431984789300595,
+          0.37878012547485357
+        ]
+      },
+      {
+        "family_id": "Im-3_2a+16f+24g",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "2a",
+          "16f",
+          "24g"
+        ],
+        "N_target": 20,
+        "n_dof": 3,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Im-3_6b+12e+24g",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "6b",
+          "12e",
+          "24g"
+        ],
+        "N_target": 21,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.649193701029165,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 3,
+          "14": 6,
+          "15": 12
+        },
+        "gon_hist": {
+          "3": 18,
+          "4": 66,
+          "5": 24,
+          "6": 24,
+          "8": 18
+        },
+        "mean_faces": 14.285714285714286,
+        "opt_vec": [
+          0.27672256093317493,
+          0.2644652604501223,
+          0.1689704468505216
+        ]
+      },
+      {
+        "family_id": "Im-3_8c+12d+12e",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8c",
+          "12d",
+          "12e"
+        ],
+        "N_target": 16,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.34537933827592,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 6,
+          "13": 6,
+          "18": 4
+        },
+        "gon_hist": {
+          "4": 39,
+          "5": 24,
+          "6": 48
+        },
+        "mean_faces": 13.875,
+        "opt_vec": [
+          0.24741655829920423,
+          0.2555800312287721
+        ]
+      },
+      {
+        "family_id": "Im-3_8c+12d+16f",
+        "space_group": "Im-3",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8c",
+          "12d",
+          "16f"
+        ],
+        "N_target": 18,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 6.298196853733067,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 8,
+          "14": 4,
+          "17": 6
+        },
+        "gon_hist": {
+          "3": 48,
+          "4": 12,
+          "5": 12,
+          "6": 32,
+          "12": 3
+        },
+        "mean_faces": 11.88888888888889,
+        "opt_vec": [
+          0.33534113895668904,
+          0.4174775988171969
+        ]
+      },
+      {
+        "family_id": "Im-3m_12d+12e+24g",
+        "space_group": "Im-3m",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12d",
+          "12e",
+          "24g"
+        ],
+        "N_target": 24,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 7.670741681308124,
+        "is_tcp": false,
+        "z_hist": {
+          "5": 12,
+          "10": 6,
+          "12": 6
+        },
+        "gon_hist": {
+          "3": 36,
+          "4": 48,
+          "6": 12
+        },
+        "mean_faces": 8.0,
+        "opt_vec": [
+          0.2256483180932834,
+          0.04280503936546009
+        ]
+      },
+      {
+        "family_id": "Im-3m_12d+12e+24g+24h+2a",
+        "space_group": "Im-3m",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12d",
+          "12e",
+          "24g",
+          "24h",
+          "2a"
+        ],
+        "N_target": 36,
+        "n_dof": 3,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Im-3m_12e+12e+24h+2a+48j",
+        "space_group": "Im-3m",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12e",
+          "12e",
+          "24h",
+          "2a",
+          "48j"
+        ],
+        "N_target": 48,
+        "n_dof": 5,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Im-3m_12e+16f+24g+48j+6b",
+        "space_group": "Im-3m",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "12e",
+          "16f",
+          "24g",
+          "48j",
+          "6b"
+        ],
+        "N_target": 53,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.729134837076041,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 12,
+          "13": 30,
+          "14": 3,
+          "16": 8
+        },
+        "gon_hist": {
+          "3": 48,
+          "4": 108,
+          "5": 84,
+          "6": 72,
+          "8": 12,
+          "12": 4
+        },
+        "mean_faces": 12.377358490566039,
+        "opt_vec": [
+          0.1956605763774218,
+          0.1901155342707201,
+          0.18405918570794244,
+          0.3725506766695734,
+          0.199787292452151
+        ]
+      },
+      {
+        "family_id": "Im-3m_16f+2a+48j+6b",
+        "space_group": "Im-3m",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "16f",
+          "2a",
+          "48j",
+          "6b"
+        ],
+        "N_target": 35,
+        "n_dof": 3,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Im-3m_24g+24h+6b+8c",
+        "space_group": "Im-3m",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "24g",
+          "24h",
+          "6b",
+          "8c"
+        ],
+        "N_target": 31,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.810812400731913,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 27,
+          "18": 4
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 84,
+          "5": 24,
+          "6": 60,
+          "8": 6
+        },
+        "mean_faces": 12.774193548387096,
+        "opt_vec": [
+          0.1557054504879169,
+          0.19563316501485695
+        ]
+      },
+      {
+        "family_id": "Im-3m_2a+24g+48j",
+        "space_group": "Im-3m",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "2a",
+          "24g",
+          "48j"
+        ],
+        "N_target": 36,
+        "n_dof": 3,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Im-3m_2a+24h+24h",
+        "space_group": "Im-3m",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "2a",
+          "24h",
+          "24h"
+        ],
+        "N_target": 24,
+        "n_dof": 2,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Im-3m_2a+48j",
+        "space_group": "Im-3m",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "2a",
+          "48j"
+        ],
+        "N_target": 24,
+        "n_dof": 2,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "Im-3m_8c+12d+24g",
+        "space_group": "Im-3m",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8c",
+          "12d",
+          "24g"
+        ],
+        "N_target": 22,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 7.374960420378196,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 12,
+          "10": 6,
+          "24": 4
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 108,
+          "8": 12
+        },
+        "mean_faces": 12.0,
+        "opt_vec": [
+          0.36290020525850664
+        ]
+      },
+      {
+        "family_id": "Im-3m_8c+48j+48j",
+        "space_group": "Im-3m",
+        "system": "cubic",
+        "centering": "I",
+        "orbits": [
+          "8c",
+          "48j",
+          "48j"
+        ],
+        "N_target": 52,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.256654724048903,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 24,
+          "9": 24,
+          "24": 4
+        },
+        "gon_hist": {
+          "4": 168,
+          "5": 72,
+          "6": 12
+        },
+        "mean_faces": 9.692307692307692,
+        "opt_vec": [
+          0.30912091158431054,
+          0.41678593247465945,
+          0.3075329255695252,
+          0.12831205801007822
+        ]
+      },
+      {
+        "family_id": "P-3m1_1a+3e+3f+6g+6i",
+        "space_group": "P-3m1",
+        "system": "rhombohedral",
+        "centering": "P",
+        "orbits": [
+          "1a",
+          "3e",
+          "3f",
+          "6g",
+          "6i"
+        ],
+        "N_target": 18,
+        "n_dof": 4,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "P-3m1_1a+6g+6h+6i",
+        "space_group": "P-3m1",
+        "system": "rhombohedral",
+        "centering": "P",
+        "orbits": [
+          "1a",
+          "6g",
+          "6h",
+          "6i"
+        ],
+        "N_target": 18,
+        "n_dof": 5,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "P-3m1_2c+2c+6h+6h",
+        "space_group": "P-3m1",
+        "system": "rhombohedral",
+        "centering": "P",
+        "orbits": [
+          "2c",
+          "2c",
+          "6h",
+          "6h"
+        ],
+        "N_target": 16,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 7.512850336026104,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 6,
+          "8": 4,
+          "9": 6
+        },
+        "gon_hist": {
+          "4": 51,
+          "6": 4,
+          "7": 6
+        },
+        "mean_faces": 7.625,
+        "opt_vec": [
+          0.37620164402028455,
+          0.4182705690118612,
+          0.20626232396960809,
+          0.46986476259185805,
+          0.2801828316750139
+        ]
+      },
+      {
+        "family_id": "P-3m1_2c+3f+6g+6g",
+        "space_group": "P-3m1",
+        "system": "rhombohedral",
+        "centering": "P",
+        "orbits": [
+          "2c",
+          "3f",
+          "6g",
+          "6g"
+        ],
+        "N_target": 17,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.766946725008152,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 6,
+          "7": 6,
+          "14": 2,
+          "16": 3
+        },
+        "gon_hist": {
+          "4": 63,
+          "5": 6,
+          "6": 2,
+          "7": 6
+        },
+        "mean_faces": 9.058823529411764,
+        "opt_vec": [
+          0.5397035943398037,
+          0.3859745372916493,
+          0.46506024042954064,
+          0.33065959792215327
+        ]
+      },
+      {
+        "family_id": "P-3m1_2c+3f+6g+6h+6i",
+        "space_group": "P-3m1",
+        "system": "rhombohedral",
+        "centering": "P",
+        "orbits": [
+          "2c",
+          "3f",
+          "6g",
+          "6h",
+          "6i"
+        ],
+        "N_target": 23,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.664500480450876,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 12,
+          "14": 11
+        },
+        "gon_hist": {
+          "4": 87,
+          "5": 6,
+          "6": 50
+        },
+        "mean_faces": 12.434782608695652,
+        "opt_vec": [
+          0.41968978148179503,
+          0.2674621766539308,
+          0.2989925908705307,
+          0.2690706159179467,
+          0.2458205728321327,
+          0.07636968217804382
+        ]
+      },
+      {
+        "family_id": "P-3m1_2d+3f+6g+6g+6h",
+        "space_group": "P-3m1",
+        "system": "rhombohedral",
+        "centering": "P",
+        "orbits": [
+          "2d",
+          "3f",
+          "6g",
+          "6g",
+          "6h"
+        ],
+        "N_target": 23,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 6.1443084338308225,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 6,
+          "9": 6,
+          "10": 3,
+          "12": 6,
+          "26": 2
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 51,
+          "5": 24,
+          "6": 30,
+          "7": 6,
+          "9": 2
+        },
+        "mean_faces": 10.869565217391305,
+        "opt_vec": [
+          0.40694133195714033,
+          0.29945330956823557,
+          0.3554101909597469,
+          0.15937590240454724,
+          0.26152601472665926
+        ]
+      },
+      {
+        "family_id": "P-3m1_6g+6g+6h",
+        "space_group": "P-3m1",
+        "system": "rhombohedral",
+        "centering": "P",
+        "orbits": [
+          "6g",
+          "6g",
+          "6h"
+        ],
+        "N_target": 18,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.555459887198597,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 6,
+          "7": 12
+        },
+        "gon_hist": {
+          "3": 6,
+          "4": 42,
+          "5": 6,
+          "6": 6
+        },
+        "mean_faces": 6.666666666666667,
+        "opt_vec": [
+          0.4083589911982512,
+          0.46905935993946846,
+          0.17885493541529957,
+          0.44663708217587456
+        ]
+      },
+      {
+        "family_id": "P-3m1_6g+6g+6i",
+        "space_group": "P-3m1",
+        "system": "rhombohedral",
+        "centering": "P",
+        "orbits": [
+          "6g",
+          "6g",
+          "6i"
+        ],
+        "N_target": 18,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.928654414030444,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 6,
+          "9": 6,
+          "12": 6
+        },
+        "gon_hist": {
+          "4": 54,
+          "5": 18,
+          "6": 15
+        },
+        "mean_faces": 9.666666666666666,
+        "opt_vec": [
+          0.35005976523655635,
+          0.13243871343889757,
+          0.4477216520505911,
+          0.2551476891895992,
+          0.38361345995996365
+        ]
+      },
+      {
+        "family_id": "P-3m1_6g+6h+6h",
+        "space_group": "P-3m1",
+        "system": "rhombohedral",
+        "centering": "P",
+        "orbits": [
+          "6g",
+          "6h",
+          "6h"
+        ],
+        "N_target": 18,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.555589868278065,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 6,
+          "7": 12
+        },
+        "gon_hist": {
+          "3": 6,
+          "4": 42,
+          "5": 6,
+          "6": 6
+        },
+        "mean_faces": 6.666666666666667,
+        "opt_vec": [
+          0.4041137401212188,
+          0.4420445144554,
+          0.18680424932720946,
+          0.46499292231368194
+        ]
+      },
+      {
+        "family_id": "P-3m1_6g+6h+6i",
+        "space_group": "P-3m1",
+        "system": "rhombohedral",
+        "centering": "P",
+        "orbits": [
+          "6g",
+          "6h",
+          "6i"
+        ],
+        "N_target": 18,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 6.186178626328893,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 12,
+          "10": 6
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 42,
+          "5": 18
+        },
+        "mean_faces": 8.0,
+        "opt_vec": [
+          0.5589422335739112,
+          0.2515175742676151,
+          0.271509133689954,
+          0.03525069562884661,
+          0.1095307144424647
+        ]
+      },
+      {
+        "family_id": "P4_2_mmc_2a+2e+4i+4k",
+        "space_group": "P4_2/mmc",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "2e",
+          "4i",
+          "4k"
+        ],
+        "N_target": 16,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.904403844279443,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 8,
+          "13": 4,
+          "14": 4
+        },
+        "gon_hist": {
+          "3": 4,
+          "4": 32,
+          "5": 52,
+          "6": 8,
+          "8": 2
+        },
+        "mean_faces": 12.25,
+        "opt_vec": [
+          1.9001517032597288,
+          0.35275933210851196,
+          0.08276916439638243
+        ]
+      },
+      {
+        "family_id": "P4_2_mmc_2a+8p+8q",
+        "space_group": "P4_2/mmc",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "8p",
+          "8q"
+        ],
+        "N_target": 18,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.774448952746303,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 8,
+          "11": 8,
+          "14": 2
+        },
+        "gon_hist": {
+          "3": 20,
+          "4": 32,
+          "5": 8,
+          "6": 32,
+          "7": 4,
+          "8": 2
+        },
+        "mean_faces": 10.88888888888889,
+        "opt_vec": [
+          0.7063115653090195,
+          0.21984293278563566,
+          0.2743200046336728,
+          0.18179184870381745,
+          0.21166322109475907
+        ]
+      },
+      {
+        "family_id": "P4_2_mmc_2c+2e+4k+8q",
+        "space_group": "P4_2/mmc",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "2c",
+          "2e",
+          "4k",
+          "8q"
+        ],
+        "N_target": 20,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.587791722950488,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 8,
+          "11": 8,
+          "12": 2,
+          "20": 2
+        },
+        "gon_hist": {
+          "4": 60,
+          "5": 44,
+          "6": 12
+        },
+        "mean_faces": 11.6,
+        "opt_vec": [
+          1.4992194268688297,
+          0.20810522480066806,
+          0.28600313816614054,
+          0.23218685983426887
+        ]
+      },
+      {
+        "family_id": "P4_2_mmc_4g+4g+8p",
+        "space_group": "P4_2/mmc",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4g",
+          "4g",
+          "8p"
+        ],
+        "N_target": 16,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 6.031363625215976,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 4,
+          "11": 8,
+          "12": 4
+        },
+        "gon_hist": {
+          "4": 48,
+          "5": 20,
+          "6": 6,
+          "7": 8,
+          "8": 2
+        },
+        "mean_faces": 10.5,
+        "opt_vec": [
+          3.3644245201908083,
+          0.17779810172687593,
+          0.38669597743122486,
+          0.14428885256666424,
+          0.15242763729151132
+        ]
+      },
+      {
+        "family_id": "P4_2_mmc_4g+4i+4k",
+        "space_group": "P4_2/mmc",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4g",
+          "4i",
+          "4k"
+        ],
+        "N_target": 16,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.109397608919281,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 4,
+          "12": 12
+        },
+        "gon_hist": {
+          "3": 20,
+          "4": 16,
+          "5": 24,
+          "6": 14,
+          "7": 12,
+          "8": 4
+        },
+        "mean_faces": 11.25,
+        "opt_vec": [
+          1.9153550621364106,
+          0.3082206202598343,
+          0.36115518981870065,
+          0.19339671052619622
+        ]
+      },
+      {
+        "family_id": "P4_2_mmc_4g+4k+4k",
+        "space_group": "P4_2/mmc",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4g",
+          "4k",
+          "4k"
+        ],
+        "N_target": 20,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.566450764037375,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 8,
+          "9": 8,
+          "18": 4
+        },
+        "gon_hist": {
+          "4": 72,
+          "5": 16,
+          "6": 12
+        },
+        "mean_faces": 10.4,
+        "opt_vec": [
+          0.7254874811192238,
+          0.4237348427470313,
+          0.27249711847377944,
+          0.03641952923011536
+        ]
+      },
+      {
+        "family_id": "P4_2_mmc_4g+8o+8o+8q",
+        "space_group": "P4_2/mmc",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4g",
+          "8o",
+          "8o",
+          "8q"
+        ],
+        "N_target": 28,
+        "n_dof": 8,
+        "converged": true,
+        "S_Lag": 6.020610559731745,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 4,
+          "10": 8,
+          "12": 8,
+          "13": 8
+        },
+        "gon_hist": {
+          "3": 32,
+          "4": 40,
+          "5": 20,
+          "6": 52,
+          "7": 4,
+          "8": 8
+        },
+        "mean_faces": 11.142857142857142,
+        "opt_vec": [
+          1.163609963416538,
+          0.10834880319523371,
+          0.3986687675864127,
+          0.11196338929300098,
+          0.316326336499418,
+          0.3859708681318267,
+          0.4249564156488768,
+          0.3945475165161757
+        ]
+      },
+      {
+        "family_id": "P4_2_mmc_4i+4i+8o",
+        "space_group": "P4_2/mmc",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4i",
+          "4i",
+          "8o"
+        ],
+        "N_target": 16,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 6.202811891732237,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 8,
+          "10": 4,
+          "18": 4
+        },
+        "gon_hist": {
+          "3": 4,
+          "4": 24,
+          "5": 44,
+          "6": 12,
+          "8": 4
+        },
+        "mean_faces": 11.0,
+        "opt_vec": [
+          1.8266724070803178,
+          0.10871360669834852,
+          0.3202661813655213,
+          0.11887016261748085,
+          0.15544579900047964
+        ]
+      },
+      {
+        "family_id": "P4_2_mmc_4j+4j+8o+8p",
+        "space_group": "P4_2/mmc",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4j",
+          "4j",
+          "8o",
+          "8p"
+        ],
+        "N_target": 24,
+        "n_dof": 7,
+        "converged": true,
+        "S_Lag": 5.768786264722497,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 8,
+          "13": 8,
+          "14": 8
+        },
+        "gon_hist": {
+          "3": 16,
+          "4": 42,
+          "5": 48,
+          "6": 44,
+          "7": 4,
+          "10": 2
+        },
+        "mean_faces": 13.0,
+        "opt_vec": [
+          1.2566015506028378,
+          0.14011065814407442,
+          0.4169571780594761,
+          0.3116671280575173,
+          0.20709308637140267,
+          0.2842878722772155,
+          0.34016161495613595
+        ]
+      },
+      {
+        "family_id": "P4_2_mmc_4j+8q+8q",
+        "space_group": "P4_2/mmc",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4j",
+          "8q",
+          "8q"
+        ],
+        "N_target": 20,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.917122253900781,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 8,
+          "9": 4,
+          "11": 8
+        },
+        "gon_hist": {
+          "4": 64,
+          "6": 30
+        },
+        "mean_faces": 9.4,
+        "opt_vec": [
+          0.6377752772870887,
+          0.4539532851006103,
+          0.20721389987775066,
+          0.3570491794783742,
+          0.45357342961577773,
+          0.36140941688948636
+        ]
+      },
+      {
+        "family_id": "P4_2_mmc_4k+8o+8o",
+        "space_group": "P4_2/mmc",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4k",
+          "8o",
+          "8o"
+        ],
+        "N_target": 24,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 6.002505247855197,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 8,
+          "12": 16
+        },
+        "gon_hist": {
+          "3": 36,
+          "4": 16,
+          "5": 28,
+          "6": 44,
+          "7": 8,
+          "8": 4
+        },
+        "mean_faces": 11.333333333333334,
+        "opt_vec": [
+          1.3280930990655282,
+          0.30641417293394874,
+          0.28728061603367344,
+          0.32082427389153767,
+          0.283633825401688,
+          0.2168148623428588
+        ]
+      },
+      {
+        "family_id": "P4_2_mnm_2a+2b+8i+8j",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "2b",
+          "8i",
+          "8j"
+        ],
+        "N_target": 20,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.419664863758923,
+        "is_tcp": false,
+        "z_hist": {
+          "14": 12,
+          "15": 8
+        },
+        "gon_hist": {
+          "4": 40,
+          "5": 64,
+          "6": 20,
+          "7": 16,
+          "8": 4
+        },
+        "mean_faces": 14.4,
+        "opt_vec": [
+          0.9553805391612935,
+          0.1113814804457935,
+          0.401942619668364,
+          0.25368348891279463,
+          0.32405901799417863
+        ]
+      },
+      {
+        "family_id": "P4_2_mnm_2a+4f+8i+8i+8j",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "4f",
+          "8i",
+          "8i",
+          "8j"
+        ],
+        "N_target": 30,
+        "n_dof": 8,
+        "converged": true,
+        "S_Lag": 5.3013377262031955,
+        "is_tcp": true,
+        "z_hist": {
+          "12": 10,
+          "14": 16,
+          "15": 4
+        },
+        "gon_hist": {
+          "5": 180,
+          "6": 22
+        },
+        "mean_faces": 13.466666666666667,
+        "opt_vec": [
+          0.5243131425780373,
+          0.3952420299908357,
+          0.46612927721088004,
+          0.12634139206145883,
+          0.7467489667061502,
+          0.06733306473174772,
+          0.18287551637192426,
+          0.2512167773461844
+        ]
+      },
+      {
+        "family_id": "P4_2_mnm_2a+8i+8i",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "8i",
+          "8i"
+        ],
+        "N_target": 18,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.753997681988485,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 8,
+          "13": 8,
+          "24": 2
+        },
+        "gon_hist": {
+          "4": 52,
+          "5": 32,
+          "6": 28
+        },
+        "mean_faces": 12.444444444444445,
+        "opt_vec": [
+          0.6064698237452091,
+          0.38361319572658026,
+          0.546787474636854,
+          0.2528582911047255,
+          0.11084005687408638
+        ]
+      },
+      {
+        "family_id": "P4_2_mnm_2b+4c+4f+4g+8j",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "2b",
+          "4c",
+          "4f",
+          "4g",
+          "8j"
+        ],
+        "N_target": 22,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.506452677822302,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 4,
+          "12": 6,
+          "16": 12
+        },
+        "gon_hist": {
+          "4": 40,
+          "5": 56,
+          "6": 54,
+          "7": 4
+        },
+        "mean_faces": 14.0,
+        "opt_vec": [
+          1.3659853217630786,
+          0.2529631063896467,
+          0.11762025211201474,
+          0.13989863514198625,
+          0.259160371180323
+        ]
+      },
+      {
+        "family_id": "P4_2_mnm_2b+8i+8i",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "2b",
+          "8i",
+          "8i"
+        ],
+        "N_target": 18,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.727146054958676,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 8,
+          "13": 8,
+          "16": 2
+        },
+        "gon_hist": {
+          "4": 68,
+          "6": 40,
+          "8": 4
+        },
+        "mean_faces": 12.444444444444445,
+        "opt_vec": [
+          0.5818058526699186,
+          0.5690116511728597,
+          0.15670799218336967,
+          0.2067987703941727,
+          0.04301529020297968
+        ]
+      },
+      {
+        "family_id": "P4_2_mnm_4c+4e+4g+8i",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4c",
+          "4e",
+          "4g",
+          "8i"
+        ],
+        "N_target": 20,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.5718483638648895,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 4,
+          "14": 8,
+          "16": 8
+        },
+        "gon_hist": {
+          "4": 28,
+          "5": 80,
+          "6": 24,
+          "8": 8
+        },
+        "mean_faces": 14.0,
+        "opt_vec": [
+          0.597474030632859,
+          0.2836346492922083,
+          0.2458467544622347,
+          0.3579679056795031,
+          0.15577891436746688
+        ]
+      },
+      {
+        "family_id": "P4_2_mnm_4d+4e+8i",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4d",
+          "4e",
+          "8i"
+        ],
+        "N_target": 16,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.621779264136283,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 8,
+          "12": 4,
+          "17": 4
+        },
+        "gon_hist": {
+          "3": 16,
+          "4": 40,
+          "5": 16,
+          "6": 20,
+          "7": 8,
+          "8": 2
+        },
+        "mean_faces": 12.75,
+        "opt_vec": [
+          1.5720532853425184,
+          0.16471663619137888,
+          0.17923687012524328,
+          0.5000175516709917
+        ]
+      },
+      {
+        "family_id": "P4_2_mnm_4d+8i+8i",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4d",
+          "8i",
+          "8i"
+        ],
+        "N_target": 20,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.826701046157143,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 8,
+          "10": 4,
+          "12": 8
+        },
+        "gon_hist": {
+          "4": 44,
+          "5": 32,
+          "6": 24
+        },
+        "mean_faces": 10.0,
+        "opt_vec": [
+          0.665592190667389,
+          0.5016100500834191,
+          0.2773300761894588,
+          0.2258549841487511,
+          0.002573492749801177
+        ]
+      },
+      {
+        "family_id": "P4_2_mnm_4f+4g+8j",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "4f",
+          "4g",
+          "8j"
+        ],
+        "N_target": 16,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.498351295237355,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 4,
+          "15": 8,
+          "17": 4
+        },
+        "gon_hist": {
+          "4": 40,
+          "5": 32,
+          "6": 36,
+          "8": 8
+        },
+        "mean_faces": 14.5,
+        "opt_vec": [
+          1.6871433895997443,
+          0.31519538053242385,
+          0.11172867847161119,
+          0.1691646630882483,
+          0.2283294356388878
+        ]
+      },
+      {
+        "family_id": "P4_2_mnm_8i+8j+8j",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "8i",
+          "8j",
+          "8j"
+        ],
+        "N_target": 24,
+        "n_dof": 7,
+        "converged": true,
+        "S_Lag": 5.54058205794754,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 8,
+          "11": 8,
+          "15": 8
+        },
+        "gon_hist": {
+          "4": 68,
+          "5": 52,
+          "6": 16,
+          "7": 4,
+          "8": 4
+        },
+        "mean_faces": 12.0,
+        "opt_vec": [
+          0.6592863867378993,
+          0.4392823338621141,
+          0.09615104777441055,
+          0.31235526822409865,
+          0.2793238180174078,
+          0.10900504995383195,
+          0.24402215964594143
+        ]
+      },
+      {
+        "family_id": "P4_2_mnm_8j+8j+8j",
+        "space_group": "P4_2/mnm",
+        "system": "tetragonal",
+        "centering": "P",
+        "orbits": [
+          "8j",
+          "8j",
+          "8j"
+        ],
+        "N_target": 24,
+        "n_dof": 7,
+        "converged": true,
+        "S_Lag": 5.829069548736766,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 8,
+          "12": 8,
+          "14": 8
+        },
+        "gon_hist": {
+          "3": 8,
+          "4": 36,
+          "5": 76,
+          "6": 8,
+          "7": 12
+        },
+        "mean_faces": 11.666666666666666,
+        "opt_vec": [
+          3.2417396226529,
+          0.3658978139078786,
+          0.477353094688558,
+          0.1723042506780247,
+          0.19508716966048434,
+          0.16203892968934253,
+          0.43739003748088623
+        ]
+      },
+      {
+        "family_id": "P6_3_mcm_12i+12i+12j",
+        "space_group": "P6_3/mcm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "12i",
+          "12i",
+          "12j"
+        ],
+        "N_target": 36,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 6.173828814153178,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 12,
+          "7": 12,
+          "8": 12
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 66,
+          "5": 48
+        },
+        "mean_faces": 7.0,
+        "opt_vec": [
+          0.4552975467110685,
+          0.37316465006746735,
+          0.25220432365603696,
+          0.2008406690520499,
+          0.08180169747376836
+        ]
+      },
+      {
+        "family_id": "P6_3_mcm_12i+12i+12j+4d+4e",
+        "space_group": "P6_3/mcm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "12i",
+          "12i",
+          "12j",
+          "4d",
+          "4e"
+        ],
+        "N_target": 44,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.762585616131553,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 12,
+          "10": 12,
+          "12": 12,
+          "14": 8
+        },
+        "gon_hist": {
+          "4": 168,
+          "5": 12,
+          "6": 44,
+          "8": 18
+        },
+        "mean_faces": 11.0,
+        "opt_vec": [
+          0.8389317708466465,
+          0.46022994743120993,
+          0.15355027299239093,
+          0.18037899985894712,
+          0.3516983770455212,
+          0.35817453820743494
+        ]
+      },
+      {
+        "family_id": "P6_3_mcm_12i+12i+2a+2b+4d",
+        "space_group": "P6_3/mcm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "12i",
+          "12i",
+          "2a",
+          "2b",
+          "4d"
+        ],
+        "N_target": 32,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.987400701933401,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 12,
+          "8": 6,
+          "10": 12,
+          "14": 2
+        },
+        "gon_hist": {
+          "4": 102,
+          "6": 32
+        },
+        "mean_faces": 8.375,
+        "opt_vec": [
+          0.5543719942208816,
+          0.484330043043104,
+          0.11733363792089552
+        ]
+      },
+      {
+        "family_id": "P6_3_mcm_12i+12k+2a+4e",
+        "space_group": "P6_3/mcm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "12i",
+          "12k",
+          "2a",
+          "4e"
+        ],
+        "N_target": 30,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.541335411897872,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 12,
+          "13": 12,
+          "14": 6
+        },
+        "gon_hist": {
+          "4": 84,
+          "5": 84,
+          "6": 12
+        },
+        "mean_faces": 12.0,
+        "opt_vec": [
+          2.5107421567313413,
+          0.2133228386907431,
+          0.49996633563068615,
+          0.14434415701431033,
+          0.41705593240274075
+        ]
+      },
+      {
+        "family_id": "P6_3_mcm_12k+12k+12k",
+        "space_group": "P6_3/mcm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "12k",
+          "12k",
+          "12k"
+        ],
+        "N_target": 36,
+        "n_dof": 7,
+        "converged": true,
+        "S_Lag": 5.787729541949253,
+        "is_tcp": false,
+        "z_hist": {
+          "9": 12,
+          "11": 12,
+          "14": 12
+        },
+        "gon_hist": {
+          "4": 120,
+          "5": 72,
+          "6": 12
+        },
+        "mean_faces": 11.333333333333334,
+        "opt_vec": [
+          3.1071564627249737,
+          0.277232824140177,
+          0.28486861536110275,
+          0.5806743955697142,
+          0.05365453906062573,
+          0.13100426105328422,
+          0.030325625054333408
+        ]
+      },
+      {
+        "family_id": "P6_3_mcm_2a+6f+12i",
+        "space_group": "P6_3/mcm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "6f",
+          "12i"
+        ],
+        "N_target": 20,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.824445943824899,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 6,
+          "10": 12,
+          "14": 2
+        },
+        "gon_hist": {
+          "4": 66,
+          "5": 12,
+          "6": 2,
+          "7": 12
+        },
+        "mean_faces": 9.2,
+        "opt_vec": [
+          0.6301386816612244,
+          0.21016299093476212
+        ]
+      },
+      {
+        "family_id": "P6_3_mcm_2b+4c+4d+6g+6g",
+        "space_group": "P6_3/mcm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2b",
+          "4c",
+          "4d",
+          "6g",
+          "6g"
+        ],
+        "N_target": 22,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.624416591110402,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 4,
+          "13": 6,
+          "14": 2,
+          "17": 10
+        },
+        "gon_hist": {
+          "4": 54,
+          "5": 36,
+          "6": 52,
+          "7": 12
+        },
+        "mean_faces": 14.0,
+        "opt_vec": [
+          0.9294238769781101,
+          0.666090768234846,
+          0.33565328273171197
+        ]
+      },
+      {
+        "family_id": "P6_3_mcm_2b+6g+12i",
+        "space_group": "P6_3/mcm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2b",
+          "6g",
+          "12i"
+        ],
+        "N_target": 20,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.584312521457645,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 2,
+          "10": 6,
+          "11": 12
+        },
+        "gon_hist": {
+          "4": 66,
+          "5": 24,
+          "6": 2,
+          "7": 12
+        },
+        "mean_faces": 10.4,
+        "opt_vec": [
+          0.648225100512222,
+          0.49997322787884113,
+          0.21080086047480723
+        ]
+      },
+      {
+        "family_id": "P6_3_mcm_4c+6g+12j",
+        "space_group": "P6_3/mcm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "4c",
+          "6g",
+          "12j"
+        ],
+        "N_target": 22,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.622979111539649,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 4,
+          "12": 6,
+          "13": 12
+        },
+        "gon_hist": {
+          "4": 66,
+          "5": 36,
+          "6": 28,
+          "7": 6
+        },
+        "mean_faces": 12.363636363636363,
+        "opt_vec": [
+          0.3730611169123328,
+          0.1424134093199388,
+          0.40046550851552987,
+          0.3310615021694925
+        ]
+      },
+      {
+        "family_id": "P6_3_mcm_4e+12i",
+        "space_group": "P6_3/mcm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "4e",
+          "12i"
+        ],
+        "N_target": 16,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.976811372475872,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 16
+        },
+        "gon_hist": {
+          "4": 36,
+          "5": 24,
+          "6": 4
+        },
+        "mean_faces": 8.0,
+        "opt_vec": [
+          0.9226023390301827,
+          0.1151965767564142,
+          0.25823439045668234
+        ]
+      },
+      {
+        "family_id": "P6_3_mmc_12i+2b+6h+6h",
+        "space_group": "P6_3/mmc",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "12i",
+          "2b",
+          "6h",
+          "6h"
+        ],
+        "N_target": 38,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.538865561014576,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 2,
+          "11": 36
+        },
+        "gon_hist": {
+          "4": 96,
+          "5": 84,
+          "6": 14,
+          "7": 12
+        },
+        "mean_faces": 10.842105263157896,
+        "opt_vec": [
+          0.4801134673876063,
+          0.3909038575914566,
+          0.16205288872560605,
+          0.40791554052867446
+        ]
+      },
+      {
+        "family_id": "P6_3_mmc_12j+12k+2d+4f",
+        "space_group": "P6_3/mmc",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "12j",
+          "12k",
+          "2d",
+          "4f"
+        ],
+        "N_target": 48,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 6.253655720500111,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 36,
+          "8": 4,
+          "10": 8
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 78,
+          "5": 60,
+          "6": 20
+        },
+        "mean_faces": 7.583333333333333,
+        "opt_vec": [
+          2.5243816426812202,
+          0.11321672198883145,
+          0.2306118913175263,
+          0.15011308193914819,
+          0.4747184034056994,
+          0.17595084105165598
+        ]
+      },
+      {
+        "family_id": "P6_3_mmc_2a+12j+12k",
+        "space_group": "P6_3/mmc",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "12j",
+          "12k"
+        ],
+        "N_target": 38,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.915429622295234,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 24,
+          "10": 12,
+          "24": 2
+        },
+        "gon_hist": {
+          "3": 48,
+          "4": 72,
+          "5": 48,
+          "6": 6,
+          "8": 6
+        },
+        "mean_faces": 9.473684210526315,
+        "opt_vec": [
+          1.996539643378066,
+          0.40982769924235507,
+          0.26822764844602326,
+          0.21131058787295234,
+          0.47660101006276245
+        ]
+      },
+      {
+        "family_id": "P6_3_mmc_2a+2b+6h",
+        "space_group": "P6_3/mmc",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "2b",
+          "6h"
+        ],
+        "N_target": 16,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.882716276527936,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 2,
+          "9": 12,
+          "14": 2
+        },
+        "gon_hist": {
+          "4": 48,
+          "5": 12,
+          "6": 16
+        },
+        "mean_faces": 9.5,
+        "opt_vec": [
+          0.9340318464801153,
+          0.1975188068644982
+        ]
+      },
+      {
+        "family_id": "P6_3_mmc_2a+6h+12j",
+        "space_group": "P6_3/mmc",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "6h",
+          "12j"
+        ],
+        "N_target": 26,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.648856850762589,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 12,
+          "11": 12,
+          "14": 2
+        },
+        "gon_hist": {
+          "4": 84,
+          "5": 30,
+          "6": 20,
+          "7": 6
+        },
+        "mean_faces": 10.76923076923077,
+        "opt_vec": [
+          0.5090644675198879,
+          0.14531813124364257,
+          0.1359080945128865,
+          0.5003226159315632
+        ]
+      },
+      {
+        "family_id": "P6_3_mmc_2b+4e+12k",
+        "space_group": "P6_3/mmc",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2b",
+          "4e",
+          "12k"
+        ],
+        "N_target": 30,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.80879028217444,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 28,
+          "14": 2
+        },
+        "gon_hist": {
+          "4": 72,
+          "5": 48,
+          "6": 6
+        },
+        "mean_faces": 8.4,
+        "opt_vec": [
+          1.6389567696993703,
+          0.1604478334183403,
+          0.10238617712171907,
+          0.18116722894192966
+        ]
+      },
+      {
+        "family_id": "P6_3_mmc_2b+4f+6h",
+        "space_group": "P6_3/mmc",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2b",
+          "4f",
+          "6h"
+        ],
+        "N_target": 22,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 6.2863681925708965,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 12,
+          "8": 10
+        },
+        "gon_hist": {
+          "4": 60,
+          "5": 12,
+          "6": 10
+        },
+        "mean_faces": 7.454545454545454,
+        "opt_vec": [
+          0.83740166524076,
+          0.4112652734847737,
+          0.05346733307652675
+        ]
+      },
+      {
+        "family_id": "P6_3_mmc_2d+4e+6h",
+        "space_group": "P6_3/mmc",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2d",
+          "4e",
+          "6h"
+        ],
+        "N_target": 20,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 6.328601855329081,
+        "is_tcp": false,
+        "z_hist": {
+          "5": 4,
+          "8": 4,
+          "9": 12
+        },
+        "gon_hist": {
+          "3": 4,
+          "4": 48,
+          "5": 12,
+          "6": 16
+        },
+        "mean_faces": 8.0,
+        "opt_vec": [
+          0.7130970722443971,
+          0.3622287583101042,
+          0.19229808421957206
+        ]
+      },
+      {
+        "family_id": "P6_3_mmc_4f+6h+12i",
+        "space_group": "P6_3/mmc",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "4f",
+          "6h",
+          "12i"
+        ],
+        "N_target": 32,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.747822423986545,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 12,
+          "11": 20
+        },
+        "gon_hist": {
+          "3": 4,
+          "4": 108,
+          "5": 48,
+          "6": 4,
+          "8": 6
+        },
+        "mean_faces": 10.625,
+        "opt_vec": [
+          1.2371185304709345,
+          0.3985798797696367,
+          0.1870497315595816,
+          0.34093709778558406
+        ]
+      },
+      {
+        "family_id": "P6_3_mmc_6h+12j",
+        "space_group": "P6_3/mmc",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "6h",
+          "12j"
+        ],
+        "N_target": 24,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 5.973682856623183,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 12,
+          "9": 12
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 54,
+          "5": 12,
+          "6": 12
+        },
+        "mean_faces": 8.5,
+        "opt_vec": [
+          0.5209193784726167,
+          0.4006160432772304,
+          0.4121382490468657,
+          0.23564521970418814
+        ]
+      },
+      {
+        "family_id": "P6_mmm_2c+3f+6i+6i",
+        "space_group": "P6/mmm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2c",
+          "3f",
+          "6i",
+          "6i"
+        ],
+        "N_target": 17,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 6.461691819962238,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 6,
+          "8": 9,
+          "9": 2
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 33,
+          "5": 12,
+          "6": 6
+        },
+        "mean_faces": 7.411764705882353,
+        "opt_vec": [
+          2.1119691235682305,
+          0.13179378675933975,
+          0.46672643588619916
+        ]
+      },
+      {
+        "family_id": "P6_mmm_2c+6k+12n",
+        "space_group": "P6/mmm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2c",
+          "6k",
+          "12n"
+        ],
+        "N_target": 20,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.128292877341623,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 12,
+          "9": 6,
+          "24": 2
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 42,
+          "5": 18,
+          "6": 6,
+          "8": 3
+        },
+        "mean_faces": 9.3,
+        "opt_vec": [
+          0.8951089607578444,
+          0.3369401417914084,
+          0.3219095112325595,
+          0.04271250057229037
+        ]
+      },
+      {
+        "family_id": "P6_mmm_2d+2e+12n",
+        "space_group": "P6/mmm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2d",
+          "2e",
+          "12n"
+        ],
+        "N_target": 16,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.056499485102462,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 2,
+          "8": 12,
+          "15": 2
+        },
+        "gon_hist": {
+          "3": 18,
+          "4": 27,
+          "5": 12,
+          "6": 13
+        },
+        "mean_faces": 8.75,
+        "opt_vec": [
+          0.8724046011692135,
+          0.4543576677393175,
+          0.2281924269330997,
+          0.2706401422719473
+        ]
+      },
+      {
+        "family_id": "P6_mmm_2d+6j+12n",
+        "space_group": "P6/mmm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2d",
+          "6j",
+          "12n"
+        ],
+        "N_target": 20,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.1282325219570755,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 12,
+          "9": 6,
+          "24": 2
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 42,
+          "5": 18,
+          "6": 6,
+          "8": 3
+        },
+        "mean_faces": 9.3,
+        "opt_vec": [
+          0.8942716624278677,
+          0.3375634087387597,
+          0.3235912948098741,
+          0.45825077812115733
+        ]
+      },
+      {
+        "family_id": "P6_mmm_2e+6l+12o",
+        "space_group": "P6/mmm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "2e",
+          "6l",
+          "12o"
+        ],
+        "N_target": 20,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.865753838307932,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 12,
+          "11": 6,
+          "20": 2
+        },
+        "gon_hist": {
+          "4": 72,
+          "5": 24,
+          "6": 1,
+          "8": 3,
+          "12": 1
+        },
+        "mean_faces": 10.1,
+        "opt_vec": [
+          0.9486006485466134,
+          0.3287181557190595,
+          0.44748471736086637,
+          0.1892675301979958,
+          0.439280195377596
+        ]
+      },
+      {
+        "family_id": "P6_mmm_3g+12n+12o",
+        "space_group": "P6/mmm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "3g",
+          "12n",
+          "12o"
+        ],
+        "N_target": 27,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 6.087231891624232,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 12,
+          "9": 12,
+          "16": 3
+        },
+        "gon_hist": {
+          "3": 36,
+          "4": 54,
+          "5": 24,
+          "6": 6
+        },
+        "mean_faces": 8.88888888888889,
+        "opt_vec": [
+          1.2333783631608783,
+          0.32517050521744306,
+          0.16887018633497725,
+          0.19893887608112998,
+          0.371200948681502
+        ]
+      },
+      {
+        "family_id": "P6_mmm_3g+6i+12n",
+        "space_group": "P6/mmm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "3g",
+          "6i",
+          "12n"
+        ],
+        "N_target": 21,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.325577988861018,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 12,
+          "8": 6,
+          "10": 3
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 36,
+          "5": 18,
+          "6": 9
+        },
+        "mean_faces": 7.142857142857143,
+        "opt_vec": [
+          0.6493668719042022,
+          0.28438860744446315,
+          0.36672934675153945,
+          0.3201335625365931
+        ]
+      },
+      {
+        "family_id": "P6_mmm_4h+6i+6i",
+        "space_group": "P6/mmm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "4h",
+          "6i",
+          "6i"
+        ],
+        "N_target": 16,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.291694628967829,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 6,
+          "7": 10
+        },
+        "gon_hist": {
+          "3": 14,
+          "4": 39
+        },
+        "mean_faces": 6.625,
+        "opt_vec": [
+          2.9493755303382048,
+          0.03561784606773685,
+          0.3260049063305974,
+          0.19395657723338589
+        ]
+      },
+      {
+        "family_id": "P6_mmm_6j+6k+6k+6l",
+        "space_group": "P6/mmm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "6j",
+          "6k",
+          "6k",
+          "6l"
+        ],
+        "N_target": 24,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 6.125349120586395,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 6,
+          "8": 6,
+          "10": 6,
+          "11": 6
+        },
+        "gon_hist": {
+          "3": 6,
+          "4": 39,
+          "5": 48,
+          "6": 15
+        },
+        "mean_faces": 9.0,
+        "opt_vec": [
+          0.4908380728735564,
+          0.25099942420955645,
+          0.3748285423254284,
+          0.10776307837998866,
+          0.4366269386099694
+        ]
+      },
+      {
+        "family_id": "P6_mmm_6k+12n+12o",
+        "space_group": "P6/mmm",
+        "system": "hexagonal",
+        "centering": "P",
+        "orbits": [
+          "6k",
+          "12n",
+          "12o"
+        ],
+        "N_target": 30,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.983795432673274,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 12,
+          "9": 18
+        },
+        "gon_hist": {
+          "3": 6,
+          "4": 45,
+          "5": 72
+        },
+        "mean_faces": 8.2,
+        "opt_vec": [
+          0.6216477218200289,
+          0.3554023395374435,
+          0.20667948818535442,
+          0.1226812109211024,
+          0.4105080229174958,
+          0.1767972332246599
+        ]
+      },
+      {
+        "family_id": "Pm-3n_2a+6c+12f",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "6c",
+          "12f"
+        ],
+        "N_target": 20,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 5.9533589829672655,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 2,
+          "14": 12,
+          "16": 6
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 60,
+          "5": 24,
+          "6": 30
+        },
+        "mean_faces": 13.8,
+        "opt_vec": [
+          0.3604439175832981
+        ]
+      },
+      {
+        "family_id": "Pm-3n_2a+6c+12g",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "6c",
+          "12g"
+        ],
+        "N_target": 20,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 6.815990565375628,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 12,
+          "22": 6,
+          "24": 2
+        },
+        "gon_hist": {
+          "4": 96,
+          "5": 24,
+          "7": 24,
+          "10": 18
+        },
+        "mean_faces": 16.2,
+        "opt_vec": [
+          0.05155771145862441
+        ]
+      },
+      {
+        "family_id": "Pm-3n_2a+6c+16i",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "6c",
+          "16i"
+        ],
+        "N_target": 24,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 6.0100410337044385,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 18,
+          "18": 6
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 24,
+          "5": 72,
+          "8": 6
+        },
+        "mean_faces": 10.5,
+        "opt_vec": [
+          0.15774587166135323
+        ]
+      },
+      {
+        "family_id": "Pm-3n_2a+6c+24j",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "6c",
+          "24j"
+        ],
+        "N_target": 32,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 6.355426451709632,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 6,
+          "9": 24,
+          "24": 2
+        },
+        "gon_hist": {
+          "4": 78,
+          "5": 72
+        },
+        "mean_faces": 9.375,
+        "opt_vec": [
+          0.12181744402862899
+        ]
+      },
+      {
+        "family_id": "Pm-3n_2a+6c+24k",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "6c",
+          "24k"
+        ],
+        "N_target": 32,
+        "n_dof": 2,
+        "converged": true,
+        "S_Lag": 5.3849510775925005,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 2,
+          "14": 30
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 18,
+          "5": 132,
+          "6": 48
+        },
+        "mean_faces": 13.875,
+        "opt_vec": [
+          0.16689491571387383,
+          0.2892412381456473
+        ]
+      },
+      {
+        "family_id": "Pm-3n_2a+6c+6d+16i",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "6c",
+          "6d",
+          "16i"
+        ],
+        "N_target": 30,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 5.548675999445405,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 2,
+          "11": 16,
+          "12": 12
+        },
+        "gon_hist": {
+          "3": 16,
+          "4": 96,
+          "5": 48,
+          "6": 8
+        },
+        "mean_faces": 11.2,
+        "opt_vec": [
+          0.33810729277895935
+        ]
+      },
+      {
+        "family_id": "Pm-3n_2a+6c+6d+8e",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "6c",
+          "6d",
+          "8e"
+        ],
+        "N_target": 22,
+        "n_dof": 0,
+        "converged": true,
+        "S_Lag": 5.72263892592834,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 12,
+          "14": 8,
+          "32": 2
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 48,
+          "5": 24,
+          "6": 48,
+          "9": 16
+        },
+        "mean_faces": 14.545454545454545,
+        "opt_vec": []
+      },
+      {
+        "family_id": "Pm-3n_2a+6c+8e",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "2a",
+          "6c",
+          "8e"
+        ],
+        "N_target": 16,
+        "n_dof": 0,
+        "converged": true,
+        "S_Lag": 5.849945620741664,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 8,
+          "18": 6,
+          "20": 2
+        },
+        "gon_hist": {
+          "3": 72,
+          "6": 16,
+          "8": 24,
+          "10": 6
+        },
+        "mean_faces": 14.75,
+        "opt_vec": []
+      },
+      {
+        "family_id": "Pm-3n_6c+16i+24k",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "6c",
+          "16i",
+          "24k"
+        ],
+        "N_target": 46,
+        "n_dof": 3,
+        "converged": true,
+        "S_Lag": 5.6642954948105935,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 24,
+          "13": 16,
+          "20": 6
+        },
+        "gon_hist": {
+          "3": 48,
+          "4": 24,
+          "5": 144,
+          "6": 72,
+          "9": 8
+        },
+        "mean_faces": 12.869565217391305,
+        "opt_vec": [
+          0.34034670822091656,
+          0.14220991761255355,
+          0.384476922505211
+        ]
+      },
+      {
+        "family_id": "Pm-3n_6c+6d+12f",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "6c",
+          "6d",
+          "12f"
+        ],
+        "N_target": 24,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 5.883365511142402,
+        "is_tcp": false,
+        "z_hist": {
+          "8": 12,
+          "9": 12
+        },
+        "gon_hist": {
+          "3": 24,
+          "4": 54,
+          "5": 24
+        },
+        "mean_faces": 8.5,
+        "opt_vec": [
+          0.25003893552536227
+        ]
+      },
+      {
+        "family_id": "Pm-3n_6c+6d+16i",
+        "space_group": "Pm-3n",
+        "system": "cubic",
+        "centering": "P",
+        "orbits": [
+          "6c",
+          "6d",
+          "16i"
+        ],
+        "N_target": 28,
+        "n_dof": 1,
+        "converged": true,
+        "S_Lag": 5.559122045413582,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 16,
+          "12": 12
+        },
+        "gon_hist": {
+          "4": 120,
+          "5": 24,
+          "6": 8
+        },
+        "mean_faces": 10.857142857142858,
+        "opt_vec": [
+          0.3375897716515289
+        ]
+      },
+      {
+        "family_id": "R-3m_18f+18f+18f+18g+9e",
+        "space_group": "R-3m",
+        "system": "rhombohedral",
+        "centering": "R",
+        "orbits": [
+          "18f",
+          "18f",
+          "18f",
+          "18g",
+          "9e"
+        ],
+        "N_target": 27,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 6.277488371058368,
+        "is_tcp": false,
+        "z_hist": {
+          "7": 6,
+          "10": 6,
+          "12": 12,
+          "18": 3
+        },
+        "gon_hist": {
+          "3": 18,
+          "4": 48,
+          "5": 42,
+          "6": 36,
+          "7": 6
+        },
+        "mean_faces": 11.11111111111111,
+        "opt_vec": [
+          0.35590992456099557,
+          0.33178470344597993,
+          0.12374570894459544,
+          0.08867693708500282,
+          0.18248254270041328
+        ]
+      },
+      {
+        "family_id": "R-3m_18f+18f+3b+6c+9d",
+        "space_group": "R-3m",
+        "system": "rhombohedral",
+        "centering": "R",
+        "orbits": [
+          "18f",
+          "18f",
+          "3b",
+          "6c",
+          "9d"
+        ],
+        "N_target": 17,
+        "n_dof": 4,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "R-3m_18f+18g+18g",
+        "space_group": "R-3m",
+        "system": "rhombohedral",
+        "centering": "R",
+        "orbits": [
+          "18f",
+          "18g",
+          "18g"
+        ],
+        "N_target": 18,
+        "n_dof": 4,
+        "converged": true,
+        "S_Lag": 6.069951514645915,
+        "is_tcp": false,
+        "z_hist": {
+          "6": 6,
+          "10": 6,
+          "11": 6
+        },
+        "gon_hist": {
+          "4": 48,
+          "5": 12,
+          "6": 21
+        },
+        "mean_faces": 9.0,
+        "opt_vec": [
+          0.3523106308976185,
+          0.13809313356962,
+          0.19488816881132248,
+          0.4270797657308778
+        ]
+      },
+      {
+        "family_id": "R-3m_18f+18g+3b+6c+6c",
+        "space_group": "R-3m",
+        "system": "rhombohedral",
+        "centering": "R",
+        "orbits": [
+          "18f",
+          "18g",
+          "3b",
+          "6c",
+          "6c"
+        ],
+        "N_target": 16,
+        "n_dof": 5,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "R-3m_18f+18h+18h+6c+9e",
+        "space_group": "R-3m",
+        "system": "rhombohedral",
+        "centering": "R",
+        "orbits": [
+          "18f",
+          "18h",
+          "18h",
+          "6c",
+          "9e"
+        ],
+        "N_target": 23,
+        "n_dof": 7,
+        "converged": true,
+        "S_Lag": 5.623093797161727,
+        "is_tcp": false,
+        "z_hist": {
+          "11": 6,
+          "13": 2,
+          "14": 3,
+          "16": 6,
+          "17": 6
+        },
+        "gon_hist": {
+          "3": 12,
+          "4": 45,
+          "5": 36,
+          "6": 55,
+          "7": 18
+        },
+        "mean_faces": 14.434782608695652,
+        "opt_vec": [
+          0.5455417568782972,
+          0.21293539357485708,
+          0.41983987964796454,
+          0.23958078001221317,
+          0.3012666096051372,
+          0.250886552950333,
+          0.3288163251386871
+        ]
+      },
+      {
+        "family_id": "R-3m_18f+18h+3b+6c+9e",
+        "space_group": "R-3m",
+        "system": "rhombohedral",
+        "centering": "R",
+        "orbits": [
+          "18f",
+          "18h",
+          "3b",
+          "6c",
+          "9e"
+        ],
+        "N_target": 17,
+        "n_dof": 5,
+        "converged": false,
+        "S_Lag": null
+      },
+      {
+        "family_id": "R-3m_18f+18h+6c+6c",
+        "space_group": "R-3m",
+        "system": "rhombohedral",
+        "centering": "R",
+        "orbits": [
+          "18f",
+          "18h",
+          "6c",
+          "6c"
+        ],
+        "N_target": 16,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.5434500193613045,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 2,
+          "11": 12,
+          "14": 2
+        },
+        "gon_hist": {
+          "4": 30,
+          "5": 48,
+          "6": 12
+        },
+        "mean_faces": 11.25,
+        "opt_vec": [
+          1.9853931525230986,
+          0.34361140043326455,
+          0.5427381336514994,
+          0.17237750313135486,
+          0.420857595293458,
+          0.28386817711617995
+        ]
+      },
+      {
+        "family_id": "R-3m_18f+18h+6c+6c+9d",
+        "space_group": "R-3m",
+        "system": "rhombohedral",
+        "centering": "R",
+        "orbits": [
+          "18f",
+          "18h",
+          "6c",
+          "6c",
+          "9d"
+        ],
+        "N_target": 19,
+        "n_dof": 6,
+        "converged": true,
+        "S_Lag": 5.3763340865954765,
+        "is_tcp": false,
+        "z_hist": {
+          "12": 9,
+          "13": 6,
+          "14": 2,
+          "20": 2
+        },
+        "gon_hist": {
+          "4": 3,
+          "5": 108,
+          "6": 16
+        },
+        "mean_faces": 13.368421052631579,
+        "opt_vec": [
+          1.5073625276499198,
+          0.3088149988056316,
+          0.16572203907619787,
+          0.17030076584234283,
+          0.3424561057427432,
+          0.09001211783299952
+        ]
+      },
+      {
+        "family_id": "R-3m_18g+18g+18h",
+        "space_group": "R-3m",
+        "system": "rhombohedral",
+        "centering": "R",
+        "orbits": [
+          "18g",
+          "18g",
+          "18h"
+        ],
+        "N_target": 18,
+        "n_dof": 5,
+        "converged": true,
+        "S_Lag": 5.6178320232457475,
+        "is_tcp": false,
+        "z_hist": {
+          "10": 6,
+          "11": 6,
+          "13": 6
+        },
+        "gon_hist": {
+          "4": 39,
+          "5": 54,
+          "6": 9
+        },
+        "mean_faces": 11.333333333333334,
+        "opt_vec": [
+          0.5247454352031915,
+          0.20511431443693207,
+          0.42260487494952637,
+          0.24757968842779499,
+          0.4882368956457759
+        ]
+      },
+      {
+        "family_id": "R-3m_18g+18h+18h+3a+9e",
+        "space_group": "R-3m",
+        "system": "rhombohedral",
+        "centering": "R",
+        "orbits": [
+          "18g",
+          "18h",
+          "18h",
+          "3a",
+          "9e"
+        ],
+        "N_target": 21,
+        "n_dof": 6,
+        "converged": false,
+        "S_Lag": null
+      }
+    ]
+  }
+}

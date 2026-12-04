@@ -1,0 +1,36 @@
+# Hexagon (`hexagonmath.org`) Submission Metadata — Project Kelvin Paper 2
+
+> **Verified against official Hexagon guidelines (`https://hexagonmath.org/about`):**
+> - **Contributors:** Human contributors only, linked via ORCID iD (`Artificial-intelligence systems cannot be contributors`).
+> - **Source Archive:** Upload `paper2/release/hexagon_submission.zip` (LaTeX `.tex`, `.bbl`, `.bib`, `figures/fig1..3.pdf` only; `< 1 MiB` vs. 100 MiB ZIP / 250 MiB expanded cap). **Zero Lean/Python/C code** is included inside the ZIP.
+> - **Optional AI Supplementary File:** Attach `paper2/release/HEXAGON_AI_DISCLOSURE.md`.
+
+---
+
+## Title
+Certified Multi-Cell Laguerre Local Optimality, Kernel-Checked Universal-Cover Rigidity, and Point-Defect Spectroscopy of the Weaire–Phelan (`A15`) Foam
+
+## Contributors
+- **Mingyu Jeong** — ORCID: `0009-0004-7781-2004` (`https://orcid.org/0009-0004-7781-2004`), Independent Researcher, South Korea (`rathmango9@gmail.com`)
+*(AI systems are NOT listed as contributors per Hexagon policy; full AI provenance is disclosed below and in `HEXAGON_AI_DISCLOSURE.md`.)*
+
+## Classification
+- **Primary Subject:** Metric Geometry (`math.MG`)
+- **Secondary Subjects:** Combinatorics (`math.CO`), Optimization and Control (`math.OC`), Logic in Computer Science (`cs.LO`), Geometric Topology (`math.GT`)
+- **MSC 2020:** Primary `52C17`, `49Q05`; Secondary `52B10`, `52C22`, `57M10`, `65G20`, `68V20`
+
+## Recommended Distribution License
+- **CC BY 4.0** (recommended for manuscripts on Hexagon; repository code and formalizations are licensed under `Apache-2.0`).
+
+## External Links (Formalization & Archival Data)
+- **GitHub Repository (`paper2-release` / `v2.0.0-paper2`):** `https://github.com/rathmango/project-kelvin`
+- **Isolated Lean 4 Formalization (`formalization_a15/`, Lean `v4.36.0`, 7 compared theorems, locally verified across six checkers in total via `lake comparator --paranoid` + local 7-pass Palomar pre-flight):** `https://github.com/rathmango/project-kelvin/tree/paper2-release/formalization_a15` *(stamp official `PALOMAR-2026-...` ID only after official public Palomar registration succeeds)*
+- **Zenodo Archival DOI (Paper 2):** `10.5281/zenodo.24779921` (`https://doi.org/10.5281/zenodo.24779921`)
+- **Related Paper 1 Zenodo Concept DOI:** `10.5281/zenodo.24756007` (`v1.1.0`: `10.5281/zenodo.24779895`; `v1.0.0`: `10.5281/zenodo.24756008`)
+- **Companion Group 4 Technical Note DOI:** `10.5281/zenodo.24779936`
+
+## Abstract
+We present a unified multi-scale study of the eight-cell cubic Weaire–Phelan (`A15`, $Pm\bar{3}n$) foam in the three-dimensional equal-volume Kelvin problem under a strict epistemic separation between exact-arithmetic or proof-assistant certificates `[P]`, independently audited computations `[V]`, numerical estimates `[E]`, conditional inferences `[C]`, and unresolved gaps `[U]`. First, at the infinitesimal equal-volume Laguerre scale, we prove `[P]` that `A15` is a strictly isolated local minimum of the unit-volume interfacial area in both the 26-DOF unit cell ($N=8$, certified physical reduced-Hessian lower bound $\ge 175585783/500000000 = 0.351171566$) and the 194-DOF $2\times 2\times 2$ supercell ($N=64$, decomposed across all eight $\mathbb{Z}_2^3$ Bloch sectors, global intensive lower bound $17768659/1000000000 = 0.017768659$, or $0.142149272$ per 8-cell unit, set by the three $X_{x,y,z}$ sectors whose lowest floating-point eigenmode is a twofold longitudinal Aurenhammer pseudo-gauge doublet). Curved Surface Evolver `Lagrange p=4/r=2` strain probes reveal strong curvature softening ($-28.9\%$ in $E_g$, $-44.5\%$ in $T_{2g}$) and a Zener anisotropy flip ($A_Z: 1.22863 \to 0.95912$ `[V]`/`[E]`, matching Kraynik–Reinelt's soap-film Voigt shear modulus $\bar{\mu}_{\mathrm{KR}}=0.8684$ to four digits), with transparent disclosure of a reloaded ASCII dump drift ($-6.78\times 10^{-6}$). Second, in a self-contained zero-dependency Lean 4 (`v4.36.0`) selected project (`formalization_a15/`, `Challenge.lean` = 291 lines, 7 compared theorems verified across six checkers via `lake comparator --paranoid`), we prove `[P]` over arbitrary pure-$\{Z_{12}(0,12,0), Z_{14}(0,12,2)\}$ simple 3-manifold dart complexes (`CellCompleteFoam`) obeying `IsolatedZ12` and `MeridionalHexWaist`: unconditional finite 1:3 stoichiometry ($n_{14}=3n_{12}$, $N=4n_{12}$), hexagonal waist-belt rigidity, existence of a type-preserving, dart-surjective, cell-chart-bijective combinatorial covering homomorphism (`FoamHom`) from infinite `A15` onto every nonempty dart-connected model obeying both predicates, root-determined uniqueness of `FoamHom`, and sharpness via a dart-connected $8\times Z_{14}$ 3-per-edge witness ($n_{12}=0$, 2 shared face orbits per pair, distinct from Löbell's 4-per-edge hyperbolic manifold). Outside Lean, we verify the witness's $b_1=1$ homology and $K_4$ vertex links (`V5A-2`), audit 266+1 sampled Belt-0 geometric platycosm covers across $\mathcal{G}_1,\mathcal{G}_2,\mathcal{G}_3,\mathcal{G}_4,\mathcal{G}_6$ (with $\mathcal{G}_5=0$ excluded conditionally for Euclidean quotients of `A15` by cubic $O$ symmetry) including a 16-cell Hantzsche–Wendt leaf, and establish an uncapped $N^*=12$ periodic zipper horizon ($168$ $\{Z_{12},Z_{14}\}$ and $161$ $n_{13}>0$ tuples; $1{,}172{,}708$ pure-$Z_{14}$ leaves with zero $b_1 \ge 3$). Third, stress-free PL and fixed-lattice matched-$p=4$ 0D point-defect spectroscopy across $N=31,33,63,65,215,217$ (13/13 audited simple-$K_4$ PL meshes `[V]`) yields large positive formation energies across all nine tested canonical basins ($\Delta E_{p4} \in [+0.6904, +0.8580]$; $\Delta E_{\mathrm{PL}} = +0.73022$ at $N=215$, $+0.70937$ at $N=217$) retaining 8–18 quadrilateral half-faces, qualitatively consistent with Grünbaum–Motzkin's $(0,12,1)=0$ obstruction and an incompressible Eshelby shear-inclusion analogy in matched $2A$ units ($\frac{2}{3}\bar{\mu}_{\mathrm{SE}} \approx +0.579$ curved to $\frac{2}{3}\bar{\mu}_{\mathrm{Lag}} \approx +0.949$ flat), leaving $\Delta E_\infty$ and untested topologies open `[U]`.
+
+## AI Usage Disclosure Statement (Paste into Hexagon Submission Form)
+This work was human-directed, curated, and audited by Mingyu Jeong (ORCID: `0009-0004-7781-2004`) using a structured multi-agent AI research workflow (`AGENTS.md`): Gemini 4 Neon XHigh assisted with numerical optimization, interval-arithmetic/exact-$\mathbb{Q}$ certifier code, Lean 4 proof engineering, and LaTeX manuscript drafting; Gemini 4 Carbon High served as an unanchored abductive debate partner; and Codex `gpt-6.2-sol` (`xhigh`) / Claude Opus conducted independent adversarial audits (`V4B`–`V6B`), factual manuscript audits, and local 7-pass Palomar pre-flight reviews. No AI system is a contributor; the human author bears full scholarly responsibility for all claims, proofs, computations, and verified primary citations. Every proof claim `[P]` is mechanically verified independently of any LLM—via zero-dependency exact-$\mathbb{Q}$ Python arithmetic (`verify_s15_rational_ldl.py`), independent RUP proof checking, or six checkers in total via `lake comparator --paranoid` (Lean default, Lean paranoid, `lean4lean`, `nanoda`, `con-leche`, and `con-ron`). Detailed provenance is attached in `HEXAGON_AI_DISCLOSURE.md`.

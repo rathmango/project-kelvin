@@ -1,0 +1,1926 @@
+{
+  "spec_id": "S8B_local_ball_and_periodic_torus_sat",
+  "timestamp_utc": "2026-12-02T14:39:42Z",
+  "elapsed_total_s": 920.27,
+  "part1_local_ball_R3": {
+    "subcase_1A_unrestricted_shell3_witness": {
+      "status": "SAT [P witness]",
+      "n_glued_cells_through_shell3": 94,
+      "cell_type_counts": {
+        "Z13_iso_0": 2,
+        "Z14(0,12,2)": 12,
+        "Z12(0,12,0)": 80
+      },
+      "n_oriented_tets": 634,
+      "implication": "Proves rigorously that NO purely combinatorial Local-Ball Shell-2/3 obstruction exists for {Z12, Z13_iso_0, Z14(0,12,2)} without forbidding Z12-Z12 contacts or imposing global T^3 flatness; positive-curvature Z12-rich (120-cell-like) patches locally absorb a Z13===Z13 dimer and its two Z14 chains."
+    },
+    "subcase_1B_strict_isolated_dimer_noZ12Z12_shell3_nogo": {
+      "status": "UNIVERSAL_UNSAT [P DRAT+RUP]",
+      "n_vars": 148,
+      "n_clauses": 1138,
+      "drat_steps": 181,
+      "rup_verification": {
+        "verified": true,
+        "derived_empty_clause": true,
+        "n_add_steps": 100,
+        "n_del_steps": 81
+      },
+      "cnf_file": "experiments/results/S8B_strict_noZ12Z12_unsat.cnf",
+      "drat_file": "experiments/results/S8B_strict_noZ12Z12_unsat.drat",
+      "scope": "Universal No-Go valid for ALL cell-simple periodic (arbitrary N) and aperiodic R^3 foams: an isolated 90-deg Z13_iso_0===Z13_iso_0 dimer surrounded in Shells 1-2 by {Z12(0,12,0), Z14(0,12,2)} with no Z12-Z12 contacts admits a unique Shell-2 configuration (24xZ14 + 8xZ12) that forces 4 symmetric Shell-3 (6,6) adjacent-hexagon collisions, impossible in ALL of {Z12(0,12,0), Z13_iso_0, Z14(0,12,2)}."
+    },
+    "subcase_1C_strict_allZ14_shell2_nogo": {
+      "status": "UNIVERSAL_UNSAT [P DRAT+RUP]",
+      "n_vars": 120,
+      "n_clauses": 656,
+      "drat_steps": 129,
+      "rup_verification": {
+        "verified": true,
+        "derived_empty_clause": true,
+        "n_add_steps": 71,
+        "n_del_steps": 58
+      },
+      "cnf_file": "experiments/results/S8B_strict_allZ14_shell2_unsat.cnf",
+      "drat_file": "experiments/results/S8B_strict_allZ14_shell2_unsat.drat"
+    },
+    "subcase_1D_strict_full_alphabet_noZ12Z12_shell2": {
+      "status": "SAT",
+      "n_vars": 744,
+      "n_clauses": 31466,
+      "witness_shell2_counts": {
+        "Z13_iso_0": 14,
+        "Z12(0,12,0)": 3,
+        "Z14(0,12,2)": 15
+      }
+    },
+    "subcase_1E_pure_Z12_Z13_n14_0_shell2": {
+      "n_1shells": 119,
+      "n_shell2_sat": 7,
+      "note": "Non-empty survival consistent with existence of closed b1=0 spherical 3-manifold N=4 (2xZ12 + 2xZ13_iso_0)."
+    }
+  },
+  "part2_periodic_torus_N_le_28": {
+    "positive_control_A15": {
+      "noZ12Z12": {
+        "N": 8,
+        "n12": 2,
+        "n13": 0,
+        "n14": 6,
+        "forbid_z12_z12": true,
+        "cell_simple": false,
+        "nodes": 4500,
+        "max_nodes": 2000000,
+        "exhaustive_unsat": false,
+        "capped": false,
+        "n_manifolds_found": 70,
+        "b1_counts": {
+          "0": 12,
+          "1": 56,
+          "2": 0,
+          "ge3": 2
+        },
+        "n_b3_sols": 2,
+        "elapsed_s": 0.2067
+      },
+      "unrestricted": {
+        "N": 8,
+        "n12": 2,
+        "n13": 0,
+        "n14": 6,
+        "forbid_z12_z12": false,
+        "cell_simple": false,
+        "nodes": 18007,
+        "max_nodes": 2000000,
+        "exhaustive_unsat": false,
+        "capped": false,
+        "n_manifolds_found": 892,
+        "b1_counts": {
+          "0": 834,
+          "1": 56,
+          "2": 0,
+          "ge3": 2
+        },
+        "n_b3_sols": 2,
+        "elapsed_s": 0.6047
+      },
+      "cocycle_metadata": {
+        "N": 8,
+        "F": 54,
+        "n_half_faces": 108,
+        "unique_cell_pairs": 27,
+        "self_contact_faces": 0
+      }
+    },
+    "sweep_2A_unrestricted_N2_to_14": {
+      "total_tuples": 252,
+      "exhaustive_unsat": 226,
+      "capped": 26,
+      "found_b3": 0,
+      "by_N": {
+        "2": {
+          "total_tuples": 1,
+          "exhaustive_unsat": 1,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 26,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "3": {
+          "total_tuples": 2,
+          "exhaustive_unsat": 2,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 104,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "4": {
+          "total_tuples": 4,
+          "exhaustive_unsat": 4,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 702,
+          "total_b0_manifolds": 40,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "5": {
+          "total_tuples": 6,
+          "exhaustive_unsat": 6,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 2118,
+          "total_b0_manifolds": 68,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "6": {
+          "total_tuples": 9,
+          "exhaustive_unsat": 9,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 6570,
+          "total_b0_manifolds": 252,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "7": {
+          "total_tuples": 12,
+          "exhaustive_unsat": 12,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 17540,
+          "total_b0_manifolds": 348,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "8": {
+          "total_tuples": 16,
+          "exhaustive_unsat": 16,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 49381,
+          "total_b0_manifolds": 776,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "9": {
+          "total_tuples": 20,
+          "exhaustive_unsat": 20,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 139313,
+          "total_b0_manifolds": 848,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "10": {
+          "total_tuples": 25,
+          "exhaustive_unsat": 25,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 413969,
+          "total_b0_manifolds": 1756,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "11": {
+          "total_tuples": 30,
+          "exhaustive_unsat": 30,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 1222916,
+          "total_b0_manifolds": 2988,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "12": {
+          "total_tuples": 36,
+          "exhaustive_unsat": 36,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 3709714,
+          "total_b0_manifolds": 5168,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "13": {
+          "total_tuples": 42,
+          "exhaustive_unsat": 31,
+          "capped": 11,
+          "found_b3": 0,
+          "total_nodes": 2433531,
+          "total_b0_manifolds": 4792,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "14": {
+          "total_tuples": 49,
+          "exhaustive_unsat": 34,
+          "capped": 15,
+          "found_b3": 0,
+          "total_nodes": 3377970,
+          "total_b0_manifolds": 3759,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        }
+      },
+      "witnesses": [],
+      "capped_tuples_sample": [
+        {
+          "N": 13,
+          "n12": 0,
+          "n13": 4,
+          "n14": 9,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 56,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 1,
+          "n13": 4,
+          "n14": 8,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 288,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 2,
+          "n13": 4,
+          "n14": 7,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 132,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 3,
+          "n13": 4,
+          "n14": 6,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 780,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 0,
+          "n13": 6,
+          "n14": 7,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 1,
+          "n13": 6,
+          "n14": 6,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 2,
+          "n13": 6,
+          "n14": 5,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 3,
+          "n13": 6,
+          "n14": 4,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 0,
+          "n13": 8,
+          "n14": 5,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 16,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 1,
+          "n13": 8,
+          "n14": 4,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 96,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 0,
+          "n13": 10,
+          "n14": 3,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 0,
+          "n13": 4,
+          "n14": 10,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 1,
+          "n13": 4,
+          "n14": 9,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 2,
+          "n13": 4,
+          "n14": 8,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 49,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 3,
+          "n13": 4,
+          "n14": 7,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 1120,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 4,
+          "n13": 4,
+          "n14": 6,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 1926,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 0,
+          "n13": 6,
+          "n14": 8,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 1,
+          "n13": 6,
+          "n14": 7,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 2,
+          "n13": 6,
+          "n14": 6,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 3,
+          "n13": 6,
+          "n14": 5,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 4,
+          "n13": 6,
+          "n14": 4,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 0,
+          "n13": 8,
+          "n14": 6,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 1,
+          "n13": 8,
+          "n14": 5,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 2,
+          "n13": 8,
+          "n14": 4,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 480,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 0,
+          "n13": 10,
+          "n14": 4,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 1,
+          "n13": 10,
+          "n14": 3,
+          "nodes": 150000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        }
+      ]
+    },
+    "sweep_2B_pure_Z13_Z14_n12_0_N2_to_28": {
+      "total_tuples": 196,
+      "exhaustive_unsat": 39,
+      "capped": 157,
+      "found_b3": 0,
+      "by_N": {
+        "2": {
+          "total_tuples": 1,
+          "exhaustive_unsat": 1,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 26,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "3": {
+          "total_tuples": 1,
+          "exhaustive_unsat": 1,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 70,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "4": {
+          "total_tuples": 2,
+          "exhaustive_unsat": 2,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 566,
+          "total_b0_manifolds": 32,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "5": {
+          "total_tuples": 2,
+          "exhaustive_unsat": 2,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 1120,
+          "total_b0_manifolds": 36,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "6": {
+          "total_tuples": 3,
+          "exhaustive_unsat": 3,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 3544,
+          "total_b0_manifolds": 96,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "7": {
+          "total_tuples": 3,
+          "exhaustive_unsat": 3,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 8144,
+          "total_b0_manifolds": 96,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "8": {
+          "total_tuples": 4,
+          "exhaustive_unsat": 4,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 23847,
+          "total_b0_manifolds": 192,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "9": {
+          "total_tuples": 4,
+          "exhaustive_unsat": 4,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 68608,
+          "total_b0_manifolds": 168,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "10": {
+          "total_tuples": 5,
+          "exhaustive_unsat": 5,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 211082,
+          "total_b0_manifolds": 212,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "11": {
+          "total_tuples": 5,
+          "exhaustive_unsat": 3,
+          "capped": 2,
+          "found_b3": 0,
+          "total_nodes": 494441,
+          "total_b0_manifolds": 330,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "12": {
+          "total_tuples": 6,
+          "exhaustive_unsat": 3,
+          "capped": 3,
+          "found_b3": 0,
+          "total_nodes": 677803,
+          "total_b0_manifolds": 320,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "13": {
+          "total_tuples": 6,
+          "exhaustive_unsat": 3,
+          "capped": 3,
+          "found_b3": 0,
+          "total_nodes": 828772,
+          "total_b0_manifolds": 72,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "14": {
+          "total_tuples": 7,
+          "exhaustive_unsat": 3,
+          "capped": 4,
+          "found_b3": 0,
+          "total_nodes": 964276,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "15": {
+          "total_tuples": 7,
+          "exhaustive_unsat": 0,
+          "capped": 7,
+          "found_b3": 0,
+          "total_nodes": 245000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "16": {
+          "total_tuples": 8,
+          "exhaustive_unsat": 1,
+          "capped": 7,
+          "found_b3": 0,
+          "total_nodes": 265523,
+          "total_b0_manifolds": 80,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "17": {
+          "total_tuples": 8,
+          "exhaustive_unsat": 0,
+          "capped": 8,
+          "found_b3": 0,
+          "total_nodes": 280000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "18": {
+          "total_tuples": 9,
+          "exhaustive_unsat": 1,
+          "capped": 8,
+          "found_b3": 0,
+          "total_nodes": 312867,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "19": {
+          "total_tuples": 9,
+          "exhaustive_unsat": 0,
+          "capped": 9,
+          "found_b3": 0,
+          "total_nodes": 315000,
+          "total_b0_manifolds": 12,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "20": {
+          "total_tuples": 10,
+          "exhaustive_unsat": 0,
+          "capped": 10,
+          "found_b3": 0,
+          "total_nodes": 350000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "21": {
+          "total_tuples": 10,
+          "exhaustive_unsat": 0,
+          "capped": 10,
+          "found_b3": 0,
+          "total_nodes": 100000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "22": {
+          "total_tuples": 11,
+          "exhaustive_unsat": 0,
+          "capped": 11,
+          "found_b3": 0,
+          "total_nodes": 110000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "23": {
+          "total_tuples": 11,
+          "exhaustive_unsat": 0,
+          "capped": 11,
+          "found_b3": 0,
+          "total_nodes": 110000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "24": {
+          "total_tuples": 12,
+          "exhaustive_unsat": 0,
+          "capped": 12,
+          "found_b3": 0,
+          "total_nodes": 120000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "25": {
+          "total_tuples": 12,
+          "exhaustive_unsat": 0,
+          "capped": 12,
+          "found_b3": 0,
+          "total_nodes": 120000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "26": {
+          "total_tuples": 13,
+          "exhaustive_unsat": 0,
+          "capped": 13,
+          "found_b3": 0,
+          "total_nodes": 130000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "27": {
+          "total_tuples": 13,
+          "exhaustive_unsat": 0,
+          "capped": 13,
+          "found_b3": 0,
+          "total_nodes": 130000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "28": {
+          "total_tuples": 14,
+          "exhaustive_unsat": 0,
+          "capped": 14,
+          "found_b3": 0,
+          "total_nodes": 140000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        }
+      },
+      "witnesses": [],
+      "capped_tuples_sample": [
+        {
+          "N": 11,
+          "n12": 0,
+          "n13": 4,
+          "n14": 7,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 288,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 11,
+          "n12": 0,
+          "n13": 6,
+          "n14": 5,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 10,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 12,
+          "n12": 0,
+          "n13": 4,
+          "n14": 8,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 128,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 12,
+          "n12": 0,
+          "n13": 6,
+          "n14": 6,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 12,
+          "n12": 0,
+          "n13": 8,
+          "n14": 4,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 96,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 0,
+          "n13": 4,
+          "n14": 9,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 56,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 0,
+          "n13": 6,
+          "n14": 7,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 0,
+          "n13": 8,
+          "n14": 5,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 16,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 0,
+          "n13": 4,
+          "n14": 10,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 0,
+          "n13": 6,
+          "n14": 8,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 0,
+          "n13": 8,
+          "n14": 6,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 0,
+          "n13": 10,
+          "n14": 4,
+          "nodes": 200000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 0,
+          "n13": 2,
+          "n14": 13,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 0,
+          "n13": 4,
+          "n14": 11,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 0,
+          "n13": 6,
+          "n14": 9,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 0,
+          "n13": 8,
+          "n14": 7,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 0,
+          "n13": 10,
+          "n14": 5,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 0,
+          "n13": 12,
+          "n14": 3,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 0,
+          "n13": 14,
+          "n14": 1,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 16,
+          "n12": 0,
+          "n13": 2,
+          "n14": 14,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 16,
+          "n12": 0,
+          "n13": 4,
+          "n14": 12,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 16,
+          "n12": 0,
+          "n13": 6,
+          "n14": 10,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 16,
+          "n12": 0,
+          "n13": 8,
+          "n14": 8,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 16,
+          "n12": 0,
+          "n13": 10,
+          "n14": 6,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 16,
+          "n12": 0,
+          "n13": 12,
+          "n14": 4,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 40,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 16,
+          "n12": 0,
+          "n13": 14,
+          "n14": 2,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 17,
+          "n12": 0,
+          "n13": 2,
+          "n14": 15,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 17,
+          "n12": 0,
+          "n13": 4,
+          "n14": 13,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 17,
+          "n12": 0,
+          "n13": 6,
+          "n14": 11,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 17,
+          "n12": 0,
+          "n13": 8,
+          "n14": 9,
+          "nodes": 35000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        }
+      ]
+    },
+    "sweep_2C_isolated_Z12_noZ12Z12_N2_to_28": {
+      "total_tuples": 1256,
+      "exhaustive_unsat": 162,
+      "capped": 1094,
+      "found_b3": 0,
+      "by_N": {
+        "3": {
+          "total_tuples": 1,
+          "exhaustive_unsat": 1,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 34,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "4": {
+          "total_tuples": 1,
+          "exhaustive_unsat": 1,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 90,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "5": {
+          "total_tuples": 3,
+          "exhaustive_unsat": 3,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 876,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "6": {
+          "total_tuples": 4,
+          "exhaustive_unsat": 4,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 2196,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "7": {
+          "total_tuples": 7,
+          "exhaustive_unsat": 7,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 6778,
+          "total_b0_manifolds": 44,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "8": {
+          "total_tuples": 8,
+          "exhaustive_unsat": 8,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 16720,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "9": {
+          "total_tuples": 12,
+          "exhaustive_unsat": 12,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 49123,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "10": {
+          "total_tuples": 14,
+          "exhaustive_unsat": 14,
+          "capped": 0,
+          "found_b3": 0,
+          "total_nodes": 150439,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "11": {
+          "total_tuples": 19,
+          "exhaustive_unsat": 17,
+          "capped": 2,
+          "found_b3": 0,
+          "total_nodes": 403634,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "12": {
+          "total_tuples": 21,
+          "exhaustive_unsat": 17,
+          "capped": 4,
+          "found_b3": 0,
+          "total_nodes": 723209,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "13": {
+          "total_tuples": 27,
+          "exhaustive_unsat": 20,
+          "capped": 7,
+          "found_b3": 0,
+          "total_nodes": 1132856,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "14": {
+          "total_tuples": 30,
+          "exhaustive_unsat": 19,
+          "capped": 11,
+          "found_b3": 0,
+          "total_nodes": 1630995,
+          "total_b0_manifolds": 72,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "15": {
+          "total_tuples": 36,
+          "exhaustive_unsat": 11,
+          "capped": 25,
+          "found_b3": 0,
+          "total_nodes": 635556,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "16": {
+          "total_tuples": 40,
+          "exhaustive_unsat": 8,
+          "capped": 32,
+          "found_b3": 0,
+          "total_nodes": 745146,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "17": {
+          "total_tuples": 47,
+          "exhaustive_unsat": 7,
+          "capped": 40,
+          "found_b3": 0,
+          "total_nodes": 897655,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "18": {
+          "total_tuples": 52,
+          "exhaustive_unsat": 6,
+          "capped": 46,
+          "found_b3": 0,
+          "total_nodes": 1006099,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "19": {
+          "total_tuples": 59,
+          "exhaustive_unsat": 4,
+          "capped": 55,
+          "found_b3": 0,
+          "total_nodes": 1161772,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "20": {
+          "total_tuples": 65,
+          "exhaustive_unsat": 3,
+          "capped": 62,
+          "found_b3": 0,
+          "total_nodes": 1281806,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "21": {
+          "total_tuples": 73,
+          "exhaustive_unsat": 0,
+          "capped": 73,
+          "found_b3": 0,
+          "total_nodes": 438000,
+          "total_b0_manifolds": 3,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "22": {
+          "total_tuples": 80,
+          "exhaustive_unsat": 0,
+          "capped": 80,
+          "found_b3": 0,
+          "total_nodes": 480000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "23": {
+          "total_tuples": 88,
+          "exhaustive_unsat": 0,
+          "capped": 88,
+          "found_b3": 0,
+          "total_nodes": 528000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "24": {
+          "total_tuples": 96,
+          "exhaustive_unsat": 0,
+          "capped": 96,
+          "found_b3": 0,
+          "total_nodes": 576000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "25": {
+          "total_tuples": 105,
+          "exhaustive_unsat": 0,
+          "capped": 105,
+          "found_b3": 0,
+          "total_nodes": 630000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "26": {
+          "total_tuples": 113,
+          "exhaustive_unsat": 0,
+          "capped": 113,
+          "found_b3": 0,
+          "total_nodes": 678000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "27": {
+          "total_tuples": 123,
+          "exhaustive_unsat": 0,
+          "capped": 123,
+          "found_b3": 0,
+          "total_nodes": 738000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        },
+        "28": {
+          "total_tuples": 132,
+          "exhaustive_unsat": 0,
+          "capped": 132,
+          "found_b3": 0,
+          "total_nodes": 792000,
+          "total_b0_manifolds": 0,
+          "total_b1_manifolds": 0,
+          "total_b2_manifolds": 0
+        }
+      },
+      "witnesses": [],
+      "capped_tuples_sample": [
+        {
+          "N": 11,
+          "n12": 1,
+          "n13": 4,
+          "n14": 6,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 11,
+          "n12": 1,
+          "n13": 6,
+          "n14": 4,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 12,
+          "n12": 1,
+          "n13": 4,
+          "n14": 7,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 12,
+          "n12": 2,
+          "n13": 4,
+          "n14": 6,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 12,
+          "n12": 1,
+          "n13": 6,
+          "n14": 5,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 12,
+          "n12": 2,
+          "n13": 6,
+          "n14": 4,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 1,
+          "n13": 4,
+          "n14": 8,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 2,
+          "n13": 4,
+          "n14": 7,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 3,
+          "n13": 4,
+          "n14": 6,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 1,
+          "n13": 6,
+          "n14": 6,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 2,
+          "n13": 6,
+          "n14": 5,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 3,
+          "n13": 6,
+          "n14": 4,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 13,
+          "n12": 1,
+          "n13": 8,
+          "n14": 4,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 1,
+          "n13": 4,
+          "n14": 9,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 2,
+          "n13": 4,
+          "n14": 8,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 3,
+          "n13": 4,
+          "n14": 7,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 4,
+          "n13": 4,
+          "n14": 6,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 1,
+          "n13": 6,
+          "n14": 7,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 2,
+          "n13": 6,
+          "n14": 6,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 3,
+          "n13": 6,
+          "n14": 5,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 4,
+          "n13": 6,
+          "n14": 4,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 1,
+          "n13": 8,
+          "n14": 5,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 2,
+          "n13": 8,
+          "n14": 4,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 14,
+          "n12": 1,
+          "n13": 10,
+          "n14": 3,
+          "nodes": 100000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 1,
+          "n13": 2,
+          "n14": 12,
+          "nodes": 20000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 2,
+          "n13": 2,
+          "n14": 11,
+          "nodes": 20000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 3,
+          "n13": 2,
+          "n14": 10,
+          "nodes": 20000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 4,
+          "n13": 2,
+          "n14": 9,
+          "nodes": 20000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 1,
+          "n13": 4,
+          "n14": 10,
+          "nodes": 20000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        },
+        {
+          "N": 15,
+          "n12": 2,
+          "n13": 4,
+          "n14": 9,
+          "nodes": 20000,
+          "b1_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "ge3": 0
+          }
+        }
+      ]
+    }
+  }
+}

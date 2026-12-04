@@ -1,0 +1,3721 @@
+{
+  "spec_id": "S9B_part1_2_primal4d_lp_and_nonregular_flip_annealing",
+  "timestamp_utc": "2026-12-02T14:06:23Z",
+  "elapsed_s": 103.87,
+  "preflight_calibration_G9B0": {
+    "positive_controls": {
+      "BCC_N2": {
+        "valid": true,
+        "n_tets": 12,
+        "vol_err": 0.0,
+        "min_det": 1.0,
+        "eps_max": 0.7937005259840999
+      },
+      "A15_N8": {
+        "valid": true,
+        "n_tets": 54,
+        "vol_err": 7.105427357601002e-15,
+        "min_det": 0.75,
+        "eps_max": 0.375
+      },
+      "N12_f13_0_stressfree": {
+        "valid": true,
+        "n_tets": 70,
+        "vol_err": 0.0,
+        "min_det": 0.9042226112924328,
+        "eps_max": 0.4345708738055545
+      },
+      "P42a_curvedopt": {
+        "valid": true,
+        "n_tets": 82,
+        "vol_err": 1.7763568394002505e-15,
+        "min_det": 0.7972281778163586,
+        "eps_max": 0.2756303282407513
+      }
+    },
+    "negative_control_tier1_nonregular": {
+      "seed_try": 0,
+      "N": 12,
+      "n_flips": 1,
+      "flip_sequence": [
+        "2-3"
+      ],
+      "valid": true,
+      "n_tets": 79,
+      "min_det": 0.1841585803245629,
+      "vol_sum": 12.000000000000002,
+      "det_P": 12.0,
+      "vol_err": 1.7763568394002505e-15,
+      "eps_max": -0.05987298771561483,
+      "farkas_certificate": {
+        "n_active_ridges": 12,
+        "weight_cancellation_inf_norm": 6.938893903907228e-17,
+        "dual_upper_bound_on_eps": -0.059872987715614834,
+        "certified_infeasible": true
+      },
+      "dual_face_gon_hist": {
+        "3": 8,
+        "4": 22,
+        "5": 26,
+        "6": 20,
+        "7": 9,
+        "8": 5,
+        "9": 1
+      }
+    }
+  },
+  "nonregular_flip_annealing": {
+    "n_se_relaxed_tier1_nonregular": 52,
+    "evaluated_by_N": {
+      "8": 8,
+      "10": 6,
+      "12": 12,
+      "13": 6,
+      "14": 8,
+      "15": 6,
+      "16": 6
+    },
+    "n_lp_checks": 96,
+    "n_unique_tier1_nonregular_found": 61,
+    "n_unzipped_or_collapsed": 51,
+    "n_clean_topology_survived": 1,
+    "n_clean_below_kelvin_530628": 0,
+    "n_clean_below_n12_530325": 0,
+    "best_clean_S_post_unzip_r1": 5.3125258345285,
+    "top_10_candidates": [
+      {
+        "candidate_id": "s9b_nr_004",
+        "seed": "A15_N8_pert0",
+        "chain": 0,
+        "step": 11,
+        "N": 8,
+        "n_flips": 12,
+        "flip_counts": {
+          "3-2": 7,
+          "2-3": 3,
+          "4-4": 2
+        },
+        "n_tets": 48,
+        "min_det": 0.0075068918610208205,
+        "vol_err": 0.0,
+        "dual_face_gon_hist": {
+          "3": 1,
+          "4": 4,
+          "5": 40,
+          "6": 8,
+          "7": 3
+        },
+        "tier1_primal_4d_eps_max": -0.04156010747255619,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.106226635438361e-16,
+        "tier1_active_ridges": 8,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 200,
+          "n_edges": 768,
+          "n_faces": 576,
+          "cell_vol_min": 0.7856087506520629,
+          "cell_vol_max": 1.124516148600896,
+          "cell_vol_sum": 8.000000000000004
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.2949716389555,
+          "S_post_unzip_r1": 5.29218593296775,
+          "pre_vol_err": 2.22e-16,
+          "post_vol_err": 0.0,
+          "post_min_edge": 3.45e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": false,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 2,
+            "14": 4,
+            "15": 1,
+            "16": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 2,
+            "16": 2,
+            "17": 1,
+            "19": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_033",
+        "seed": "S9A_N14_b2",
+        "chain": 0,
+        "step": 5,
+        "N": 14,
+        "n_flips": 6,
+        "flip_counts": {
+          "2-3": 2,
+          "3-2": 1,
+          "4-4": 3
+        },
+        "n_tets": 83,
+        "min_det": 0.29317284643716635,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "3": 1,
+          "4": 12,
+          "5": 57,
+          "6": 27
+        },
+        "tier1_primal_4d_eps_max": -0.00906341524430019,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 2.7755575615628914e-16,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 346,
+          "n_edges": 1328,
+          "n_faces": 996,
+          "cell_vol_min": 0.7535601655613091,
+          "cell_vol_max": 1.2743020469554454,
+          "cell_vol_sum": 13.999999999999988
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.348263410877571,
+          "S_post_unzip_r1": 5.307517820374857,
+          "pre_vol_err": 1.776e-15,
+          "post_vol_err": 3.553e-15,
+          "post_min_edge": 0.003759,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": false,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "12": 1,
+            "13": 3,
+            "14": 6,
+            "15": 1,
+            "16": 2
+          },
+          "z_hist_post": {
+            "13": 6,
+            "14": 6,
+            "15": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_003",
+        "seed": "A15_N8_pert0",
+        "chain": 0,
+        "step": 2,
+        "N": 8,
+        "n_flips": 3,
+        "flip_counts": {
+          "3-2": 3
+        },
+        "n_tets": 49,
+        "min_det": 0.4977351591001638,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "3": 3,
+          "4": 6,
+          "5": 30,
+          "6": 15,
+          "7": 3
+        },
+        "tier1_primal_4d_eps_max": -0.011140384457911786,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.765421556309548e-17,
+        "tier1_active_ridges": 8,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 204,
+          "n_edges": 784,
+          "n_faces": 588,
+          "cell_vol_min": 0.9088091821385773,
+          "cell_vol_max": 1.0698171955064575,
+          "cell_vol_sum": 7.999999999999997
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.317953254557,
+          "S_post_unzip_r1": 5.31148009899225,
+          "pre_vol_err": 6.661e-16,
+          "post_vol_err": 2.461e-08,
+          "post_min_edge": 0.0,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "14": 6,
+            "15": 2
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 5,
+            "15": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_014",
+        "seed": "N12_f13_0_pert1",
+        "chain": 0,
+        "step": 11,
+        "N": 12,
+        "n_flips": 12,
+        "flip_counts": {
+          "4-4": 10,
+          "2-3": 1,
+          "3-2": 1
+        },
+        "n_tets": 70,
+        "min_det": 0.4277046960682116,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 4,
+          "5": 64,
+          "6": 14
+        },
+        "tier1_primal_4d_eps_max": -0.369171822743365,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.8318679906315083e-15,
+        "tier1_active_ridges": 7,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 292,
+          "n_edges": 1120,
+          "n_faces": 840,
+          "cell_vol_min": 0.845659683857672,
+          "cell_vol_max": 1.0758285578909315,
+          "cell_vol_sum": 12.000000000000002
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.3125274241965,
+          "S_post_unzip_r1": 5.3125258345285,
+          "pre_vol_err": 3.553e-15,
+          "post_vol_err": 1.643e-14,
+          "post_min_edge": 0.001388,
+          "has_zero_area_or_pop_warn": false,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": false,
+          "z_hist_pre": {
+            "12": 2,
+            "14": 10
+          },
+          "z_hist_post": {
+            "12": 2,
+            "14": 10
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_013",
+        "seed": "N12_f13_0_pert1",
+        "chain": 0,
+        "step": 8,
+        "N": 12,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 7,
+          "2-3": 1,
+          "3-2": 1
+        },
+        "n_tets": 70,
+        "min_det": 0.4277046960682116,
+        "vol_err": 0.0,
+        "dual_face_gon_hist": {
+          "4": 5,
+          "5": 62,
+          "6": 15
+        },
+        "tier1_primal_4d_eps_max": -0.3691718227433648,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.938893903907228e-16,
+        "tier1_active_ridges": 7,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 292,
+          "n_edges": 1120,
+          "n_faces": 840,
+          "cell_vol_min": 0.8185470900062877,
+          "cell_vol_max": 1.1175389950931114,
+          "cell_vol_sum": 12.000000000000004
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.316649534366333,
+          "S_post_unzip_r1": 5.3137159941955,
+          "pre_vol_err": 3.553e-15,
+          "post_vol_err": 5.329e-15,
+          "post_min_edge": 0.06441,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 2,
+            "13": 2,
+            "14": 6,
+            "15": 2
+          },
+          "z_hist_post": {
+            "12": 2,
+            "14": 10
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_019",
+        "seed": "P42a_N16_pert1",
+        "chain": 0,
+        "step": 5,
+        "N": 14,
+        "n_flips": 6,
+        "flip_counts": {
+          "4-4": 3,
+          "2-3": 2,
+          "3-2": 1
+        },
+        "n_tets": 83,
+        "min_det": 0.5424524471575994,
+        "vol_err": 8.881784197001252e-15,
+        "dual_face_gon_hist": {
+          "3": 1,
+          "4": 10,
+          "5": 61,
+          "6": 25
+        },
+        "tier1_primal_4d_eps_max": -0.0659019723607263,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.3877787807814457e-16,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 346,
+          "n_edges": 1328,
+          "n_faces": 996,
+          "cell_vol_min": 0.8671681574058743,
+          "cell_vol_max": 1.1047464440944368,
+          "cell_vol_sum": 14.000000000000004
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.318063890784714,
+          "S_post_unzip_r1": 5.315181204099285,
+          "pre_vol_err": 1.243e-14,
+          "post_vol_err": 7.105e-15,
+          "post_min_edge": 3.749e-08,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 1,
+            "13": 3,
+            "14": 7,
+            "15": 3
+          },
+          "z_hist_post": {
+            "13": 3,
+            "14": 5,
+            "15": 5,
+            "18": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_020",
+        "seed": "P42a_N16_pert1",
+        "chain": 0,
+        "step": 8,
+        "N": 14,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 5,
+          "2-3": 2,
+          "3-2": 2
+        },
+        "n_tets": 82,
+        "min_det": 0.5735575122441443,
+        "vol_err": 7.105427357601002e-15,
+        "dual_face_gon_hist": {
+          "4": 8,
+          "5": 68,
+          "6": 20
+        },
+        "tier1_primal_4d_eps_max": -0.1688285348565314,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.249000902703301e-16,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 342,
+          "n_edges": 1312,
+          "n_faces": 984,
+          "cell_vol_min": 0.8608641715152767,
+          "cell_vol_max": 1.1050126662517061,
+          "cell_vol_sum": 13.999999999999998
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.319014875686285,
+          "S_post_unzip_r1": 5.3187139137762856,
+          "pre_vol_err": 9.548e-15,
+          "post_vol_err": 1.776e-15,
+          "post_min_edge": 9.504e-12,
+          "has_zero_area_or_pop_warn": false,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 2,
+            "13": 1,
+            "14": 10,
+            "15": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 2,
+            "14": 9,
+            "15": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_025",
+        "seed": "S9A_N12_b2",
+        "chain": 0,
+        "step": 2,
+        "N": 12,
+        "n_flips": 3,
+        "flip_counts": {
+          "4-4": 3
+        },
+        "n_tets": 72,
+        "min_det": 0.9999709355763469,
+        "vol_err": 8.881784197001252e-15,
+        "dual_face_gon_hist": {
+          "4": 24,
+          "5": 24,
+          "6": 36
+        },
+        "tier1_primal_4d_eps_max": -0.0500007795103046,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 3.466221911987901e-10,
+        "tier1_active_ridges": 7,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 300,
+          "n_edges": 1152,
+          "n_faces": 864,
+          "cell_vol_min": 0.916664722120036,
+          "cell_vol_max": 1.083333421018994,
+          "cell_vol_sum": 12.000000000000002
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.336300658732667,
+          "S_post_unzip_r1": 5.3224269682205,
+          "pre_vol_err": 2.665e-15,
+          "post_vol_err": 1.998e-15,
+          "post_min_edge": 0.001112,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "13": 4,
+            "14": 4,
+            "15": 4
+          },
+          "z_hist_post": {
+            "14": 8,
+            "15": 4
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_045",
+        "seed": "S9A_N16_b2",
+        "chain": 0,
+        "step": 2,
+        "N": 16,
+        "n_flips": 3,
+        "flip_counts": {
+          "4-4": 3
+        },
+        "n_tets": 96,
+        "min_det": 0.9999552682306045,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 36,
+          "5": 24,
+          "6": 52
+        },
+        "tier1_primal_4d_eps_max": -0.034204111537495446,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 2.7755575615628914e-17,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 400,
+          "n_edges": 1536,
+          "n_faces": 1152,
+          "cell_vol_min": 0.9166567272388795,
+          "cell_vol_max": 1.0833437107413366,
+          "cell_vol_sum": 15.999999999999988
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.332123468351,
+          "S_post_unzip_r1": 5.323924558628375,
+          "pre_vol_err": 2.665e-15,
+          "post_vol_err": 7.105e-15,
+          "post_min_edge": 5.262e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "13": 4,
+            "14": 8,
+            "15": 4
+          },
+          "z_hist_post": {
+            "13": 2,
+            "14": 12,
+            "15": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_034",
+        "seed": "S9A_N14_b2",
+        "chain": 0,
+        "step": 8,
+        "N": 14,
+        "n_flips": 9,
+        "flip_counts": {
+          "2-3": 2,
+          "3-2": 2,
+          "4-4": 5
+        },
+        "n_tets": 82,
+        "min_det": 0.29317284643716635,
+        "vol_err": 0.0,
+        "dual_face_gon_hist": {
+          "4": 10,
+          "5": 64,
+          "6": 22
+        },
+        "tier1_primal_4d_eps_max": -0.08231150585250074,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.245004513516506e-17,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 342,
+          "n_edges": 1312,
+          "n_faces": 984,
+          "cell_vol_min": 0.7334551484684403,
+          "cell_vol_max": 1.2743020469554454,
+          "cell_vol_sum": 13.999999999999988
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.373173563408143,
+          "S_post_unzip_r1": 5.327267734086715,
+          "pre_vol_err": 5.329e-15,
+          "post_vol_err": 5.329e-15,
+          "post_min_edge": 1.613e-05,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 2,
+            "12": 2,
+            "13": 3,
+            "14": 2,
+            "15": 2,
+            "16": 3
+          },
+          "z_hist_post": {
+            "12": 3,
+            "13": 3,
+            "14": 4,
+            "15": 3,
+            "16": 1
+          }
+        }
+      }
+    ],
+    "all_candidates": [
+      {
+        "candidate_id": "s9b_nr_004",
+        "seed": "A15_N8_pert0",
+        "chain": 0,
+        "step": 11,
+        "N": 8,
+        "n_flips": 12,
+        "flip_counts": {
+          "3-2": 7,
+          "2-3": 3,
+          "4-4": 2
+        },
+        "n_tets": 48,
+        "min_det": 0.0075068918610208205,
+        "vol_err": 0.0,
+        "dual_face_gon_hist": {
+          "3": 1,
+          "4": 4,
+          "5": 40,
+          "6": 8,
+          "7": 3
+        },
+        "tier1_primal_4d_eps_max": -0.04156010747255619,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.106226635438361e-16,
+        "tier1_active_ridges": 8,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 200,
+          "n_edges": 768,
+          "n_faces": 576,
+          "cell_vol_min": 0.7856087506520629,
+          "cell_vol_max": 1.124516148600896,
+          "cell_vol_sum": 8.000000000000004
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.2949716389555,
+          "S_post_unzip_r1": 5.29218593296775,
+          "pre_vol_err": 2.22e-16,
+          "post_vol_err": 0.0,
+          "post_min_edge": 3.45e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": false,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 2,
+            "14": 4,
+            "15": 1,
+            "16": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 2,
+            "16": 2,
+            "17": 1,
+            "19": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_033",
+        "seed": "S9A_N14_b2",
+        "chain": 0,
+        "step": 5,
+        "N": 14,
+        "n_flips": 6,
+        "flip_counts": {
+          "2-3": 2,
+          "3-2": 1,
+          "4-4": 3
+        },
+        "n_tets": 83,
+        "min_det": 0.29317284643716635,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "3": 1,
+          "4": 12,
+          "5": 57,
+          "6": 27
+        },
+        "tier1_primal_4d_eps_max": -0.00906341524430019,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 2.7755575615628914e-16,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 346,
+          "n_edges": 1328,
+          "n_faces": 996,
+          "cell_vol_min": 0.7535601655613091,
+          "cell_vol_max": 1.2743020469554454,
+          "cell_vol_sum": 13.999999999999988
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.348263410877571,
+          "S_post_unzip_r1": 5.307517820374857,
+          "pre_vol_err": 1.776e-15,
+          "post_vol_err": 3.553e-15,
+          "post_min_edge": 0.003759,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": false,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "12": 1,
+            "13": 3,
+            "14": 6,
+            "15": 1,
+            "16": 2
+          },
+          "z_hist_post": {
+            "13": 6,
+            "14": 6,
+            "15": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_003",
+        "seed": "A15_N8_pert0",
+        "chain": 0,
+        "step": 2,
+        "N": 8,
+        "n_flips": 3,
+        "flip_counts": {
+          "3-2": 3
+        },
+        "n_tets": 49,
+        "min_det": 0.4977351591001638,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "3": 3,
+          "4": 6,
+          "5": 30,
+          "6": 15,
+          "7": 3
+        },
+        "tier1_primal_4d_eps_max": -0.011140384457911786,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.765421556309548e-17,
+        "tier1_active_ridges": 8,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 204,
+          "n_edges": 784,
+          "n_faces": 588,
+          "cell_vol_min": 0.9088091821385773,
+          "cell_vol_max": 1.0698171955064575,
+          "cell_vol_sum": 7.999999999999997
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.317953254557,
+          "S_post_unzip_r1": 5.31148009899225,
+          "pre_vol_err": 6.661e-16,
+          "post_vol_err": 2.461e-08,
+          "post_min_edge": 0.0,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "14": 6,
+            "15": 2
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 5,
+            "15": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_014",
+        "seed": "N12_f13_0_pert1",
+        "chain": 0,
+        "step": 11,
+        "N": 12,
+        "n_flips": 12,
+        "flip_counts": {
+          "4-4": 10,
+          "2-3": 1,
+          "3-2": 1
+        },
+        "n_tets": 70,
+        "min_det": 0.4277046960682116,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 4,
+          "5": 64,
+          "6": 14
+        },
+        "tier1_primal_4d_eps_max": -0.369171822743365,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.8318679906315083e-15,
+        "tier1_active_ridges": 7,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 292,
+          "n_edges": 1120,
+          "n_faces": 840,
+          "cell_vol_min": 0.845659683857672,
+          "cell_vol_max": 1.0758285578909315,
+          "cell_vol_sum": 12.000000000000002
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.3125274241965,
+          "S_post_unzip_r1": 5.3125258345285,
+          "pre_vol_err": 3.553e-15,
+          "post_vol_err": 1.643e-14,
+          "post_min_edge": 0.001388,
+          "has_zero_area_or_pop_warn": false,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": false,
+          "z_hist_pre": {
+            "12": 2,
+            "14": 10
+          },
+          "z_hist_post": {
+            "12": 2,
+            "14": 10
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_013",
+        "seed": "N12_f13_0_pert1",
+        "chain": 0,
+        "step": 8,
+        "N": 12,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 7,
+          "2-3": 1,
+          "3-2": 1
+        },
+        "n_tets": 70,
+        "min_det": 0.4277046960682116,
+        "vol_err": 0.0,
+        "dual_face_gon_hist": {
+          "4": 5,
+          "5": 62,
+          "6": 15
+        },
+        "tier1_primal_4d_eps_max": -0.3691718227433648,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.938893903907228e-16,
+        "tier1_active_ridges": 7,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 292,
+          "n_edges": 1120,
+          "n_faces": 840,
+          "cell_vol_min": 0.8185470900062877,
+          "cell_vol_max": 1.1175389950931114,
+          "cell_vol_sum": 12.000000000000004
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.316649534366333,
+          "S_post_unzip_r1": 5.3137159941955,
+          "pre_vol_err": 3.553e-15,
+          "post_vol_err": 5.329e-15,
+          "post_min_edge": 0.06441,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 2,
+            "13": 2,
+            "14": 6,
+            "15": 2
+          },
+          "z_hist_post": {
+            "12": 2,
+            "14": 10
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_019",
+        "seed": "P42a_N16_pert1",
+        "chain": 0,
+        "step": 5,
+        "N": 14,
+        "n_flips": 6,
+        "flip_counts": {
+          "4-4": 3,
+          "2-3": 2,
+          "3-2": 1
+        },
+        "n_tets": 83,
+        "min_det": 0.5424524471575994,
+        "vol_err": 8.881784197001252e-15,
+        "dual_face_gon_hist": {
+          "3": 1,
+          "4": 10,
+          "5": 61,
+          "6": 25
+        },
+        "tier1_primal_4d_eps_max": -0.0659019723607263,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.3877787807814457e-16,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 346,
+          "n_edges": 1328,
+          "n_faces": 996,
+          "cell_vol_min": 0.8671681574058743,
+          "cell_vol_max": 1.1047464440944368,
+          "cell_vol_sum": 14.000000000000004
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.318063890784714,
+          "S_post_unzip_r1": 5.315181204099285,
+          "pre_vol_err": 1.243e-14,
+          "post_vol_err": 7.105e-15,
+          "post_min_edge": 3.749e-08,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 1,
+            "13": 3,
+            "14": 7,
+            "15": 3
+          },
+          "z_hist_post": {
+            "13": 3,
+            "14": 5,
+            "15": 5,
+            "18": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_020",
+        "seed": "P42a_N16_pert1",
+        "chain": 0,
+        "step": 8,
+        "N": 14,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 5,
+          "2-3": 2,
+          "3-2": 2
+        },
+        "n_tets": 82,
+        "min_det": 0.5735575122441443,
+        "vol_err": 7.105427357601002e-15,
+        "dual_face_gon_hist": {
+          "4": 8,
+          "5": 68,
+          "6": 20
+        },
+        "tier1_primal_4d_eps_max": -0.1688285348565314,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.249000902703301e-16,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 342,
+          "n_edges": 1312,
+          "n_faces": 984,
+          "cell_vol_min": 0.8608641715152767,
+          "cell_vol_max": 1.1050126662517061,
+          "cell_vol_sum": 13.999999999999998
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.319014875686285,
+          "S_post_unzip_r1": 5.3187139137762856,
+          "pre_vol_err": 9.548e-15,
+          "post_vol_err": 1.776e-15,
+          "post_min_edge": 9.504e-12,
+          "has_zero_area_or_pop_warn": false,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 2,
+            "13": 1,
+            "14": 10,
+            "15": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 2,
+            "14": 9,
+            "15": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_025",
+        "seed": "S9A_N12_b2",
+        "chain": 0,
+        "step": 2,
+        "N": 12,
+        "n_flips": 3,
+        "flip_counts": {
+          "4-4": 3
+        },
+        "n_tets": 72,
+        "min_det": 0.9999709355763469,
+        "vol_err": 8.881784197001252e-15,
+        "dual_face_gon_hist": {
+          "4": 24,
+          "5": 24,
+          "6": 36
+        },
+        "tier1_primal_4d_eps_max": -0.0500007795103046,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 3.466221911987901e-10,
+        "tier1_active_ridges": 7,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 300,
+          "n_edges": 1152,
+          "n_faces": 864,
+          "cell_vol_min": 0.916664722120036,
+          "cell_vol_max": 1.083333421018994,
+          "cell_vol_sum": 12.000000000000002
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.336300658732667,
+          "S_post_unzip_r1": 5.3224269682205,
+          "pre_vol_err": 2.665e-15,
+          "post_vol_err": 1.998e-15,
+          "post_min_edge": 0.001112,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "13": 4,
+            "14": 4,
+            "15": 4
+          },
+          "z_hist_post": {
+            "14": 8,
+            "15": 4
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_045",
+        "seed": "S9A_N16_b2",
+        "chain": 0,
+        "step": 2,
+        "N": 16,
+        "n_flips": 3,
+        "flip_counts": {
+          "4-4": 3
+        },
+        "n_tets": 96,
+        "min_det": 0.9999552682306045,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 36,
+          "5": 24,
+          "6": 52
+        },
+        "tier1_primal_4d_eps_max": -0.034204111537495446,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 2.7755575615628914e-17,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 400,
+          "n_edges": 1536,
+          "n_faces": 1152,
+          "cell_vol_min": 0.9166567272388795,
+          "cell_vol_max": 1.0833437107413366,
+          "cell_vol_sum": 15.999999999999988
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.332123468351,
+          "S_post_unzip_r1": 5.323924558628375,
+          "pre_vol_err": 2.665e-15,
+          "post_vol_err": 7.105e-15,
+          "post_min_edge": 5.262e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "13": 4,
+            "14": 8,
+            "15": 4
+          },
+          "z_hist_post": {
+            "13": 2,
+            "14": 12,
+            "15": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_034",
+        "seed": "S9A_N14_b2",
+        "chain": 0,
+        "step": 8,
+        "N": 14,
+        "n_flips": 9,
+        "flip_counts": {
+          "2-3": 2,
+          "3-2": 2,
+          "4-4": 5
+        },
+        "n_tets": 82,
+        "min_det": 0.29317284643716635,
+        "vol_err": 0.0,
+        "dual_face_gon_hist": {
+          "4": 10,
+          "5": 64,
+          "6": 22
+        },
+        "tier1_primal_4d_eps_max": -0.08231150585250074,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.245004513516506e-17,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 342,
+          "n_edges": 1312,
+          "n_faces": 984,
+          "cell_vol_min": 0.7334551484684403,
+          "cell_vol_max": 1.2743020469554454,
+          "cell_vol_sum": 13.999999999999988
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.373173563408143,
+          "S_post_unzip_r1": 5.327267734086715,
+          "pre_vol_err": 5.329e-15,
+          "post_vol_err": 5.329e-15,
+          "post_min_edge": 1.613e-05,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 2,
+            "12": 2,
+            "13": 3,
+            "14": 2,
+            "15": 2,
+            "16": 3
+          },
+          "z_hist_post": {
+            "12": 3,
+            "13": 3,
+            "14": 4,
+            "15": 3,
+            "16": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_008",
+        "seed": "A15_N8_pert2",
+        "chain": 0,
+        "step": 8,
+        "N": 8,
+        "n_flips": 9,
+        "flip_counts": {
+          "3-2": 2,
+          "4-4": 7
+        },
+        "n_tets": 48,
+        "min_det": 0.4781313854351999,
+        "vol_err": 5.329070518200751e-15,
+        "dual_face_gon_hist": {
+          "4": 9,
+          "5": 31,
+          "6": 15,
+          "7": 1
+        },
+        "tier1_primal_4d_eps_max": -0.24273307310419093,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.942890293094024e-16,
+        "tier1_active_ridges": 6,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 200,
+          "n_edges": 768,
+          "n_faces": 576,
+          "cell_vol_min": 0.8996341183510786,
+          "cell_vol_max": 1.1116086514368504,
+          "cell_vol_sum": 8.000000000000002
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.34799134423825,
+          "S_post_unzip_r1": 5.32737644508675,
+          "pre_vol_err": 8.882e-16,
+          "post_vol_err": 1.776e-15,
+          "post_min_edge": 1.211e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "13": 2,
+            "14": 4,
+            "15": 2
+          },
+          "z_hist_post": {
+            "14": 6,
+            "15": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_041",
+        "seed": "S9A_N16_b0",
+        "chain": 0,
+        "step": 8,
+        "N": 16,
+        "n_flips": 9,
+        "flip_counts": {
+          "2-3": 1,
+          "4-4": 8
+        },
+        "n_tets": 93,
+        "min_det": 0.49879760640056875,
+        "vol_err": 0.0,
+        "dual_face_gon_hist": {
+          "4": 9,
+          "5": 78,
+          "6": 22
+        },
+        "tier1_primal_4d_eps_max": -0.05039033738391377,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 2.0916970412676594e-16,
+        "tier1_active_ridges": 12,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 388,
+          "n_edges": 1488,
+          "n_faces": 1116,
+          "cell_vol_min": 0.5730115618514425,
+          "cell_vol_max": 1.3178463249682617,
+          "cell_vol_sum": 16.0
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.365394018944875,
+          "S_post_unzip_r1": 5.3285635542495,
+          "pre_vol_err": 8.882e-15,
+          "post_vol_err": 1.577e-14,
+          "post_min_edge": 1.923e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "9": 1,
+            "12": 3,
+            "13": 2,
+            "14": 6,
+            "15": 2,
+            "16": 1,
+            "17": 1
+          },
+          "z_hist_post": {
+            "12": 3,
+            "13": 2,
+            "14": 7,
+            "15": 2,
+            "16": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_018",
+        "seed": "P42a_N16_pert0",
+        "chain": 0,
+        "step": 8,
+        "N": 14,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 7,
+          "2-3": 1,
+          "3-2": 1
+        },
+        "n_tets": 83,
+        "min_det": 0.32876902035967925,
+        "vol_err": 0.0,
+        "dual_face_gon_hist": {
+          "4": 13,
+          "5": 59,
+          "6": 24,
+          "7": 1
+        },
+        "tier1_primal_4d_eps_max": -0.2238596542216803,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 2.645453300864631e-16,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 346,
+          "n_edges": 1328,
+          "n_faces": 996,
+          "cell_vol_min": 0.7662723434730804,
+          "cell_vol_max": 1.3513273715086738,
+          "cell_vol_sum": 14.00000000000001
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.372051287869428,
+          "S_post_unzip_r1": 5.332317120828286,
+          "pre_vol_err": 3.997e-15,
+          "post_vol_err": 3.553e-15,
+          "post_min_edge": 4.078e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 3,
+            "13": 3,
+            "14": 4,
+            "15": 2,
+            "16": 2
+          },
+          "z_hist_post": {
+            "13": 4,
+            "14": 5,
+            "15": 2,
+            "16": 2,
+            "17": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_009",
+        "seed": "N12_f13_0",
+        "chain": 0,
+        "step": 5,
+        "N": 12,
+        "n_flips": 6,
+        "flip_counts": {
+          "4-4": 6
+        },
+        "n_tets": 70,
+        "min_det": 0.4859968045780616,
+        "vol_err": 5.329070518200751e-15,
+        "dual_face_gon_hist": {
+          "4": 6,
+          "5": 60,
+          "6": 16
+        },
+        "tier1_primal_4d_eps_max": -0.18007887728513802,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 3.0531133177191805e-16,
+        "tier1_active_ridges": 8,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 292,
+          "n_edges": 1120,
+          "n_faces": 840,
+          "cell_vol_min": 0.7384164558345998,
+          "cell_vol_max": 1.1670624352354861,
+          "cell_vol_sum": 12.0
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.345116294154,
+          "S_post_unzip_r1": 5.332385877296,
+          "pre_vol_err": 1.776e-15,
+          "post_vol_err": 3.553e-15,
+          "post_min_edge": 0.000185,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "12": 3,
+            "14": 5,
+            "15": 2,
+            "16": 1
+          },
+          "z_hist_post": {
+            "12": 2,
+            "13": 1,
+            "14": 4,
+            "15": 3,
+            "17": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_010",
+        "seed": "N12_f13_0",
+        "chain": 0,
+        "step": 8,
+        "N": 12,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 8,
+          "2-3": 1
+        },
+        "n_tets": 71,
+        "min_det": 0.7447485654427966,
+        "vol_err": 3.552713678800501e-15,
+        "dual_face_gon_hist": {
+          "4": 11,
+          "5": 53,
+          "6": 16,
+          "7": 3
+        },
+        "tier1_primal_4d_eps_max": -0.06230600476943673,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 2.220446049250313e-16,
+        "tier1_active_ridges": 10,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 296,
+          "n_edges": 1136,
+          "n_faces": 852,
+          "cell_vol_min": 0.7590675565801054,
+          "cell_vol_max": 1.2244764867831353,
+          "cell_vol_sum": 11.999999999999998
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.3872342786214995,
+          "S_post_unzip_r1": 5.335839884709833,
+          "pre_vol_err": 1.443e-15,
+          "post_vol_err": 2.887e-15,
+          "post_min_edge": 2.026e-06,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 2,
+            "12": 2,
+            "14": 3,
+            "15": 4,
+            "17": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 4,
+            "15": 4,
+            "16": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_001",
+        "seed": "A15_N8_exact",
+        "chain": 0,
+        "step": 11,
+        "N": 8,
+        "n_flips": 12,
+        "flip_counts": {
+          "3-2": 7,
+          "4-4": 5
+        },
+        "n_tets": 47,
+        "min_det": 0.5,
+        "vol_err": 5.329070518200751e-15,
+        "dual_face_gon_hist": {
+          "4": 8,
+          "5": 33,
+          "6": 13,
+          "7": 1
+        },
+        "tier1_primal_4d_eps_max": -0.20338983050847448,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 9.71445146547012e-17,
+        "tier1_active_ridges": 6,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 196,
+          "n_edges": 752,
+          "n_faces": 564,
+          "cell_vol_min": 0.7291666666666654,
+          "cell_vol_max": 1.2812499999999982,
+          "cell_vol_sum": 7.9999999999999885
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.367546101409,
+          "S_post_unzip_r1": 5.335866281835,
+          "pre_vol_err": 1.776e-15,
+          "post_vol_err": 8.882e-16,
+          "post_min_edge": 2.94e-11,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "12": 1,
+            "13": 2,
+            "14": 1,
+            "15": 2,
+            "17": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "14": 4,
+            "15": 2,
+            "16": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_046",
+        "seed": "S9A_N16_b2",
+        "chain": 0,
+        "step": 5,
+        "N": 16,
+        "n_flips": 6,
+        "flip_counts": {
+          "4-4": 6
+        },
+        "n_tets": 96,
+        "min_det": 0.9999552682306045,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 25,
+          "5": 46,
+          "6": 41
+        },
+        "tier1_primal_4d_eps_max": -0.04347488761853646,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 5.551115123125783e-17,
+        "tier1_active_ridges": 16,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 400,
+          "n_edges": 1536,
+          "n_faces": 1152,
+          "cell_vol_min": 0.8333410479797129,
+          "cell_vol_max": 1.1666797031863494,
+          "cell_vol_sum": 15.999999999999993
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.351355751943125,
+          "S_post_unzip_r1": 5.336373428886375,
+          "pre_vol_err": 2.22e-15,
+          "post_vol_err": 2.665e-15,
+          "post_min_edge": 3.57e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 1,
+            "13": 4,
+            "14": 7,
+            "15": 3,
+            "16": 1
+          },
+          "z_hist_post": {
+            "13": 2,
+            "14": 8,
+            "15": 4,
+            "16": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_042",
+        "seed": "S9A_N16_b0",
+        "chain": 0,
+        "step": 11,
+        "N": 16,
+        "n_flips": 12,
+        "flip_counts": {
+          "2-3": 1,
+          "4-4": 11
+        },
+        "n_tets": 93,
+        "min_det": 0.49879760640056875,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 9,
+          "5": 78,
+          "6": 22
+        },
+        "tier1_primal_4d_eps_max": -0.05065785391530341,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.1102230246251565e-15,
+        "tier1_active_ridges": 16,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 388,
+          "n_edges": 1488,
+          "n_faces": 1116,
+          "cell_vol_min": 0.5730115618514425,
+          "cell_vol_max": 1.2969538727142036,
+          "cell_vol_sum": 16.0
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.374547460791625,
+          "S_post_unzip_r1": 5.337840846695875,
+          "pre_vol_err": 1.088e-14,
+          "post_vol_err": 1.688e-14,
+          "post_min_edge": 7.856e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "9": 1,
+            "12": 3,
+            "13": 3,
+            "14": 4,
+            "15": 3,
+            "16": 1,
+            "17": 1
+          },
+          "z_hist_post": {
+            "12": 2,
+            "13": 5,
+            "14": 5,
+            "15": 1,
+            "16": 3
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_026",
+        "seed": "S9A_N12_b2",
+        "chain": 0,
+        "step": 5,
+        "N": 12,
+        "n_flips": 6,
+        "flip_counts": {
+          "4-4": 6
+        },
+        "n_tets": 72,
+        "min_det": 0.9999709355763469,
+        "vol_err": 7.105427357601002e-15,
+        "dual_face_gon_hist": {
+          "4": 15,
+          "5": 42,
+          "6": 27
+        },
+        "tier1_primal_4d_eps_max": -0.04002989393522987,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 7.725956918495924e-17,
+        "tier1_active_ridges": 12,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 300,
+          "n_edges": 1152,
+          "n_faces": 864,
+          "cell_vol_min": 0.8333340108054492,
+          "cell_vol_max": 1.2500016164100063,
+          "cell_vol_sum": 11.999999999999996
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.3671501908145,
+          "S_post_unzip_r1": 5.339028222034667,
+          "pre_vol_err": 5.329e-15,
+          "post_vol_err": 3.331e-15,
+          "post_min_edge": 2.472e-07,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 1,
+            "13": 5,
+            "14": 2,
+            "15": 2,
+            "16": 1,
+            "17": 1
+          },
+          "z_hist_post": {
+            "13": 3,
+            "14": 3,
+            "15": 5,
+            "16": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_023",
+        "seed": "S9A_N12_b1",
+        "chain": 0,
+        "step": 5,
+        "N": 12,
+        "n_flips": 6,
+        "flip_counts": {
+          "4-4": 6
+        },
+        "n_tets": 72,
+        "min_det": 0.9997455299907289,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 17,
+          "5": 38,
+          "6": 29
+        },
+        "tier1_primal_4d_eps_max": -0.24018764145563676,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.694846104296456e-11,
+        "tier1_active_ridges": 8,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 300,
+          "n_edges": 1152,
+          "n_faces": 864,
+          "cell_vol_min": 0.8333648160692115,
+          "cell_vol_max": 1.1666368111529106,
+          "cell_vol_sum": 12.000000000000002
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.375405306127999,
+          "S_post_unzip_r1": 5.339671231670834,
+          "pre_vol_err": 2.22e-15,
+          "post_vol_err": 6.661e-15,
+          "post_min_edge": 3.186e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 1,
+            "13": 5,
+            "14": 1,
+            "15": 3,
+            "16": 2
+          },
+          "z_hist_post": {
+            "13": 1,
+            "14": 5,
+            "15": 5,
+            "16": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_039",
+        "seed": "S9A_N15_b2",
+        "chain": 0,
+        "step": 8,
+        "N": 15,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 7,
+          "2-3": 1,
+          "3-2": 1
+        },
+        "n_tets": 88,
+        "min_det": 0.8130532844283249,
+        "vol_err": 3.552713678800501e-15,
+        "dual_face_gon_hist": {
+          "4": 9,
+          "5": 72,
+          "6": 22
+        },
+        "tier1_primal_4d_eps_max": -0.04404173780299454,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 5.551115123125783e-17,
+        "tier1_active_ridges": 15,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 367,
+          "n_edges": 1408,
+          "n_faces": 1056,
+          "cell_vol_min": 0.7884225245075049,
+          "cell_vol_max": 1.2374665859286966,
+          "cell_vol_sum": 15.000000000000004
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.3546526541496,
+          "S_post_unzip_r1": 5.340416846978533,
+          "pre_vol_err": 5.995e-15,
+          "post_vol_err": 8.882e-15,
+          "post_min_edge": 1.379e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 4,
+            "13": 2,
+            "14": 6,
+            "15": 2,
+            "16": 1
+          },
+          "z_hist_post": {
+            "12": 4,
+            "14": 5,
+            "15": 4,
+            "16": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_015",
+        "seed": "P42a_N16",
+        "chain": 0,
+        "step": 8,
+        "N": 14,
+        "n_flips": 9,
+        "flip_counts": {
+          "2-3": 1,
+          "3-2": 1,
+          "4-4": 7
+        },
+        "n_tets": 82,
+        "min_det": 0.5011098479295586,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 11,
+          "5": 62,
+          "6": 23
+        },
+        "tier1_primal_4d_eps_max": -0.0059889625576727305,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.3877787807814457e-16,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 342,
+          "n_edges": 1312,
+          "n_faces": 984,
+          "cell_vol_min": 0.7256579537622356,
+          "cell_vol_max": 1.4670132393397388,
+          "cell_vol_sum": 13.999999999999998
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.396440528703714,
+          "S_post_unzip_r1": 5.342970476875857,
+          "pre_vol_err": 2.665e-15,
+          "post_vol_err": 7.55e-15,
+          "post_min_edge": 1.231e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 2,
+            "12": 2,
+            "13": 4,
+            "14": 2,
+            "15": 2,
+            "17": 1,
+            "18": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 6,
+            "14": 3,
+            "15": 2,
+            "17": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_011",
+        "seed": "N12_f13_0_pert0",
+        "chain": 0,
+        "step": 8,
+        "N": 12,
+        "n_flips": 9,
+        "flip_counts": {
+          "3-2": 1,
+          "4-4": 8
+        },
+        "n_tets": 71,
+        "min_det": 0.5435661450989008,
+        "vol_err": 3.552713678800501e-15,
+        "dual_face_gon_hist": {
+          "4": 11,
+          "5": 50,
+          "6": 22
+        },
+        "tier1_primal_4d_eps_max": -0.20004929672369592,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 8.326672684688674e-17,
+        "tier1_active_ridges": 12,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 296,
+          "n_edges": 1136,
+          "n_faces": 852,
+          "cell_vol_min": 0.7027275010512439,
+          "cell_vol_max": 1.313670108269891,
+          "cell_vol_sum": 12.000000000000002
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.385034707122833,
+          "S_post_unzip_r1": 5.3441795082065005,
+          "pre_vol_err": 2.22e-15,
+          "post_vol_err": 1.776e-15,
+          "post_min_edge": 2.552e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 2,
+            "12": 1,
+            "13": 1,
+            "14": 4,
+            "15": 1,
+            "16": 3
+          },
+          "z_hist_post": {
+            "12": 2,
+            "13": 1,
+            "14": 5,
+            "15": 3,
+            "16": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_027",
+        "seed": "S9A_N13_b0",
+        "chain": 0,
+        "step": 5,
+        "N": 13,
+        "n_flips": 6,
+        "flip_counts": {
+          "4-4": 6
+        },
+        "n_tets": 78,
+        "min_det": 0.9998236721716907,
+        "vol_err": 3.552713678800501e-15,
+        "dual_face_gon_hist": {
+          "4": 16,
+          "5": 46,
+          "6": 29
+        },
+        "tier1_primal_4d_eps_max": -0.4761755210304975,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 8.239821089467579e-17,
+        "tier1_active_ridges": 12,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 325,
+          "n_edges": 1248,
+          "n_faces": 936,
+          "cell_vol_min": 0.9166241093611607,
+          "cell_vol_max": 1.166669977330944,
+          "cell_vol_sum": 13.000000000000007
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.358828245829385,
+          "S_post_unzip_r1": 5.344740456070616,
+          "pre_vol_err": 6.217e-15,
+          "post_vol_err": 5.329e-15,
+          "post_min_edge": 1.9e-05,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "13": 4,
+            "14": 6,
+            "15": 2,
+            "16": 1
+          },
+          "z_hist_post": {
+            "13": 3,
+            "14": 4,
+            "15": 3,
+            "16": 2,
+            "17": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_002",
+        "seed": "A15_N8_exact",
+        "chain": 0,
+        "step": 17,
+        "N": 8,
+        "n_flips": 18,
+        "flip_counts": {
+          "3-2": 7,
+          "4-4": 11
+        },
+        "n_tets": 47,
+        "min_det": 0.375,
+        "vol_err": 3.552713678800501e-15,
+        "dual_face_gon_hist": {
+          "4": 6,
+          "5": 36,
+          "6": 13
+        },
+        "tier1_primal_4d_eps_max": -0.4999999999999999,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 4.163336342344337e-17,
+        "tier1_active_ridges": 7,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 196,
+          "n_edges": 752,
+          "n_faces": 564,
+          "cell_vol_min": 0.7083333333333324,
+          "cell_vol_max": 1.1979166666666652,
+          "cell_vol_sum": 7.9999999999999885
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.3910222883205,
+          "S_post_unzip_r1": 5.344839890634,
+          "pre_vol_err": 4.441e-16,
+          "post_vol_err": 8.882e-16,
+          "post_min_edge": 1.784e-13,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "12": 1,
+            "13": 2,
+            "14": 1,
+            "15": 1,
+            "16": 2
+          },
+          "z_hist_post": {
+            "12": 3,
+            "14": 2,
+            "15": 2,
+            "16": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_017",
+        "seed": "P42a_N16_pert0",
+        "chain": 0,
+        "step": 2,
+        "N": 14,
+        "n_flips": 3,
+        "flip_counts": {
+          "4-4": 2,
+          "2-3": 1
+        },
+        "n_tets": 84,
+        "min_det": 0.3516083277073738,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "3": 2,
+          "4": 12,
+          "5": 56,
+          "6": 26,
+          "7": 2
+        },
+        "tier1_primal_4d_eps_max": -0.05086083190271883,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 2.3592239273284576e-16,
+        "tier1_active_ridges": 14,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 350,
+          "n_edges": 1344,
+          "n_faces": 1008,
+          "cell_vol_min": 0.8702118974760136,
+          "cell_vol_max": 1.3513273715086738,
+          "cell_vol_sum": 14.000000000000012
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.345421904860857,
+          "S_post_unzip_r1": 5.345421897905714,
+          "pre_vol_err": 3.553e-15,
+          "post_vol_err": 1.221e-08,
+          "post_min_edge": 0.0,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 1,
+            "13": 4,
+            "14": 6,
+            "15": 1,
+            "16": 2
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 3,
+            "14": 7,
+            "15": 1,
+            "16": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_024",
+        "seed": "S9A_N12_b1",
+        "chain": 0,
+        "step": 8,
+        "N": 12,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 9
+        },
+        "n_tets": 72,
+        "min_det": 0.9997455299907289,
+        "vol_err": 3.552713678800501e-15,
+        "dual_face_gon_hist": {
+          "4": 13,
+          "5": 46,
+          "6": 25
+        },
+        "tier1_primal_4d_eps_max": -0.4220861519177295,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.154371988160295e-17,
+        "tier1_active_ridges": 12,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 300,
+          "n_edges": 1152,
+          "n_faces": 864,
+          "cell_vol_min": 0.8333363060173513,
+          "cell_vol_max": 1.0833480944871545,
+          "cell_vol_sum": 12.000000000000004
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.3655935648305,
+          "S_post_unzip_r1": 5.3464465818603335,
+          "pre_vol_err": 5.329e-15,
+          "post_vol_err": 2.776e-15,
+          "post_min_edge": 5.65e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 2,
+            "13": 2,
+            "14": 2,
+            "15": 6
+          },
+          "z_hist_post": {
+            "13": 2,
+            "14": 5,
+            "15": 2,
+            "16": 3
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_007",
+        "seed": "A15_N8_pert2",
+        "chain": 0,
+        "step": 5,
+        "N": 8,
+        "n_flips": 6,
+        "flip_counts": {
+          "3-2": 2,
+          "4-4": 4
+        },
+        "n_tets": 48,
+        "min_det": 0.4781313854351999,
+        "vol_err": 3.552713678800501e-15,
+        "dual_face_gon_hist": {
+          "4": 9,
+          "5": 30,
+          "6": 17
+        },
+        "tier1_primal_4d_eps_max": -0.135263682733732,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 5.551115123125783e-17,
+        "tier1_active_ridges": 8,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 200,
+          "n_edges": 768,
+          "n_faces": 576,
+          "cell_vol_min": 0.8188171516781619,
+          "cell_vol_max": 1.2392088266469692,
+          "cell_vol_sum": 8.000000000000002
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.3721706966955,
+          "S_post_unzip_r1": 5.34670717301725,
+          "pre_vol_err": 8.882e-16,
+          "post_vol_err": 8.882e-16,
+          "post_min_edge": 1.48e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 1,
+            "13": 2,
+            "14": 2,
+            "15": 2,
+            "16": 1
+          },
+          "z_hist_post": {
+            "14": 4,
+            "15": 4
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_043",
+        "seed": "S9A_N16_b1",
+        "chain": 0,
+        "step": 8,
+        "N": 16,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 9
+        },
+        "n_tets": 96,
+        "min_det": 0.9999724110090601,
+        "vol_err": 1.5987211554602254e-14,
+        "dual_face_gon_hist": {
+          "4": 20,
+          "5": 56,
+          "6": 36
+        },
+        "tier1_primal_4d_eps_max": -0.2886201702907927,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.2471810651508696e-10,
+        "tier1_active_ridges": 13,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 400,
+          "n_edges": 1536,
+          "n_faces": 1152,
+          "cell_vol_min": 0.7500004561625941,
+          "cell_vol_max": 1.1666662357497122,
+          "cell_vol_sum": 16.000000000000007
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.3795907990375,
+          "S_post_unzip_r1": 5.34752515638,
+          "pre_vol_err": 2.887e-15,
+          "post_vol_err": 4.885e-15,
+          "post_min_edge": 6.885e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "12": 2,
+            "13": 2,
+            "14": 6,
+            "15": 4,
+            "16": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 9,
+            "15": 4,
+            "16": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_029",
+        "seed": "S9A_N13_b1",
+        "chain": 0,
+        "step": 5,
+        "N": 13,
+        "n_flips": 6,
+        "flip_counts": {
+          "4-4": 5,
+          "2-3": 1
+        },
+        "n_tets": 77,
+        "min_det": 0.45980918579273716,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 12,
+          "5": 58,
+          "6": 16,
+          "7": 4
+        },
+        "tier1_primal_4d_eps_max": -0.3256369899656917,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.1449174941446927e-16,
+        "tier1_active_ridges": 6,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 321,
+          "n_edges": 1232,
+          "n_faces": 924,
+          "cell_vol_min": 0.5909465610674116,
+          "cell_vol_max": 1.37299564254041,
+          "cell_vol_sum": 13.0
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.408323518432615,
+          "S_post_unzip_r1": 5.349934784837076,
+          "pre_vol_err": 3.553e-15,
+          "post_vol_err": 3.553e-15,
+          "post_min_edge": 1.844e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "10": 1,
+            "11": 1,
+            "12": 2,
+            "14": 5,
+            "15": 2,
+            "16": 1,
+            "18": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 2,
+            "14": 7,
+            "15": 1,
+            "16": 1,
+            "17": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_028",
+        "seed": "S9A_N13_b0",
+        "chain": 0,
+        "step": 8,
+        "N": 13,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 9
+        },
+        "n_tets": 78,
+        "min_det": 0.9998236721716907,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 14,
+          "5": 50,
+          "6": 27
+        },
+        "tier1_primal_4d_eps_max": -0.476180247259385,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 2.0590905079631051e-16,
+        "tier1_active_ridges": 13,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 325,
+          "n_edges": 1248,
+          "n_faces": 936,
+          "cell_vol_min": 0.9166288971105512,
+          "cell_vol_max": 1.0833742279841885,
+          "cell_vol_sum": 13.000000000000005
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.3690322679338465,
+          "S_post_unzip_r1": 5.350579896626308,
+          "pre_vol_err": 7.105e-15,
+          "post_vol_err": 1.776e-15,
+          "post_min_edge": 6.974e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "13": 3,
+            "14": 7,
+            "15": 3
+          },
+          "z_hist_post": {
+            "13": 2,
+            "14": 7,
+            "15": 2,
+            "16": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_016",
+        "seed": "P42a_N16",
+        "chain": 0,
+        "step": 11,
+        "N": 14,
+        "n_flips": 12,
+        "flip_counts": {
+          "2-3": 1,
+          "3-2": 1,
+          "4-4": 10
+        },
+        "n_tets": 82,
+        "min_det": 0.5011098479295586,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 14,
+          "5": 59,
+          "6": 20,
+          "7": 3
+        },
+        "tier1_primal_4d_eps_max": -0.106406752201947,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 3.191891195797325e-16,
+        "tier1_active_ridges": 13,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 342,
+          "n_edges": 1312,
+          "n_faces": 984,
+          "cell_vol_min": 0.6933701000303627,
+          "cell_vol_max": 1.629683192608311,
+          "cell_vol_sum": 14.000000000000002
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.425489940154714,
+          "S_post_unzip_r1": 5.352142159793572,
+          "pre_vol_err": 6.661e-15,
+          "post_vol_err": 7.105e-15,
+          "post_min_edge": 4.238e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "10": 1,
+            "11": 1,
+            "12": 2,
+            "13": 4,
+            "14": 3,
+            "15": 1,
+            "17": 1,
+            "20": 1
+          },
+          "z_hist_post": {
+            "12": 2,
+            "13": 4,
+            "14": 5,
+            "15": 1,
+            "17": 1,
+            "18": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_021",
+        "seed": "S9A_N12_b0",
+        "chain": 0,
+        "step": 5,
+        "N": 12,
+        "n_flips": 6,
+        "flip_counts": {
+          "4-4": 6
+        },
+        "n_tets": 72,
+        "min_det": 0.9999650563505597,
+        "vol_err": 3.552713678800501e-15,
+        "dual_face_gon_hist": {
+          "4": 16,
+          "5": 40,
+          "6": 28
+        },
+        "tier1_primal_4d_eps_max": -0.7937175135703796,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 8.43348724188786e-11,
+        "tier1_active_ridges": 5,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 300,
+          "n_edges": 1152,
+          "n_faces": 864,
+          "cell_vol_min": 0.9166609467746183,
+          "cell_vol_max": 1.1666776753575467,
+          "cell_vol_sum": 11.999999999999996
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.358876778216167,
+          "S_post_unzip_r1": 5.352585038919667,
+          "pre_vol_err": 3.109e-15,
+          "post_vol_err": 1.776e-15,
+          "post_min_edge": 8.152e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "13": 4,
+            "14": 5,
+            "15": 3
+          },
+          "z_hist_post": {
+            "14": 4,
+            "15": 6,
+            "16": 1,
+            "17": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_031",
+        "seed": "S9A_N13_b2",
+        "chain": 0,
+        "step": 5,
+        "N": 13,
+        "n_flips": 6,
+        "flip_counts": {
+          "3-2": 2,
+          "4-4": 4
+        },
+        "n_tets": 78,
+        "min_det": 0.04893128801585894,
+        "vol_err": 7.105427357601002e-15,
+        "dual_face_gon_hist": {
+          "4": 15,
+          "5": 50,
+          "6": 24,
+          "7": 2
+        },
+        "tier1_primal_4d_eps_max": -0.06293674369211691,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.942890293094024e-16,
+        "tier1_active_ridges": 6,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 325,
+          "n_edges": 1248,
+          "n_faces": 936,
+          "cell_vol_min": 0.6455167182104965,
+          "cell_vol_max": 1.335675580266054,
+          "cell_vol_sum": 12.999999999999996
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.417507232939538,
+          "S_post_unzip_r1": 5.352749110541846,
+          "pre_vol_err": 3.553e-15,
+          "post_vol_err": 4.441e-15,
+          "post_min_edge": 1.485e-06,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "12": 2,
+            "13": 2,
+            "14": 4,
+            "15": 2,
+            "17": 2
+          },
+          "z_hist_post": {
+            "13": 3,
+            "14": 6,
+            "15": 2,
+            "16": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_035",
+        "seed": "S9A_N15_b0",
+        "chain": 0,
+        "step": 8,
+        "N": 15,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 9
+        },
+        "n_tets": 90,
+        "min_det": 0.9997405821330763,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 18,
+          "5": 54,
+          "6": 33
+        },
+        "tier1_primal_4d_eps_max": -0.3968568764425316,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 4.2872362480129143e-10,
+        "tier1_active_ridges": 12,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 375,
+          "n_edges": 1440,
+          "n_faces": 1080,
+          "cell_vol_min": 0.8333370660614478,
+          "cell_vol_max": 1.1666096116829234,
+          "cell_vol_sum": 14.999999999999998
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.365431187885466,
+          "S_post_unzip_r1": 5.356307852889066,
+          "pre_vol_err": 8.882e-15,
+          "post_vol_err": 1.421e-14,
+          "post_min_edge": 1.545e-05,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 1,
+            "13": 3,
+            "14": 8,
+            "15": 2,
+            "16": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 8,
+            "15": 4,
+            "16": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_040",
+        "seed": "S9A_N15_b2",
+        "chain": 0,
+        "step": 11,
+        "N": 15,
+        "n_flips": 12,
+        "flip_counts": {
+          "4-4": 8,
+          "2-3": 3,
+          "3-2": 1
+        },
+        "n_tets": 90,
+        "min_det": 0.4638203127305558,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "3": 1,
+          "4": 16,
+          "5": 55,
+          "6": 33
+        },
+        "tier1_primal_4d_eps_max": -0.43302879622198165,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 7.632783294297951e-17,
+        "tier1_active_ridges": 15,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 375,
+          "n_edges": 1440,
+          "n_faces": 1080,
+          "cell_vol_min": 0.7509680522338139,
+          "cell_vol_max": 1.2374665859286966,
+          "cell_vol_sum": 15.000000000000005
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.373613024069333,
+          "S_post_unzip_r1": 5.357387928600133,
+          "pre_vol_err": 1.066e-14,
+          "post_vol_err": 1.066e-14,
+          "post_min_edge": 9.015e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 1,
+            "13": 4,
+            "14": 8,
+            "15": 1,
+            "16": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 4,
+            "15": 6,
+            "16": 3
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_022",
+        "seed": "S9A_N12_b0",
+        "chain": 0,
+        "step": 8,
+        "N": 12,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 9
+        },
+        "n_tets": 72,
+        "min_det": 0.9999782126074208,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 14,
+          "5": 44,
+          "6": 26
+        },
+        "tier1_primal_4d_eps_max": -0.7936787270737986,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.0462994055890156e-12,
+        "tier1_active_ridges": 5,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 300,
+          "n_edges": 1152,
+          "n_faces": 864,
+          "cell_vol_min": 0.9166593096002823,
+          "cell_vol_max": 1.1666780554677776,
+          "cell_vol_sum": 11.999999999999995
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.368366655776167,
+          "S_post_unzip_r1": 5.357662058904499,
+          "pre_vol_err": 3.553e-15,
+          "post_vol_err": 1.887e-15,
+          "post_min_edge": 2.581e-05,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "13": 6,
+            "14": 2,
+            "15": 4
+          },
+          "z_hist_post": {
+            "13": 3,
+            "14": 3,
+            "15": 5,
+            "16": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_006",
+        "seed": "A15_N8_pert1",
+        "chain": 0,
+        "step": 8,
+        "N": 8,
+        "n_flips": 9,
+        "flip_counts": {
+          "3-2": 2,
+          "4-4": 7
+        },
+        "n_tets": 48,
+        "min_det": 0.22741985622434327,
+        "vol_err": 8.881784197001252e-16,
+        "dual_face_gon_hist": {
+          "4": 9,
+          "5": 31,
+          "6": 15,
+          "7": 1
+        },
+        "tier1_primal_4d_eps_max": -0.8293885552232799,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 4.163336342344337e-17,
+        "tier1_active_ridges": 6,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 200,
+          "n_edges": 768,
+          "n_faces": 576,
+          "cell_vol_min": 0.7681441446483843,
+          "cell_vol_max": 1.2843490703523028,
+          "cell_vol_sum": 7.999999999999998
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.43006972245475,
+          "S_post_unzip_r1": 5.3631604092935,
+          "pre_vol_err": 1.776e-15,
+          "post_vol_err": 8.882e-16,
+          "post_min_edge": 4.092e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "13": 1,
+            "14": 4,
+            "15": 1,
+            "17": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "14": 3,
+            "15": 2,
+            "16": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_012",
+        "seed": "N12_f13_0_pert0",
+        "chain": 0,
+        "step": 11,
+        "N": 12,
+        "n_flips": 12,
+        "flip_counts": {
+          "3-2": 1,
+          "4-4": 10,
+          "2-3": 1
+        },
+        "n_tets": 72,
+        "min_det": 0.34073846612937453,
+        "vol_err": 5.329070518200751e-15,
+        "dual_face_gon_hist": {
+          "4": 15,
+          "5": 45,
+          "6": 21,
+          "7": 3
+        },
+        "tier1_primal_4d_eps_max": -0.2083085865243014,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.6653345369377348e-16,
+        "tier1_active_ridges": 11,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 300,
+          "n_edges": 1152,
+          "n_faces": 864,
+          "cell_vol_min": 0.6674765043026389,
+          "cell_vol_max": 1.371971643131895,
+          "cell_vol_sum": 12.000000000000007
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.449017078640167,
+          "S_post_unzip_r1": 5.367529693883834,
+          "pre_vol_err": 3.553e-15,
+          "post_vol_err": 7.105e-15,
+          "post_min_edge": 5.721e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "10": 1,
+            "11": 2,
+            "13": 2,
+            "14": 2,
+            "15": 1,
+            "16": 1,
+            "17": 3
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 2,
+            "15": 3,
+            "17": 2,
+            "20": 2,
+            "23": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_044",
+        "seed": "S9A_N16_b1",
+        "chain": 0,
+        "step": 17,
+        "N": 16,
+        "n_flips": 18,
+        "flip_counts": {
+          "4-4": 18
+        },
+        "n_tets": 96,
+        "min_det": 0.9999789102878066,
+        "vol_err": 1.2434497875801753e-14,
+        "dual_face_gon_hist": {
+          "4": 19,
+          "5": 58,
+          "6": 35
+        },
+        "tier1_primal_4d_eps_max": -0.7937031177440542,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.2961528593927281e-10,
+        "tier1_active_ridges": 11,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 400,
+          "n_edges": 1536,
+          "n_faces": 1152,
+          "cell_vol_min": 0.7499991636449902,
+          "cell_vol_max": 1.1666682675503313,
+          "cell_vol_sum": 16.00000000000001
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.389700572135125,
+          "S_post_unzip_r1": 5.3676974864805,
+          "pre_vol_err": 6.439e-15,
+          "post_vol_err": 3.331e-15,
+          "post_min_edge": 2.255e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "12": 1,
+            "13": 5,
+            "14": 3,
+            "15": 3,
+            "16": 3
+          },
+          "z_hist_post": {
+            "13": 4,
+            "14": 3,
+            "15": 4,
+            "16": 4,
+            "17": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_030",
+        "seed": "S9A_N13_b1",
+        "chain": 0,
+        "step": 8,
+        "N": 13,
+        "n_flips": 9,
+        "flip_counts": {
+          "4-4": 8,
+          "2-3": 1
+        },
+        "n_tets": 77,
+        "min_det": 0.47067547453761377,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "4": 11,
+          "5": 59,
+          "6": 17,
+          "7": 3
+        },
+        "tier1_primal_4d_eps_max": -0.3667807550855049,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 2.0281822757177957e-16,
+        "tier1_active_ridges": 13,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 321,
+          "n_edges": 1232,
+          "n_faces": 924,
+          "cell_vol_min": 0.694835971224234,
+          "cell_vol_max": 1.4522893379843622,
+          "cell_vol_sum": 13.0
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.424111712835539,
+          "S_post_unzip_r1": 5.375999837922615,
+          "pre_vol_err": 1.776e-15,
+          "post_vol_err": 5.329e-15,
+          "post_min_edge": 1.29e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 2,
+            "12": 2,
+            "14": 7,
+            "17": 1,
+            "18": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 8,
+            "16": 1,
+            "17": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_005",
+        "seed": "A15_N8_pert1",
+        "chain": 0,
+        "step": 2,
+        "N": 8,
+        "n_flips": 3,
+        "flip_counts": {
+          "3-2": 1,
+          "4-4": 2
+        },
+        "n_tets": 49,
+        "min_det": 0.22939655168329748,
+        "vol_err": 8.881784197001252e-16,
+        "dual_face_gon_hist": {
+          "4": 13,
+          "5": 25,
+          "6": 16,
+          "7": 3
+        },
+        "tier1_primal_4d_eps_max": -0.1391173516648241,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.457167719820518e-16,
+        "tier1_active_ridges": 8,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 204,
+          "n_edges": 784,
+          "n_faces": 588,
+          "cell_vol_min": 0.7299520683839343,
+          "cell_vol_max": 1.2872527286187425,
+          "cell_vol_sum": 7.999999999999998
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.4154735622995,
+          "S_post_unzip_r1": 5.38167971950625,
+          "pre_vol_err": 2.665e-15,
+          "post_vol_err": 1.776e-15,
+          "post_min_edge": 3.52e-09,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 2,
+            "13": 1,
+            "14": 2,
+            "15": 1,
+            "16": 1,
+            "18": 1
+          },
+          "z_hist_post": {
+            "13": 1,
+            "14": 1,
+            "15": 3,
+            "16": 2,
+            "18": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_032",
+        "seed": "S9A_N13_b2",
+        "chain": 0,
+        "step": 8,
+        "N": 13,
+        "n_flips": 9,
+        "flip_counts": {
+          "3-2": 2,
+          "4-4": 6,
+          "2-3": 1
+        },
+        "n_tets": 79,
+        "min_det": 0.04893128801585894,
+        "vol_err": 7.105427357601002e-15,
+        "dual_face_gon_hist": {
+          "3": 1,
+          "4": 16,
+          "5": 45,
+          "6": 28,
+          "7": 2
+        },
+        "tier1_primal_4d_eps_max": -0.14219869881625583,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 2.220446049250313e-16,
+        "tier1_active_ridges": 5,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 329,
+          "n_edges": 1264,
+          "n_faces": 948,
+          "cell_vol_min": 0.6475283374250639,
+          "cell_vol_max": 1.3002461958509481,
+          "cell_vol_sum": 12.999999999999995
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.4104814685800005,
+          "S_post_unzip_r1": 5.382882822821693,
+          "pre_vol_err": 1.776e-15,
+          "post_vol_err": 2.665e-15,
+          "post_min_edge": 1.01e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "12": 1,
+            "13": 2,
+            "14": 5,
+            "15": 2,
+            "17": 2
+          },
+          "z_hist_post": {
+            "14": 2,
+            "15": 3,
+            "16": 2,
+            "17": 4,
+            "18": 1,
+            "25": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_036",
+        "seed": "S9A_N15_b0",
+        "chain": 0,
+        "step": 17,
+        "N": 15,
+        "n_flips": 18,
+        "flip_counts": {
+          "4-4": 18
+        },
+        "n_tets": 90,
+        "min_det": 0.9997405821330763,
+        "vol_err": 3.552713678800501e-15,
+        "dual_face_gon_hist": {
+          "4": 17,
+          "5": 58,
+          "6": 28,
+          "7": 2
+        },
+        "tier1_primal_4d_eps_max": -0.340187555152366,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.379439230157604e-17,
+        "tier1_active_ridges": 15,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 375,
+          "n_edges": 1440,
+          "n_faces": 1080,
+          "cell_vol_min": 0.6666751935253918,
+          "cell_vol_max": 1.1666912427313756,
+          "cell_vol_sum": 14.999999999999993
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.422536752208133,
+          "S_post_unzip_r1": 5.383436208993333,
+          "pre_vol_err": 1.243e-14,
+          "post_vol_err": 8.882e-15,
+          "post_min_edge": 6.639e-08,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "10": 1,
+            "12": 3,
+            "13": 1,
+            "14": 3,
+            "15": 4,
+            "16": 3
+          },
+          "z_hist_post": {
+            "12": 3,
+            "13": 3,
+            "14": 2,
+            "15": 4,
+            "16": 3
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_037",
+        "seed": "S9A_N15_b1",
+        "chain": 0,
+        "step": 11,
+        "N": 15,
+        "n_flips": 12,
+        "flip_counts": {
+          "4-4": 10,
+          "3-2": 2
+        },
+        "n_tets": 88,
+        "min_det": 0.6035180648830353,
+        "vol_err": 8.881784197001252e-15,
+        "dual_face_gon_hist": {
+          "4": 16,
+          "5": 60,
+          "6": 26,
+          "8": 1
+        },
+        "tier1_primal_4d_eps_max": -0.020053889796812954,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 9.71445146547012e-17,
+        "tier1_active_ridges": 15,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 367,
+          "n_edges": 1408,
+          "n_faces": 1056,
+          "cell_vol_min": 0.49961685756433327,
+          "cell_vol_max": 1.4571345998716698,
+          "cell_vol_sum": 15.000000000000007
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.490801044778666,
+          "S_post_unzip_r1": 5.396040056527867,
+          "pre_vol_err": 1.776e-14,
+          "post_vol_err": 2.132e-14,
+          "post_min_edge": 5.285e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "8": 1,
+            "10": 2,
+            "12": 1,
+            "13": 2,
+            "14": 3,
+            "15": 2,
+            "16": 2,
+            "17": 1,
+            "18": 1
+          },
+          "z_hist_post": {
+            "12": 3,
+            "13": 1,
+            "14": 2,
+            "15": 3,
+            "16": 4,
+            "17": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_038",
+        "seed": "S9A_N15_b1",
+        "chain": 0,
+        "step": 14,
+        "N": 15,
+        "n_flips": 15,
+        "flip_counts": {
+          "4-4": 13,
+          "3-2": 2
+        },
+        "n_tets": 88,
+        "min_det": 0.5821473726953671,
+        "vol_err": 5.329070518200751e-15,
+        "dual_face_gon_hist": {
+          "4": 16,
+          "5": 61,
+          "6": 24,
+          "7": 1,
+          "8": 1
+        },
+        "tier1_primal_4d_eps_max": -0.14883287107074977,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 6.938893903907228e-17,
+        "tier1_active_ridges": 15,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 367,
+          "n_edges": 1408,
+          "n_faces": 1056,
+          "cell_vol_min": 0.49961685756433327,
+          "cell_vol_max": 1.4571345998716698,
+          "cell_vol_sum": 15.000000000000002
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.500104553343067,
+          "S_post_unzip_r1": 5.3998596573976,
+          "pre_vol_err": 1.776e-14,
+          "post_vol_err": 1.421e-14,
+          "post_min_edge": 3.092e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "8": 1,
+            "11": 3,
+            "12": 1,
+            "13": 1,
+            "14": 3,
+            "15": 2,
+            "16": 1,
+            "17": 3
+          },
+          "z_hist_post": {
+            "11": 1,
+            "12": 3,
+            "13": 3,
+            "15": 3,
+            "16": 4,
+            "17": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_052",
+        "seed": "Rand_N10_s2",
+        "chain": 0,
+        "step": 8,
+        "N": 10,
+        "n_flips": 9,
+        "flip_counts": {
+          "3-2": 4,
+          "4-4": 5
+        },
+        "n_tets": 61,
+        "min_det": 0.01357861175946761,
+        "vol_err": 0.0,
+        "dual_face_gon_hist": {
+          "3": 1,
+          "4": 18,
+          "5": 27,
+          "6": 20,
+          "7": 4,
+          "8": 1
+        },
+        "tier1_primal_4d_eps_max": -0.276514569518204,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.1102230246251565e-16,
+        "tier1_active_ridges": 10,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 254,
+          "n_edges": 976,
+          "n_faces": 732,
+          "cell_vol_min": 0.3485477683693396,
+          "cell_vol_max": 1.974673621443895,
+          "cell_vol_sum": 9.999999999999998
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.5719011986276,
+          "S_post_unzip_r1": 5.5050618907652,
+          "pre_vol_err": 6.439e-15,
+          "post_vol_err": 2.62e-14,
+          "post_min_edge": 2.231e-05,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "9": 1,
+            "11": 2,
+            "13": 1,
+            "14": 2,
+            "15": 1,
+            "16": 1,
+            "18": 1,
+            "20": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 1,
+            "15": 1,
+            "16": 2,
+            "17": 2,
+            "18": 1,
+            "23": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_051",
+        "seed": "Rand_N10_s2",
+        "chain": 0,
+        "step": 2,
+        "N": 10,
+        "n_flips": 3,
+        "flip_counts": {
+          "3-2": 3
+        },
+        "n_tets": 62,
+        "min_det": 0.01357861175946761,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "3": 4,
+          "4": 14,
+          "5": 28,
+          "6": 20,
+          "7": 4,
+          "8": 2
+        },
+        "tier1_primal_4d_eps_max": -0.0024519688230710867,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.1102230246251565e-16,
+        "tier1_active_ridges": 10,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 258,
+          "n_edges": 992,
+          "n_faces": 744,
+          "cell_vol_min": 0.3198898250848522,
+          "cell_vol_max": 1.850272682565367,
+          "cell_vol_sum": 10.0
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.5988313694704,
+          "S_post_unzip_r1": 5.51347630052,
+          "pre_vol_err": 1.21e-14,
+          "post_vol_err": 1.221e-14,
+          "post_min_edge": 1.519e-10,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "10": 1,
+            "11": 1,
+            "12": 1,
+            "13": 2,
+            "14": 1,
+            "17": 3,
+            "20": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 2,
+            "14": 1,
+            "15": 1,
+            "16": 1,
+            "17": 1,
+            "19": 2,
+            "20": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_049",
+        "seed": "Rand_N10_s1",
+        "chain": 0,
+        "step": 5,
+        "N": 10,
+        "n_flips": 6,
+        "flip_counts": {
+          "3-2": 5,
+          "4-4": 1
+        },
+        "n_tets": 65,
+        "min_det": 0.07977837765833624,
+        "vol_err": 3.552713678800501e-15,
+        "dual_face_gon_hist": {
+          "3": 2,
+          "4": 21,
+          "5": 29,
+          "6": 11,
+          "7": 7,
+          "8": 5
+        },
+        "tier1_primal_4d_eps_max": -0.011937607580166215,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 4.787836793695988e-16,
+        "tier1_active_ridges": 10,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 270,
+          "n_edges": 1040,
+          "n_faces": 780,
+          "cell_vol_min": 0.5324512702242771,
+          "cell_vol_max": 1.8211060120199845,
+          "cell_vol_sum": 9.999999999999995
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.6517931921010005,
+          "S_post_unzip_r1": 5.5896286062064,
+          "pre_vol_err": 1.432e-14,
+          "post_vol_err": 1.144e-14,
+          "post_min_edge": 9.194e-11,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "12": 1,
+            "13": 2,
+            "15": 2,
+            "16": 2,
+            "18": 1,
+            "21": 1
+          },
+          "z_hist_post": {
+            "11": 1,
+            "14": 2,
+            "15": 3,
+            "18": 2,
+            "20": 2
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_050",
+        "seed": "Rand_N10_s1",
+        "chain": 0,
+        "step": 8,
+        "N": 10,
+        "n_flips": 9,
+        "flip_counts": {
+          "3-2": 6,
+          "4-4": 3
+        },
+        "n_tets": 64,
+        "min_det": 0.07977837765833624,
+        "vol_err": 3.552713678800501e-15,
+        "dual_face_gon_hist": {
+          "4": 23,
+          "5": 28,
+          "6": 12,
+          "7": 8,
+          "8": 3
+        },
+        "tier1_primal_4d_eps_max": -0.24046474076497532,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.5265566588595902e-16,
+        "tier1_active_ridges": 8,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 266,
+          "n_edges": 1024,
+          "n_faces": 768,
+          "cell_vol_min": 0.5736942392633979,
+          "cell_vol_max": 1.8798062821974164,
+          "cell_vol_sum": 9.999999999999993
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.6789752407826,
+          "S_post_unzip_r1": 5.6161527364942,
+          "pre_vol_err": 1.421e-14,
+          "post_vol_err": 1.066e-14,
+          "post_min_edge": 3.645e-07,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "10": 1,
+            "12": 2,
+            "13": 1,
+            "14": 1,
+            "15": 1,
+            "16": 1,
+            "17": 2,
+            "22": 1
+          },
+          "z_hist_post": {
+            "12": 1,
+            "13": 1,
+            "14": 1,
+            "15": 2,
+            "16": 2,
+            "18": 1,
+            "19": 1,
+            "22": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_048",
+        "seed": "Rand_N10_s0",
+        "chain": 0,
+        "step": 17,
+        "N": 10,
+        "n_flips": 18,
+        "flip_counts": {
+          "3-2": 9,
+          "4-4": 8,
+          "2-3": 1
+        },
+        "n_tets": 69,
+        "min_det": 0.07284377377654006,
+        "vol_err": 0.0,
+        "dual_face_gon_hist": {
+          "3": 1,
+          "4": 21,
+          "5": 30,
+          "6": 15,
+          "7": 9,
+          "8": 3
+        },
+        "tier1_primal_4d_eps_max": -0.40715251245281214,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 1.6653345369377348e-16,
+        "tier1_active_ridges": 10,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 286,
+          "n_edges": 1104,
+          "n_faces": 828,
+          "cell_vol_min": 0.5600595525655984,
+          "cell_vol_max": 1.6981651972428833,
+          "cell_vol_sum": 9.999999999999996
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.717944684067399,
+          "S_post_unzip_r1": 5.6479484332902,
+          "pre_vol_err": 8.66e-15,
+          "post_vol_err": 1.066e-14,
+          "post_min_edge": 2e-07,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "11": 1,
+            "13": 1,
+            "14": 3,
+            "15": 1,
+            "18": 1,
+            "19": 3
+          },
+          "z_hist_post": {
+            "12": 1,
+            "15": 1,
+            "18": 1,
+            "19": 1,
+            "20": 3,
+            "21": 1,
+            "22": 1,
+            "23": 1
+          }
+        }
+      },
+      {
+        "candidate_id": "s9b_nr_047",
+        "seed": "Rand_N10_s0",
+        "chain": 0,
+        "step": 11,
+        "N": 10,
+        "n_flips": 12,
+        "flip_counts": {
+          "3-2": 7,
+          "4-4": 5
+        },
+        "n_tets": 70,
+        "min_det": 0.07284377377654006,
+        "vol_err": 1.7763568394002505e-15,
+        "dual_face_gon_hist": {
+          "3": 3,
+          "4": 24,
+          "5": 24,
+          "6": 14,
+          "7": 10,
+          "8": 4,
+          "9": 1
+        },
+        "tier1_primal_4d_eps_max": -0.45929567047782005,
+        "tier1_farkas_certified": true,
+        "tier1_farkas_residual": 5.551115123125783e-17,
+        "tier1_active_ridges": 10,
+        "barycentric_export": {
+          "exported": true,
+          "n_verts": 290,
+          "n_edges": 1120,
+          "n_faces": 840,
+          "cell_vol_min": 0.5482881723246498,
+          "cell_vol_max": 1.785094006383151,
+          "cell_vol_sum": 9.999999999999995
+        },
+        "se_relaxation": {
+          "se_ok": true,
+          "S_pre_unzip": 5.7265035253334,
+          "S_post_unzip_r1": 5.6603103360188,
+          "pre_vol_err": 1.066e-14,
+          "post_vol_err": 6.217e-15,
+          "post_min_edge": 1.225e-07,
+          "has_zero_area_or_pop_warn": true,
+          "geom_all_ok_if_sub_531": null,
+          "unzipped_under_t1e4_o": true,
+          "z_hist_pre": {
+            "12": 2,
+            "13": 1,
+            "14": 2,
+            "16": 1,
+            "18": 1,
+            "19": 1,
+            "20": 1,
+            "21": 1
+          },
+          "z_hist_post": {
+            "13": 1,
+            "16": 1,
+            "17": 1,
+            "18": 3,
+            "19": 1,
+            "20": 2,
+            "24": 1
+          }
+        }
+      }
+    ]
+  }
+}

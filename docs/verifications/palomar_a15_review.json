@@ -1,0 +1,365 @@
+{
+  "schema_version": 3,
+  "submission_id": "f8b73d97c5d7",
+  "source": {
+    "repository": "rathmango/project-kelvin",
+    "commit": "22aab5a1a84c1957633d42110ddd45c31f3c7e8b"
+  },
+  "mechanical_report": "urn:sha256:f8b73d97c5d73150aae26e097599a87b61f91a894c5e777cdb8662b6d62b8a8e",
+  "policy_commit": "4edd8c6c26840049501177ee876baa45d4cb998b",
+  "reviewed_at": "2026-12-03T10:44:46Z",
+  "reviewer_models": [
+    "Codex independent local reviewer"
+  ],
+  "outcome": "neutral",
+  "summary": "The review identified no blocking problem in the selected combinatorial statements or their proof account. The release prose identifies the eight-cell witness’s homology and vertex links as independently checked outside Lean.",
+  "scores": {
+    "statement_alignment": 5,
+    "definition_fidelity": 5,
+    "notability": 4,
+    "literature": 4,
+    "clarity": 4
+  },
+  "warnings": [],
+  "requested_changes": [],
+  "checks": [
+    {
+      "step": "classification",
+      "outcome": "neutral",
+      "summary": "The submitted subject classifications fit the selected work.",
+      "findings": [],
+      "scores": {
+        "classification": 5,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/Challenge.lean",
+        "urn:sha256:f8b73d97c5d73150aae26e097599a87b61f91a894c5e777cdb8662b6d62b8a8e"
+      ],
+      "declarations_checked": [],
+      "codes_checked": [
+        "arxiv:math.MG",
+        "arxiv:math.CO",
+        "arxiv:cs.LO",
+        "msc2020:52C22",
+        "msc2020:52B10",
+        "msc2020:52C17",
+        "msc2020:57M10",
+        "msc2020:68V20"
+      ],
+      "internal_notes": [
+        {
+          "evidence": "formalization.yaml:46–56; Challenge.lean:5–21; official arXiv taxonomy",
+          "message": "math.MG and math.CO fit polyhedral gluing and local-to-global dart combinatorics. cs.LO has plausible proof-theoretic relevance through the checkable finite certificates and theorem-prover verification."
+        },
+        {
+          "evidence": "formalization.yaml:46–56; PalomarSubmission MSC2020 taxonomy",
+          "message": "52C22 covers tilings, 52B10 the 3-polytopes, 52C17 discrete packing and covering context, 57M10 the covering aspect, and 68V20 formalization in a theorem prover. All eight codes are recorded in submitted order."
+        }
+      ]
+    },
+    {
+      "step": "metadata",
+      "outcome": "neutral",
+      "summary": "The selected-project metadata identifies the responsible human author, the verification basis, and the scope of the formalization.",
+      "findings": [],
+      "scores": {
+        "classification": null,
+        "clarity": 4,
+        "provenance": 4,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/Challenge.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/README.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/main.tex",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/.zenodo.json",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/release/ARXIV_METADATA.txt",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/release/HEXAGON_METADATA.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/release/PUBLICATION_CHECKLIST.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/release/HEXAGON_AI_DISCLOSURE.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:LICENSE",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:AGENTS.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:docs/verifications/V5_cycle4_audit.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:docs/verifications/V6_cycle5_audit.md",
+        "urn:sha256:f8b73d97c5d73150aae26e097599a87b61f91a894c5e777cdb8662b6d62b8a8e"
+      ],
+      "declarations_checked": [],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "formalization.yaml:40–44, 58–75, 184–215, 244–261; LICENSE; Hexagon AI disclosure",
+          "message": "The two responsibility fields name Mingyu Jeong. Automation and agent review are disclosed in their own fields. The companion manuscript is the formalized source and the selected project has no substantive external dependency or thin-wrapper claim."
+        },
+        {
+          "evidence": "Working-tree Stage A receipt at SHA-256 f8b73d97c5d73150aae26e097599a87b61f91a894c5e777cdb8662b6d62b8a8e; formalization.yaml:130–146",
+          "message": "The six recorded input digests match pinned Git blobs. The receipt shows comparator return code zero, six recorded kernel acceptances, and the standard three axioms on each of the seven declarations. Challenge placeholders are documented. The receipt discloses its macOS run with Bubblewrap disabled."
+        },
+        {
+          "evidence": "PUBLICATION_CHECKLIST.md §§1, 3; pinned review schema; local validator",
+          "message": "The checklist instructs a separate official submission. The local validator prints gate_pass in its result object. The schema-conforming review artifact has no gate_pass field. This operational wording does not change the claimed level of review."
+        }
+      ]
+    },
+    {
+      "step": "statement_alignment",
+      "outcome": "neutral",
+      "summary": "The selected declarations align with the stated combinatorial results and the release prose identifies the witness topology as a separate computation.",
+      "findings": [],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": 5,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/Challenge.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/comparator.json",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/README.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/main.tex",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/release/ARXIV_METADATA.txt",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/release/HEXAGON_METADATA.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/.zenodo.json",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/lakefile.toml",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/lean-toolchain",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:docs/verifications/V5_cycle4_audit.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:docs/verifications/V6_cycle5_audit.md",
+        "urn:sha256:f8b73d97c5d73150aae26e097599a87b61f91a894c5e777cdb8662b6d62b8a8e"
+      ],
+      "declarations_checked": [
+        "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
+        "KelvinA15.A15UC.unique_hex_waist_belt_p2",
+        "KelvinA15.A15UC.a15Inf_is_valid_model_p2",
+        "KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2",
+        "KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2",
+        "KelvinA15.A15UC.a15Inf_covering_hom_unique_p2",
+        "KelvinA15.A15UC.meridional_waist_sharpness_counterexample"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "Challenge.lean:209–214, 255–268; main.tex:253–271; selected README theorem rows 1–4",
+          "message": "The finite theorem counts both types over Fin N under both hypotheses, including Fin 0 with counts zero. The belt theorem imposes the degree-six premise on each starting dart and checks three distinct cyclic shifts. The valid-model theorem supplies a typed realization of the periodic table and the next theorem applies both local predicates to every such realization."
+        },
+        {
+          "evidence": "Challenge.lean:270–281; main.tex:265–280; ARXIV_METADATA.txt abstract",
+          "message": "The existence theorem requires c0 : C and finite-word dart connectivity, so it excludes an empty target and a disjoint union of disconnected copies. It asks for the table realization on the source and explicitly supplies type preservation, dart surjectivity, and chart bijectivity. The uniqueness theorem requires two maps agreeing at the given source root and carries neither target predicate."
+        },
+        {
+          "evidence": "Challenge.lean:283–288; main.tex:77, 283–297, 463; README theorem 7; formalization.yaml:27–36, 122–128, 232–239; Zenodo, Hexagon and arXiv abstracts",
+          "message": "Theorem 7 establishes an eight-cell connected pure-Z14 witness with vacuous isolation, failure of the waist condition, no self-cell gluing, and two face orbits per pair of distinct cells. The compared signature contains no homology or vertex-link conclusion. The manuscript and long-form metadata identify V5A-2, and the short arXiv abstract explicitly places homology outside Lean."
+        }
+      ]
+    },
+    {
+      "step": "definition_fidelity",
+      "outcome": "neutral",
+      "summary": "The self-contained specification exposes the dart operations, covering hypotheses, and finite witness counts needed to audit the selected statements.",
+      "findings": [],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": 5,
+        "auditability": 4,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": "high",
+      "sources_checked": [
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/Challenge.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/comparator.json",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/README.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/main.tex",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/lakefile.toml",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/lake-manifest.json",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/lean-toolchain",
+        "urn:sha256:f8b73d97c5d73150aae26e097599a87b61f91a894c5e777cdb8662b6d62b8a8e"
+      ],
+      "declarations_checked": [
+        "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
+        "KelvinA15.A15UC.unique_hex_waist_belt_p2",
+        "KelvinA15.A15UC.a15Inf_is_valid_model_p2",
+        "KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2",
+        "KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2",
+        "KelvinA15.A15UC.a15Inf_covering_hom_unique_p2",
+        "KelvinA15.A15UC.meridional_waist_sharpness_counterexample"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "Challenge.lean:26–83, 128–177, 207–208",
+          "message": "Each chart carries Fin 60 or Fin 72 and the bounds and inverse lemmas keep repeated next, prev, and tau lookups within the prototype. The fixed-point-free face involution reverses the next cycle and preserves degree. Tau-sigma has period dividing three and sigma_ne_tau excludes period one. Its three sectors need not have globally distinct cell labels when quotient self-gluing is allowed."
+        },
+        {
+          "evidence": "Challenge.lean:46–57, 110–120, 206–208, 255–260",
+          "message": "Waist is sigma after tau. The two pentagon tests and ordered head/tail tests implement the orientation-dependent meridional classes. The propositional predicates quantify over every dart with the stated cell or degree. The Boolean belt conclusion compares the six-slot sequence to the three distinct rotations of a repeated length-three word."
+        },
+        {
+          "evidence": "Challenge.lean:216–246; pinned 552-entry arrays",
+          "message": "The eight offset ranges partition indices 0 through 551, all four arrays have length 552, and the sigma values permute those indices. Decoding a sigma value gives a Fin 8 cell and a local index below that cell type’s chart size. No fallback value in a15SigmaRaw is reachable on a typed input. The paired directed lattice shifts sum to zero."
+        },
+        {
+          "evidence": "Challenge.lean:220–227, 248–288; independently counted next cycles",
+          "message": "Word reachability uses the four operators whose commutation is explicit. Chart membership, chart injection and chart surjection are separate clauses. Each of the 14 listed starts occupies a distinct Z14 next-cycle, and all 14 cycles occur. All starts lie below 72 on the pure-Z14 witness, so the guarded count sees exactly one start per face."
+        },
+        {
+          "evidence": "Challenge.lean import header and pinned Lake manifest; Stage A input hashes",
+          "message": "The 291-line, 27309-byte specification uses only implicit Lean Init. The compared declaration list is small enough to inspect, and the dense literal tables warrant independent finite checks."
+        }
+      ]
+    },
+    {
+      "step": "literature_notability",
+      "outcome": "neutral",
+      "summary": "The selected local-to-global rigidity, finite stoichiometry, and sharpness results fit a specialist research note on polyhedral tilings and foam combinatorics.",
+      "findings": [],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": 4,
+        "literature": 4,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/Challenge.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/comparator.json",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/README.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/main.tex",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/references.bib",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/release/ARXIV_METADATA.txt",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/release/HEXAGON_METADATA.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:docs/verifications/V5_cycle4_audit.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:docs/verifications/V6_cycle5_audit.md",
+        "https://www.tandfonline.com/doi/abs/10.1080/09500839408241577",
+        "https://journals.iucr.org/paper?S0365110X58000487",
+        "https://journals.iucr.org/paper?S0365110X59001499",
+        "https://journals.iucr.org/paper?S0108767310022932",
+        "https://arxiv.org/abs/math/0311476",
+        "https://arxiv.org/html/2010.10200#S1.SS1"
+      ],
+      "declarations_checked": [
+        "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
+        "KelvinA15.A15UC.unique_hex_waist_belt_p2",
+        "KelvinA15.A15UC.a15Inf_is_valid_model_p2",
+        "KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2",
+        "KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2",
+        "KelvinA15.A15UC.a15Inf_covering_hom_unique_p2",
+        "KelvinA15.A15UC.meridional_waist_sharpness_counterexample"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "Challenge.lean:209–214, 255–281; Dept. research audiences in discrete geometry and combinatorial topology",
+          "message": "The exact local rules force a count ratio without periodicity and a specified cover across arbitrary nonempty connected targets. The existence and root uniqueness complement the rigidity theorem. Together these offer a plausible specialist paper on polyhedral gluings and three-dimensional tiling combinatorics."
+        },
+        {
+          "evidence": "Challenge.lean:283–288; main.tex:283–297; V5A-2",
+          "message": "The finite connected counterexample tests removal of the meridional hypothesis in the same language and actually violates the type ratio. The checked witness strengthens the note beyond a sufficient-condition argument. Its repeated contacts limit the distinct-neighbor interpretation."
+        },
+        {
+          "evidence": "Weaire–Phelan publisher abstract; Frank–Kasper publisher records; Dutour Sikirić, Delgado-Friedrichs and Deza publisher abstract and supplement listing",
+          "message": "These records establish the geometric construction and the bounded tiling-catalog context. The manuscript points to the 2010 catalog specifically and qualifies computational completeness. The publisher full-text links for the older catalog and alloy articles required access, so exhaustive counts and the historical angle description were not independently certified from their full texts in this pass."
+        },
+        {
+          "evidence": "Conway–Rossetti arXiv record; Italiano–Martelli–Migliorini §1.1 and reference to the 1931 Löbell article; independent prior-work search",
+          "message": "Flat-manifold taxonomy is relevant to the external examples. The nearby original hyperbolic-manifold research corroborates the right-angled facet-gluing context. The 1931 text was not located. The valence comparison concerns the specified decompositions. The search does not establish historical priority or exhaust previous formalizations."
+        }
+      ]
+    },
+    {
+      "step": "proof_account",
+      "outcome": "neutral",
+      "summary": "The proof account corresponds to the imported Lean proofs and identifies the phase alignment, finite certificates, and explicit sharpness witness.",
+      "findings": [],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": 4
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/Solution.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/Challenge.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/comparator.json",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/README.md",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/formalization.yaml",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:paper2/main.tex",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/KelvinA15/A15Bridge.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/KelvinA15/A15NoZ12Z12Rigidity.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/KelvinA15/A15UniversalCoverData.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/KelvinA15/A15UniversalCover.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:formalization_a15/KelvinA15/A15UniversalCoverTheorem.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:KelvinFoam/A15NoZ12Z12Rigidity.lean",
+        "rathmango/project-kelvin@22aab5a1a84c1957633d42110ddd45c31f3c7e8b:docs/verifications/V5_cycle4_audit.md",
+        "urn:sha256:f8b73d97c5d73150aae26e097599a87b61f91a894c5e777cdb8662b6d62b8a8e"
+      ],
+      "declarations_checked": [
+        "KelvinA15.A15UC.CellCompleteFoam.unconditional_finite_a15_stoichiometry",
+        "KelvinA15.A15UC.unique_hex_waist_belt_p2",
+        "KelvinA15.A15UC.a15Inf_is_valid_model_p2",
+        "KelvinA15.A15UC.a15Inf_isolated_and_meridional_p2",
+        "KelvinA15.A15UC.every_nonempty_connected_model_covered_by_a15Inf_p2",
+        "KelvinA15.A15UC.a15Inf_covering_hom_unique_p2",
+        "KelvinA15.A15UC.meridional_waist_sharpness_counterexample"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "A15UniversalCover.lean:317–418, 648–704; A15NoZ12Z12Rigidity.lean:474–713; A15Bridge.lean:559–581; main.tex:253–265",
+          "message": "The stoichiometry proof pairs 60 n12 darts with 20 n14 using the involution and the proved antipodal forcing consequence. The belt bridge supplies the prototype period-six fact to the obstruction argument. The three-plus-four bridge passes through the explicit a15Inf model, table matching and the checked local predicate tests."
+        },
+        {
+          "evidence": "A15UniversalCoverTheorem.lean:953–1030, 1499–1510, 1688–1855, 2066–2079, 2597–2608, 2830–2914; main.tex:275–280",
+          "message": "The constructed cover chooses a phase-aligned root, evaluates integer translations in the stated order, then visits the local chart dart. The three rewrite constructors are checked and proved sound under phase alignment. Target reachability gives surjectivity. The local bijection and type preservation are separate proofs."
+        },
+        {
+          "evidence": "A15UniversalCoverTheorem.lean:2365–2375, 2450–2577; A15Bridge.lean:596–608",
+          "message": "Uniqueness propagates the root image along source words and uses no geometric or target-phase premise."
+        },
+        {
+          "evidence": "A15Bridge.lean:179–220, 244–257, 490–528, 610–637; V5A-2",
+          "message": "The last proof constructs the 576-dart finite table witness and exhibits the equatorial waist at cell 0, local dart 1. The independent matched-table replay computed 48 full K4 links and 48 unit pivots in the 96-by-49 tree-gauged integer relation matrix. Those external facts are outside the checked proof account."
+        }
+      ]
+    }
+  ]
+}

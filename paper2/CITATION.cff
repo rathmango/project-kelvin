@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: "Project Kelvin (Paper 2): Certified Multi-Cell Laguerre Local Optimality, Kernel-Checked Universal-Cover Rigidity, and Point-Defect Spectroscopy of the Weaire-Phelan (A15) Foam"
+message: "If you use this manuscript, exact-rational Laguerre certificates, Surface Evolver defect datasets, or the formalization_a15 Lean 4 selected project, please cite it as below."
+type: software
+version: "1.0.0"
+date-released: "2026-12-03"
+authors:
+  - family-names: Jeong
+    given-names: Mingyu
+    orcid: "https://orcid.org/0009-0004-7781-2004"
+    affiliation: "Independent Researcher, South Korea"
+repository-code: "https://github.com/rathmango/project-kelvin"
+license: Apache-2.0
+doi: "10.5281/zenodo.24779921"
+abstract: >-
+  Unified multi-scale investigation of the Weaire-Phelan (A15, Pm-3n) equal-volume foam in
+  the three-dimensional Kelvin problem across infinitesimal, combinatorial-topological, and
+  macroscopic point-defect scales. Includes: (1) exact-rational LDL^T and outward-rounded
+  interval certificates proving strict isolated local minimality of equal-volume Laguerre A15
+  in both N=8 (26-DOF) and 2x2x2 N=64 (194-DOF across all eight Z_2^3 Bloch sectors), plus
+  curved Surface Evolver Lagrange p=4/r=2 shear softening and Zener anisotropy flip; (2) the
+  isolated zero-dependency Lean 4 (v4.36.0) selected project formalization_a15/ (7 compared
+  theorems locally verified across six checkers in total via lake comparator --paranoid)
+  proving arbitrary-N combinatorial universal-cover rigidity of infinite A15, unconditional
+  finite 1:3 stoichiometry, hexagonal waist-belt rigidity, and sharpness via a dart-connected
+  8xZ14 3-per-edge foam witness, accompanied outside Lean by 266+1 Belt-0 platycosm covers
+  and an uncapped N*=12 periodic zipper horizon; and (3) stress-free 0D point-defect
+  spectroscopy across N=31..217 (13/13 audited simple-K4 PL meshes, Delta E in [+0.690, +0.858]).
+keywords:
+  - kelvin-problem
+  - weaire-phelan
+  - a15-foam
+  - laguerre-diagram
+  - local-optimality
+  - universal-cover-rigidity
+  - lean4
+  - platycosms
+  - point-defects

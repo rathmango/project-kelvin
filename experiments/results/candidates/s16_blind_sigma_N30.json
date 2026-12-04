@@ -1,0 +1,27 @@
+{
+  "id": "s16_blind_sigma_N30",
+  "name": "Blind-Recovered FK σ (128-Start Soft-Sphere, N=30, V6A)",
+  "family": "Frank–Kasper TCP (Blind Unseeded Recovery Control)",
+  "category": "reference",
+  "space_group": "P4_2/mnm (2a+4f+8i+8i+8j, 8 DOFs, c/a = 0.52414)",
+  "n_cells": 30,
+  "S_cell": 5.2943053909,
+  "S_cell_linear_ub": 5.2943053909,
+  "A_sphere": 1.0947749827,
+  "Q_iso": 0.7621210113,
+  "mean_faces": 13.4666666667,
+  "cell_types_summary": "10 × Z12 (12 pent) + 16 × Z14 (12 pent, 2 hex) + 4 × Z15 (12 pent, 3 hex); 0 quads",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V6_cycle5_audit.md",
+  "mesh_cells_json": "structures/candidates/s16_blind_sigma_N30_cells.json",
+  "geom_audit_json": "experiments/results/S16_blind_sigma_N30_r2_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 2,
+      "facets": 16160,
+      "S_cell": 5.294305390945,
+      "max_vol_err": 1.2e-14
+    }
+  ],
+  "notes": "Independently verified in V6A (Codex gpt-6.2-sol xhigh): Blindly recovered from 128 unseeded SHA-256 random starts using C99 bounded-core soft-sphere pre-packing (r_c = 1.18 -> 1.42) + C fast_laguerre L-BFGS-B with ZERO template coordinates. Flat Laguerre S_Lag = 5.3013358472, SE M1/r2 S = 5.294305390945 (max vol err 1.2e-14, 0 improper intersections, 0 >3-sheet edges, 172 exact reduced simple-K4 links)."
+}

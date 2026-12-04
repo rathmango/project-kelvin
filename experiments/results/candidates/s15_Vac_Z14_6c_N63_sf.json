@@ -1,0 +1,35 @@
+{
+  "id": "s15_Vac_Z14_6c_N63_sf",
+  "name": "A15 2×2×2 + 6c Z14 Vacancy Stress-Free (N=63, V6B)",
+  "family": "A15 0D Point Defect (Stress-Free Dilute Non-TCP Reference, ΔE_p4 = +0.7294)",
+  "category": "reference",
+  "space_group": "P1 (2×2×2 A15 supercell - occupied 6c vacancy, ||G_S||_F = 5.22e-6)",
+  "n_cells": 63,
+  "S_cell": 5.2999163938,
+  "S_cell_linear_ub": 5.3000926110,
+  "A_sphere": 1.0959352457,
+  "Q_iso": 0.7597028151,
+  "mean_faces": 13.4920634921,
+  "cell_types_summary": "49 pristine A15 cells + 14 defect core cells (18 surviving quad half-faces; sealed 1-hop N_core = 53)",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V6_cycle5_audit.md",
+  "mesh_cells_json": "structures/candidates/s15_Vac_Z14_6c_N63_sf_cells.json",
+  "geom_audit_json": "experiments/results/S15_Vac_Z14_6c_N63_sf_r2_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 2,
+      "facets": 34272,
+      "S_cell": 5.300092611049,
+      "max_vol_err": 5.23e-14
+    }
+  ],
+  "convergence_m2": [
+    {
+      "level": 1,
+      "facets": 8568,
+      "S_cell": 5.299916393826,
+      "max_vol_err": 6.4e-14
+    }
+  ],
+  "notes": "Independently verified in V6B (Codex gpt-6.2-sol xhigh): 5D analytic PL stress-relaxed (||G_S||_F = 5.22e-6 < 1e-5) A15 2x2x2 - occupied 6c Z14 vacancy (N=63). Exact rational volume error 5.23e-14, 0 improper intersections, 0 >3-sheet edges, 364 exact reduced simple-K4 multigraph links, matched Lagrange p4/r1 S = 5.299916393826 (Delta E_p4 = +0.72938 > 0, 18 surviving quad half-faces). Matched 3x3x3 supercell N=215 gives Delta E_PL = +0.73022."
+}

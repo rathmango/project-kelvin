@@ -1,0 +1,67 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{aurenhammer1987}
+Franz Aurenhammer, \emph{Power diagrams: properties, algorithms and
+  applications}, SIAM Journal on Computing \textbf{16} (1987), no.~1, 78--96.
+
+\bibitem{brakke1992}
+Kenneth~A. Brakke, \emph{The {Surface Evolver}}, Experimental Mathematics
+  \textbf{1} (1992), no.~2, 141--165.
+
+\bibitem{dutour_sikiric2010}
+Mathieu Dutour~Sikiri\'c, Olaf Delgado-Friedrichs, and Michel Deza, \emph{Space
+  fullerenes: a computer search for new {Frank--Kasper} structures}, Acta
+  Crystallographica Section A \textbf{66} (2010), no.~5, 602--615.
+
+\bibitem{dutour_sikiric2024_data}
+\bysame, \emph{Space fullerenes: {CGD} tiling data archive (including
+  \texttt{N56.cgd})}, 2024.
+
+\bibitem{frank_kasper1959}
+F.~C. Frank and J.~S. Kasper, \emph{Complex alloy structures regarded as sphere
+  packings. {II}. analysis and classification of representative structures},
+  Acta Crystallographica \textbf{12} (1959), 483--499.
+
+\bibitem{gabbrielli2009}
+Ruggero Gabbrielli, \emph{A new counter-example to {Kelvin}'s conjecture on
+  minimal surfaces}, Philosophical Magazine Letters \textbf{89} (2009), no.~8,
+  483--491.
+
+\bibitem{jeong2026_paper2}
+Mingyu Jeong, \emph{Certified multi-cell {Laguerre} local optimality,
+  kernel-checked universal-cover rigidity, and point-defect spectroscopy of the
+  {Weaire--Phelan} ({A15}) foam}, 2026, Project Kelvin, Paper~2 (companion
+  pure-\texttt{A15} monograph).
+
+\bibitem{jeong2026_paper1}
+\bysame, \emph{Certified periodic piecewise-linear foam upper bounds, a
+  stress-free primitive 12-cell non-{TCP} {Kelvin} counterexample, and
+  kernel-checked combinatorial {$Z_{13}$} halo obstructions}, 2026, Project
+  Kelvin, Paper~1 (\texttt{v1.1.0} version DOI
+  \texttt{10.5281/zenodo.24779895}; concept DOI
+  \texttt{10.5281/zenodo.24756007}; prior \texttt{v1.0.0} DOI
+  \texttt{10.5281/zenodo.24756008}).
+
+\bibitem{kim2026_tcp}
+H.~Kim, \emph{{TCP} foam catalog (v1.3.0)}, Unrefereed public dataset, GitHub
+  \texttt{HyukdongKim/tcp-foam-catalog} (concept DOI
+  \texttt{10.5281/zenodo.24053852}), November 2026.
+
+\bibitem{reddy2018}
+Abhiram Reddy, Michael~B. Buckley, Akash Arora, Frank~S. Bates, Kevin~D.
+  Dorfman, and Gregory~M. Grason, \emph{Stable {Frank--Kasper} phases of
+  self-assembled, soft matter spheres}, arXiv:1806.01726v1, 2018.
+
+\bibitem{weaire_phelan1994}
+Denis Weaire and Robert Phelan, \emph{A counter-example to {Kelvin}'s
+  conjecture on minimal surfaces}, Philosophical Magazine Letters \textbf{69}
+  (1994), no.~2, 107--110.
+
+\end{thebibliography}

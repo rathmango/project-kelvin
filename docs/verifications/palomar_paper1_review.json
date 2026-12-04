@@ -1,0 +1,445 @@
+{
+  "outcome": "revision_required",
+  "summary": "Correct the prior-work attribution, the scope of the incidence model, the sharper pentagon premise, and the description of prior checks before release.",
+  "scores": {
+    "statement_alignment": 3,
+    "definition_fidelity": 3,
+    "notability": 4,
+    "literature": 2,
+    "clarity": 3
+  },
+  "warnings": [
+    "The automation disclosure describes the Lean kernel plus six independent checkers. The recorded run has six acceptances in total, comprising Lean's default and paranoid checkers and four independent reimplementations. Correct the checker count and independence wording in the submission documentation.",
+    "The review notes credit V4A with checking the derived pentagon-cap theorem. V4A identifies the missing derivation and the manuscript dates that theorem to a later update. Separate the V4A audit from the later theorem's recorded mechanical verification, and cite any subsequent independent audit only if it covers that theorem.",
+    "The README calls the sharper pentagon inequality strict-ring immediately after identifying strict-ring with no Z13–Z13 hexagonal faces. That condition alone can make the sharper bound false in the accounting interface. State its actual premise, e13_14_pent ≥ 2 × n13, and distinguish it from e13_13_hex = 0.",
+    "The definition documentation calls PureCellSimpleFoam a finite cell-simple periodic foam cover. Its fields admit self-equatorial and self-pentagon neighbors even when quad partners are distinct, and contain no geometric realization data. Describe it as an abstract incidence record with assumed compatibility fields, and state that realizing or extracting the record from a periodic foam is outside the Lean proof.",
+    "The original-proof provenance omits Gabbrielli's earlier census identifying the single [1-10-2] topology and his analysis of the aligned and quarter-turn Z13 pairs and their neighboring face types. Cite the dissertation as a substantive antecedent and distinguish the prior results and arguments from the new Lean computation, restricted-alphabet deductions and pentagon accounting."
+  ],
+  "requested_changes": [
+    "Report six accepting checkers in total, with Lean default and paranoid plus four independent reimplementations.",
+    "Separate V4A's earlier audit from the later cap theorem and report the actual evidence supporting the later proof review.",
+    "State and distinguish the sharper pentagon inequality's premise e13_14_pent ≥ 2 × n13 from the hexagon condition e13_13_hex = 0.",
+    "Describe PureCellSimpleFoam as abstract incidence data and delimit the geometric realization and extraction claims to what is proved.",
+    "Cite Gabbrielli's 2009 dissertation §4.2 in the structured sources and mathematical account with a substantive relationship reflecting the overlap, and remove the blanket original-proof designation while identifying this submission's contributions."
+  ],
+  "checks": [
+    {
+      "step": "classification",
+      "outcome": "neutral",
+      "summary": "The submitted subject classifications were reviewed.",
+      "findings": [],
+      "scores": {
+        "classification": 5,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:formalization.yaml",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:Challenge.lean",
+        "docs/verifications/palomar_paper1_mechanical.json (local Stage A report)",
+        "PalomarPolicy@4edd8c6c26840049501177ee876baa45d4cb998b:taxonomies/classification-guide.md",
+        "PalomarSubmission@351a8fde2398f75215fc3e4ada37061d0ef4f151:taxonomies/arxiv-categories.json",
+        "PalomarSubmission@351a8fde2398f75215fc3e4ada37061d0ef4f151:taxonomies/msc2020-codes.json"
+      ],
+      "declarations_checked": [],
+      "codes_checked": [
+        "arxiv:math.MG",
+        "arxiv:math.CO",
+        "arxiv:cs.LO",
+        "msc2020:52B10",
+        "msc2020:52B05",
+        "msc2020:52C17",
+        "msc2020:05C10",
+        "msc2020:68V20"
+      ],
+      "internal_notes": [
+        {
+          "evidence": "formalization.yaml:classification and Challenge.lean:12–29",
+          "message": "[V] math.MG, math.CO, 52B10, 52B05, 52C17 and 05C10 fit the discrete geometry of three-dimensional tiles, cell counts, planar dual graphs and restrictions on periodic covers. The classification policy permits plausible relevance to proof methods. The machine-checkable combinatorial computations and formal decision procedures make cs.LO and 68V20 germane, independently of the use of AI."
+        }
+      ]
+    },
+    {
+      "step": "metadata",
+      "outcome": "failure",
+      "summary": "The record overstates the checker count and credits V4A with auditing the later pentagon-cap proof.",
+      "findings": [
+        {
+          "severity": "error",
+          "evidence": "formalization.yaml:213; README.md:26–27; paper/main.tex:375; Stage A checks.lean_execution.lake_comparator.stdout",
+          "message": "The automation disclosure describes the Lean kernel plus six independent checkers. The recorded run has six acceptances in total, comprising Lean's default and paranoid checkers and four independent reimplementations. Correct the checker count and independence wording in the submission documentation."
+        },
+        {
+          "severity": "error",
+          "evidence": "formalization.yaml:240–245; docs/verifications/V4A_cycle3a_audit.md:271–324, 464–466; paper/main.tex:405",
+          "message": "The review notes credit V4A with checking the derived pentagon-cap theorem. V4A identifies the missing derivation and the manuscript dates that theorem to a later update. Separate the V4A audit from the later theorem's recorded mechanical verification, and cite any subsequent independent audit only if it covers that theorem."
+        }
+      ],
+      "scores": {
+        "classification": null,
+        "clarity": 3,
+        "provenance": 3,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:formalization.yaml",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:Challenge.lean",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:README.md",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:paper/main.tex",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:paper/main.pdf",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:LICENSE",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:lean-toolchain",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:lakefile.toml",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:lake-manifest.json",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:docs/verifications/V4A_cycle3a_audit.md",
+        "docs/verifications/palomar_paper1_mechanical.json (local Stage A report)",
+        "https://zenodo.org/records/24756008"
+      ],
+      "declarations_checked": [],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "formalization.yaml:project, status, automation, fidelity and review; LICENSE; Zenodo version 1.0.0",
+          "message": "[V] The author and responsible maintainer fields name the same human as the manuscript. Agent credit belongs to the disclosed automation and review roles. Apache-2.0 matches the root file and deposit. The Lean scope excludes the numerical and Python results and explicitly records the open exhaustiveness and incidence gaps. The local proof repository contains the substantive formalization. The pinned PDF matches the MD5 displayed by the versioned deposit."
+        },
+        {
+          "evidence": "Stage A source.commit, source.dirty, challenge/solution/formalization/comparator hashes and lakefile.sha256",
+          "message": "[V] Reviewed Git source at 58ef9d566c517eaab2d6537868a04c96e65ee949. Stage A records a dirty run and no bubblewrap isolation. The current Lakefile carries Paper 2 edits, while the Git version at the reviewed commit matches the Stage A Lakefile digest. The Challenge, Solution, metadata, comparator and licence digest checks match. Use the Git Lakefile for Paper 1 and treat Stage A as local execution evidence."
+        },
+        {
+          "evidence": "local dispatch; formalization.yaml:project.responsible_maintainers",
+          "message": "[U] No hosted submitter authorization record was supplied. The local review makes no independent determination of submission authorization."
+        },
+        {
+          "evidence": "formalization.yaml:alignment.statements and paper/main.pdf, §5",
+          "message": "[V] The dimer row names Theorem 5.2, which is a remark in the archived PDF. The theorem name, declaration and neighboring cap row resolve the intended Theorem 5.3. This locator slip does not change the identified claim."
+        }
+      ]
+    },
+    {
+      "step": "statement_alignment",
+      "outcome": "failure",
+      "summary": "The sharper pentagon inequality needs the cross-type pentagon premise in its public statement.",
+      "findings": [
+        {
+          "severity": "error",
+          "evidence": "README.md:51–54; Challenge.lean:575–587; paper/main.tex:422–428",
+          "message": "The README calls the sharper pentagon inequality strict-ring immediately after identifying strict-ring with no Z13–Z13 hexagonal faces. That condition alone can make the sharper bound false in the accounting interface. State its actual premise, e13_14_pent ≥ 2 × n13, and distinguish it from e13_13_hex = 0."
+        }
+      ],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": 3,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:formalization.yaml",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:Challenge.lean",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:README.md",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:paper/main.tex",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:paper/main.pdf",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:comparator.json",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:lakefile.toml",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:lean-toolchain",
+        "docs/verifications/palomar_paper1_mechanical.json (local Stage A report)"
+      ],
+      "declarations_checked": [
+        "KelvinFoam.z13_iso_0_valid",
+        "KelvinFoam.z13_iso_0_quad_ring",
+        "KelvinFoam.z13_iso_0_aut_order",
+        "KelvinFoam.z13_disk_peeling_unique",
+        "KelvinFoam.no_12v_41_510_61",
+        "KelvinFoam.no_11v_41_510",
+        "KelvinFoam.z13_quad_glues_to_z13",
+        "KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12",
+        "KelvinFoam.z13_cell_z12_pents_le_8",
+        "KelvinFoam.foam_z13_halo_pent_cap_derived",
+        "KelvinFoam.exact_hexagon_balance",
+        "KelvinFoam.strict_ring_n14_ge_n13",
+        "KelvinFoam.global_z12_pentagon_discharging_unconditional",
+        "KelvinFoam.global_z12_pentagon_discharging_strict_ring",
+        "KelvinFoam.strict_ring_zero_z12_mean_faces"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "Challenge.lean:165–180, 543–547; README.md:40–42; paper/main.tex:382–391",
+          "message": "[V] The first three statements concern the fixed 13-vertex rotation system. The validator uses the advertised size and degree multiplicities, the quad-ring claim is cyclic at vertex zero, and the automorphism statement is the rooted-code count of the fixed graph."
+        },
+        {
+          "evidence": "Challenge.lean:306–447, 549–556; formalization.yaml:fidelity.divergences; paper/main.tex:393–395",
+          "message": "[V] All three run results are exact Option equalities. The singleton is a canonical code, and the two empty lists describe the program output. The disclosed plantri comparison is external evidence, with abstract completeness outside the compared Lean claims."
+        },
+        {
+          "evidence": "Challenge.lean:449–516, 558–570; paper/main.tex:398–416",
+          "message": "[V] The local premises quantify over a finite incidence record, a cell and proof it is Z13. Partner type and inequality apply to that cell, odd twist gives the relative quarter-turn class, and exclusion quantifies over all four positions. The per-cell cap counts ten slots and the global cap sums exactly the Z13 side of the incidences."
+        },
+        {
+          "evidence": "Challenge.lean:519–537, 572–587; paper/main.tex:418–429; README.md:50–54",
+          "message": "[V] The exact hexagon identity, strict hexagon count inequality and baseline pentagon inequality match the accounting hypotheses, including the cap carried by the record. The zero-Z12 mean follows by division of the cross-multiplied theorem for nonempty Z13/Z14 cores. For an empty core the formal claim is 0 ≤ 0 and the informal mean is only defined on nonempty cores."
+        },
+        {
+          "evidence": "Challenge.lean:519–537, 581–583; reviewer witness checked with Lean v4.36.0",
+          "message": "[V] A concrete accounting witness uses n12,n13,n14=(4,2,2); hex edges (e13_13,e13_14,e14_14)=(0,4,0); pent edges (e12_12,e12_13,e12_14,e13_13,e13_14,e14_14)=(4,16,24,2,0,0). All six structure conditions hold. The sharper inequality reads 48 ≤ 44, which Lean refutes by decide. This checks non-implication inside the interface, without assuming the witness is a realizable foam."
+        }
+      ]
+    },
+    {
+      "step": "definition_fidelity",
+      "outcome": "failure",
+      "summary": "The incidence record admits self-neighbor data forbidden by the periodic-cover description.",
+      "findings": [
+        {
+          "severity": "error",
+          "evidence": "Challenge.lean:486–505; KelvinFoam/Z13Halo.lean:106–125; paper/main.tex:398–405",
+          "message": "The definition documentation calls PureCellSimpleFoam a finite cell-simple periodic foam cover. Its fields admit self-equatorial and self-pentagon neighbors even when quad partners are distinct, and contain no geometric realization data. Describe it as an abstract incidence record with assumed compatibility fields, and state that realizing or extracting the record from a periodic foam is outside the Lean proof."
+        }
+      ],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": 3,
+        "auditability": 4,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": null
+      },
+      "trust_level": "high",
+      "sources_checked": [
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:formalization.yaml",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:Challenge.lean",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:README.md",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:paper/main.tex",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:paper/main.pdf",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:comparator.json",
+        "leanprover/lean4@v4.36.0:src/lean/Init/Prelude.lean",
+        "leanprover/lean4@v4.36.0:src/lean/Init/Data/List/Basic.lean",
+        "leanprover/lean4@v4.36.0:src/lean/Init/Data/List/BasicAux.lean",
+        "leanprover/lean4@v4.36.0:src/lean/Init/Data/List/FinRange.lean",
+        "docs/verifications/palomar_paper1_mechanical.json (local Stage A report)"
+      ],
+      "declarations_checked": [
+        "KelvinFoam.z13_iso_0_valid",
+        "KelvinFoam.z13_iso_0_quad_ring",
+        "KelvinFoam.z13_iso_0_aut_order",
+        "KelvinFoam.z13_disk_peeling_unique",
+        "KelvinFoam.no_12v_41_510_61",
+        "KelvinFoam.no_11v_41_510",
+        "KelvinFoam.z13_quad_glues_to_z13",
+        "KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12",
+        "KelvinFoam.z13_cell_z12_pents_le_8",
+        "KelvinFoam.foam_z13_halo_pent_cap_derived",
+        "KelvinFoam.exact_hexagon_balance",
+        "KelvinFoam.strict_ring_n14_ge_n13",
+        "KelvinFoam.global_z12_pentagon_discharging_unconditional",
+        "KelvinFoam.global_z12_pentagon_discharging_strict_ring",
+        "KelvinFoam.strict_ring_zero_z12_mean_faces"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "Challenge.lean:39–137 and Lean Init/Prelude.lean:3443–3457",
+          "message": "[V] Array defaults are unreachable in the validator's graph interpretation, since vertex enumeration ranges over r.size and all neighbor identifiers are range-checked before the dart and connectivity checks. Reciprocal, duplicate-free and loop-free edges make BFS counting sound. Each discovered remaining vertex is queued once, so n² fuel suffices. The dart successor uses a positive modulus and a predecessor index within its row. The closed triangular dart orbits give F=2E/3 and Euler characteristic 2 with the checked edge count. This is a semantic reading of the concrete checker, not a separate Lean equivalence lemma."
+        },
+        {
+          "evidence": "Challenge.lean:145–180, 200–268; Brinkmann–McKay, Fast generation of planar graphs, §2",
+          "message": "[V] The unique quad has index 0 and four real neighbors. On a valid connected simple map, predecessor references exist. The prelabelled second vertex has no emitted row in this implementation. Removing it leaves the map connected by 3-connectivity, so all other vertices are traversed and its incident edges can be recovered by symmetry of adjacency. The eight root/orientation choices cover the automorphisms fixing the unique quad. Preserving its alternating degrees restricts the action to a four-element subgroup, and a fixed oriented root dart determines the automorphism. This supports the order and achirality reading for this concrete graph."
+        },
+        {
+          "evidence": "Challenge.lean:274–447 and 549–556; Lean Init/Data/List/BasicAux.lean:31–44",
+          "message": "[V] The initial wheel uses vertices 0 through 4 in all three runs. Newly created vertices are strictly below nVerts and rotated boundary indices are in range. The degree subtraction at terminal validation does not underflow for the selected inputs. Invalid reconstructed rotations are filtered and the recursive solve fuel sentinel never becomes a successful empty list through optAppend. This sentinel concerns solve, while buildRotFromTris has its own guarded trace. Coverage of abstract triangulations remains separate from the run."
+        },
+        {
+          "evidence": "Challenge.lean:449–537 and 558–587; Lean Init/Prelude.lean:2380–2416, 2451–2471; Init/Data/List/FinRange.lean:20–34",
+          "message": "[V] Fin bounds all quad sides and positive modulus four bounds the paired index. The fixed ring has length four and natural subtraction cannot truncate rot+4−k. Fin ranges enumerate each pentagon slot or cell once. Same-type undirected faces contribute two half-faces; mixed types contribute one to each class. The accounting cap is an explicit field; the incidence sum theorem is separate. No actual division occurs in the mean-count theorem."
+        },
+        {
+          "evidence": "Challenge.lean:486–516; reviewer witness checked with Lean v4.36.0",
+          "message": "[V] Two Z13 indices with quad partners swapped, twist 1 at each index, eqNbr(c,k)=c and pentNbr(c,p)=c satisfy all fields. At twist 1 no side pair is (6,6) and all indexed cells have two hexagons. The witness explicitly exhibits both self-equatorial and self-pentagon neighbors and gives a nonvacuous Z13 instance."
+        },
+        {
+          "evidence": "Stage A challenge.lines, bytes, direct_imports and trust_level; Challenge.lean",
+          "message": "[V] Challenge is 589 lines and 23,099 bytes with no explicit project/library imports. The local definitions and the relevant installed version-matched Init sources are inspectable. The size advisory does not prevent audit. Trust level reflects the Lean-core Challenge closure, distinct from the local Comparator sandbox limitation."
+        }
+      ]
+    },
+    {
+      "step": "literature_notability",
+      "outcome": "failure",
+      "summary": "The cited provenance omits directly overlapping earlier Z13 classification and matching results.",
+      "findings": [
+        {
+          "severity": "error",
+          "evidence": "formalization.yaml:sources; paper/main.tex:377–416; Gabbrielli, Foam geometry and structural design of porous material (University of Bath, 2009), §4.2, pp. 37–39",
+          "message": "The original-proof provenance omits Gabbrielli's earlier census identifying the single [1-10-2] topology and his analysis of the aligned and quarter-turn Z13 pairs and their neighboring face types. Cite the dissertation as a substantive antecedent and distinguish the prior results and arguments from the new Lean computation, restricted-alphabet deductions and pentagon accounting."
+        }
+      ],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": 4,
+        "literature": 2,
+        "proof_alignment": null
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:formalization.yaml",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:Challenge.lean",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:README.md",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:paper/main.tex",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:paper/main.pdf",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:comparator.json",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:paper/references.bib",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:docs/verifications/V4A_cycle3a_audit.md",
+        "https://zenodo.org/records/24756008",
+        "https://researchportal.bath.ac.uk/en/studentTheses/foam-geometry-and-structural-design-of-porous-material/",
+        "https://purehost.bath.ac.uk/ws/portalfiles/portal/187956347/UnivBath_PhD_2009_R_Gabbrielli.pdf#page=50",
+        "https://www.tandfonline.com/doi/abs/10.1080/09500830903022651",
+        "https://users.cecs.anu.edu.au/~bdm/plantri/",
+        "https://users.cecs.anu.edu.au/~bdm/papers/plantri-full.pdf",
+        "https://micheldeza.altervista.org/tomyaccount/SpaceFullJCr.pdf",
+        "https://bdt.semi.ac.cn/download/0.464136405815862.pdf",
+        "https://projecteuclid.org/journals/acta-mathematica/volume-11/issue-none/On-the-division-of-space-with-minimum-partitional-area/10.1007/BF02612322.pdf"
+      ],
+      "declarations_checked": [
+        "KelvinFoam.z13_iso_0_valid",
+        "KelvinFoam.z13_iso_0_quad_ring",
+        "KelvinFoam.z13_iso_0_aut_order",
+        "KelvinFoam.z13_disk_peeling_unique",
+        "KelvinFoam.no_12v_41_510_61",
+        "KelvinFoam.no_11v_41_510",
+        "KelvinFoam.z13_quad_glues_to_z13",
+        "KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12",
+        "KelvinFoam.z13_cell_z12_pents_le_8",
+        "KelvinFoam.foam_z13_halo_pent_cap_derived",
+        "KelvinFoam.exact_hexagon_balance",
+        "KelvinFoam.strict_ring_n14_ge_n13",
+        "KelvinFoam.global_z12_pentagon_discharging_unconditional",
+        "KelvinFoam.global_z12_pentagon_discharging_strict_ring",
+        "KelvinFoam.strict_ring_zero_z12_mean_faces"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "Gabbrielli 2009 thesis, §4.2, printed pp. 37–39",
+          "message": "[V] The thesis reports exactly one [1-10-2] topology in its 13-/14-face planar polyhedron census, describes the aligned pair's adjacent-hexagon slots, and works through the quarter-turn Z13 pair with four mixed pentagon/hexagon slots. Its alphabet includes [1-10-3], so it does not state the entire submitted pure-alphabet cap and accounting package. The earlier underlying topology and local argument are substantively closer than the manuscript's cited P42a context."
+        },
+        {
+          "evidence": "Challenge.lean:543–556; Gabbrielli thesis §4.2; Brinkmann–McKay, Fast generation of planar graphs",
+          "message": "[E] The exact selected run supplies a reproducible fixed-size case of a distinct rooted-wheel search with the two shorter empty cases and the witness's symmetry and ring data. This is concrete material for a serious computational planar-map note tied to the known single-quadrilateral polyhedron census and to local incidence constraints. The paper-worthiness judgment concerns the case-specific enumeration and its application, independent of novelty or proof size."
+        },
+        {
+          "evidence": "Challenge.lean:558–587; paper/main.tex:370–432; Gabbrielli thesis §4.2; Dutour Sikirić–Delgado-Friedrichs–Deza",
+          "message": "[E] The local dimer conditions and the resulting bound on how many Z12 neighbors a Z13 can support give concrete necessary tests for constructing a tiling from the restricted alphabet. The exact accounting relation and its conditional consequences are elementary but convey the useful constraints on type inventories in the same local-to-global investigation. A plausible audience is researchers in combinatorial three-dimensional tilings, especially researchers selecting allowable face gluings and screening non-Frank–Kasper foam cells. This supports a specialist note without relying on the out-of-scope area or existence results."
+        },
+        {
+          "evidence": "Zenodo versioned deposit; paper/references.bib; independent source and prior-formalization search",
+          "message": "[U] The broader Kelvin, Weaire–Phelan, Gabbrielli-article and Frank–Kasper citations serve their contextual roles. The Gabbrielli journal article publisher page supplied the abstract and the Bath-hosted thesis supplied primary full text. Searches for the exact Lean name and combination of Z13, foam and Lean yielded no independent earlier formalization in the sources consulted. This does not establish absence or priority."
+        }
+      ]
+    },
+    {
+      "step": "proof_account",
+      "outcome": "neutral",
+      "summary": "The informal proof account was compared with the submitted Solution.",
+      "findings": [],
+      "scores": {
+        "classification": null,
+        "clarity": null,
+        "provenance": null,
+        "statement_alignment": null,
+        "definition_fidelity": null,
+        "auditability": null,
+        "notability": null,
+        "literature": null,
+        "proof_alignment": 4
+      },
+      "trust_level": null,
+      "sources_checked": [
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:formalization.yaml",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:Challenge.lean",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:README.md",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:paper/main.tex",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:paper/main.pdf",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:comparator.json",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:Solution.lean",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:KelvinFoam.lean",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:KelvinFoam/Z13Unique.lean",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:KelvinFoam/Z13Halo.lean",
+        "rathmango/project-kelvin@58ef9d566c517eaab2d6537868a04c96e65ee949:docs/verifications/V4A_cycle3a_audit.md",
+        "docs/verifications/palomar_paper1_mechanical.json (local Stage A report)"
+      ],
+      "declarations_checked": [
+        "KelvinFoam.z13_iso_0_valid",
+        "KelvinFoam.z13_iso_0_quad_ring",
+        "KelvinFoam.z13_iso_0_aut_order",
+        "KelvinFoam.z13_disk_peeling_unique",
+        "KelvinFoam.no_12v_41_510_61",
+        "KelvinFoam.no_11v_41_510",
+        "KelvinFoam.z13_quad_glues_to_z13",
+        "KelvinFoam.foam_z13_dimer_twisted_and_forbids_z12",
+        "KelvinFoam.z13_cell_z12_pents_le_8",
+        "KelvinFoam.foam_z13_halo_pent_cap_derived",
+        "KelvinFoam.exact_hexagon_balance",
+        "KelvinFoam.strict_ring_n14_ge_n13",
+        "KelvinFoam.global_z12_pentagon_discharging_unconditional",
+        "KelvinFoam.global_z12_pentagon_discharging_strict_ring",
+        "KelvinFoam.strict_ring_zero_z12_mean_faces"
+      ],
+      "codes_checked": [],
+      "internal_notes": [
+        {
+          "evidence": "Solution.lean:1–13; KelvinFoam.lean:1–4; Stage A check output and axiom audit",
+          "message": "[V] Solution reexports both proof modules. The compared declarations are present in the mechanical Axiom audit with dependency sets drawn from propext and Quot.sound only. The log records acceptance by each of the six named checkers. This pass inspected the proof architecture rather than rerunning Comparator."
+        },
+        {
+          "evidence": "KelvinFoam/Z13Unique.lean:177–185, 193–258, 296–447, 449–457; paper/main.tex:377–395",
+          "message": "[V] For the witness validity, ring and automorphism count, the actual proofs use decide on precisely the supplied finite encodings. For all three run outputs they use decide on the fuelled search and deduplication equalities. Fuel-zero exits in solve return none and optAppend propagates none. A larger maxRecDepth for the singleton theorem is an implementation detail."
+        },
+        {
+          "evidence": "KelvinFoam/Z13Halo.lean:43–104, 127–153; paper/main.tex:398–411",
+          "message": "[V] The distinct Z13 partner uses the positive quad count field and partner inequality. The parity templates are finite decide checks; the local proof contradicts the assumed (6,6) compatibility using the alphabet checker and invokes the assumed mixed edge hexagon field on each odd-twist side. The optional proof narrative states these input fields."
+        },
+        {
+          "evidence": "KelvinFoam/Z13Halo.lean:155–222; paper/main.tex:402–415",
+          "message": "[V] The cap rewrite removes two distinct actual Fin 10 slots via the neighbor equalities and Z12 exclusion. The proof enumerates the other eight boolean choices and the global lift is a list induction. This matches the stated counting and summing argument. It neither assumes the per-cell cap nor transports it into a PureFoamFaceAccounting record."
+        },
+        {
+          "evidence": "KelvinFoam/Z13Halo.lean:224–280; paper/main.tex:418–429",
+          "message": "[V] The five accounting results use omega on the appropriate half-face equations, cap, extra inequality or an earlier compared theorem. The sharp argument uses the Z14 pentagon row, the cross-type lower bound, and the cap. The mean-count argument uses n13 ≤ n14 and does not divide. No additional proof-account concern is needed for the source-level premise and provenance findings already recorded."
+        }
+      ]
+    }
+  ],
+  "policy_commit": "4edd8c6c26840049501177ee876baa45d4cb998b",
+  "reviewer_models": [
+    "gpt-6.2-sol"
+  ],
+  "reviewed_at": "2026-12-03T05:59:54Z"
+}

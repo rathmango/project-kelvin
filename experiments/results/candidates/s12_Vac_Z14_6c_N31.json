@@ -1,0 +1,35 @@
+{
+  "id": "s12_Vac_Z14_6c_N31",
+  "name": "A15 2×2×1 − Z14 (6c) Vacancy Point Defect (N=31, Lowest ΔE_def Reference, V5B)",
+  "family": "A15 0D Point Defect (Dilute Non-TCP Reference, ΔE_def = +0.6905 > 0)",
+  "category": "reference",
+  "space_group": "P1 (2×2×1 A15 supercell − occupied 6c Z14 vacancy)",
+  "n_cells": 31,
+  "S_cell": 5.3106133179,
+  "S_cell_linear_ub": 5.3108092061,
+  "A_sphere": 1.0981471931,
+  "Q_iso": 0.7551225750,
+  "mean_faces": 13.5483870968,
+  "cell_types_summary": "20 pristine A15 cells + 11 defect core cells (12 quad half-faces / 6 physical quads; 179 exact K4 links)",
+  "opus_verified": true,
+  "verification_doc": "docs/verifications/V5_cycle4_audit.md",
+  "mesh_cells_json": "structures/candidates/s12_Vac_Z14_6c_N31_cells.json",
+  "geom_audit_json": "experiments/results/S12_Vac_Z14_6c_N31_r2_geom_audit.json",
+  "convergence_m1": [
+    {
+      "level": 2,
+      "facets": 16896,
+      "S_cell": 5.310809206100,
+      "max_vol_err": 1.998e-14
+    }
+  ],
+  "convergence_m2": [
+    {
+      "level": 2,
+      "facets": 16896,
+      "S_cell": 5.310613317935,
+      "max_vol_err": 5.5e-14
+    }
+  ],
+  "notes": "Independently verified in V5B (Codex gpt-6.2-sol xhigh): Lowest-formation-energy 3D A15 point defect across all 10 tested systems (occupied 6c Z14 vacancy at (1/4, 0, 1/2) in 2x2x1 supercell, N=31). M1/r2 PL S = 5.310809206100 (0 improper intersections, max vol err 2.3e-14, 179 exact K4 links, 0 >3-sheet edges), independent fixed-lattice Lagrange p4/r2 S = 5.310613317935, Delta E_def = +0.69050 > 0 (sealed 1-neighbor N_core = 29, Delta e_core = +0.02381; >6.4x the 2D s3t wall +0.10767). Retains 6 physical quad faces after T1-enabled SE relaxation."
+}

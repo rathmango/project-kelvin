@@ -2,16 +2,26 @@ cff-version: 1.2.0
 title: "Project Kelvin: Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial Z13 Halo Obstructions"
 message: "If you use this software, rational certificates, or Lean 4 formalization, please cite it as below."
 type: software
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-03"
 authors:
   - family-names: Jeong
     given-names: Mingyu
     orcid: "https://orcid.org/0009-0004-7781-2004"
-    affiliation: "Independent Researcher, Seoul, South Korea"
+    affiliation: "Independent Researcher, South Korea"
 repository-code: "https://github.com/rathmango/project-kelvin"
 license: Apache-2.0
-doi: "10.5281/zenodo.24756008"
+doi: "10.5281/zenodo.24756007"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24756007"
+    description: "Zenodo concept DOI (all versions of Paper 1)"
+  - type: doi
+    value: "10.5281/zenodo.24779895"
+    description: "Zenodo version DOI for Paper 1 v1.1.0"
+  - type: doi
+    value: "10.5281/zenodo.24756008"
+    description: "Zenodo version DOI for Paper 1 v1.0.0"
 abstract: >-
   Certified computational, variational, and formal-combinatorial investigation of the
   three-dimensional Kelvin problem (equal-volume minimal-area periodic partitions of R^3)
@@ -23,10 +33,12 @@ abstract: >-
   <= 5.303315769628412), and our C2/c reconstruction s6_P42a_curvedopt of Gabbrielli (2009)
   P42a (r=3: <= 5.303441032970862); (2) high-precision Surface Evolver continuum, Ritz
   stability, and 5D strain characterization of s10_N12_f13_0_stressfree (5.3032499 +- 1e-7,
-  -1.183e-4 below P42a-rec); (3) a zero-dependency Lean 4 (v4.36.0, 6-kernel lake comparator
-  verified, Palomar-ready) formalization of the Z13_iso_0 disk-peeling uniqueness run and
-  pure-alphabet {Z12, Z13_iso_0, Z14(0,12,2)} 3D foam halo discharging bounds (15 compared
-  theorems, constructive axioms [propext, Quot.sound] only); and (4) an audited 936-start
+  -1.183e-4 below P42a-rec); (3) a zero-dependency Lean 4 (v4.36.0, locally verified across
+  six checkers in total via lake comparator --paranoid) companion formalization of the
+  Z13_iso_0 disk-peeling uniqueness run (root-code symmetry count 4), abstract
+  PureCellSimpleFoam halo pentagon bounds, and separate PureFoamFaceAccounting arithmetic
+  discharging inequalities (15 compared theorems, constructive axioms [propext, Quot.sound]
+  only); and (4) an audited 936-start
   N=12..16 Laguerre landscape search (153 persisted triangle-free topologies) screened by a
   nullspace-PSD KKT curved-relaxation surrogate.
 keywords:
