@@ -2,6 +2,8 @@
 
 **Researcher:** Mingyu Jeong (Independent Researcher, South Korea · [ORCID: 0009-0004-7781-2004](https://orcid.org/0009-0004-7781-2004))
 
+**Paper 3 preprint** · [A Computer-Assisted Proof of Existence and Quantitative Local Minimality of the Weaire–Phelan Foam with Fixed Period](paper3/README.md) · [Manuscript](paper3/main.pdf). The fixed-period result includes finite-perimeter competitors. See the release README for verification commands, AI contributions and limitations. This preprint has not been peer reviewed.
+
 > **Latest Flagship Release (`v2.0.0-paper2`, Paper 2):** *Certified Multi-Cell Laguerre Local Optimality, Kernel-Checked Universal-Cover Rigidity, and Point-Defect Spectroscopy of the Weaire–Phelan (`A15`) Foam* (19 pp., 7 compared Lean 4 theorems in isolated [`formalization_a15/`](formalization_a15/), 291-line zero-dependency `Challenge.lean`, zero `sorry`).
 > - **Preprint (Hexagon):** https://hexagonmath.org/2612.00384 ([PDF](https://hexagonmath.org/pdf/2612.00384v1))
 > - **Official Palomar Registry Entry (`PALOMAR-2026-12-03-000070`):** https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000070&version=1

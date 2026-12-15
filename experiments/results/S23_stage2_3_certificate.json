@@ -1,0 +1,715 @@
+{
+  "schema": "spec_s23_stage2_3_l1_local_minimality_certificate_v2",
+  "spec": "docs/specs/S23_stage2_3_l1_local_minimality.md",
+  "gate": "Gate S23-G",
+  "status": "PASS",
+  "evidence_tag": "[L-PROBE] Audit V13 P2/N surgical closure pass",
+  "wall_seconds": 319.09,
+  "working_precision": {
+    "mpmath_mp_dps": 55,
+    "mpmath_iv_dps": 50,
+    "significand_bits": 169,
+    "periodic_torus_shifts_checked": 27,
+    "torus_lattice": "(R / 2Z)^3"
+  },
+  "trusted_computing_base": {
+    "clang_version": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "clang_version_full": [
+      "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+      "Target: arm64-apple-darwin25.6.0",
+      "Thread model: posix",
+      "InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+    ],
+    "c99_compiler_flags": [
+      "-O3",
+      "-ffp-contract=off",
+      "-shared",
+      "-fPIC",
+      "-lm",
+      "-lpthread"
+    ],
+    "host_dependent_march_native_used": false,
+    "c99_inline_wrapper_sha256": "f657e212f539147186ceeafba915e40967f2771b1438c835d2528c81c56d762b",
+    "ieee754_rounding_mode_verified": "FE_TONEAREST (verified at runtime by g20a2a_selftest / ddiv_self_test)",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "system": "Darwin",
+    "machine": "arm64",
+    "python_version": "3.10.21",
+    "python_version_full": "3.10.21 (main, Aug 25 2026, 13:50:37) [Clang 22.1.3 ]",
+    "mpmath_version": "1.3.0",
+    "numpy_version": "2.2.6",
+    "numpy_role": "array marshaling to C99 and non-certifying float64 diagnostics only"
+  },
+  "pinned_sha256_verified": {
+    "surrogate_json": "939d10af763d04fef49ff9c1b53ee2f033e8602c091069dff6e02dd1dc6375b4",
+    "ltps_json": "125e3d00f9d538130d64cc82c8c6e0a91c853b086877540d34088dddf31aa2ee",
+    "s20v2_gate20a2a_certificate": "681ac5e6bad58eac8e661856a5c62cb0e225b812190798714a24d6882c8044c8",
+    "s20v4_gate20a2a_supplement_certificate": "439556aed39f7e3cd3c329b7091d7957bfc557da56eea8d5f14807eca78cb5e9",
+    "s21_gate20a2b_certificate": "6a0ab989cbfb2502195b46599680c7bfb6b05feda18a84c434996892e575794e",
+    "s21_gate20a2c_certificate": "6534451118eaaffa5b25e36e89b63006903733ba2e9d5af2593ac82ff217e6c0",
+    "s21_gate20b_certificate": "1c975d9262763d9d2d1de270c01fcaa8fdd95b25a7e08a82c2202a312cc02023",
+    "s21_stage0_certificate": "1409efbc1c5c2696d1d90757fea3cccf4f5b8cee9536498fd9d5adfe4883fd57",
+    "s21_analytic_proof_md": "15d7c59f9c84c2df27e6e110ef478f9a6440120dd9b0465ddbc82facebf3caa7",
+    "s22_stage1_certificate": "d076742c7666a9bf73374f9755df0d897e997af14e569a79781afd3ad6343125",
+    "s22_stage1_proof_md": "ee1cf83feaa569940dd5e47eaaacc010823d7f3becc71cf26fcb80f8fa31cfd5",
+    "c99_dd_iv_core_h": "ec7e9a51650e6d16da1320946e7b4322f5b2b3431bc20e12d0199962a566c241",
+    "c99_s20v2_t2d_tm_h": "b0e37bac1eca801e874eb2cfa60c731c7caa0a9b0c8557d0679d1ca8bb58e991",
+    "c99_s20v2_gate20a2a_iv_core_c": "537957fbd81351545b92d355f032619621c33d9c10c1d9ef1d9507e2d33ff475",
+    "c99_s20v2_coons_fem_iv_c": "b14b719b53c45178a080e310c5c29d685e66da51aa9555baaa625ba23db42f8b"
+  },
+  "true_vs_surrogate_bridge_bounds": {
+    "dX_true_3d_ub": 1.0668697570486609e-07,
+    "dh_jet_0_ub": 5.092012949359724e-10,
+    "eps_Phi_op_ub": 4.573832109321968e-09,
+    "eps_h0p_ub": 4.603993211800957e-06,
+    "dgrad_tot_ub": 2.866333674536554e-07,
+    "dnu_true_3d_ub": 9.208028817304084e-06
+  },
+  "check_g1_chamber_star_shapedness_and_radius": {
+    "pass": true,
+    "kill_rule_triggered": false,
+    "sigma_star_cert_lb": 0.39121346481383723,
+    "sigma_star_exact_mirror_F3_lb": 0.39121346481383723,
+    "R_min_cert_lb": 0.49999989331302425,
+    "R_max_cert_ub": 0.7250441445938498,
+    "strictly_below_torus_half_period_1": true,
+    "radius_enclosure_note": "Lemma L1 Step 4 uses the certified pointwise Euclidean radius bound R_max_cert_ub <= 0.72504414 < 1.0; all_8_lifted_chambers_stamped separately records coarser 3D axis-aligned Cartesian sub-box hull bounds lifted_box_radius_hi <= 0.72819 < 1.0.",
+    "per_orbit_true_bounds": {
+      "Z12": {
+        "center_ref": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "face_composition": {
+          "F1": 12,
+          "F2": 0,
+          "F3": 0
+        },
+        "sigma_star_lb": 0.4260869968602312,
+        "R_min_lb": 0.5666755044769237,
+        "R_max_ub": 0.7070697832413226
+      },
+      "Z14": {
+        "center_ref": [
+          0.5,
+          0.0,
+          1.0
+        ],
+        "face_composition": {
+          "F1": 4,
+          "F2": 8,
+          "F3": 2
+        },
+        "sigma_star_conservative_lb": 0.39121346481383723,
+        "sigma_star_exact_mirror_F3_lb": 0.39121346481383723,
+        "R_min_lb": 0.49999989331302425,
+        "R_max_ub": 0.7250441445938498,
+        "per_face_branch": {
+          "F3_planar_mirror_2faces": {
+            "sigma_exact_mirror": 0.5,
+            "sigma_generic_pert_lb": 0.4999933459828948,
+            "R_min_lb": 0.49999989331302425,
+            "R_max_ub": 0.711045897199218
+          },
+          "F1_4faces": {
+            "sigma_lb": 0.39121346481383723,
+            "R_min_lb": 0.5478700391629203,
+            "R_max_ub": 0.7250441445938498
+          },
+          "F2_plus_half_8faces": {
+            "sigma_lb": 0.5395772738291005,
+            "R_min_lb": 0.6108568205942285,
+            "R_max_ub": 0.7249373240135141
+          },
+          "F2_minus_C2_antisymmetric_half_8faces": {
+            "sigma_lb": 0.5324142169140574,
+            "R_min_lb": 0.6123423988065492,
+            "R_max_ub": 0.7249542994683748
+          }
+        }
+      }
+    },
+    "surrogate_cross_check_vs_gate20a2a": {
+      "F1_star1_surr_lb": 0.4260936142651645,
+      "F1_star2_surr_lb": 0.3912202477272078,
+      "F2_star1_surr_lb": 0.5395840557588641,
+      "F2_star2_surr_lb": 0.5324209990001315,
+      "F1_min_det_DPhi_lb": 0.13115619601296277,
+      "F2_min_det_DPhi_lb": 0.07099283458029436,
+      "F3_min_det_DPhi_lb": 0.10144274105333431
+    },
+    "all_8_lifted_chambers_stamped": {
+      "0": {
+        "orbit": "Z12",
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "total_faces": 12,
+        "face_counts_by_orbit": {
+          "F1": 12,
+          "F2": 0,
+          "F3": 0
+        },
+        "lifted_box_radius_lo": 0.5308727067334806,
+        "lifted_box_radius_hi": 0.7101885204842352
+      },
+      "1": {
+        "orbit": "Z12",
+        "center": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "total_faces": 12,
+        "face_counts_by_orbit": {
+          "F1": 12,
+          "F2": 0,
+          "F3": 0
+        },
+        "lifted_box_radius_lo": 0.5308727067334806,
+        "lifted_box_radius_hi": 0.7101885204842352
+      },
+      "2": {
+        "orbit": "Z14",
+        "center": [
+          0.5,
+          0.0,
+          1.0
+        ],
+        "total_faces": 14,
+        "face_counts_by_orbit": {
+          "F1": 4,
+          "F2": 8,
+          "F3": 2
+        },
+        "lifted_box_radius_lo": 0.49999989331302425,
+        "lifted_box_radius_hi": 0.728180726382354
+      },
+      "3": {
+        "orbit": "Z14",
+        "center": [
+          1.5,
+          0.0,
+          1.0
+        ],
+        "total_faces": 14,
+        "face_counts_by_orbit": {
+          "F1": 4,
+          "F2": 8,
+          "F3": 2
+        },
+        "lifted_box_radius_lo": 0.49999989331302425,
+        "lifted_box_radius_hi": 0.728180726382354
+      },
+      "4": {
+        "orbit": "Z14",
+        "center": [
+          1.0,
+          0.5,
+          0.0
+        ],
+        "total_faces": 14,
+        "face_counts_by_orbit": {
+          "F1": 4,
+          "F2": 8,
+          "F3": 2
+        },
+        "lifted_box_radius_lo": 0.49999989331302425,
+        "lifted_box_radius_hi": 0.728180726382354
+      },
+      "5": {
+        "orbit": "Z14",
+        "center": [
+          1.0,
+          1.5,
+          0.0
+        ],
+        "total_faces": 14,
+        "face_counts_by_orbit": {
+          "F1": 4,
+          "F2": 8,
+          "F3": 2
+        },
+        "lifted_box_radius_lo": 0.49999989331302425,
+        "lifted_box_radius_hi": 0.728180726382354
+      },
+      "6": {
+        "orbit": "Z14",
+        "center": [
+          0.0,
+          1.0,
+          0.5
+        ],
+        "total_faces": 14,
+        "face_counts_by_orbit": {
+          "F1": 4,
+          "F2": 8,
+          "F3": 2
+        },
+        "lifted_box_radius_lo": 0.49999989331302425,
+        "lifted_box_radius_hi": 0.728180726382354
+      },
+      "7": {
+        "orbit": "Z14",
+        "center": [
+          0.0,
+          1.0,
+          1.5
+        ],
+        "total_faces": 14,
+        "face_counts_by_orbit": {
+          "F1": 4,
+          "F2": 8,
+          "F3": 2
+        },
+        "lifted_box_radius_lo": 0.49999989331302425,
+        "lifted_box_radius_hi": 0.728180726382354
+      }
+    }
+  },
+  "check_g2_dual_spanning_tree_volume_fixing_families": {
+    "pass": true,
+    "rho_vol_exact_rational": "1/20",
+    "r_vf_exact_rational": "1/10",
+    "four_rho_vol_exact_rational": "1/5",
+    "rho_vol_iv_lb": 0.049999999999999996,
+    "rho_vol_iv_ub": 0.05,
+    "r_vf_max_untouched_ball_radius_iv_ub": 0.1,
+    "four_rho_vol_threshold_iv_ub": 0.2,
+    "periodic_shifts_verified": 27,
+    "bruteforce_c99_ddiv_crosscheck_matched": true,
+    "family_1_spanning_tree": {
+      "face_ids": [
+        5,
+        10,
+        23,
+        34,
+        38,
+        45,
+        49
+      ],
+      "rank_exact_int": 7,
+      "det_reduced_7x7_exact_int": 1,
+      "abs_det_reduced_7x7_exact_int": 1,
+      "inv_frobenius_norm_sq_exact_int": 15,
+      "sigma_min_certified_from_exact_inv_lb": 0.2581988897471611,
+      "sigma_min_reduced_7x7_f64_diagnostic": 0.336734843534106,
+      "sigma_max_reduced_7x7_f64_diagnostic": 2.0065936183460162,
+      "svd_note": "[N] rank=7, |det B_red|=1, and B_red^{-1} in Z^{7x7} are certified in exact integer Bareiss/Fraction arithmetic; float64 SVD singular values are non-certifying diagnostics.",
+      "edges": [
+        {
+          "face_id": 5,
+          "face_orbit": "F1",
+          "chambers": [
+            0,
+            6
+          ],
+          "center_mid": [
+            0.0,
+            1.4916289453403317,
+            0.254185527329834
+          ]
+        },
+        {
+          "face_id": 10,
+          "face_orbit": "F1",
+          "chambers": [
+            0,
+            5
+          ],
+          "center_mid": [
+            0.508371054659668,
+            1.7458144726701659,
+            0.0
+          ]
+        },
+        {
+          "face_id": 23,
+          "face_orbit": "F1",
+          "chambers": [
+            1,
+            6
+          ],
+          "center_mid": [
+            0.49162894534033186,
+            1.0,
+            0.7458144726701659
+          ]
+        },
+        {
+          "face_id": 34,
+          "face_orbit": "F2",
+          "chambers": [
+            2,
+            4
+          ],
+          "center_mid": [
+            0.75,
+            0.25,
+            0.5
+          ]
+        },
+        {
+          "face_id": 38,
+          "face_orbit": "F2",
+          "chambers": [
+            3,
+            5
+          ],
+          "center_mid": [
+            1.25,
+            1.75,
+            1.5
+          ]
+        },
+        {
+          "face_id": 45,
+          "face_orbit": "F2",
+          "chambers": [
+            2,
+            7
+          ],
+          "center_mid": [
+            0.25,
+            1.5,
+            1.25
+          ]
+        },
+        {
+          "face_id": 49,
+          "face_orbit": "F3",
+          "chambers": [
+            4,
+            5
+          ],
+          "center_mid": [
+            1.0,
+            1.0,
+            6.681911775230489e-52
+          ]
+        }
+      ]
+    },
+    "family_2_spanning_tree": {
+      "face_ids": [
+        4,
+        7,
+        9,
+        13,
+        27,
+        37,
+        41
+      ],
+      "rank_exact_int": 7,
+      "det_reduced_7x7_exact_int": 1,
+      "abs_det_reduced_7x7_exact_int": 1,
+      "inv_frobenius_norm_sq_exact_int": 22,
+      "sigma_min_certified_from_exact_inv_lb": 0.21320071635561041,
+      "sigma_min_reduced_7x7_f64_diagnostic": 0.2410733605106461,
+      "sigma_max_reduced_7x7_f64_diagnostic": 1.9418836348521038,
+      "svd_note": "[N] rank=7, |det B_red|=1, and B_red^{-1} in Z^{7x7} are certified in exact integer Bareiss/Fraction arithmetic; float64 SVD singular values are non-certifying diagnostics.",
+      "edges": [
+        {
+          "face_id": 4,
+          "face_orbit": "F1",
+          "chambers": [
+            0,
+            6
+          ],
+          "center_mid": [
+            0.0,
+            0.508371054659668,
+            0.254185527329834
+          ]
+        },
+        {
+          "face_id": 7,
+          "face_orbit": "F1",
+          "chambers": [
+            1,
+            7
+          ],
+          "center_mid": [
+            1.508371054659668,
+            1.0,
+            1.254185527329834
+          ]
+        },
+        {
+          "face_id": 9,
+          "face_orbit": "F1",
+          "chambers": [
+            0,
+            4
+          ],
+          "center_mid": [
+            1.4916289453403317,
+            0.254185527329834,
+            0.0
+          ]
+        },
+        {
+          "face_id": 13,
+          "face_orbit": "F1",
+          "chambers": [
+            1,
+            3
+          ],
+          "center_mid": [
+            1.254185527329834,
+            0.49162894534033186,
+            1.0
+          ]
+        },
+        {
+          "face_id": 27,
+          "face_orbit": "F2",
+          "chambers": [
+            2,
+            7
+          ],
+          "center_mid": [
+            0.25,
+            0.5,
+            1.25
+          ]
+        },
+        {
+          "face_id": 37,
+          "face_orbit": "F2",
+          "chambers": [
+            2,
+            4
+          ],
+          "center_mid": [
+            0.75,
+            0.25,
+            1.5
+          ]
+        },
+        {
+          "face_id": 41,
+          "face_orbit": "F2",
+          "chambers": [
+            3,
+            5
+          ],
+          "center_mid": [
+            1.25,
+            1.75,
+            0.5
+          ]
+        }
+      ]
+    },
+    "min_center_dist_to_vertices_lb": 0.34277613506373006,
+    "min_center_dist_to_singular_strata_lb": 0.26123008392736263,
+    "min_ball_clearance_to_singular_strata_lb": 0.21123008392736264,
+    "min_center_dist_to_nonincident_faces_lb": 0.251339330161264,
+    "min_ball_clearance_to_nonincident_faces_lb": 0.20133933016126399,
+    "min_intra_family_center_dist_lb": 0.6123720872576033,
+    "min_intra_family_ball_gap_lb": 0.5123720872576033,
+    "min_cross_family_center_dist_lb": 0.7071064794302115,
+    "min_cross_family_ball_separation_lb": 0.6071064794302116,
+    "cross_family_separation_exceeds_4_rho_vol": true,
+    "per_ball_clearances": [
+      {
+        "family": 1,
+        "face_id": 5,
+        "face_orbit": "F1",
+        "chambers": [
+          0,
+          6
+        ],
+        "dist_to_singular_strata_lb": 0.2921174162072797,
+        "ball_clearance_to_singular_strata_lb": 0.2421174162072797,
+        "dist_to_nonincident_faces_lb": 0.284945031199749,
+        "ball_clearance_to_nonincident_faces_lb": 0.23494503119974902
+      },
+      {
+        "family": 1,
+        "face_id": 10,
+        "face_orbit": "F1",
+        "chambers": [
+          0,
+          5
+        ],
+        "dist_to_singular_strata_lb": 0.2921174162072797,
+        "ball_clearance_to_singular_strata_lb": 0.2421174162072797,
+        "dist_to_nonincident_faces_lb": 0.284945031199749,
+        "ball_clearance_to_nonincident_faces_lb": 0.23494503119974902
+      },
+      {
+        "family": 1,
+        "face_id": 23,
+        "face_orbit": "F1",
+        "chambers": [
+          1,
+          6
+        ],
+        "dist_to_singular_strata_lb": 0.2921174162072797,
+        "ball_clearance_to_singular_strata_lb": 0.2421174162072797,
+        "dist_to_nonincident_faces_lb": 0.284945031199749,
+        "ball_clearance_to_nonincident_faces_lb": 0.23494503119974902
+      },
+      {
+        "family": 1,
+        "face_id": 34,
+        "face_orbit": "F2",
+        "chambers": [
+          2,
+          4
+        ],
+        "dist_to_singular_strata_lb": 0.26123008392736263,
+        "ball_clearance_to_singular_strata_lb": 0.21123008392736264,
+        "dist_to_nonincident_faces_lb": 0.251339330161264,
+        "ball_clearance_to_nonincident_faces_lb": 0.20133933016126399
+      },
+      {
+        "family": 1,
+        "face_id": 38,
+        "face_orbit": "F2",
+        "chambers": [
+          3,
+          5
+        ],
+        "dist_to_singular_strata_lb": 0.26123008392736263,
+        "ball_clearance_to_singular_strata_lb": 0.21123008392736264,
+        "dist_to_nonincident_faces_lb": 0.251339330161264,
+        "ball_clearance_to_nonincident_faces_lb": 0.20133933016126399
+      },
+      {
+        "family": 1,
+        "face_id": 45,
+        "face_orbit": "F2",
+        "chambers": [
+          2,
+          7
+        ],
+        "dist_to_singular_strata_lb": 0.26123008392736263,
+        "ball_clearance_to_singular_strata_lb": 0.21123008392736264,
+        "dist_to_nonincident_faces_lb": 0.251339330161264,
+        "ball_clearance_to_nonincident_faces_lb": 0.20133933016126399
+      },
+      {
+        "family": 1,
+        "face_id": 49,
+        "face_orbit": "F3",
+        "chambers": [
+          4,
+          5
+        ],
+        "dist_to_singular_strata_lb": 0.34767529963370347,
+        "ball_clearance_to_singular_strata_lb": 0.2976752996337035,
+        "dist_to_nonincident_faces_lb": 0.34767423972262645,
+        "ball_clearance_to_nonincident_faces_lb": 0.29767423972262647
+      },
+      {
+        "family": 2,
+        "face_id": 4,
+        "face_orbit": "F1",
+        "chambers": [
+          0,
+          6
+        ],
+        "dist_to_singular_strata_lb": 0.2921174162072797,
+        "ball_clearance_to_singular_strata_lb": 0.2421174162072797,
+        "dist_to_nonincident_faces_lb": 0.284945031199749,
+        "ball_clearance_to_nonincident_faces_lb": 0.23494503119974902
+      },
+      {
+        "family": 2,
+        "face_id": 7,
+        "face_orbit": "F1",
+        "chambers": [
+          1,
+          7
+        ],
+        "dist_to_singular_strata_lb": 0.2921174162072797,
+        "ball_clearance_to_singular_strata_lb": 0.2421174162072797,
+        "dist_to_nonincident_faces_lb": 0.284945031199749,
+        "ball_clearance_to_nonincident_faces_lb": 0.23494503119974902
+      },
+      {
+        "family": 2,
+        "face_id": 9,
+        "face_orbit": "F1",
+        "chambers": [
+          0,
+          4
+        ],
+        "dist_to_singular_strata_lb": 0.2921174162072797,
+        "ball_clearance_to_singular_strata_lb": 0.2421174162072797,
+        "dist_to_nonincident_faces_lb": 0.284945031199749,
+        "ball_clearance_to_nonincident_faces_lb": 0.23494503119974902
+      },
+      {
+        "family": 2,
+        "face_id": 13,
+        "face_orbit": "F1",
+        "chambers": [
+          1,
+          3
+        ],
+        "dist_to_singular_strata_lb": 0.2921174162072797,
+        "ball_clearance_to_singular_strata_lb": 0.2421174162072797,
+        "dist_to_nonincident_faces_lb": 0.284945031199749,
+        "ball_clearance_to_nonincident_faces_lb": 0.23494503119974902
+      },
+      {
+        "family": 2,
+        "face_id": 27,
+        "face_orbit": "F2",
+        "chambers": [
+          2,
+          7
+        ],
+        "dist_to_singular_strata_lb": 0.26123008392736263,
+        "ball_clearance_to_singular_strata_lb": 0.21123008392736264,
+        "dist_to_nonincident_faces_lb": 0.251339330161264,
+        "ball_clearance_to_nonincident_faces_lb": 0.20133933016126399
+      },
+      {
+        "family": 2,
+        "face_id": 37,
+        "face_orbit": "F2",
+        "chambers": [
+          2,
+          4
+        ],
+        "dist_to_singular_strata_lb": 0.26123008392736263,
+        "ball_clearance_to_singular_strata_lb": 0.21123008392736264,
+        "dist_to_nonincident_faces_lb": 0.251339330161264,
+        "ball_clearance_to_nonincident_faces_lb": 0.20133933016126399
+      },
+      {
+        "family": 2,
+        "face_id": 41,
+        "face_orbit": "F2",
+        "chambers": [
+          3,
+          5
+        ],
+        "dist_to_singular_strata_lb": 0.26123008392736263,
+        "ball_clearance_to_singular_strata_lb": 0.21123008392736264,
+        "dist_to_nonincident_faces_lb": 0.251339330161264,
+        "ball_clearance_to_nonincident_faces_lb": 0.20133933016126399
+      }
+    ]
+  },
+  "check_g3_lemma_l1_1skeleton_calibration_diagnostic": {
+    "pass": true,
+    "diagnostic_only_non_certifying": true,
+    "evidence_tag": "[N] non-certifying float64 diagnostic corroboration (tolerance 1e-13); Lemma L1 <= 1 bound is purely analytic",
+    "float64_tolerance": 1e-13,
+    "vertices_checked": 46,
+    "edges_checked": 92,
+    "edges_with_i_minus_eq_i_plus": 12,
+    "max_endpoint_trace_discrepancy": 2.2477446965293565e-16,
+    "max_interface_normal_residual": 1.3597399555105182e-16,
+    "max_28_pairwise_norm_across_vertices_and_edges": 1.0000000000000002
+  }
+}

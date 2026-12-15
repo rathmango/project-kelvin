@@ -1,0 +1,4163 @@
+{
+  "schema": "project-kelvin.s20v2.a1_exact_expansion_identity.v1",
+  "spec": "docs/specs/S20v2_A1_exact_subthreshold_corner_basis_amendment.md (follow-up T6)",
+  "evidence_tag": "[L-PROBE]",
+  "arithmetic": "exact: fractions.Fraction coordinates in K = Q(sqrt2, sqrt3); coefficients in K(t)[c2, c3, dp] with denominators (2t-1)^a (t+1)^b, t formal (= nu2)",
+  "model_ported_from": "s20v2_gate20a2a_certify_surrogate.py::certify_corner_caps_mpiv (ltps_dx_dy, ltps_mul_trunc, ltps_eval_ray, ray_taylor_table, ray_taylor_eval, ray-shift fixed point, incidence sum, angle sum, interior numerator)",
+  "exact_surrogate_coefficients_from": "s20v2_gate20a2a_certify_surrogate.py::a1_exact_algebra (phi_hom, kappa_num * e_Q = quad_xs, bilin_ys), A1_B_UNIT, A1_DP_SIGN",
+  "thresholds": {
+    "incidence": "11/4",
+    "angle": "7/4",
+    "interior": "3/4"
+  },
+  "nu2_enclosure_used_only_for_exponent_ordering": {
+    "lo": "1.644267",
+    "hi": "1.644268",
+    "certified_with": "mpmath.iv at 60 decimal digits",
+    "lo_exact_rational": "1644267/1000000",
+    "hi_exact_rational": "411067/250000"
+  },
+  "truncation_lemma_inequalities": {
+    "3*nu2-2 > 2.75 (cubic incidence terms, Taylor order >= 2)": true,
+    "3*nu2-3 > 1.75 (cubic angle terms, Taylor order >= 2)": true,
+    "3*nu2-4 > 0.75 (cubic interior terms)": true,
+    "2*nu2-2 > 0.75 (dp * |grad w|^2 interior terms)": true,
+    "nu2+nu3-1 > 2.75 (c2*c3 incidence)": true,
+    "2+2-1 > 2.75 (dp^2 incidence)": true,
+    "nu2+nu3-2 > 1.75 (c2*c3 angle)": true,
+    "2+2-2 > 1.75 (dp^2 angle)": true,
+    "nu2-1 > 0 (first-derivative multipliers)": true,
+    "2.75+nu2-2 > 1.75 (shift term above 2.75 times second-derivative table)": true,
+    "2*nu2-2 > 0 (two shifts times second-derivative table)": true
+  },
+  "port_consistency_check": {
+    "certifier_helpers_compared": [
+      "ltps_dx_dy",
+      "ltps_mul_trunc",
+      "ltps_eval_ray",
+      "rs_mul_trunc"
+    ],
+    "test_values": {
+      "c2": "3/7",
+      "c3": "-5/11",
+      "dp": "2/13"
+    },
+    "n_series_compared": 90,
+    "n_keys_compared": 667,
+    "all_intervals_overlap_and_abs_diff_below": 1e-40,
+    "consistent": true
+  },
+  "certifier_source_check": {
+    "certifier_function": "s20v2_gate20a2a_certify_surrogate.py::certify_corner_caps_mpiv",
+    "interior_block_function": "s20v2_gate20a2a_certify_surrogate.py::cap_pde_numerator_enclosure (shared by the real-sector and the complex-polydisk tail paths)",
+    "ray_block_source_sha256": "559f3b46e5c801df4cc1610fcd7fc40e7c0e68bb56d20eec5e5dbdb8f9b52de0",
+    "ray_block_source_lines": 83,
+    "interior_block_source_sha256": "3aaf0ff14032da3144dc84b7d119eefd038b3ffc39a97438cb5abd51c73886c9",
+    "interior_block_source_lines": 16,
+    "caps": {
+      "NU_CUT": "4.55",
+      "ANG_CUT": "3.55",
+      "PDE_CUT": "2.55"
+    },
+    "test_values": {
+      "c2": "3/7",
+      "c3": "-5/11",
+      "dp": "2/13"
+    },
+    "orbits": [
+      "w24",
+      "w16",
+      "w6d"
+    ],
+    "rays_per_orbit": 4,
+    "sectors_per_orbit": 6,
+    "n_series_compared": 66,
+    "n_coefficients_compared": 1194,
+    "n_nonzero_coefficients_above_thresholds_compared": 231,
+    "all_intervals_overlap_and_abs_diff_below": 1e-40,
+    "consistent": true
+  },
+  "interior_tail_path_check": {
+    "amendment_log": "docs/specs/S20v2_A1_amendment_log.md (round R2, checks 1-3)",
+    "shared_routine": "s20v2_gate20a2a_certify_surrogate.py::cap_pde_numerator_enclosure",
+    "shared_routine_source_sha256": "f47a9de1390e7627b82261e3922ad8f9fa97d2f9614439c9817eae22109b8209",
+    "shared_routine_first_line": 1626,
+    "interior_block_source_sha256": "3aaf0ff14032da3144dc84b7d119eefd038b3ffc39a97438cb5abd51c73886c9",
+    "tail_paths": {
+      "real sector": {
+        "caller": "s20v2_gate20a2a_certify_surrogate.py::certify_corner_caps_mpiv",
+        "call_line": 2895,
+        "calls_shared_routine_exactly_once": true,
+        "own_interior_products": 0
+      },
+      "complex polydisk": {
+        "caller": "s21_gate20a2b_certify_inverse.py::certify_cap_pde_d3_polydisk_iv",
+        "call_line": 2829,
+        "calls_shared_routine_exactly_once": true,
+        "own_interior_products": 0,
+        "complex_domain_arguments": [
+          "c_log",
+          "im_th",
+          "ang_fac"
+        ]
+      }
+    },
+    "charge_lines": {
+      "B1_tail_T1": {
+        "source_line": 1786,
+        "text": "C_B1 = W_T1 * S_T1"
+      },
+      "B2_mixed_tail_2_T2": {
+        "source_line": 1787,
+        "text": "C_B2 = W_T2 * S_T2"
+      },
+      "B3_tail_T3": {
+        "source_line": 1788,
+        "text": "C_B3 = W_T3 * S_T3"
+      },
+      "C_squared_energy_tail": {
+        "source_line": 1794,
+        "text": "C_C = W_TG * S_TG"
+      },
+      "D_hessian_of_first_tails": {
+        "source_line": 1802,
+        "text": "C_D = W_HESS * d2_lo * S_HESS"
+      },
+      "E_pressure_of_first_tails": {
+        "source_line": 1811,
+        "text": "C_E = W_PRESS * d_abs * S_PRESS"
+      },
+      "F_cubic_remainder": {
+        "source_line": 1823,
+        "text": "C_F = d_abs * (g_sc ** 6) / rem_den * (R_dom ** ex_rem)"
+      },
+      "G_high_order_part": {
+        "source_line": 1855,
+        "text": "C_G = mp.iv.mpf(CAP_W_HI_D2) * d2_hi_scaled \\"
+      },
+      "total": {
+        "source_line": 1858,
+        "text": "C_pde = C_ret + C_B + C_C + C_D + C_E + C_F + C_G"
+      }
+    },
+    "charged_weights": {
+      "CAP_W_T1": "1",
+      "CAP_W_T2": "2",
+      "CAP_W_T3": "1",
+      "CAP_W_TG": "1",
+      "CAP_W_HESS": "2",
+      "CAP_W_PRESS": "1.51"
+    },
+    "exact_identity": "N(w) = A + T_1 - 2 T_2 + T_3 + (3/8) d T_G + D + E + F + G  (pieces as in the header of section 3b of the certifier)",
+    "evaluation": "50-digit evaluation of the signed pieces at sample points of each domain; kept series from the routine's own interior source block; every |piece| compared with its charge times |r|^2.50 (retained series: plus C_sub |r|^0.90), and |N(w)| with the total envelope",
+    "domains": {
+      "real sector": {
+        "R_dom": "[0.0000002789999999999999999999999999999999999999999999999997405, 0.0000002789999999999999999999999999999999999999999999999997405]",
+        "half_angle": 0.9554166181245092,
+        "complex": null,
+        "n_sample_points": 36
+      },
+      "complex polydisk": {
+        "R_dom": "[0.0000002399999999999999999999999999999999999999999999999999549, 0.0000002399999999999999999999999999999999999999999999999999549]",
+        "half_angle": 1.1654166181245091,
+        "complex": {
+          "c_log": 0.18999999999999997,
+          "im_th": 0.205,
+          "ang_fac": 13.306700478340566
+        },
+        "n_sample_points": 135
+      },
+      "complex polydisk (per-term angular factors)": {
+        "R_dom": "[0.0000002399999999999999999999999999999999999999999999999999549, 0.0000002399999999999999999999999999999999999999999999999999549]",
+        "half_angle": 1.1654166181245091,
+        "complex": {
+          "c_log": 0.18999999999999997,
+          "im_th": 0.205,
+          "ang_fac": 1.0
+        },
+        "n_sample_points": 135
+      }
+    },
+    "test_series": {
+      "mixed_tail": {
+        "n_terms_w_lo": 2,
+        "n_terms_w_hi": 1,
+        "pressure_coefficient": "0.0"
+      },
+      "pressure_tail": {
+        "n_terms_w_lo": 3,
+        "n_terms_w_hi": 1,
+        "pressure_coefficient": "0.15"
+      },
+      "pressure_tail_negative_d": {
+        "n_terms_w_lo": 3,
+        "n_terms_w_hi": 1,
+        "pressure_coefficient": "-0.15"
+      },
+      "exact_subthreshold_w24_sector1": {
+        "n_terms_w_lo": 5,
+        "n_terms_w_hi": 1,
+        "pressure_coefficient": "0.15384615384615384615"
+      },
+      "exact_subthreshold_w24_sector3": {
+        "n_terms_w_lo": 5,
+        "n_terms_w_hi": 1,
+        "pressure_coefficient": "0.0"
+      }
+    },
+    "positive_tests": {
+      "mixed_tail | real sector": {
+        "n_sample_points": 36,
+        "n_tail_entries": {
+          "t_wx2": 0,
+          "t_wy2": 0,
+          "t_wxwy": 0,
+          "t_g2sq": 81,
+          "tp1": 30,
+          "tp2": 31,
+          "tp3": 30
+        },
+        "pressure_coefficient_is_zero": true,
+        "signed_identity_max_relative_defect": 1.2328603316251408e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.9845715313918216,
+          "B1_tail_T1": 0.2551907421954847,
+          "B2_mixed_tail_2_T2": 0.9285469310828948,
+          "B3_tail_T3": 0.38499139587601955,
+          "C_squared_energy_tail": 0.0,
+          "D_hessian_of_first_tails": 0.0,
+          "E_pressure_of_first_tails": 0.0,
+          "F_cubic_remainder": 0.0,
+          "G_high_order_part": 5.079456254069709e-16,
+          "total": 0.9834826478992698
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "mixed_tail | complex polydisk": {
+        "n_sample_points": 135,
+        "n_tail_entries": {
+          "t_wx2": 0,
+          "t_wy2": 0,
+          "t_wxwy": 0,
+          "t_g2sq": 81,
+          "tp1": 30,
+          "tp2": 31,
+          "tp3": 30
+        },
+        "pressure_coefficient_is_zero": true,
+        "signed_identity_max_relative_defect": 1.893517921440929e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.0802569361066045,
+          "B1_tail_T1": 0.021566411197924712,
+          "B2_mixed_tail_2_T2": 0.079219038301259,
+          "B3_tail_T3": 0.04507755240131686,
+          "C_squared_energy_tail": 0.0,
+          "D_hessian_of_first_tails": 0.0,
+          "E_pressure_of_first_tails": 0.0,
+          "F_cubic_remainder": 0.0,
+          "G_high_order_part": 3.54170448983757e-17,
+          "total": 0.08018047873931812
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "mixed_tail | complex polydisk (per-term angular factors)": {
+        "n_sample_points": 135,
+        "n_tail_entries": {
+          "t_wx2": 0,
+          "t_wy2": 0,
+          "t_wxwy": 0,
+          "t_g2sq": 81,
+          "tp1": 30,
+          "tp2": 31,
+          "tp3": 30
+        },
+        "pressure_coefficient_is_zero": true,
+        "signed_identity_max_relative_defect": 1.893517921440929e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.9840780815344279,
+          "B1_tail_T1": 0.2658072489057596,
+          "B2_mixed_tail_2_T2": 0.9162035028781313,
+          "B3_tail_T3": 0.555583406123326,
+          "C_squared_energy_tail": 0.0,
+          "D_hessian_of_first_tails": 0.0,
+          "E_pressure_of_first_tails": 0.0,
+          "F_cubic_remainder": 0.0,
+          "G_high_order_part": 3.943308422375756e-16,
+          "total": 0.9830471381105885
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "pressure_tail | real sector": {
+        "n_sample_points": 36,
+        "n_tail_entries": {
+          "t_wx2": 4,
+          "t_wy2": 4,
+          "t_wxwy": 4,
+          "t_g2sq": 361,
+          "tp1": 102,
+          "tp2": 87,
+          "tp3": 102
+        },
+        "pressure_coefficient_is_zero": false,
+        "signed_identity_max_relative_defect": 3.737542284964316e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.9999999865548543,
+          "B1_tail_T1": 0.6382866397655514,
+          "B2_mixed_tail_2_T2": 0.888969765817652,
+          "B3_tail_T3": 0.11125067728418205,
+          "C_squared_energy_tail": 0.05624999999677429,
+          "D_hessian_of_first_tails": 0.04170100023327502,
+          "E_pressure_of_first_tails": 0.4966887418183281,
+          "F_cubic_remainder": 0.1249999999710381,
+          "G_high_order_part": 2.9801519384101e-11,
+          "total": 0.9999999858567168
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "pressure_tail | complex polydisk": {
+        "n_sample_points": 135,
+        "n_tail_entries": {
+          "t_wx2": 4,
+          "t_wy2": 4,
+          "t_wxwy": 4,
+          "t_g2sq": 361,
+          "tp1": 102,
+          "tp2": 87,
+          "tp3": 102
+        },
+        "pressure_coefficient_is_zero": false,
+        "signed_identity_max_relative_defect": 4.512155946309144e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.07595517295006286,
+          "B1_tail_T1": 0.04956020913188432,
+          "B2_mixed_tail_2_T2": 0.07976510366040036,
+          "B3_tail_T3": 0.010226810994694734,
+          "C_squared_energy_tail": 0.004227364265998431,
+          "D_hessian_of_first_tails": 0.0003125348923881276,
+          "E_pressure_of_first_tails": 0.03732621340728085,
+          "F_cubic_remainder": 1.688788557688198e-08,
+          "G_high_order_part": 1.9970005271558152e-12,
+          "total": 0.07595517290775734
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "pressure_tail | complex polydisk (per-term angular factors)": {
+        "n_sample_points": 135,
+        "n_tail_entries": {
+          "t_wx2": 4,
+          "t_wy2": 4,
+          "t_wxwy": 4,
+          "t_g2sq": 361,
+          "tp1": 102,
+          "tp2": 87,
+          "tp3": 102
+        },
+        "pressure_coefficient_is_zero": false,
+        "signed_identity_max_relative_defect": 4.512155946309144e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.9561579048487321,
+          "B1_tail_T1": 0.591569498415134,
+          "B2_mixed_tail_2_T2": 0.9024180614186447,
+          "B3_tail_T3": 0.1220711041476576,
+          "C_squared_energy_tail": 0.05623927244699142,
+          "D_hessian_of_first_tails": 0.03745823839520429,
+          "E_pressure_of_first_tails": 0.3370895385036473,
+          "F_cubic_remainder": 0.08898237993691761,
+          "G_high_order_part": 2.2255436836119144e-11,
+          "total": 0.9561579042587761
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "pressure_tail_negative_d | real sector": {
+        "n_sample_points": 36,
+        "n_tail_entries": {
+          "t_wx2": 4,
+          "t_wy2": 4,
+          "t_wxwy": 4,
+          "t_g2sq": 361,
+          "tp1": 102,
+          "tp2": 87,
+          "tp3": 102
+        },
+        "pressure_coefficient_is_zero": false,
+        "signed_identity_max_relative_defect": 4.3633174712442555e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.999999986553757,
+          "B1_tail_T1": 0.6382866397655514,
+          "B2_mixed_tail_2_T2": 0.8889697656910606,
+          "B3_tail_T3": 0.11125067726836908,
+          "C_squared_energy_tail": 0.05624999997174503,
+          "D_hessian_of_first_tails": 0.041701000249743325,
+          "E_pressure_of_first_tails": 0.4966887418183281,
+          "F_cubic_remainder": 0.1249999998876072,
+          "G_high_order_part": 2.980151938016938e-11,
+          "total": 0.9999999852399699
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "pressure_tail_negative_d | complex polydisk": {
+        "n_sample_points": 135,
+        "n_tail_entries": {
+          "t_wx2": 4,
+          "t_wy2": 4,
+          "t_wxwy": 4,
+          "t_g2sq": 361,
+          "tp1": 102,
+          "tp2": 87,
+          "tp3": 102
+        },
+        "pressure_coefficient_is_zero": false,
+        "signed_identity_max_relative_defect": 6.774845775546691e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.07595517295000559,
+          "B1_tail_T1": 0.04956020913318756,
+          "B2_mixed_tail_2_T2": 0.07976510365039012,
+          "B3_tail_T3": 0.010226810993863886,
+          "C_squared_energy_tail": 0.004227364264545558,
+          "D_hessian_of_first_tails": 0.0003125348924666098,
+          "E_pressure_of_first_tails": 0.03732621340728085,
+          "F_cubic_remainder": 1.6887885568175866e-08,
+          "G_high_order_part": 1.9970005268627574e-12,
+          "total": 0.07595517287351712
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "pressure_tail_negative_d | complex polydisk (per-term angular factors)": {
+        "n_sample_points": 135,
+        "n_tail_entries": {
+          "t_wx2": 4,
+          "t_wy2": 4,
+          "t_wxwy": 4,
+          "t_g2sq": 361,
+          "tp1": 102,
+          "tp2": 87,
+          "tp3": 102
+        },
+        "pressure_coefficient_is_zero": false,
+        "signed_identity_max_relative_defect": 6.774845775546691e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.956157904848011,
+          "B1_tail_T1": 0.59156949843069,
+          "B2_mixed_tail_2_T2": 0.9024180613053944,
+          "B3_tail_T3": 0.12207110413774026,
+          "C_squared_energy_tail": 0.056239272427662954,
+          "D_hessian_of_first_tails": 0.037458238404610614,
+          "E_pressure_of_first_tails": 0.3370895385036473,
+          "F_cubic_remainder": 0.08898237989104503,
+          "G_high_order_part": 2.2255436832853183e-11,
+          "total": 0.9561579038277449
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "exact_subthreshold_w24_sector1 | real sector": {
+        "n_sample_points": 36,
+        "n_tail_entries": {
+          "t_wx2": 0,
+          "t_wy2": 0,
+          "t_wxwy": 0,
+          "t_g2sq": 3600,
+          "tp1": 493,
+          "tp2": 448,
+          "tp3": 493
+        },
+        "pressure_coefficient_is_zero": false,
+        "signed_identity_max_relative_defect": 1.315956164025582e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.9994629424619447,
+          "B1_tail_T1": 0.1133106660562563,
+          "B2_mixed_tail_2_T2": 0.6496380847790286,
+          "B3_tail_T3": 0.08742523595067743,
+          "C_squared_energy_tail": 0.05766130699810911,
+          "D_hessian_of_first_tails": 0.0,
+          "E_pressure_of_first_tails": 0.0,
+          "F_cubic_remainder": 0.1248992600572822,
+          "G_high_order_part": 1.3654187391215128e-10,
+          "total": 0.9994629423440247
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "exact_subthreshold_w24_sector1 | complex polydisk": {
+        "n_sample_points": 135,
+        "n_tail_entries": {
+          "t_wx2": 0,
+          "t_wy2": 0,
+          "t_wxwy": 0,
+          "t_g2sq": 3600,
+          "tp1": 493,
+          "tp2": 448,
+          "tp3": 493
+        },
+        "pressure_coefficient_is_zero": false,
+        "signed_identity_max_relative_defect": 1.4299035140049196e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.0759227707291606,
+          "B1_tail_T1": 0.00869047944572921,
+          "B2_mixed_tail_2_T2": 0.0516331587569203,
+          "B3_tail_T3": 0.010208225708505145,
+          "C_squared_energy_tail": 0.004333653365005712,
+          "D_hessian_of_first_tails": 0.0,
+          "E_pressure_of_first_tails": 0.0,
+          "F_cubic_remainder": 1.6875589233294595e-08,
+          "G_high_order_part": 9.120466102608402e-12,
+          "total": 0.0759227707223002
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "exact_subthreshold_w24_sector1 | complex polydisk (per-term angular factors)": {
+        "n_sample_points": 135,
+        "n_tail_entries": {
+          "t_wx2": 0,
+          "t_wy2": 0,
+          "t_wxwy": 0,
+          "t_g2sq": 3600,
+          "tp1": 493,
+          "tp2": 448,
+          "tp3": 493
+        },
+        "pressure_coefficient_is_zero": false,
+        "signed_identity_max_relative_defect": 1.4299035140049196e-43,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.9556093029681413,
+          "B1_tail_T1": 0.10749247957319258,
+          "B2_mixed_tail_2_T2": 0.6409385511771282,
+          "B3_tail_T3": 0.12535560476633398,
+          "C_squared_energy_tail": 0.05766008237476532,
+          "D_hessian_of_first_tails": 0.0,
+          "E_pressure_of_first_tails": 0.0,
+          "F_cubic_remainder": 0.0889198661459092,
+          "G_high_order_part": 1.0198625099175251e-10,
+          "total": 0.9556093028805454
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "exact_subthreshold_w24_sector3 | real sector": {
+        "n_sample_points": 36,
+        "n_tail_entries": {
+          "t_wx2": 0,
+          "t_wy2": 0,
+          "t_wxwy": 0,
+          "t_g2sq": 3249,
+          "tp1": 615,
+          "tp2": 615,
+          "tp3": 615
+        },
+        "pressure_coefficient_is_zero": true,
+        "signed_identity_max_relative_defect": 6.169431924189909e-39,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.9999160911764772,
+          "B1_tail_T1": 0.3794108289868238,
+          "B2_mixed_tail_2_T2": 0.28797243020535046,
+          "B3_tail_T3": 0.10769680124200766,
+          "C_squared_energy_tail": 0.0,
+          "D_hessian_of_first_tails": 0.0,
+          "E_pressure_of_first_tails": 0.0,
+          "F_cubic_remainder": 0.0,
+          "G_high_order_part": 1.3631686495823533e-10,
+          "total": 0.9999160911252588
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "exact_subthreshold_w24_sector3 | complex polydisk": {
+        "n_sample_points": 135,
+        "n_tail_entries": {
+          "t_wx2": 0,
+          "t_wy2": 0,
+          "t_wxwy": 0,
+          "t_g2sq": 3249,
+          "tp1": 615,
+          "tp2": 615,
+          "tp3": 615
+        },
+        "pressure_coefficient_is_zero": true,
+        "signed_identity_max_relative_defect": 1.7781190457608197e-38,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.07595463139764351,
+          "B1_tail_T1": 0.029390917537002702,
+          "B2_mixed_tail_2_T2": 0.02062497943223001,
+          "B3_tail_T3": 0.009477939437698167,
+          "C_squared_energy_tail": 0.0,
+          "D_hessian_of_first_tails": 0.0,
+          "E_pressure_of_first_tails": 0.0,
+          "F_cubic_remainder": 0.0,
+          "G_high_order_part": 9.106709841012895e-12,
+          "total": 0.07595463139460763
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      },
+      "exact_subthreshold_w24_sector3 | complex polydisk (per-term angular factors)": {
+        "n_sample_points": 135,
+        "n_tail_entries": {
+          "t_wx2": 0,
+          "t_wy2": 0,
+          "t_wxwy": 0,
+          "t_g2sq": 3249,
+          "tp1": 615,
+          "tp2": 615,
+          "tp3": 615
+        },
+        "pressure_coefficient_is_zero": true,
+        "signed_identity_max_relative_defect": 1.7781190457608197e-38,
+        "max_ratio_piece_over_charge": {
+          "A_retained_series": 0.955884926940965,
+          "B1_tail_T1": 0.35775011415401875,
+          "B2_mixed_tail_2_T2": 0.23742532931836216,
+          "B3_tail_T3": 0.11536672550329588,
+          "C_squared_energy_tail": 0.0,
+          "D_hessian_of_first_tails": 0.0,
+          "E_pressure_of_first_tails": 0.0,
+          "F_cubic_remainder": 0.0,
+          "G_high_order_part": 1.0183199119476078e-10,
+          "total": 0.9558849269018805
+        },
+        "all_pieces_within_their_charges": true,
+        "premises_hold": true
+      }
+    },
+    "mixed_tail_sharpness_max_ratio_2T2_over_charge": {
+      "real sector": 0.9285469310828948,
+      "complex polydisk (per-term angular factors)": 0.9162035028781313
+    },
+    "negative_controls": {
+      "all_detected": true,
+      "controls": {
+        "identity_with_mixed_coefficient_minus_1 | real sector": {
+          "max_relative_defect": 2.0745158497846875e-05,
+          "acceptance_tolerance": 1e-32,
+          "detected": true
+        },
+        "identity_without_pressure_piece | real sector": {
+          "max_relative_defect": 2.8282144782593603e-21,
+          "acceptance_tolerance": 1e-32,
+          "detected": true
+        },
+        "identity_with_mixed_coefficient_minus_1 | complex polydisk": {
+          "max_relative_defect": 1.9566684053906264e-05,
+          "acceptance_tolerance": 1e-32,
+          "detected": true
+        },
+        "identity_without_pressure_piece | complex polydisk": {
+          "max_relative_defect": 1.723714360998652e-21,
+          "acceptance_tolerance": 1e-32,
+          "detected": true
+        },
+        "identity_with_mixed_coefficient_minus_1 | complex polydisk (per-term angular factors)": {
+          "max_relative_defect": 1.9566684053906264e-05,
+          "acceptance_tolerance": 1e-32,
+          "detected": true
+        },
+        "identity_without_pressure_piece | complex polydisk (per-term angular factors)": {
+          "max_relative_defect": 1.723714360998652e-21,
+          "acceptance_tolerance": 1e-32,
+          "detected": true
+        },
+        "mixed_tail_charged_once | real sector": {
+          "mutation": "C_B2 = W_T2 * S_T2  ->  C_B2 = S_T2",
+          "max_ratio_2T2_over_charge": 1.8570938621657895,
+          "violated_pieces": [
+            "B2_mixed_tail_2_T2"
+          ],
+          "detected": true
+        },
+        "mixed_tail_charged_once | complex polydisk (per-term angular factors)": {
+          "mutation": "C_B2 = W_T2 * S_T2  ->  C_B2 = S_T2",
+          "max_ratio_2T2_over_charge": 1.8324070057562627,
+          "violated_pieces": [
+            "B2_mixed_tail_2_T2"
+          ],
+          "detected": true
+        },
+        "pressure_charge_removed | pressure_tail | real sector": {
+          "mutation": "C_E = W_PRESS * d_abs * S_PRESS  ->  C_E = 0",
+          "violated_pieces": [
+            "E_pressure_of_first_tails"
+          ],
+          "detected": true
+        },
+        "pressure_charge_removed | pressure_tail_negative_d | real sector": {
+          "mutation": "C_E = W_PRESS * d_abs * S_PRESS  ->  C_E = 0",
+          "violated_pieces": [
+            "E_pressure_of_first_tails"
+          ],
+          "detected": true
+        },
+        "pressure_charge_removed | pressure_tail | complex polydisk": {
+          "mutation": "C_E = W_PRESS * d_abs * S_PRESS  ->  C_E = 0",
+          "violated_pieces": [
+            "E_pressure_of_first_tails"
+          ],
+          "detected": true
+        },
+        "pressure_charge_removed | pressure_tail_negative_d | complex polydisk": {
+          "mutation": "C_E = W_PRESS * d_abs * S_PRESS  ->  C_E = 0",
+          "violated_pieces": [
+            "E_pressure_of_first_tails"
+          ],
+          "detected": true
+        },
+        "pressure_charge_removed | pressure_tail | complex polydisk (per-term angular factors)": {
+          "mutation": "C_E = W_PRESS * d_abs * S_PRESS  ->  C_E = 0",
+          "violated_pieces": [
+            "E_pressure_of_first_tails"
+          ],
+          "detected": true
+        },
+        "pressure_charge_removed | pressure_tail_negative_d | complex polydisk (per-term angular factors)": {
+          "mutation": "C_E = W_PRESS * d_abs * S_PRESS  ->  C_E = 0",
+          "violated_pieces": [
+            "E_pressure_of_first_tails"
+          ],
+          "detected": true
+        },
+        "guard_CAP_W_T2_equal_1 | real sector": {
+          "constants": {
+            "CAP_W_T2": "1"
+          },
+          "assertion": "charged weights below the multiplicities (1, 2, 1) of N(w)",
+          "detected": true
+        },
+        "guard_CAP_W_T2_equal_1 | complex polydisk": {
+          "constants": {
+            "CAP_W_T2": "1"
+          },
+          "assertion": "charged weights below the multiplicities (1, 2, 1) of N(w)",
+          "detected": true
+        },
+        "guard_CAP_W_PRESS_equal_1.49 | real sector": {
+          "constants": {
+            "CAP_W_PRESS": "1.49"
+          },
+          "assertion": "interior premise failed",
+          "detected": true
+        },
+        "guard_CAP_W_PRESS_equal_1.49 | complex polydisk": {
+          "constants": {
+            "CAP_W_PRESS": "1.49"
+          },
+          "assertion": "interior premise failed",
+          "detected": true
+        }
+      }
+    },
+    "consistent": true
+  },
+  "ray_fourth_order_check": {
+    "spec": "docs/specs/S20v2_A1_R3_shifted_ray_enclosures.md (checks 1-3)",
+    "taylor_order_w_and_both_gradient_components": 4,
+    "intermediate_cut_margin": "4",
+    "crosscheck_cut_margin": "7",
+    "caps": {
+      "incidence_and_shift": "4.55",
+      "gradient": "3.55"
+    },
+    "exact": {
+      "arithmetic": "identities in R = K(t)_S[c2, c3, dp]",
+      "orbits": [
+        "w24",
+        "w16",
+        "w6d"
+      ],
+      "rays_per_orbit": 4,
+      "sheets_per_ray": 3,
+      "components": [
+        "w",
+        "d_x w",
+        "d_y w"
+      ],
+      "statistics": {
+        "n_items": 108,
+        "n_items_without_series_or_shift": 27,
+        "n_table_checks": 108,
+        "n_kept_series_identical_at_higher_intermediate_cut": 108,
+        "n_degree4_direct_contraction_identical": 108,
+        "n_degree4_coefficients_nonzero_in_R": 48,
+        "n_leading_compared": 81,
+        "n_leading_nonzero_retained": 48,
+        "n_leading_zero_in_R": 24,
+        "n_leading_above_cap": 33,
+        "n_closed_form_compared": 57
+      },
+      "rays": {
+        "w24:ray0": {
+          "sheets": {
+            "sheet0:w": {
+              "status": "no series or no shift"
+            },
+            "sheet0:d_x w": {
+              "status": "no series or no shift"
+            },
+            "sheet0:d_y w": {
+              "status": "no series or no shift"
+            },
+            "sheet1:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet1:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet1:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": {
+            "key": "5*nu2-5",
+            "component_xyz_is_zero_in_R": [
+              true,
+              false,
+              false
+            ]
+          }
+        },
+        "w24:ray1": {
+          "sheets": {
+            "sheet0:w": {
+              "status": "no series or no shift"
+            },
+            "sheet0:d_x w": {
+              "status": "no series or no shift"
+            },
+            "sheet0:d_y w": {
+              "status": "no series or no shift"
+            },
+            "sheet3:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": {
+            "key": "5*nu2-5",
+            "component_xyz_is_zero_in_R": [
+              true,
+              false,
+              false
+            ]
+          }
+        },
+        "w24:ray2": {
+          "sheets": {
+            "sheet1:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet1:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet1:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet5:w": {
+              "status": "compared",
+              "key": "4*nu2-2",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet5:d_x w": {
+              "status": "compared",
+              "key": "4*nu2-3",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet5:d_y w": {
+              "status": "compared",
+              "key": "4*nu2-3",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": {
+            "key": "5*nu2-5",
+            "component_xyz_is_zero_in_R": [
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        "w24:ray3": {
+          "sheets": {
+            "sheet2:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet5:w": {
+              "status": "compared",
+              "key": "4*nu2-2",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet5:d_x w": {
+              "status": "compared",
+              "key": "4*nu2-3",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet5:d_y w": {
+              "status": "compared",
+              "key": "4*nu2-3",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": {
+            "key": "5*nu2-5",
+            "component_xyz_is_zero_in_R": [
+              false,
+              false,
+              false
+            ]
+          }
+        },
+        "w16:ray0": {
+          "sheets": {
+            "sheet0:w": {
+              "status": "no series or no shift"
+            },
+            "sheet0:d_x w": {
+              "status": "no series or no shift"
+            },
+            "sheet0:d_y w": {
+              "status": "no series or no shift"
+            },
+            "sheet1:w": {
+              "status": "no series or no shift"
+            },
+            "sheet1:d_x w": {
+              "status": "no series or no shift"
+            },
+            "sheet1:d_y w": {
+              "status": "no series or no shift"
+            },
+            "sheet2:w": {
+              "status": "no series or no shift"
+            },
+            "sheet2:d_x w": {
+              "status": "no series or no shift"
+            },
+            "sheet2:d_y w": {
+              "status": "no series or no shift"
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": null
+        },
+        "w16:ray1": {
+          "sheets": {
+            "sheet0:w": {
+              "status": "compared",
+              "key": "2*nu2+3",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet0:d_x w": {
+              "status": "compared",
+              "key": "2*nu2+2",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet0:d_y w": {
+              "status": "compared",
+              "key": "2*nu2+2",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:w": {
+              "status": "compared",
+              "key": "6",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet3:d_x w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet3:d_y w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet4:w": {
+              "status": "compared",
+              "key": "6",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet4:d_x w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet4:d_y w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": null
+        },
+        "w16:ray2": {
+          "sheets": {
+            "sheet1:w": {
+              "status": "compared",
+              "key": "2*nu2+3",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet1:d_x w": {
+              "status": "compared",
+              "key": "2*nu2+2",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet1:d_y w": {
+              "status": "compared",
+              "key": "2*nu2+2",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:w": {
+              "status": "compared",
+              "key": "6",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet3:d_x w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet3:d_y w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet5:w": {
+              "status": "compared",
+              "key": "6",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet5:d_x w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet5:d_y w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": null
+        },
+        "w16:ray3": {
+          "sheets": {
+            "sheet2:w": {
+              "status": "compared",
+              "key": "2*nu2+3",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:d_x w": {
+              "status": "compared",
+              "key": "2*nu2+2",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:d_y w": {
+              "status": "compared",
+              "key": "2*nu2+2",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:w": {
+              "status": "compared",
+              "key": "6",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet4:d_x w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet4:d_y w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet5:w": {
+              "status": "compared",
+              "key": "6",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet5:d_x w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            },
+            "sheet5:d_y w": {
+              "status": "compared",
+              "key": "5",
+              "retained_below_cap": false,
+              "leading_coefficient_is_zero_in_R": true,
+              "harmonic_leading_mode": false
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": null
+        },
+        "w6d:ray0": {
+          "sheets": {
+            "sheet0:w": {
+              "status": "no series or no shift"
+            },
+            "sheet0:d_x w": {
+              "status": "no series or no shift"
+            },
+            "sheet0:d_y w": {
+              "status": "no series or no shift"
+            },
+            "sheet1:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet1:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet1:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": {
+            "key": "5*nu2-5",
+            "component_xyz_is_zero_in_R": [
+              true,
+              false,
+              false
+            ]
+          }
+        },
+        "w6d:ray1": {
+          "sheets": {
+            "sheet0:w": {
+              "status": "no series or no shift"
+            },
+            "sheet0:d_x w": {
+              "status": "no series or no shift"
+            },
+            "sheet0:d_y w": {
+              "status": "no series or no shift"
+            },
+            "sheet3:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": {
+            "key": "5*nu2-5",
+            "component_xyz_is_zero_in_R": [
+              true,
+              false,
+              false
+            ]
+          }
+        },
+        "w6d:ray2": {
+          "sheets": {
+            "sheet1:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet1:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet1:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet3:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet5:w": {
+              "status": "no series or no shift"
+            },
+            "sheet5:d_x w": {
+              "status": "no series or no shift"
+            },
+            "sheet5:d_y w": {
+              "status": "no series or no shift"
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": {
+            "key": "5*nu2-5",
+            "component_xyz_is_zero_in_R": [
+              true,
+              false,
+              false
+            ]
+          }
+        },
+        "w6d:ray3": {
+          "sheets": {
+            "sheet2:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet2:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:w": {
+              "status": "compared",
+              "key": "5*nu2-4",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:d_x w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet4:d_y w": {
+              "status": "compared",
+              "key": "5*nu2-5",
+              "retained_below_cap": true,
+              "leading_coefficient_is_zero_in_R": false,
+              "harmonic_leading_mode": true
+            },
+            "sheet5:w": {
+              "status": "no series or no shift"
+            },
+            "sheet5:d_x w": {
+              "status": "no series or no shift"
+            },
+            "sheet5:d_y w": {
+              "status": "no series or no shift"
+            }
+          },
+          "three_sheet_angle_sum_at_leading_degree4_gradient_key": {
+            "key": "5*nu2-5",
+            "component_xyz_is_zero_in_R": [
+              true,
+              false,
+              false
+            ]
+          }
+        }
+      }
+    },
+    "interval_and_source": {
+      "ray_block_source_sha256": "559f3b46e5c801df4cc1610fcd7fc40e7c0e68bb56d20eec5e5dbdb8f9b52de0",
+      "test_values": {
+        "c2": "3/7",
+        "c3": "-5/11",
+        "dp": "2/13"
+      },
+      "all_intervals_overlap_and_abs_diff_below": 1e-40,
+      "comparisons": {
+        "shift": {
+          "max_abs_diff_ub": 2.334910545957104e-49,
+          "n_coefficients_compared": 546,
+          "n_series_compared": 72
+        },
+        "kept": {
+          "n_series_compared": 108,
+          "max_abs_diff_ub": 2.3996415662796494e-49,
+          "n_coefficients_compared": 642
+        },
+        "degree4_isolated": {
+          "n_series_compared": 108,
+          "max_abs_diff_ub": 5.156621855835834e-52,
+          "n_coefficients_compared": 48
+        },
+        "degree4_direct_contraction": {
+          "n_series_compared": 108,
+          "max_abs_diff_ub": 5.159884508069833e-52,
+          "n_coefficients_compared": 48
+        },
+        "n_certifier_crosschecks": 12,
+        "n_certifier_degree4_nonzero": 48,
+        "n_certifier_leading_nonzero_retained": 48
+      }
+    },
+    "remainder_sample_tests": {
+      "evaluation": "55-digit evaluation at 20 complex points per domain (|z| / R in {1, 0.5, 0.01, 0.0001}, arg z in {0, +-c_arg/2, +-c_arg}) of F(shifted point) - order-4 Taylor polynomial against the certifier's bound ray_taylor_remainder_coeffs; a difference below 1e-42 times the magnitude of the evaluated terms is rounding noise and is not compared (sheets whose shift vanishes)",
+      "noise_floor_counts": {
+        "n_evaluations_above_noise_floor": 2500,
+        "n_evaluations_at_noise_floor": 1100
+      },
+      "radial_powers": {
+        "w": "6*nu2-5",
+        "d_x w": "6*nu2-6",
+        "d_y w": "6*nu2-6"
+      },
+      "domains": {
+        "certifier size": "2.697e-7",
+        "large": "0.001"
+      },
+      "n_point_evaluations": 3600,
+      "max_ratio_remainder_over_bound": {
+        "w": 0.155060229123353,
+        "d_x w": 0.17902197443328077,
+        "d_y w": 0.17895600080709378
+      },
+      "tests": {
+        "w24:ray0:sheet1 | certifier size": {
+          "shift_ratio_ub": 2.0211866375973157e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.527171867059137e-07,
+            "d_x w": 0.15471545507116458,
+            "d_y w": 0.10940034842839987
+          }
+        },
+        "w24:ray0:sheet1 | large": {
+          "shift_ratio_ub": 0.004095987663007279,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0001505831959464734,
+            "d_x w": 0.13100053528626296,
+            "d_y w": 0.09263137571882106
+          }
+        },
+        "w24:ray0:sheet2 | certifier size": {
+          "shift_ratio_ub": 2.0211866375973157e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.527171867059137e-07,
+            "d_x w": 0.15471545507116458,
+            "d_y w": 0.10940034842839987
+          }
+        },
+        "w24:ray0:sheet2 | large": {
+          "shift_ratio_ub": 0.004095987663007279,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0001505831959464734,
+            "d_x w": 0.13100053528626296,
+            "d_y w": 0.09263137571882106
+          }
+        },
+        "w24:ray1:sheet3 | certifier size": {
+          "shift_ratio_ub": 2.020264633136913e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.574972553827033e-07,
+            "d_x w": 0.15513809959152164,
+            "d_y w": 0.10969922538762569
+          }
+        },
+        "w24:ray1:sheet3 | large": {
+          "shift_ratio_ub": 0.004030493756306754,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.00017982254714971117,
+            "d_x w": 0.14388234614397513,
+            "d_y w": 0.10174427089384819
+          }
+        },
+        "w24:ray1:sheet4 | certifier size": {
+          "shift_ratio_ub": 2.020264633136913e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.574972553827033e-07,
+            "d_x w": 0.15513809959152164,
+            "d_y w": 0.10969922538762569
+          }
+        },
+        "w24:ray1:sheet4 | large": {
+          "shift_ratio_ub": 0.004030493756306754,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.00017982254714971117,
+            "d_x w": 0.14388234614397513,
+            "d_y w": 0.10174427089384819
+          }
+        },
+        "w24:ray2:sheet1 | certifier size": {
+          "shift_ratio_ub": 2.0210993822139646e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 5.0849455325133e-06,
+            "d_x w": 0.1547505278036747,
+            "d_y w": 0.10942532969369699
+          }
+        },
+        "w24:ray2:sheet1 | large": {
+          "shift_ratio_ub": 0.004061613777610804,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0008794205412831062,
+            "d_x w": 0.13673915235874484,
+            "d_y w": 0.0966908321395855
+          }
+        },
+        "w24:ray2:sheet3 | certifier size": {
+          "shift_ratio_ub": 2.022021403462065e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 3.1886608367621847e-06,
+            "d_x w": 0.15506677796987703,
+            "d_y w": 0.10964469007414267
+          }
+        },
+        "w24:ray2:sheet3 | large": {
+          "shift_ratio_ub": 0.004127341793530156,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0005415846964388465,
+            "d_x w": 0.13161774278545002,
+            "d_y w": 0.09247817830634344
+          }
+        },
+        "w24:ray2:sheet5 | certifier size": {
+          "shift_ratio_ub": 4.041429817068458e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.155060229123353,
+            "d_x w": 0.17902197443328077,
+            "d_y w": 0.06329021402119657
+          }
+        },
+        "w24:ray2:sheet5 | large": {
+          "shift_ratio_ub": 0.008117857358086632,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.13017832555768008,
+            "d_x w": 0.14565787685106968,
+            "d_y w": 0.05099552699401993
+          }
+        },
+        "w24:ray3:sheet2 | certifier size": {
+          "shift_ratio_ub": 2.0210993822139646e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 5.0849455325133e-06,
+            "d_x w": 0.1547505278036747,
+            "d_y w": 0.10942532969369699
+          }
+        },
+        "w24:ray3:sheet2 | large": {
+          "shift_ratio_ub": 0.004061613777610804,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0008794205412831062,
+            "d_x w": 0.13673915235874484,
+            "d_y w": 0.0966908321395855
+          }
+        },
+        "w24:ray3:sheet4 | certifier size": {
+          "shift_ratio_ub": 2.022021403462065e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 3.1886608367621847e-06,
+            "d_x w": 0.15506677796987703,
+            "d_y w": 0.10964469007414267
+          }
+        },
+        "w24:ray3:sheet4 | large": {
+          "shift_ratio_ub": 0.004127341793530156,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0005415846964388465,
+            "d_x w": 0.13161774278545002,
+            "d_y w": 0.09247817830634344
+          }
+        },
+        "w24:ray3:sheet5 | certifier size": {
+          "shift_ratio_ub": 4.041429817068458e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.155060229123353,
+            "d_x w": 0.17902197443328077,
+            "d_y w": 0.06329021402119657
+          }
+        },
+        "w24:ray3:sheet5 | large": {
+          "shift_ratio_ub": 0.008117857358086632,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.13017832555768008,
+            "d_x w": 0.14565787685106968,
+            "d_y w": 0.05099552699401993
+          }
+        },
+        "w16:ray0:sheet0 | certifier size": {
+          "shift_ratio_ub": 3.1964128528067224e-59,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray0:sheet0 | large": {
+          "shift_ratio_ub": 1.2695418239994542e-54,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray0:sheet1 | certifier size": {
+          "shift_ratio_ub": 3.1964128528067224e-59,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray0:sheet1 | large": {
+          "shift_ratio_ub": 1.2695418239994542e-54,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray0:sheet2 | certifier size": {
+          "shift_ratio_ub": 3.1964128528067224e-59,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray0:sheet2 | large": {
+          "shift_ratio_ub": 1.2695418239994542e-54,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray1:sheet0 | certifier size": {
+          "shift_ratio_ub": 1.6695215328097445e-08,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.04113200600911504,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray1:sheet0 | large": {
+          "shift_ratio_ub": 6.190387340241493e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.045408006747857346,
+            "d_x w": 0.13104483952331916,
+            "d_y w": 0.03706246280181843
+          }
+        },
+        "w16:ray1:sheet3 | certifier size": {
+          "shift_ratio_ub": 9.235117896703718e-09,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray1:sheet3 | large": {
+          "shift_ratio_ub": 6.619922655209687e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.10961894500278384,
+            "d_x w": 0.06326458632723969,
+            "d_y w": 0.17895600080709378
+          }
+        },
+        "w16:ray1:sheet4 | certifier size": {
+          "shift_ratio_ub": 9.235117896703718e-09,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray1:sheet4 | large": {
+          "shift_ratio_ub": 6.619922655209687e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 5.123466789549032e-06,
+            "d_x w": 2.957231147068049e-06,
+            "d_y w": 8.364360070203142e-06
+          }
+        },
+        "w16:ray2:sheet1 | certifier size": {
+          "shift_ratio_ub": 1.6695215328097445e-08,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.04113200600911504,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray2:sheet1 | large": {
+          "shift_ratio_ub": 6.190387340241493e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.045408006747857346,
+            "d_x w": 0.13104483952331916,
+            "d_y w": 0.03706246280181843
+          }
+        },
+        "w16:ray2:sheet3 | certifier size": {
+          "shift_ratio_ub": 9.235117896703718e-09,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray2:sheet3 | large": {
+          "shift_ratio_ub": 6.619922655209687e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 5.123466789549032e-06,
+            "d_x w": 2.957231147068049e-06,
+            "d_y w": 8.364360070203142e-06
+          }
+        },
+        "w16:ray2:sheet5 | certifier size": {
+          "shift_ratio_ub": 9.235117896703718e-09,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray2:sheet5 | large": {
+          "shift_ratio_ub": 6.619922655209687e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.10961894500278384,
+            "d_x w": 0.06326458632723969,
+            "d_y w": 0.17895600080709378
+          }
+        },
+        "w16:ray3:sheet2 | certifier size": {
+          "shift_ratio_ub": 1.6695215328097445e-08,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.04113200600911504,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray3:sheet2 | large": {
+          "shift_ratio_ub": 6.190387340241493e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.045408006747857346,
+            "d_x w": 0.13104483952331916,
+            "d_y w": 0.03706246280181843
+          }
+        },
+        "w16:ray3:sheet4 | certifier size": {
+          "shift_ratio_ub": 9.235117896703718e-09,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray3:sheet4 | large": {
+          "shift_ratio_ub": 6.619922655209687e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.10961894500278384,
+            "d_x w": 0.06326458632723969,
+            "d_y w": 0.17895600080709378
+          }
+        },
+        "w16:ray3:sheet5 | certifier size": {
+          "shift_ratio_ub": 9.235117896703718e-09,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.0,
+            "d_x w": 0.0,
+            "d_y w": 0.0
+          }
+        },
+        "w16:ray3:sheet5 | large": {
+          "shift_ratio_ub": 6.619922655209687e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 5.123466789549032e-06,
+            "d_x w": 2.957231147068049e-06,
+            "d_y w": 8.364360070203142e-06
+          }
+        },
+        "w6d:ray0:sheet1 | certifier size": {
+          "shift_ratio_ub": 2.020297520553931e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.573110361206638e-07,
+            "d_x w": 0.15512061667579669,
+            "d_y w": 0.10968684094884666
+          }
+        },
+        "w6d:ray0:sheet1 | large": {
+          "shift_ratio_ub": 0.004043395131324823,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.000173031219742527,
+            "d_x w": 0.14081572711316168,
+            "d_y w": 0.09957176507203437
+          }
+        },
+        "w6d:ray0:sheet2 | certifier size": {
+          "shift_ratio_ub": 2.020297520553931e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.573110361206638e-07,
+            "d_x w": 0.15512061667579669,
+            "d_y w": 0.10968684094884666
+          }
+        },
+        "w6d:ray0:sheet2 | large": {
+          "shift_ratio_ub": 0.004043395131324823,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.000173031219742527,
+            "d_x w": 0.14081572711316168,
+            "d_y w": 0.09957176507203437
+          }
+        },
+        "w6d:ray1:sheet3 | certifier size": {
+          "shift_ratio_ub": 2.020297520553931e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.573110361206638e-07,
+            "d_x w": 0.15512061667579669,
+            "d_y w": 0.10968684094884666
+          }
+        },
+        "w6d:ray1:sheet3 | large": {
+          "shift_ratio_ub": 0.004043395131324823,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.000173031219742527,
+            "d_x w": 0.14081572711316168,
+            "d_y w": 0.09957176507203437
+          }
+        },
+        "w6d:ray1:sheet4 | certifier size": {
+          "shift_ratio_ub": 2.020297520553931e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.573110361206638e-07,
+            "d_x w": 0.15512061667579669,
+            "d_y w": 0.10968684094884666
+          }
+        },
+        "w6d:ray1:sheet4 | large": {
+          "shift_ratio_ub": 0.004043395131324823,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.000173031219742527,
+            "d_x w": 0.14081572711316168,
+            "d_y w": 0.09957176507203437
+          }
+        },
+        "w6d:ray2:sheet1 | certifier size": {
+          "shift_ratio_ub": 2.020297520553931e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.573110361206638e-07,
+            "d_x w": 0.15512061667579669,
+            "d_y w": 0.10968684094884666
+          }
+        },
+        "w6d:ray2:sheet1 | large": {
+          "shift_ratio_ub": 0.004043395131324823,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.000173031219742527,
+            "d_x w": 0.14081572711316168,
+            "d_y w": 0.09957176507203437
+          }
+        },
+        "w6d:ray2:sheet3 | certifier size": {
+          "shift_ratio_ub": 2.020297520553931e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.573110361206638e-07,
+            "d_x w": 0.15512061667579669,
+            "d_y w": 0.10968684094884666
+          }
+        },
+        "w6d:ray2:sheet3 | large": {
+          "shift_ratio_ub": 0.004043395131324823,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.000173031219742527,
+            "d_x w": 0.14081572711316168,
+            "d_y w": 0.09957176507203437
+          }
+        },
+        "w6d:ray3:sheet2 | certifier size": {
+          "shift_ratio_ub": 2.020297520553931e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.573110361206638e-07,
+            "d_x w": 0.15512061667579669,
+            "d_y w": 0.10968684094884666
+          }
+        },
+        "w6d:ray3:sheet2 | large": {
+          "shift_ratio_ub": 0.004043395131324823,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.000173031219742527,
+            "d_x w": 0.14081572711316168,
+            "d_y w": 0.09957176507203437
+          }
+        },
+        "w6d:ray3:sheet4 | certifier size": {
+          "shift_ratio_ub": 2.020297520553931e-05,
+          "max_ratio_remainder_over_bound": {
+            "w": 9.573110361206638e-07,
+            "d_x w": 0.15512061667579669,
+            "d_y w": 0.10968684094884666
+          }
+        },
+        "w6d:ray3:sheet4 | large": {
+          "shift_ratio_ub": 0.004043395131324823,
+          "max_ratio_remainder_over_bound": {
+            "w": 0.000173031219742527,
+            "d_x w": 0.14081572711316168,
+            "d_y w": 0.09957176507203437
+          }
+        }
+      }
+    },
+    "neighbourhood_geometry_samples": {
+      "n_points": 240,
+      "max_ratio_r": 0.4073986817410689,
+      "max_ratio_arg": 0.40504154788096297,
+      "max_ratio_theta": 0.8139767479663644
+    },
+    "normal_map_samples": {
+      "n_points": 480,
+      "max_ratio_lipschitz": 0.9833677310339219,
+      "max_ratio_numerator": 0.7070707225493666,
+      "max_ratio_cubic": 0.9999999972170346
+    },
+    "chart_factor_samples": {
+      "rays": {
+        "w24:ray2:e48": {
+          "c0_abs_lb": 0.9944837220473856,
+          "sin_n_ub": 0.10489102241268503,
+          "required_factor_ub": 1.0055559298029597,
+          "applied_factor_ub": 1.0055559298029597,
+          "max_ratio_g_inc_over_applied_bound": 0.9999972938402555,
+          "max_ratio_g_inc_over_unscaled_inc": 1.0055532086079815
+        },
+        "w16:ray1:e48": {
+          "c0_abs_lb": 0.9998922069433026,
+          "sin_n_ub": 0.014682455314133546,
+          "required_factor_ub": 1.0001078047877598,
+          "applied_factor_ub": 1.0001078047877598,
+          "max_ratio_g_inc_over_applied_bound": 0.999999999889545,
+          "max_ratio_g_inc_over_unscaled_inc": 1.0001078046772929
+        },
+        "w16:ray0:e8": {
+          "c0_abs_lb": 0.9998922069433026,
+          "sin_n_ub": 0.014682455314133546,
+          "required_factor_ub": 0.3333692682625866,
+          "applied_factor_ub": 1.0,
+          "max_ratio_g_inc_over_applied_bound": 0.3333692682443964,
+          "max_ratio_g_inc_over_unscaled_inc": 0.3333692682443964
+        }
+      },
+      "frame_rotation_points": 120,
+      "max_ratio_ang48_linf_over_sqrt3": 0.8356867925064975,
+      "max_ratio_mirror_over_unit_linf": 0.65650328740811
+    },
+    "source": {
+      "remainder_charge_lines": {
+        "pw_inc_pair, pw_inc = ray_remainder_power(g, 0, n_t, ALPHA_INC)": 3381,
+        "pw_ang_pair, pw_ang = ray_remainder_power(g, 1, n_t, ALPHA_ANG)": 3382,
+        "assert pw_inc_pair == (-5, 6) and pw_ang_pair == (-6, 6)": 3383,
+        "rem_inc_cx = rem_inc_charged * (R_disk ** (pw_inc - ALPHA_INC))": 3570,
+        "rem_cub_cx = cub_charged * (R_disk ** (pw_ang - ALPHA_ANG))": 3571,
+        "rem_grad_cx = LIP_N * rem_g_req * (R_disk ** (pw_ang - ALPHA_ANG))": 3572,
+        "rem_ang_cx = rem_cub_cx + rem_grad_cx": 3573
+      },
+      "chart_and_rounding_lines": {
+        "inc_chart_fac = mp.iv.mpf(1) / den_inc": 3676,
+        "foot_fac = LIP_N * mp.iv.sqrt(mp.iv.mpf(2)) * H_pt * sin_n * inc_chart_fac": 3692,
+        "foot_main = foot_fac * Mh_inc_k4_z * (R_disk ** ex_disp_main)": 3693,
+        "foot_sub = foot_fac * Mh_inc_sub_k4_z * (R_disk ** ex_disp_sub)": 3694,
+        "ang_disp_main += foot_main": 3695,
+        "ang_disp_sub += foot_sub": 3696,
+        "ek = r2f * r_hi_fac ** (nu3_iv - 2) + shift_f2 + lead_r3d_err": 4108,
+        "ekp = r3f * r_lo_fac ** (nu3_iv - 3) + shift_p_f2": 4109,
+        "eta_i = eta_f2 if fi == f2_sec else C_eta": 4172,
+        "e8_req_fac = mp.iv.mpf(1) / (mp.iv.mpf(3) * den_inc)": 3720,
+        "mirror_ang_req_fac = s3_ray / mp.iv.mpf(2)": 3742,
+        "off_slack = iv_sup(so3_tip[\"a_norm\"] * inc_k4_tip_ub, sin_n * g_inc_tip_ub)": 3765,
+        "Mh_inc = inc_chart_fac * Mh_inc_k4_z * (zr_over_zs ** ALPHA_INC)": 3830,
+        "Mh_inc_sub = inc_chart_fac * Mh_inc_sub_k4_z * (zr_over_zs ** ALPHA_INC_SUB)": 3832,
+        "C_inc_real = inc_chart_fac * C_inc_k4_real": 3836,
+        "C_inc_sub_real = inc_chart_fac * C_inc_sub_k4_real": 3838,
+        "cap_bnd_linf[\"ang48\"] = iv_sup(cap_bnd_linf[\"ang48\"], ang_linf_fac * (C_ang_real * (R_sec ** ALPHA_ANG) + C_ang_sub_real * (R_sec ** ALPHA_ANG_SUB)))": 3904,
+        "Cq_pos_lead_cap = s036_fac * mp.iv.mpf(max(mp.mpf(0), mp.mpf(cl_q.b))) * (R_PURE ** p_ex)": 4194,
+        "q_off_cap = mp.iv.mpf(max(mp.mpf(0), mp.mpf(c0_q.b))) + eq_i * (R_PURE ** (nu3_iv - mp.iv.mpf(2)))": 4195
+      },
+      "stage4_k5_cap_call_line": 2922,
+      "powers_of_the_outer_radius": {
+        "R_disk ** (ALPHA_INC - mp.iv.mpf(1))": {
+          "lines": [
+            3624,
+            3679,
+            3724
+          ],
+          "positive_because": "3.50 > 0"
+        },
+        "R_disk ** (ALPHA_INC_SUB - mp.iv.mpf(1))": {
+          "lines": [
+            3625,
+            3680,
+            3725
+          ],
+          "positive_because": "1.90 > 0"
+        },
+        "R_disk ** (nu2 - mp.iv.mpf(1))": {
+          "lines": [
+            3324,
+            3334,
+            3361,
+            3422
+          ],
+          "positive_because": "nu2 - 1 > 0"
+        },
+        "R_disk ** (pw_ang - ALPHA_ANG)": {
+          "lines": [
+            3571,
+            3572
+          ],
+          "positive_because": "asserted > 0 in ray_remainder_power (6 nu2 - 6 > 3.50)"
+        },
+        "R_disk ** (pw_inc - ALPHA_INC)": {
+          "lines": [
+            3570
+          ],
+          "positive_because": "asserted > 0 in ray_remainder_power (6 nu2 - 5 > 4.50)"
+        },
+        "R_disk ** ex_disp_main": {
+          "lines": [
+            3644,
+            3693
+          ],
+          "positive_because": "asserted > 0 (ex_disp_main.a > 0)"
+        },
+        "R_disk ** ex_disp_sub": {
+          "lines": [
+            3645,
+            3694
+          ],
+          "positive_because": "asserted > 0 (ex_disp_sub.a > 0)"
+        }
+      },
+      "taylor_tables_built_to_RAY_TAYLOR_ORDER": 3,
+      "tip_face_corner_table_matches_edge_runs_of_main": {
+        "e12": [
+          [
+            0,
+            2
+          ]
+        ],
+        "e24": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "e48_lo": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "e8": [
+          [
+            1,
+            2
+          ]
+        ],
+        "e48_hi": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "active_rays_match": true
+    },
+    "negative_controls": {
+      "all_detected": true,
+      "controls": {
+        "omitted_fourth_gradient_order | certifier ray block with order-3 tables against the exact port": {
+          "mutation": "RAY_TAYLOR_ORDER = 3 in the namespace of the certifier's ray block (source text unchanged)",
+          "n_mismatching_gradient_coefficients": 4,
+          "detected": true
+        },
+        "omitted_fourth_gradient_order | exact port with order-3 gradient tables": {
+          "n_lost_coefficients_nonzero_in_R": 4,
+          "detected": true
+        },
+        "omitted_fourth_gradient_order | certifier cross-check on order-3 tables": {
+          "assertion": "Taylor table incomplete at order-3 table sheet 1",
+          "detected": true
+        },
+        "omitted_fourth_gradient_order | remainder-power guard for an order-3 gradient table": {
+          "call": "ray_remainder_power(g, 1, 3, 3.50)  (remainder exponent 5 nu2 - 5 < 3.50)",
+          "assertion": "Taylor remainder of order 4 (j = 1) has radial exponent [3.221338857680009633671421111673394956715668613032527",
+          "detected": true
+        },
+        "insufficient_intermediate_cut | certifier guard (margin 3 with order-4 gradient tables)": {
+          "assertion": "Taylor-table exponent <= -3.0",
+          "detected": true
+        },
+        "insufficient_intermediate_cut | exact port with margin 3 (guard disabled)": {
+          "n_lost_coefficients_nonzero_in_R": 4,
+          "detected": true
+        },
+        "insufficient_intermediate_cut | certifier cross-check on a margin-3 kept series (guard removed by source mutation)": {
+          "mutation": "table-exponent assertion of ray_taylor_eval replaced by pass; margin = 3.0",
+          "assertion": "ray cross-check mismatch (higher intermediate cut, margin-3 kept series sheet 1) at (-5, 5, 0)",
+          "detected": true
+        },
+        "invalid_radial_remainder_power | guard for a remainder exponent below its channel (w, order 2)": {
+          "call": "ray_remainder_power(g, 0, 2, 4.50)  (remainder exponent 4 nu2 - 3 < 4.50)",
+          "assertion": "Taylor remainder of order 3 (j = 0) has radial exponent [3.577071086144007706937136889338715965372534890426028",
+          "detected": true
+        },
+        "invalid_radial_remainder_power | order-3 gradient remainder against the R1/R2 charge with power 5 nu2 - 4": {
+          "max_ratio_actual_remainder_over_charge": 2.762159468191648e+16,
+          "max_ratio_with_the_derived_power_5nu2_minus_5": 0.24958014902606532,
+          "detected": true
+        },
+        "omitted_f2_foot_offset | w24:ray2:e48 main and sub": {
+          "samples": 40,
+          "min_normal_variation": 5.894880908233016e-52,
+          "max_ratio_with_charge": 0.3525507658867388,
+          "detected": true
+        },
+        "omitted_f2_foot_offset | w16:ray1:e48 main and sub": {
+          "samples": 40,
+          "min_normal_variation": 1.8792145986992182e-59,
+          "max_ratio_with_charge": 0.25264076939721053,
+          "detected": true
+        },
+        "omitted_inc_chart_or_frame_factor | e48@24k implicit F2 height g_inc against unscaled |inc| (chart factor 1)": {
+          "max_ratio_g_inc_over_unscaled_inc": 1.0055532086079815,
+          "max_ratio_with_certified_inc_chart_fac": 0.9999972938402555,
+          "detected": true
+        },
+        "omitted_inc_chart_or_frame_factor | ang48 global component sup-norm against unrotated sector sup-norm (sqrt(3) omitted)": {
+          "max_ratio_global_linf_over_unscaled_k4_linf": 1.7071067811865475,
+          "max_ratio_with_sqrt3_frame_factor": 0.9855985596534887,
+          "detected": true
+        }
+      }
+    },
+    "consistent": true
+  },
+  "truncation_guards": {
+    "caps_equal_thresholds": {
+      "min_table_exponent_lb": "-3355733/1000000",
+      "min_shift_exponent_lb": "1644267/1000000"
+    },
+    "certifier_caps_4.55_3.55_2.55": {
+      "min_table_exponent_lb": "-3355733/1000000",
+      "min_shift_exponent_lb": "1644267/1000000"
+    }
+  },
+  "statement_A_identical_vanishing": {
+    "all_subthreshold_coefficients_identically_zero": true,
+    "total_coefficients_identically_zero": {
+      "inc": 29,
+      "ang": 126,
+      "pde": 54
+    },
+    "total_coefficients_identically_zero_all": 209,
+    "n_nonzero_subthreshold_coefficients": 0,
+    "identical_with_certifier_caps_4.55_3.55_2.55": true,
+    "by_orbit": {
+      "w24": {
+        "symbols": [
+          "c2",
+          "c3",
+          "dp"
+        ],
+        "n_subthreshold_coefficients_identically_zero": {
+          "inc": 15,
+          "ang": 57,
+          "pde": 25
+        },
+        "n_nonzero_subthreshold_coefficients": 0,
+        "nonzero_subthreshold_coefficients": [],
+        "zero_coefficient_keys": {
+          "inc": [
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "incidence",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "incidence",
+              "exponent": "2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "incidence",
+              "exponent": "2*nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "incidence",
+              "exponent": "nu2+1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "incidence",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "incidence",
+              "exponent": "2*nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "incidence",
+              "exponent": "nu2+1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "incidence",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "incidence",
+              "exponent": "2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "incidence",
+              "exponent": "2*nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "incidence",
+              "exponent": "nu2+1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "incidence",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "incidence",
+              "exponent": "2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "incidence",
+              "exponent": "2*nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "incidence",
+              "exponent": "nu2+1"
+            }
+          ],
+          "ang": [
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_x",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_x",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_x",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_y",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_y",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_y",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_z",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_z",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 0,
+              "row": "angle_component_z",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_x",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_x",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_y",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_y",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_z",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 1,
+              "row": "angle_component_z",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_x",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_x",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_x",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_y",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_y",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_y",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_z",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_z",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_z",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 2,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_x",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_x",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_x",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_y",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_y",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_y",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_z",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_z",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w24",
+              "ray": 3,
+              "row": "angle_component_z",
+              "exponent": "1"
+            }
+          ],
+          "pde": [
+            {
+              "orbit": "w24",
+              "sector": 0,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 1,
+              "row": "interior",
+              "exponent": "nu2-2",
+              "angular_factor": "sin((-1*nu2+2) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 1,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 1,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "cos((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 1,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 1,
+              "row": "interior",
+              "exponent": "nu2-1",
+              "angular_factor": "sin((nu2-1) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 2,
+              "row": "interior",
+              "exponent": "nu2-2",
+              "angular_factor": "sin((-1*nu2+2) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 2,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 2,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "cos((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 2,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 2,
+              "row": "interior",
+              "exponent": "nu2-1",
+              "angular_factor": "sin((nu2-1) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 3,
+              "row": "interior",
+              "exponent": "nu2-2",
+              "angular_factor": "sin((-1*nu2+2) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 3,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "cos((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 3,
+              "row": "interior",
+              "exponent": "nu2-1",
+              "angular_factor": "cos((nu2-1) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 3,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 3,
+              "row": "interior",
+              "exponent": "nu2-1",
+              "angular_factor": "sin((nu2-1) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 3,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 4,
+              "row": "interior",
+              "exponent": "nu2-2",
+              "angular_factor": "sin((-1*nu2+2) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 4,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "cos((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 4,
+              "row": "interior",
+              "exponent": "nu2-1",
+              "angular_factor": "cos((nu2-1) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 4,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 4,
+              "row": "interior",
+              "exponent": "nu2-1",
+              "angular_factor": "sin((nu2-1) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 4,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 5,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w24",
+              "sector": 5,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "cos((2*nu2-3) theta)"
+            }
+          ]
+        }
+      },
+      "w16": {
+        "symbols": [
+          "c3",
+          "dp"
+        ],
+        "n_subthreshold_coefficients_identically_zero": {
+          "inc": 6,
+          "ang": 33,
+          "pde": 15
+        },
+        "n_nonzero_subthreshold_coefficients": 0,
+        "nonzero_subthreshold_coefficients": [],
+        "zero_coefficient_keys": {
+          "inc": [
+            {
+              "orbit": "w16",
+              "ray": 1,
+              "row": "incidence",
+              "exponent": "2*nu2-1"
+            },
+            {
+              "orbit": "w16",
+              "ray": 1,
+              "row": "incidence",
+              "exponent": "2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 2,
+              "row": "incidence",
+              "exponent": "2*nu2-1"
+            },
+            {
+              "orbit": "w16",
+              "ray": 2,
+              "row": "incidence",
+              "exponent": "2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 3,
+              "row": "incidence",
+              "exponent": "2*nu2-1"
+            },
+            {
+              "orbit": "w16",
+              "ray": 3,
+              "row": "incidence",
+              "exponent": "2"
+            }
+          ],
+          "ang": [
+            {
+              "orbit": "w16",
+              "ray": 0,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 0,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 0,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 0,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 0,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 0,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 1,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 1,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 1,
+              "row": "angle_component_x",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w16",
+              "ray": 1,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 1,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 1,
+              "row": "angle_component_y",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w16",
+              "ray": 1,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 1,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 1,
+              "row": "angle_component_z",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w16",
+              "ray": 2,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 2,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 2,
+              "row": "angle_component_x",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w16",
+              "ray": 2,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 2,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 2,
+              "row": "angle_component_y",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w16",
+              "ray": 2,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 2,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 2,
+              "row": "angle_component_z",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w16",
+              "ray": 3,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 3,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 3,
+              "row": "angle_component_x",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w16",
+              "ray": 3,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 3,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 3,
+              "row": "angle_component_y",
+              "exponent": "1"
+            },
+            {
+              "orbit": "w16",
+              "ray": 3,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w16",
+              "ray": 3,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w16",
+              "ray": 3,
+              "row": "angle_component_z",
+              "exponent": "1"
+            }
+          ],
+          "pde": [
+            {
+              "orbit": "w16",
+              "sector": 0,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "cos((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 0,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 0,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 1,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "cos((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 1,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 1,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 2,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "cos((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 2,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 2,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 3,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 3,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 4,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 4,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 5,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w16",
+              "sector": 5,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            }
+          ]
+        }
+      },
+      "w6d": {
+        "symbols": [
+          "c2"
+        ],
+        "n_subthreshold_coefficients_identically_zero": {
+          "inc": 8,
+          "ang": 36,
+          "pde": 14
+        },
+        "n_nonzero_subthreshold_coefficients": 0,
+        "nonzero_subthreshold_coefficients": [],
+        "zero_coefficient_keys": {
+          "inc": [
+            {
+              "orbit": "w6d",
+              "ray": 0,
+              "row": "incidence",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 0,
+              "row": "incidence",
+              "exponent": "2*nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 1,
+              "row": "incidence",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 1,
+              "row": "incidence",
+              "exponent": "2*nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 2,
+              "row": "incidence",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 2,
+              "row": "incidence",
+              "exponent": "2*nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 3,
+              "row": "incidence",
+              "exponent": "nu2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 3,
+              "row": "incidence",
+              "exponent": "2*nu2-1"
+            }
+          ],
+          "ang": [
+            {
+              "orbit": "w6d",
+              "ray": 0,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 0,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 0,
+              "row": "angle_component_x",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 0,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 0,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 0,
+              "row": "angle_component_y",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 0,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 0,
+              "row": "angle_component_z",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 0,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 1,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 1,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 1,
+              "row": "angle_component_x",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 1,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 1,
+              "row": "angle_component_y",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 1,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 1,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 1,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 1,
+              "row": "angle_component_z",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 2,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 2,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 2,
+              "row": "angle_component_x",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 2,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 2,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 2,
+              "row": "angle_component_y",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 2,
+              "row": "angle_component_z",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 2,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 2,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 3,
+              "row": "angle_component_x",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 3,
+              "row": "angle_component_x",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 3,
+              "row": "angle_component_x",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 3,
+              "row": "angle_component_y",
+              "exponent": "nu2-1"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 3,
+              "row": "angle_component_y",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 3,
+              "row": "angle_component_y",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 3,
+              "row": "angle_component_z",
+              "exponent": "0"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 3,
+              "row": "angle_component_z",
+              "exponent": "2*nu2-2"
+            },
+            {
+              "orbit": "w6d",
+              "ray": 3,
+              "row": "angle_component_z",
+              "exponent": "nu2-1"
+            }
+          ],
+          "pde": [
+            {
+              "orbit": "w6d",
+              "sector": 0,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 1,
+              "row": "interior",
+              "exponent": "nu2-2",
+              "angular_factor": "sin((-1*nu2+2) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 1,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 1,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 2,
+              "row": "interior",
+              "exponent": "nu2-2",
+              "angular_factor": "sin((-1*nu2+2) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 2,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 2,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 3,
+              "row": "interior",
+              "exponent": "nu2-2",
+              "angular_factor": "sin((-1*nu2+2) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 3,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 3,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 4,
+              "row": "interior",
+              "exponent": "nu2-2",
+              "angular_factor": "sin((-1*nu2+2) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 4,
+              "row": "interior",
+              "exponent": "2*nu2-3",
+              "angular_factor": "sin((2*nu2-3) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 4,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            },
+            {
+              "orbit": "w6d",
+              "sector": 5,
+              "row": "interior",
+              "exponent": "0",
+              "angular_factor": "cos((0) theta)"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "statement_B_forcing_identity": {
+    "all_identities_hold": true,
+    "rays": [
+      {
+        "ray": 0,
+        "quadratic_c2^2_angle_coefficient_equals_closed_form_quad_rhs_V": true,
+        "bilinear_c2*dp_angle_coefficient_equals_closed_form_bilin_rhs_V": true,
+        "projected_rows_equal": true,
+        "model_rows_equal_certifier_exact_layer_q_rows": true,
+        "model_rows_equal_certifier_exact_layer_qb_rows": true,
+        "quadratic_incidence_coefficient_identically_zero": true,
+        "bilinear_incidence_coefficient_identically_zero": true,
+        "no_other_subthreshold_forcing_monomial": true,
+        "closed_form_quad_rhs_V_xyz_K_poly_in_t": [
+          [],
+          [
+            [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "3/4",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          [
+            [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-3/4",
+              "0/1",
+              "0/1"
+            ]
+          ]
+        ],
+        "closed_form_bilin_rhs_V_xyz_K_poly_in_t": [
+          [],
+          [
+            [
+              "0/1",
+              "1/4",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-1/8",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-1/8",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          [
+            [
+              "0/1",
+              "-1/4",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/8",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/8",
+              "0/1",
+              "0/1"
+            ]
+          ]
+        ],
+        "quad_is_nonzero": true,
+        "bilin_is_nonzero": true,
+        "pressure_pattern_nonzero_on_ray": true
+      },
+      {
+        "ray": 1,
+        "quadratic_c2^2_angle_coefficient_equals_closed_form_quad_rhs_V": true,
+        "bilinear_c2*dp_angle_coefficient_equals_closed_form_bilin_rhs_V": true,
+        "projected_rows_equal": true,
+        "model_rows_equal_certifier_exact_layer_q_rows": true,
+        "model_rows_equal_certifier_exact_layer_qb_rows": true,
+        "quadratic_incidence_coefficient_identically_zero": true,
+        "bilinear_incidence_coefficient_identically_zero": true,
+        "no_other_subthreshold_forcing_monomial": true,
+        "closed_form_quad_rhs_V_xyz_K_poly_in_t": [
+          [],
+          [
+            [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-3/4",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          [
+            [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "3/4",
+              "0/1",
+              "0/1"
+            ]
+          ]
+        ],
+        "closed_form_bilin_rhs_V_xyz_K_poly_in_t": [
+          [],
+          [],
+          []
+        ],
+        "quad_is_nonzero": true,
+        "bilin_is_nonzero": false,
+        "pressure_pattern_nonzero_on_ray": false
+      },
+      {
+        "ray": 2,
+        "quadratic_c2^2_angle_coefficient_equals_closed_form_quad_rhs_V": true,
+        "bilinear_c2*dp_angle_coefficient_equals_closed_form_bilin_rhs_V": true,
+        "projected_rows_equal": true,
+        "model_rows_equal_certifier_exact_layer_q_rows": true,
+        "model_rows_equal_certifier_exact_layer_qb_rows": true,
+        "quadratic_incidence_coefficient_identically_zero": true,
+        "bilinear_incidence_coefficient_identically_zero": true,
+        "no_other_subthreshold_forcing_monomial": true,
+        "closed_form_quad_rhs_V_xyz_K_poly_in_t": [
+          [],
+          [
+            [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-3/4",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          [
+            [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-3/4",
+              "0/1",
+              "0/1"
+            ]
+          ]
+        ],
+        "closed_form_bilin_rhs_V_xyz_K_poly_in_t": [
+          [
+            [
+              "0/1",
+              "-1/4",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/8",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/8",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          [
+            [
+              "0/1",
+              "1/4",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-1/8",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-1/8",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          []
+        ],
+        "quad_is_nonzero": true,
+        "bilin_is_nonzero": true,
+        "pressure_pattern_nonzero_on_ray": true
+      },
+      {
+        "ray": 3,
+        "quadratic_c2^2_angle_coefficient_equals_closed_form_quad_rhs_V": true,
+        "bilinear_c2*dp_angle_coefficient_equals_closed_form_bilin_rhs_V": true,
+        "projected_rows_equal": true,
+        "model_rows_equal_certifier_exact_layer_q_rows": true,
+        "model_rows_equal_certifier_exact_layer_qb_rows": true,
+        "quadratic_incidence_coefficient_identically_zero": true,
+        "bilinear_incidence_coefficient_identically_zero": true,
+        "no_other_subthreshold_forcing_monomial": true,
+        "closed_form_quad_rhs_V_xyz_K_poly_in_t": [
+          [],
+          [
+            [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "3/4",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          [
+            [
+              "0/1",
+              "0/1",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-1/2",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "3/4",
+              "0/1",
+              "0/1"
+            ]
+          ]
+        ],
+        "closed_form_bilin_rhs_V_xyz_K_poly_in_t": [
+          [
+            [
+              "0/1",
+              "1/4",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-1/8",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "-1/8",
+              "0/1",
+              "0/1"
+            ]
+          ],
+          [],
+          [
+            [
+              "0/1",
+              "-1/4",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/8",
+              "0/1",
+              "0/1"
+            ],
+            [
+              "0/1",
+              "1/8",
+              "0/1",
+              "0/1"
+            ]
+          ]
+        ],
+        "quad_is_nonzero": true,
+        "bilin_is_nonzero": true,
+        "pressure_pattern_nonzero_on_ray": true
+      }
+    ]
+  },
+  "closed_form_forcings_non_vacuous": {
+    "criterion": "q nonzero on every ray; q_bil nonzero exactly on the rays with a nonzero pressure coefficient C_f and on at least one ray",
+    "holds": true,
+    "rays_with_nonzero_q": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "rays_with_nonzero_q_bil": [
+      0,
+      2,
+      3
+    ]
+  },
+  "negative_controls": {
+    "all_detected": true,
+    "controls": {
+      "forcing_modes_only_no_phi_quad_no_x_bil": {
+        "orbit": "w24",
+        "n_nonzero_subthreshold_coefficients": 14,
+        "first_nonzero_location": {
+          "orbit": "w24",
+          "ray": 0,
+          "row": "angle_component_y",
+          "exponent": "2*nu2-2"
+        },
+        "detected": true
+      },
+      "phi_quad_scaled_by_2": {
+        "orbit": "w24",
+        "n_nonzero_subthreshold_coefficients": 8,
+        "first_nonzero_location": {
+          "orbit": "w24",
+          "ray": 0,
+          "row": "angle_component_y",
+          "exponent": "2*nu2-2"
+        },
+        "detected": true
+      },
+      "x_bil_removed": {
+        "orbit": "w24",
+        "n_nonzero_subthreshold_coefficients": 6,
+        "first_nonzero_location": {
+          "orbit": "w24",
+          "ray": 0,
+          "row": "angle_component_y",
+          "exponent": "nu2"
+        },
+        "detected": true
+      }
+    }
+  },
+  "PASS": true
+}

@@ -1,0 +1,23 @@
+Project Kelvin — Paper 3 (v1.0.0)
+Copyright 2026 Mingyu Jeong (ORCID: https://orcid.org/0009-0004-7781-2004)
+
+Dual-License Scope Notice
+-------------------------
+1. Software, Interval Cores, Scripts, and Machine-Readable Certificates (`Apache-2.0`):
+   The Apache License, Version 2.0 (`LICENSE-CODE`) governs all software,
+   Python verification and packaging scripts (`experiments/scripts/*.py`,
+   `paper3/scripts/*.py`), C99/header interval-arithmetic cores
+   (`experiments/scripts/*.c`, `experiments/scripts/*.h`), shell runners
+   (`paper3/scripts/reproduce_all.sh`), and machine-readable JSON verification
+   and SSOT certificates (`structures/certificates/*.json`,
+   `experiments/results/*.json`, `paper3/generated/ssot_constants.json`, and
+   `paper3/supplement/A1_macro_history.json`).
+
+2. Manuscript, Figures, and Companion Markdown Documentation (`CC-BY-4.0`):
+   The Creative Commons Attribution 4.0 International Public License
+   (`LICENSE-PAPER`) governs the mathematical manuscript, bibliography,
+   vector/raster figures, and companion proof, specification, and reproducibility
+   Markdown documents (`paper3/main.tex`, `paper3/main.pdf`, `paper3/main.bbl`,
+   `paper3/references.bib`, `paper3/generated/pub_macros.tex`, `paper3/figures/*`,
+   `paper3/README.md`, `paper3/supplement/*.md`,
+   `docs/proofs/*.md`, and `docs/specs/*.md`).

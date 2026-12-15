@@ -1,0 +1,159 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{afm2013}
+Emilio Acerbi, Nicola Fusco, and Massimiliano Morini, \emph{Minimality via
+  second variation for a nonlocal isoperimetric problem}, Communications in
+  Mathematical Physics \textbf{322} (2013), no.~2, 515--557, arXiv:1211.0164.
+
+\bibitem{adn1964}
+Shmuel Agmon, Avron Douglis, and Louis Nirenberg, \emph{Estimates near the
+  boundary for solutions of elliptic partial differential equations satisfying
+  general boundary conditions. {II}}, Communications on Pure and Applied
+  Mathematics \textbf{17} (1964), no.~1, 35--92.
+
+\bibitem{almgren1976}
+Frederick~J. Almgren, Jr., \emph{Existence and regularity almost everywhere of
+  solutions to elliptic variational problems with constraints}, vol.~4, Memoirs
+  of the American Mathematical Society, no. 165, American Mathematical Society,
+  Providence, RI, 1976.
+
+\bibitem{carstensengedicke2014}
+Carsten Carstensen and Joscha Gedicke, \emph{Guaranteed lower bounds for
+  eigenvalues}, Mathematics of Computation \textbf{83} (2014), no.~290,
+  2605--2629.
+
+\bibitem{clm2016}
+Marco Cicalese, Gian~Paolo Leonardi, and Francesco Maggi, \emph{Improved
+  convergence theorems for bubble clusters. {I}. {T}he planar case}, Indiana
+  University Mathematics Journal \textbf{65} (2016), no.~6, 1979--2050,
+  arXiv:1409.6652.
+
+\bibitem{clm2017}
+\bysame, \emph{Sharp stability inequalities for planar double bubbles},
+  Interfaces and Free Boundaries \textbf{19} (2017), no.~3, 305--350,
+  arXiv:1211.3698.
+
+\bibitem{ces2022}
+Maria Colombo, Nick Edelen, and Luca Spolaor, \emph{The singular set of minimal
+  surfaces near polyhedral cones}, Journal of Differential Geometry
+  \textbf{120} (2022), no.~3, 411--503, arXiv:1709.09957.
+
+\bibitem{cristoferi2018}
+Riccardo Cristoferi, \emph{A second order local minimality criterion for the
+  triple junction singularity of the {Mumford--Shah} functional}, ESAIM:
+  Control, Optimisation and Calculus of Variations \textbf{24} (2018), no.~1,
+  401--435, arXiv:1604.04143.
+
+\bibitem{david2009}
+Guy David, \emph{H{\"o}lder regularity of two-dimensional almost-minimal sets
+  in {$\mathbb{R}^n$}}, Annales de la Facult{\'e} des Sciences de Toulouse:
+  Math{\'e}matiques \textbf{18} (2009), no.~1, 65--246.
+
+\bibitem{david2010}
+\bysame, \emph{{$C^{1+\alpha}$}-regularity for two-dimensional almost-minimal
+  sets in {$\mathbb{R}^n$}}, The Journal of Geometric Analysis \textbf{20}
+  (2010), no.~4, 837--954.
+
+\bibitem{gilbarg_trudinger2001}
+David Gilbarg and Neil~S. Trudinger, \emph{Elliptic partial differential
+  equations of second order}, Classics in Mathematics, Springer-Verlag, Berlin,
+  2001.
+
+\bibitem{grisvard1985}
+Pierre Grisvard, \emph{Elliptic problems in nonsmooth domains}, Monographs and
+  Studies in Mathematics, vol.~24, Pitman, Boston, 1985, Reprinted in Classics
+  in Applied Mathematics, vol.~69, SIAM, Philadelphia, 2011.
+
+\bibitem{hmrr2002}
+Michael Hutchings, Frank Morgan, Manuel Ritor{\'e}, and Antonio Ros,
+  \emph{Proof of the double bubble conjecture}, Annals of Mathematics
+  \textbf{155} (2002), no.~2, 459--489.
+
+\bibitem{jeong2026b}
+Mingyu Jeong, \emph{Certified multi-cell {Laguerre} local optimality,
+  kernel-checked universal-cover rigidity, and point-defect spectroscopy of the
+  {Weaire--Phelan} ({A15}) foam}, 2026, Project Kelvin, Paper~2 preprint
+  (Zenodo DOI \texttt{10.5281/zenodo.24779921}).
+
+\bibitem{jeong2026a}
+\bysame, \emph{Certified periodic piecewise-linear foam upper bounds, a
+  stress-free primitive 12-cell non-{TCP} {Kelvin} counterexample, and
+  kernel-checked combinatorial {$Z_{13}$} halo obstructions}, 2026, Project
+  Kelvin, Paper~1 preprint (concept DOI \texttt{10.5281/zenodo.24756007};
+  version \texttt{v1.1.0} DOI \texttt{10.5281/zenodo.24779895}).
+
+\bibitem{kns1978}
+David Kinderlehrer, Louis Nirenberg, and Joel Spruck, \emph{Regularity in
+  elliptic free boundary problems {I}}, Journal d'Analyse Math{\'e}matique
+  \textbf{34} (1978), 86--119.
+
+\bibitem{kusner_sullivan1996}
+Rob Kusner and John~M. Sullivan, \emph{Comparing the {Weaire--Phelan}
+  equal-volume foam to {Kelvin}'s foam}, Forma \textbf{11} (1996), no.~3,
+  233--242, Reprinted in \emph{The Kelvin Problem: Foam Structures of Minimal
+  Surface Area}, ed.\ D.~Weaire, Taylor \& Francis, London, 1996, pp.~71--80.
+
+\bibitem{lawlor_morgan1994}
+Gary Lawlor and Frank Morgan, \emph{Paired calibrations applied to soap films,
+  immiscible fluids, and surfaces or networks minimizing other norms}, Pacific
+  Journal of Mathematics \textbf{166} (1994), no.~1, 55--83.
+
+\bibitem{lm2017}
+Gian~Paolo Leonardi and Francesco Maggi, \emph{Improved convergence theorems
+  for bubble clusters. {II}. {T}he three-dimensional case}, Indiana University
+  Mathematics Journal \textbf{66} (2017), no.~2, 559--608, arXiv:1505.06709.
+
+\bibitem{liu2015}
+Xuefeng Liu, \emph{A framework of verified eigenvalue bounds for self-adjoint
+  differential operators}, Applied Mathematics and Computation \textbf{267}
+  (2015), 341--355.
+
+\bibitem{liuoishi2013}
+Xuefeng Liu and Shin'ichi Oishi, \emph{Verified eigenvalue evaluation for the
+  {Laplacian} over polygonal domains of arbitrary shape}, SIAM Journal on
+  Numerical Analysis \textbf{51} (2013), no.~3, 1634--1654.
+
+\bibitem{maggi2012}
+Francesco Maggi, \emph{Sets of finite perimeter and geometric variational
+  problems: An introduction to geometric measure theory}, Cambridge Studies in
+  Advanced Mathematics, vol. 135, Cambridge University Press, Cambridge, 2012.
+
+\bibitem{npt2025}
+Matteo Novaga, Emanuele Paolini, and Vincenzo~Maria Tortorelli, \emph{Locally
+  isoperimetric partitions}, Transactions of the American Mathematical Society
+  \textbf{378} (2025), no.~4, 2517--2548, arXiv:2312.13709.
+
+\bibitem{sullivan_morgan1996}
+John~M. Sullivan and Frank Morgan, \emph{Open problems in soap bubble
+  geometry}, International Journal of Mathematics \textbf{7} (1996), no.~6,
+  833--842.
+
+\bibitem{taylor1976}
+Jean~E. Taylor, \emph{The structure of singularities in soap-bubble-like and
+  soap-film-like minimal surfaces}, Annals of Mathematics \textbf{103} (1976),
+  no.~3, 489--539.
+
+\bibitem{kelvin1887}
+William Thomson, \emph{{LXIII}. {O}n the division of space with minimum
+  partitional area}, The London, Edinburgh, and Dublin Philosophical Magazine
+  and Journal of Science \textbf{24} (1887), no.~151, 503--514, Author also
+  known as Lord Kelvin.
+
+\bibitem{weaire_phelan1994}
+Denis Weaire and Robert Phelan, \emph{A counter-example to {Kelvin}'s
+  conjecture on minimal surfaces}, Philosophical Magazine Letters \textbf{69}
+  (1994), no.~2, 107--110.
+
+\bibitem{white1994}
+Brian White, \emph{A strong minimax property of nondegenerate minimal
+  submanifolds}, Journal f{\"u}r die reine und angewandte Mathematik
+  \textbf{457} (1994), 203--218.
+
+\end{thebibliography}

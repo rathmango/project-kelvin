@@ -1,0 +1,87 @@
+{
+  "title": "A Computer-Assisted Proof of Existence and Quantitative Local Minimality of the Weaire\u2013Phelan Foam with Fixed Period",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Archival release (<code>v1.0.0</code>, DOI <code>10.5281/zenodo.25240201</code>) for <strong>Project Kelvin \u2014 Paper 3</strong>: <em>A Computer-Assisted Proof of Existence and Quantitative Local Minimality of the Weaire\u2013Phelan Foam with Fixed Period</em>.</p><p>Since Weaire and Phelan&rsquo;s 1994 numerical discovery of a cubic eight-cell partition with smaller interfacial area than Kelvin&rsquo;s body-centered cubic foam, both the rigorous existence of the curved Weaire\u2013Phelan Plateau equilibrium and its local area minimality among volume-preserving competitors have remained open. On the fixed cubic three-torus <strong>T</strong><sup>3</sup> = (<strong>R</strong>/2<strong>Z</strong>)<sup>3</sup>, we give a computer-assisted proof of existence and quantitative <em>L</em><sup>1</sup>(<strong>T</strong><sup>3</sup>) local minimality for this equal-volume eight-chamber foam.</p><p>We first establish the existence and global embeddedness of a <em>Pm</em>-3<em>n</em>-symmetric constant-mean-curvature Plateau equilibrium <em>E</em>* whose certified specific interfacial area lies strictly below that of the curved Kelvin foam, together with symmetry-free coupled-<em>H</em><sup>1</sup> coercivity of its uncut second variation modulo translations. Because non-axisymmetric conical modes at tetrahedral <em>K</em><sub>4</sub> vertices cause curvature blowup on sheets with nonzero leading coefficient and prevent closed-face <em>C</em><sup>2,1</sup> regularity, classical normal-graph stability and improved-convergence theorems do not apply. We overcome this obstruction through a stratified nonlinear deformation gauge for <em>C</em><sup>1,&alpha;</sup> competitors, a global <em>W</em><sup>1,5</sup>(<strong>T</strong><sup>3</sup>) paired calibration, and a two-stage variational selection argument requiring no a priori almost-minimality assumption on <em>E</em>*. These yield a quantitative quadratic <em>L</em><sup>1</sup>(<strong>T</strong><sup>3</sup>) perimeter-deficit bound across all sufficiently close equal-volume finite-perimeter eight-clusters on <strong>T</strong><sup>3</sup>, allowing arbitrary topology changes, with equality if and only if the cluster is a rigid torus translate of <em>E</em>*. All computer-assisted steps rest on reproducible interval-arithmetic certificates over a disclosed trusted computing base; variable-period or supercell stability and global optimality in Kelvin&rsquo;s problem remain open.</p><p><strong>Trusted Computing Base &amp; Archival Assets:</strong> Disclosed TCB components shipped in <code>Paper3_Verification_Certificates_v1.0.0.tar.gz</code> comprise <code>CPython</code> (Python &ge; 3.10), 169-bit <code>mpmath.iv</code> (with 86-bit sparse block-pencil assembly in <code>s21_gate20b_certify_stability.py</code> and 103-bit / 402-bit <code>mpmath.iv</code> in <code>s19a_kelvin_exact_weierstrass_cert.py</code>), exact integer Bareiss determinant/inverse algebra, <code>numpy</code> IEEE-754 binary64 arithmetic with gradual underflow, explicit outward rounding of volume-penalty radii, and exact symmetry checks, C99 Taylor-model headers and cores (<code>dd_iv_core.h</code>, <code>s20v2_t2d_tm.h</code>, <code>s20a1_qd_core.c</code>, <code>s20v2_gate20a2a_iv_core.c</code>, <code>s20v2_coons_fem_iv.c</code>, <code>s20v4_smooth_frame_iv.c</code>; compiled portably under <code>clang -O3 -ffp-contract=off</code> without <code>-march=native</code> in <code>s23_stage2_3_verify.py</code> and <code>s21_stage0_verify.py</code>, and under <code>clang -O3 -ffp-contract=off -march=native</code> without <code>-ffast-math</code> in the existence, spectral-coercivity, and nonlinear-gauge evaluators), IEEE-754 hardware <code>FE_UPWARD</code> congruence\u2013Gershgorin inertia certification (<code>interval_ldlt.c</code> compiled portably under <code>cc -O2 -fno-fast-math</code> without <code>-march=native</code>), and verification harnesses (<code>s23_stage2_3_verify.py</code>, <code>s22_stage1_verify.py</code>, <code>s21_stage0_verify.py</code>, <code>s21_gate20b_certify_stability.py</code>, <code>s21_gate20a2c_certify_contraction.py</code>, <code>s21_gate20a2b_certify_inverse.py</code>, <code>s19a_kelvin_exact_weierstrass_cert.py</code>). Figures embedded in <code>Paper3_WeairePhelan_LocalMinimality_v1.0.0.pdf</code> and <code>Paper3_LaTeX_Source_v1.0.0.tar.gz</code> are byte-reproducible vector PDF files, while companion 300-DPI raster PNG previews (<code>paper3/figures/fig{1..4}_*.png</code>, regenerable via <code>generate_figures.py</code>) are shipped in <code>Paper3_Verification_Certificates_v1.0.0.tar.gz</code>.</p><p>Both A<sub>1g</sub> inverse runs (<code>L2_lam1</code> and <code>H1_coerc</code>) and the three volume-active D<sub>4h</sub> blocks (ranks 2, 2, 1) check that radii are finite and nonnegative. At each rank-one update, every finite penalty-radius addition is rounded outward by applying <code>np.nextafter(s, np.inf)</code> toward positive infinity to every nonzero sum. Zero plus zero stays exactly zero. <code>np.linalg.eigh</code> only proposes an untrusted preconditioner. The <code>FE_UPWARD</code> congruence&ndash;Gershgorin check in <code>interval_ldlt.c</code> certifies inertia, including diagonal interval widths.</p><p><strong>Dual-License Notice:</strong> The manuscript text, documentation, companion proof and specification Markdown documents (<code>docs/proofs/</code> and <code>docs/specs/</code>), vector PDF figures, and 300-DPI PNG figure previews are licensed under <strong>CC-BY-4.0</strong> (<code>LICENSE-PAPER</code>). All verification software, C99/header interval cores, scripts, and JSON certificates (<code>Paper3_Verification_Certificates_v1.0.0.tar.gz</code>) are licensed under <strong>Apache-2.0</strong> (<code>LICENSE-CODE</code> and <code>NOTICE</code>).</p><p><strong>This is a preprint that has not been peer reviewed.</strong></p><p>Curvature grows as r^(\u03bd\u2082\u22122) on four sheets at each of 30 tetrahedral vertices. In ray-pair order (01, 02, 03, 12, 13, 23), the active sectors are 1\u20134. At 24k these are two F1 and two F2 sheets. Sector 5 is F1 with zero leading coefficient and sector 0 is F3. At 6d all four active sheets are F2 and both others are F3. At 16i all six coefficients vanish by symmetry. The active sheets fail closed-face C\u00b2 and C\u00b2,\u00b9 regularity at these corners. F3 is planar throughout.</p><p>Mingyu Jeong selected the problem and goals, designed the research framework and the exploration and verification protocols, made the principal decisions, supervised the agents, checked the certificate gates and reproduction results, and made the final publication decision. Large language model agents developed the mathematical arguments, searched for proofs, implemented the verification code, drafted the manuscript and conducted internal audits in isolated sessions. The author takes responsibility for the work and does not claim to have re-derived the complete proof or reviewed all code line by line. Internal AI audits do not constitute human expert peer review. This work has not been peer reviewed.</p><p>Round 7 remains FAIL (0/2/2). The subsequent TARGETED_PASS covers clean forward recalculation + extracted S23 replay + independent review of changes and affected consumers. No full cold archive replay or exhaustive independent proof or code review of this revision is claimed.</p><p>Round 7 sampled the C99 Taylor-model kernels, the inverse harmonic estimates (bound_nu3_harmonic_iv) and the Stage 2 C43 block. The graded seminorms, tame Neumann lift and C43 G\u00e5rding transfer were checked for consistency with certificates without independent re-derivation. Historical scripts outside the archive were outside that review.</p>",
+  "creators": [
+    {
+      "name": "Jeong, Mingyu",
+      "affiliation": "Independent Researcher, South Korea",
+      "orcid": "0009-0004-7781-2004"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Kelvin problem",
+    "Weaire-Phelan foam",
+    "A15 structure",
+    "soap bubble clusters",
+    "quantitative L1 local minimality",
+    "paired calibrations",
+    "finite-perimeter clusters",
+    "nonlinear local minimality",
+    "second variation coercivity",
+    "tetrahedral singularities",
+    "computer-assisted proof",
+    "interval arithmetic"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24756007",
+      "relation": "continues",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24779921",
+      "relation": "continues",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/rathmango/project-kelvin",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/rathmango/project-kelvin/releases/tag/v3.0.0-paper3",
+      "relation": "isSupplementedBy",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ],
+  "language": "eng",
+  "version": "1.0.0",
+  "notes": "Mingyu Jeong selected the problem and goals, designed the research framework and the exploration and verification protocols, made the principal decisions, supervised the agents, checked the certificate gates and reproduction results, and made the final publication decision. Large language model agents developed the mathematical arguments, searched for proofs, implemented the verification code, drafted the manuscript and conducted internal audits in isolated sessions. The author takes responsibility for the work and does not claim to have re-derived the complete proof or reviewed all code line by line. Internal AI audits do not constitute human expert peer review. This work has not been peer reviewed. Round 7 remains FAIL (0/2/2). The subsequent TARGETED_PASS covers clean forward recalculation + extracted S23 replay + independent review of changes and affected consumers. No full cold archive replay or exhaustive independent proof or code review of this revision is claimed. See the release README for residual sampling limits.",
+  "publication_date": "2026-12-15",
+  "subjects": [
+    {
+      "term": "MSC 2020 49Q05"
+    },
+    {
+      "term": "MSC 2020 49Q20"
+    },
+    {
+      "term": "MSC 2020 53A10"
+    },
+    {
+      "term": "MSC 2020 35J25"
+    },
+    {
+      "term": "MSC 2020 52C17"
+    },
+    {
+      "term": "MSC 2020 65G20"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    },
+    {
+      "id": "apache-2.0"
+    }
+  ]
+}

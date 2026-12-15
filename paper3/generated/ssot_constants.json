@@ -1,0 +1,2204 @@
+{
+  "generator": "paper3/scripts/generate_ssot_macros.py",
+  "rounding_policy": {
+    "lower": "decimal.ROUND_FLOOR",
+    "upper": "decimal.ROUND_CEILING",
+    "exact": "exact integer or defined rational threshold",
+    "diagnostic": "corroboration-only floating-point diagnostic (explicitly non-proof)"
+  },
+  "source_certificates_sha256": {
+    "S19a_kelvin_weierstrass_cert.json": "3e09c7fa0b331d022ba3ed2b8ec903e5875434cb76140e25c36a2b3b357b4525",
+    "S20v2_A1_exact_expansion_identity.json": "68aad6a5938164dc2cee1541232a51c84c77acb8e7f582293d92ee2e79ef699f",
+    "S20v2_gate20a2a_surrogate_certificate.json": "681ac5e6bad58eac8e661856a5c62cb0e225b812190798714a24d6882c8044c8",
+    "S20v4_gate20a2a_supplement_certificate.json": "439556aed39f7e3cd3c329b7091d7957bfc557da56eea8d5f14807eca78cb5e9",
+    "S21_gate20a2b_inverse_certificate.json": "6a0ab989cbfb2502195b46599680c7bfb6b05feda18a84c434996892e575794e",
+    "S21_gate20a2c_theorem20a_certificate.json": "6534451118eaaffa5b25e36e89b63006903733ba2e9d5af2593ac82ff217e6c0",
+    "S21_gate20b_theorem20b_certificate.json": "1c975d9262763d9d2d1de270c01fcaa8fdd95b25a7e08a82c2202a312cc02023",
+    "S21_stage0_certificate.json": "1409efbc1c5c2696d1d90757fea3cccf4f5b8cee9536498fd9d5adfe4883fd57",
+    "S22_stage1_certificate.json": "d076742c7666a9bf73374f9755df0d897e997af14e569a79781afd3ad6343125",
+    "S23_stage2_3_certificate.json": "23597a6138bcfd6258aadcb377b58fa5687f60a78e0c7c20548e9079140eb130"
+  },
+  "macro_count": 218,
+  "constants": {
+    "PubConstNumCells": {
+      "macro": "\\PubConstNumCells",
+      "name": "PubConstNumCells",
+      "value_tex": "8",
+      "direction": "exact",
+      "raw_value": "8",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.n_cells_T3",
+      "description": "Number of equal-volume chambers in the periodic A15 fundamental torus"
+    },
+    "PubConstNumFaces": {
+      "macro": "\\PubConstNumFaces",
+      "name": "PubConstNumFaces",
+      "value_tex": "54",
+      "direction": "exact",
+      "raw_value": "54",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.n_faces_T3",
+      "description": "Number of smooth open CMC faces on T^3"
+    },
+    "PubConstNumEdges": {
+      "macro": "\\PubConstNumEdges",
+      "name": "PubConstNumEdges",
+      "value_tex": "92",
+      "direction": "exact",
+      "raw_value": "92",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "gate_s22_b_interval_geometry_true_sigma_star.B2_edge_chord_transversality.n_edges_T3",
+      "description": "Number of smooth open 120-degree triple-junction curves on T^3"
+    },
+    "PubConstNumVerts": {
+      "macro": "\\PubConstNumVerts",
+      "name": "PubConstNumVerts",
+      "value_tex": "46",
+      "direction": "exact",
+      "raw_value": "46",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "diffeo_frame_geometry",
+      "description": "Number of tetrahedral K_4 vertices on T^3 (24 + 16 + 6)"
+    },
+    "PubConstNumPatches": {
+      "macro": "\\PubConstNumPatches",
+      "name": "PubConstNumPatches",
+      "value_tex": "120",
+      "direction": "exact",
+      "raw_value": "120",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "gate_s22_d_intact_T3_nonlinear_crosscheck.n_patches_T3",
+      "description": "Number of fundamental Coons patches stamped onto T^3"
+    },
+    "PubConstNumTriangles": {
+      "macro": "\\PubConstNumTriangles",
+      "name": "PubConstNumTriangles",
+      "value_tex": "61{,}440",
+      "direction": "exact",
+      "raw_value": "61440",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.n_triangles_T3",
+      "description": "Total finite-element triangles on intact T^3"
+    },
+    "PubConstNumCoupledDofs": {
+      "macro": "\\PubConstNumCoupledDofs",
+      "name": "PubConstNumCoupledDofs",
+      "value_tex": "93{,}056",
+      "direction": "exact",
+      "raw_value": "93056",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.n_coupled_dofs_T3",
+      "description": "Total coupled Crouzeix-Raviart DOFs on intact T^3"
+    },
+    "PubConstActiveVolConstraints": {
+      "macro": "\\PubConstActiveVolConstraints",
+      "name": "PubConstActiveVolConstraints",
+      "value_tex": "7",
+      "direction": "exact",
+      "raw_value": "7",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.total_vol_constraints_active",
+      "description": "Number of independent zero-sum cell-volume constraints"
+    },
+    "PubConstTotalNegPivots": {
+      "macro": "\\PubConstTotalNegPivots",
+      "name": "PubConstTotalNegPivots",
+      "value_tex": "3",
+      "direction": "exact",
+      "raw_value": "3",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.total_neg_pivots_T3",
+      "description": "Total certified negative pivots below spectral threshold on T^3"
+    },
+    "PubConstScellLo": {
+      "macro": "\\PubConstScellLo",
+      "name": "PubConstScellLo",
+      "value_tex": "5.2883379919352449",
+      "direction": "lower",
+      "raw_value": "5.28833799193524490975607",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.S_cell_star.lo",
+      "description": "Certified curved Weaire-Phelan specific cell area lower bound (16 decimals, floor)"
+    },
+    "PubConstScellHi": {
+      "macro": "\\PubConstScellHi",
+      "name": "PubConstScellHi",
+      "value_tex": "5.2883399942349649",
+      "direction": "upper",
+      "raw_value": "5.28833999423496481438714",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.S_cell_star.hi",
+      "description": "Certified curved Weaire-Phelan specific cell area upper bound (16 decimals, ceiling)"
+    },
+    "PubConstScellLoTen": {
+      "macro": "\\PubConstScellLoTen",
+      "name": "PubConstScellLoTen",
+      "value_tex": "5.2883379919",
+      "direction": "lower",
+      "raw_value": "5.28833799193524490975607",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.S_cell_star.lo",
+      "description": "Certified curved Weaire-Phelan specific cell area lower bound (10 decimals, floor)"
+    },
+    "PubConstScellHiTen": {
+      "macro": "\\PubConstScellHiTen",
+      "name": "PubConstScellHiTen",
+      "value_tex": "5.2883399943",
+      "direction": "upper",
+      "raw_value": "5.28833999423496481438714",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.S_cell_star.hi",
+      "description": "Certified curved Weaire-Phelan specific cell area upper bound (10 decimals, ceiling)"
+    },
+    "PubConstScellWidthSciHi": {
+      "macro": "\\PubConstScellWidthSciHi",
+      "name": "PubConstScellWidthSciHi",
+      "value_tex": "2.0023 \\times 10^{-6}",
+      "direction": "upper",
+      "raw_value": "0.00000200229971990463107",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.S_cell_star.width_ub",
+      "description": "Certified interval width upper bound for S_cell^*"
+    },
+    "PubConstATorusLo": {
+      "macro": "\\PubConstATorusLo",
+      "name": "PubConstATorusLo",
+      "value_tex": "21.1533519677409796",
+      "direction": "lower",
+      "raw_value": "21.15335196774097963902428",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "4 * theorem_20a_observables.S_cell_star.lo",
+      "description": "Certified total torus interfacial area lower bound A(Sigma^*) = 4 S_cell^*"
+    },
+    "PubConstATorusHi": {
+      "macro": "\\PubConstATorusHi",
+      "name": "PubConstATorusHi",
+      "value_tex": "21.1533599769398593",
+      "direction": "upper",
+      "raw_value": "21.15335997693985925754856",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "4 * theorem_20a_observables.S_cell_star.hi",
+      "description": "Certified total torus interfacial area upper bound A(Sigma^*) = 4 S_cell^*"
+    },
+    "PubConstATorusLoEight": {
+      "macro": "\\PubConstATorusLoEight",
+      "name": "PubConstATorusLoEight",
+      "value_tex": "21.15335196",
+      "direction": "lower",
+      "raw_value": "21.15335196774097963902428",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "4 * theorem_20a_observables.S_cell_star.lo",
+      "description": "Certified total torus interfacial area lower bound (8 decimals, floor)"
+    },
+    "PubConstATorusHiEight": {
+      "macro": "\\PubConstATorusHiEight",
+      "name": "PubConstATorusHiEight",
+      "value_tex": "21.15335998",
+      "direction": "upper",
+      "raw_value": "21.15335997693985925754856",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "4 * theorem_20a_observables.S_cell_star.hi",
+      "description": "Certified total torus interfacial area upper bound (8 decimals, ceiling)"
+    },
+    "PubConstSKelvinLo": {
+      "macro": "\\PubConstSKelvinLo",
+      "name": "PubConstSKelvinLo",
+      "value_tex": "5.3062760200523831",
+      "direction": "lower",
+      "raw_value": "5.30627602005238312389915",
+      "source_certificate": "S19a_kelvin_weierstrass_cert.json",
+      "json_path": "gate_19A_1.S_cell_iv[0]",
+      "description": "Certified curved BCC Kelvin cell area lower bound (16 decimals, floor)"
+    },
+    "PubConstSKelvinHi": {
+      "macro": "\\PubConstSKelvinHi",
+      "name": "PubConstSKelvinHi",
+      "value_tex": "5.3062760200568043",
+      "direction": "upper",
+      "raw_value": "5.30627602005680429263751",
+      "source_certificate": "S19a_kelvin_weierstrass_cert.json",
+      "json_path": "gate_19A_1.S_cell_iv[1]",
+      "description": "Certified curved BCC Kelvin cell area upper bound (16 decimals, ceiling)"
+    },
+    "PubConstSKelvinLoTen": {
+      "macro": "\\PubConstSKelvinLoTen",
+      "name": "PubConstSKelvinLoTen",
+      "value_tex": "5.3062760200",
+      "direction": "lower",
+      "raw_value": "5.30627602005238312389915",
+      "source_certificate": "S19a_kelvin_weierstrass_cert.json",
+      "json_path": "gate_19A_1.S_cell_iv[0]",
+      "description": "Certified curved BCC Kelvin cell area lower bound (10 decimals, floor)"
+    },
+    "PubConstSKelvinHiTen": {
+      "macro": "\\PubConstSKelvinHiTen",
+      "name": "PubConstSKelvinHiTen",
+      "value_tex": "5.3062760201",
+      "direction": "upper",
+      "raw_value": "5.30627602005680429263751",
+      "source_certificate": "S19a_kelvin_weierstrass_cert.json",
+      "json_path": "gate_19A_1.S_cell_iv[1]",
+      "description": "Certified curved BCC Kelvin cell area upper bound (10 decimals, ceiling)"
+    },
+    "PubConstSKelvinSepLo": {
+      "macro": "\\PubConstSKelvinSepLo",
+      "name": "PubConstSKelvinSepLo",
+      "value_tex": "0.01793602",
+      "direction": "lower",
+      "raw_value": "0.01793602581741830951201",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.S_cell_star.separation_below_kelvin_lb",
+      "description": "Certified strict area reduction S_Kelvin^* - S_cell^* lower bound (floor)"
+    },
+    "PubConstDpStarLo": {
+      "macro": "\\PubConstDpStarLo",
+      "name": "PubConstDpStarLo",
+      "value_tex": "0.1662020056529370",
+      "direction": "lower",
+      "raw_value": "0.16620200565293700476",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.dp_star.lo",
+      "description": "Certified Z_12-to-Z_14 equilibrium pressure jump Delta p^* lower bound"
+    },
+    "PubConstDpStarHi": {
+      "macro": "\\PubConstDpStarHi",
+      "name": "PubConstDpStarHi",
+      "value_tex": "0.1662020061322825",
+      "direction": "upper",
+      "raw_value": "0.16620200613228241537",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.dp_star.hi",
+      "description": "Certified Z_12-to-Z_14 equilibrium pressure jump Delta p^* upper bound"
+    },
+    "PubConstDpStarLoTen": {
+      "macro": "\\PubConstDpStarLoTen",
+      "name": "PubConstDpStarLoTen",
+      "value_tex": "0.1662020056",
+      "direction": "lower",
+      "raw_value": "0.16620200565293700476",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.dp_star.lo",
+      "description": "Certified equilibrium pressure jump lower bound (10 decimals, floor)"
+    },
+    "PubConstDpStarHiTen": {
+      "macro": "\\PubConstDpStarHiTen",
+      "name": "PubConstDpStarHiTen",
+      "value_tex": "0.1662020062",
+      "direction": "upper",
+      "raw_value": "0.16620200613228241537",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.dp_star.hi",
+      "description": "Certified equilibrium pressure jump upper bound (10 decimals, ceiling)"
+    },
+    "PubConstQThreeWHi": {
+      "macro": "\\PubConstQThreeWHi",
+      "name": "PubConstQThreeWHi",
+      "value_tex": "0.833472",
+      "direction": "upper",
+      "raw_value": "0.8334716743503435",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.q3_W_ub",
+      "description": "Two-norm Kondratiev Newton-Kantorovich contraction factor upper bound q_{3,W}"
+    },
+    "PubConstRThreeSciHi": {
+      "macro": "\\PubConstRThreeSciHi",
+      "name": "PubConstRThreeSciHi",
+      "value_tex": "2.3968 \\times 10^{-8}",
+      "direction": "upper",
+      "raw_value": "2.396727053010427E-8",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.r3_ub",
+      "description": "Two-norm Kondratiev contraction ball radius r_3 upper bound"
+    },
+    "PubConstEtaFourSciHi": {
+      "macro": "\\PubConstEtaFourSciHi",
+      "name": "PubConstEtaFourSciHi",
+      "value_tex": "7.1257 \\times 10^{-3}",
+      "direction": "upper",
+      "raw_value": "0.007125676696036226",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.eta4_high_ub",
+      "description": "Higher-regularity contraction parameter eta_{4,high} upper bound"
+    },
+    "PubConstRFourSciHi": {
+      "macro": "\\PubConstRFourSciHi",
+      "name": "PubConstRFourSciHi",
+      "value_tex": "2.5788 \\times 10^{-3}",
+      "direction": "upper",
+      "raw_value": "0.0025787949909308176",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.R4_ub",
+      "description": "Higher-regularity ball radius R_4 upper bound"
+    },
+    "PubConstMZeroThreeSixHi": {
+      "macro": "\\PubConstMZeroThreeSixHi",
+      "name": "PubConstMZeroThreeSixHi",
+      "value_tex": "0.2699705403",
+      "direction": "upper",
+      "raw_value": "0.26997054029561063",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.true_corner_constants.M036_star_ub",
+      "description": "Certified weighted Hessian bound r_{2D}^{0.36} ||D^2 h_f^*||_F <= M_{0.36}^*"
+    },
+    "PubConstLambdaOneAOnegLo": {
+      "macro": "\\PubConstLambdaOneAOnegLo",
+      "name": "PubConstLambdaOneAOnegLo",
+      "value_tex": "27",
+      "direction": "lower",
+      "raw_value": "27.0",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "a1g_coercivity_fe_upward.lambda_1_cert_lb",
+      "description": "Certified A_{1g} volume-constrained L^2 spectral gap lower bound lambda_{1,A1g}"
+    },
+    "PubConstAlphaOneAOnegLo": {
+      "macro": "\\PubConstAlphaOneAOnegLo",
+      "name": "PubConstAlphaOneAOnegLo",
+      "value_tex": "0.805",
+      "direction": "lower",
+      "raw_value": "0.805",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "a1g_coercivity_fe_upward.alpha_1_cert_lb",
+      "description": "Certified A_{1g} volume-constrained H^1 coercivity lower bound alpha_{1,A1g}"
+    },
+    "PubConstYZeroThreeSciHi": {
+      "macro": "\\PubConstYZeroThreeSciHi",
+      "name": "PubConstYZeroThreeSciHi",
+      "value_tex": "1.9219 \\times 10^{-12}",
+      "direction": "upper",
+      "raw_value": "1.921847991032911E-12",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.Y0_3_ub",
+      "description": "Surrogate residual Y_0^{(3)} upper bound in Y_3"
+    },
+    "PubConstYZeroFourSciHi": {
+      "macro": "\\PubConstYZeroFourSciHi",
+      "name": "PubConstYZeroFourSciHi",
+      "value_tex": "9.5382 \\times 10^{-11}",
+      "direction": "upper",
+      "raw_value": "9.538165392930574E-11",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.Y0_4_ub",
+      "description": "Surrogate residual Y_0^{(4)} upper bound in Y_4"
+    },
+    "PubConstKThreeWHi": {
+      "macro": "\\PubConstKThreeWHi",
+      "name": "PubConstKThreeWHi",
+      "value_tex": "18945.36",
+      "direction": "upper",
+      "raw_value": "18945.35521728214",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.K3_W_ub",
+      "description": "Certified linearized A_{1g} inverse operator norm K_{3,W} upper bound"
+    },
+    "PubConstKFourHighHi": {
+      "macro": "\\PubConstKFourHighHi",
+      "name": "PubConstKFourHighHi",
+      "value_tex": "27.307",
+      "direction": "upper",
+      "raw_value": "27.306799458938816",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.K4_high_ub",
+      "description": "Graded Garding high-order homogeneous inverse factor K_{4,high} upper bound"
+    },
+    "PubConstKFourHighDirHi": {
+      "macro": "\\PubConstKFourHighDirHi",
+      "name": "PubConstKFourHighDirHi",
+      "value_tex": "1976249.26",
+      "direction": "upper",
+      "raw_value": "1976249.254321339",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.K4_high_with_dir_ub",
+      "description": "Graded Garding high-order Dirichlet-lift inverse factor K_{4,high,dir} upper bound"
+    },
+    "PubConstKFourMidHi": {
+      "macro": "\\PubConstKFourMidHi",
+      "name": "PubConstKFourMidHi",
+      "value_tex": "267313.88",
+      "direction": "upper",
+      "raw_value": "267313.87201472785",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.K4_mid_ub",
+      "description": "Graded Garding intermediate Y_3 factor K_{4,mid} upper bound"
+    },
+    "PubConstCFourThreeHi": {
+      "macro": "\\PubConstCFourThreeHi",
+      "name": "PubConstCFourThreeHi",
+      "value_tex": "98829.09",
+      "direction": "upper",
+      "raw_value": "98829.0875313695",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.C43_ub",
+      "description": "Graded Garding X_{3,W}-to-X_{4,W} lower-order coupling constant C_{4,3} upper bound"
+    },
+    "PubConstRFourDFiveDhUb": {
+      "macro": "\\PubConstRFourDFiveDhUb",
+      "name": "PubConstRFourDFiveDhUb",
+      "value_tex": "5.0008 \\times 10^{-5}",
+      "direction": "upper",
+      "raw_value": "0.00005000775724926631",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.r4_D5_dh_ub",
+      "description": "Piecewise-ring W^{5,infty} smooth-frame difference bound sup_{[2e-4, 0.065]} r^4 |D^5 delta_h|_F"
+    },
+    "PubConstEFrameFourTopUb": {
+      "macro": "\\PubConstEFrameFourTopUb",
+      "name": "PubConstEFrameFourTopUb",
+      "value_tex": "4.5162 \\times 10^{-10}",
+      "direction": "upper",
+      "raw_value": "4.5161869171974524E-10",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.e_4_ub",
+      "description": "Top-order X_{4,W} -> X_{4,W} tame coefficient e_4 of smooth-frame operator E_frame"
+    },
+    "PubConstEFrameFourThreeUb": {
+      "macro": "\\PubConstEFrameFourThreeUb",
+      "name": "PubConstEFrameFourThreeUb",
+      "value_tex": "0.5275",
+      "direction": "upper",
+      "raw_value": "0.5274519992879056",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.e_43_ub",
+      "description": "Lower-order X_{3,W} -> X_{4,W} tame Leibniz coefficient e_{4,3} of smooth-frame operator E_frame"
+    },
+    "PubConstARNdUb": {
+      "macro": "\\PubConstARNdUb",
+      "name": "PubConstARNdUb",
+      "value_tex": "2.4510 \\times 10^{-12}",
+      "direction": "upper",
+      "raw_value": "2.4509181911831024E-12",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.a_R_nd_ub",
+      "description": "Channel-split non-Dirichlet Y_4 top-order tame coefficient a_{R,nd} of delta R_res"
+    },
+    "PubConstBRNdUb": {
+      "macro": "\\PubConstBRNdUb",
+      "name": "PubConstBRNdUb",
+      "value_tex": "0.0981",
+      "direction": "upper",
+      "raw_value": "0.0980212743655175",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.b_R_nd_ub",
+      "description": "Channel-split non-Dirichlet Y_4 lower-order X_{3,W} tame coefficient b_{R,nd} of delta R_res"
+    },
+    "PubConstARDirUb": {
+      "macro": "\\PubConstARDirUb",
+      "name": "PubConstARDirUb",
+      "value_tex": "6.4847 \\times 10^{-17}",
+      "direction": "upper",
+      "raw_value": "6.484655143646326E-17",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.a_R_dir_ub",
+      "description": "Channel-split Dirichlet Y_{4,dir}(inc48) top-order tame coefficient a_{R,dir} of delta R_res"
+    },
+    "PubConstBRDirUb": {
+      "macro": "\\PubConstBRDirUb",
+      "name": "PubConstBRDirUb",
+      "value_tex": "1.0690 \\times 10^{-6}",
+      "direction": "upper",
+      "raw_value": "0.000001068996430220329",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.b_R_dir_ub",
+      "description": "Channel-split Dirichlet Y_{4,dir}(inc48) lower-order X_{3,W} tame coefficient b_{R,dir} of delta R_res"
+    },
+    "PubConstATNeumannLiftUb": {
+      "macro": "\\PubConstATNeumannLiftUb",
+      "name": "PubConstATNeumannLiftUb",
+      "value_tex": "1.9508 \\times 10^{-10}",
+      "direction": "upper",
+      "raw_value": "1.9507968042046682E-10",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.a_T_neumann_lift_ub",
+      "description": "Two-level tame Neumann series X_{4,W} contraction rate a_T = (K_{4,high}^0 a_{R,nd} + K_{4,dir}^0 a_{R,dir})/(1 - e_4)"
+    },
+    "PubConstDConjFourLb": {
+      "macro": "\\PubConstDConjFourLb",
+      "name": "PubConstDConjFourLb",
+      "value_tex": "0.999999999",
+      "direction": "lower",
+      "raw_value": "0.9999999993533015",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.d_conj_4_lb",
+      "description": "Stage-2 conjugate Garding absorption denominator lower bound d = 1 - e_4 - K_{4,high}^0 a_{R,nd} - K_{4,dir}^0 a_{R,dir}"
+    },
+    "PubConstKFourHighRawUb": {
+      "macro": "\\PubConstKFourHighRawUb",
+      "name": "PubConstKFourHighRawUb",
+      "value_tex": "27.307",
+      "direction": "upper",
+      "raw_value": "27.30679944127955",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.K4_high_hom_raw_ub",
+      "description": "Frozen-L_0 homogeneous Stage-2 high-order Garding factor K_{4,high,raw} upper bound"
+    },
+    "PubConstKFourHighDirRawUb": {
+      "macro": "\\PubConstKFourHighDirRawUb",
+      "name": "PubConstKFourHighDirRawUb",
+      "value_tex": "1976249.26",
+      "direction": "upper",
+      "raw_value": "1976249.2530433019",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.K4_high_dir_raw_ub",
+      "description": "Frozen-L_0 Dirichlet-lift Stage-2 high-order Garding factor K_{4,high,dir,raw} upper bound"
+    },
+    "PubConstKFourMidRawUb": {
+      "macro": "\\PubConstKFourMidRawUb",
+      "name": "PubConstKFourMidRawUb",
+      "value_tex": "267313.88",
+      "direction": "upper",
+      "raw_value": "267313.8718418564",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.K4_mid_raw_ub",
+      "description": "Frozen-L_0 Stage-2 intermediate Y_3 Garding factor K_{4,mid,raw} upper bound"
+    },
+    "PubConstCFourThreeRawUb": {
+      "macro": "\\PubConstCFourThreeRawUb",
+      "name": "PubConstCFourThreeRawUb",
+      "value_tex": "98574.15",
+      "direction": "upper",
+      "raw_value": "98574.14386071103",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.C43_raw_ub",
+      "description": "Frozen-L_0 Stage-2 X_{3,W}-to-X_{4,W} coupling constant C_{4,3,raw} upper bound"
+    },
+    "PubConstCFourThreeDeltaUb": {
+      "macro": "\\PubConstCFourThreeDeltaUb",
+      "name": "PubConstCFourThreeDeltaUb",
+      "value_tex": "254.95",
+      "direction": "upper",
+      "raw_value": "254.9436706584612",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.C43_delta_ub",
+      "description": "Conjugate smooth-frame & residual lower-order increment Delta C_{4,3} upper bound"
+    },
+    "PubConstCFourThreeUb": {
+      "macro": "\\PubConstCFourThreeUb",
+      "name": "PubConstCFourThreeUb",
+      "value_tex": "98829.09",
+      "direction": "upper",
+      "raw_value": "98829.0875313695",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.C43_ub",
+      "description": "Transferred DF(0) Stage-2 X_{3,W}-to-X_{4,W} coupling constant C_{4,3} upper bound"
+    },
+    "PubConstEFiveIncFourEightUb": {
+      "macro": "\\PubConstEFiveIncFourEightUb",
+      "name": "PubConstEFiveIncFourEightUb",
+      "value_tex": "1.685 \\times 10^{-11}",
+      "direction": "upper",
+      "raw_value": "1.6848524576485297E-11",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.e5_inc48_ub",
+      "description": "Certified K=5 edge arclength residual norm sqrt(e_5(inc48)) upper bound"
+    },
+    "PubConstEFourAngFourEightUb": {
+      "macro": "\\PubConstEFourAngFourEightUb",
+      "name": "PubConstEFourAngFourEightUb",
+      "value_tex": "1.899 \\times 10^{-11}",
+      "direction": "upper",
+      "raw_value": "1.8986303699487483E-11",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.e4_ang48_ub",
+      "description": "Certified K=5 edge arclength residual norm sqrt(e_4(ang48)) upper bound"
+    },
+    "PubConstRIntJThreeFOneUb": {
+      "macro": "\\PubConstRIntJThreeFOneUb",
+      "name": "PubConstRIntJThreeFOneUb",
+      "value_tex": "9.607 \\times 10^{-4}",
+      "direction": "upper",
+      "raw_value": "0.0009606387440336142",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.R_int_j3_rho125_f1_ub",
+      "description": "Certified K=5 weighted third-order PDE residual norm ||rho^{1.25} R_0^4 D^3 r_{int,0}||_{L^2(F_1^+)}"
+    },
+    "PubConstRIntJThreeFTwoUb": {
+      "macro": "\\PubConstRIntJThreeFTwoUb",
+      "name": "PubConstRIntJThreeFTwoUb",
+      "value_tex": "6.642 \\times 10^{-5}",
+      "direction": "upper",
+      "raw_value": "0.00006641561174654882",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "stage2_c43_remediation_cert.R_int_j3_rho125_f2_ub",
+      "description": "Certified K=5 weighted third-order PDE residual norm ||rho^{1.25} R_0^4 D^3 r_{int,0}||_{L^2(F_2^+)}"
+    },
+    "PubConstEtaZeroSciHi": {
+      "macro": "\\PubConstEtaZeroSciHi",
+      "name": "PubConstEtaZeroSciHi",
+      "value_tex": "1.6861 \\times 10^{-8}",
+      "direction": "upper",
+      "raw_value": "1.6860336016837474E-8",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.n_F0_inv_X3_ub",
+      "description": "Initial Newton step ||L_0^{-1} F(0)||_{X_{3,W}} upper bound"
+    },
+    "PubConstZEffSciHi": {
+      "macro": "\\PubConstZEffSciHi",
+      "name": "PubConstZEffSciHi",
+      "value_tex": "2.4717 \\times 10^{7}",
+      "direction": "upper",
+      "raw_value": "24716935.46077617",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.L33_eff_K3_ub",
+      "description": "Effective preconditioned quadratic Lipschitz constant Z_eff = L_{33,eff,K3} upper bound"
+    },
+    "PubConstKappaThreeHi": {
+      "macro": "\\PubConstKappaThreeHi",
+      "name": "PubConstKappaThreeHi",
+      "value_tex": "0.591922",
+      "direction": "upper",
+      "raw_value": "0.5919211771610091",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.kappa3_contraction_rate_ub",
+      "description": "Stage-1 Banach contraction rate kappa_3 = 1 - sqrt(1 - q_{3,W}) upper bound"
+    },
+    "PubConstLThreeThreeHi": {
+      "macro": "\\PubConstLThreeThreeHi",
+      "name": "PubConstLThreeThreeHi",
+      "value_tex": "35473.12",
+      "direction": "upper",
+      "raw_value": "35473.112193985005",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "explicit_nonlinear_constants.L33_ub",
+      "description": "Explicit quadratic Lipschitz constant L_{33} upper bound"
+    },
+    "PubConstLTameHi": {
+      "macro": "\\PubConstLTameHi",
+      "name": "PubConstLTameHi",
+      "value_tex": "21775.43",
+      "direction": "upper",
+      "raw_value": "21775.424011844047",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "explicit_nonlinear_constants.L_tame_ub",
+      "description": "Explicit Moser-tame quasilinear constant L_tame upper bound"
+    },
+    "PubConstLThreeThreeFourSciHi": {
+      "macro": "\\PubConstLThreeThreeFourSciHi",
+      "name": "PubConstLThreeThreeFourSciHi",
+      "value_tex": "2.1577 \\times 10^{6}",
+      "direction": "upper",
+      "raw_value": "2157649.945709184",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "explicit_nonlinear_constants.L33_4_ub",
+      "description": "Explicit Y_4 quadratic remainder constant L_{33}^{(4)} upper bound"
+    },
+    "PubConstLQuadFourHi": {
+      "macro": "\\PubConstLQuadFourHi",
+      "name": "PubConstLQuadFourHi",
+      "value_tex": "230574.13",
+      "direction": "upper",
+      "raw_value": "230574.1205348743",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "explicit_nonlinear_constants.L_quad4_ub",
+      "description": "Explicit Y_4 cubic-tame remainder constant L_{quad,4} upper bound"
+    },
+    "PubConstLDirFourHi": {
+      "macro": "\\PubConstLDirFourHi",
+      "name": "PubConstLDirFourHi",
+      "value_tex": "6.6411",
+      "direction": "upper",
+      "raw_value": "6.641046369628597",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "p2g_dirichlet_remainder_cert.L33_4_dir_inc48_ub",
+      "description": "Explicit Y_{4,dir} scalar-jet Dirichlet remainder constant L_{33,dir}^{(4)} upper bound"
+    },
+    "PubConstDDPhiSciHi": {
+      "macro": "\\PubConstDDPhiSciHi",
+      "name": "PubConstDDPhiSciHi",
+      "value_tex": "4.58 \\times 10^{-9}",
+      "direction": "upper",
+      "raw_value": "4.573832109321967E-9",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.diffeo_dDPhi_linf_ub",
+      "description": "Ambient C^{5,1} diffeomorphism Jacobian deviation ||D(Phi - Id)||_{L^infty} upper bound"
+    },
+    "PubConstDDPsiSciHi": {
+      "macro": "\\PubConstDDPsiSciHi",
+      "name": "PubConstDDPsiSciHi",
+      "value_tex": "3.68 \\times 10^{-6}",
+      "direction": "upper",
+      "raw_value": "0.0000036799597010369003",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "two_norm_contraction_closure.hanzawa_dDpsi_linf_ub",
+      "description": "Inner Hanzawa collar shift Jacobian ||D psi||_{L^infty} upper bound"
+    },
+    "PubConstLambdaFourLo": {
+      "macro": "\\PubConstLambdaFourLo",
+      "name": "PubConstLambdaFourLo",
+      "value_tex": "2",
+      "direction": "lower",
+      "raw_value": "2.0",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.mu_cert_lb",
+      "description": "Certified continuum spectral gap lower bound lambda_4 >= 2"
+    },
+    "PubConstLambdaFourDecLo": {
+      "macro": "\\PubConstLambdaFourDecLo",
+      "name": "PubConstLambdaFourDecLo",
+      "value_tex": "2.0000",
+      "direction": "lower",
+      "raw_value": "2.0",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.mu_cert_lb",
+      "description": "Certified continuum spectral gap lower bound (4 decimals)"
+    },
+    "PubConstAlphaGLo": {
+      "macro": "\\PubConstAlphaGLo",
+      "name": "PubConstAlphaGLo",
+      "value_tex": "0.43015529",
+      "direction": "lower",
+      "raw_value": "0.4301552963884236",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.alpha_G_lb",
+      "description": "Global Garding gradient coefficient lower bound alpha_G (floor)"
+    },
+    "PubConstCGHi": {
+      "macro": "\\PubConstCGHi",
+      "name": "PubConstCGHi",
+      "value_tex": "27.589767",
+      "direction": "upper",
+      "raw_value": "27.589766922703614",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.C_G_ub",
+      "description": "Global Garding mass shift upper bound C_G (ceiling)"
+    },
+    "PubConstCZeroLo": {
+      "macro": "\\PubConstCZeroLo",
+      "name": "PubConstCZeroLo",
+      "value_tex": "0.0286579887",
+      "direction": "lower",
+      "raw_value": "0.028657988734884458",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.c0_H1_coercivity_lb",
+      "description": "Explicit coupled-H^1 coercivity constant c_0 lower bound (strictly rounded down)"
+    },
+    "PubConstCNlLo": {
+      "macro": "\\PubConstCNlLo",
+      "name": "PubConstCNlLo",
+      "value_tex": "0.00716449",
+      "direction": "lower",
+      "raw_value": "0.0071644971837211145",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "c0_H1_coercivity_lb / 4",
+      "description": "Explicit nonlinear local minimality H^1 coefficient c_nl = c_0 / 4 lower bound (floor)"
+    },
+    "PubConstMQHi": {
+      "macro": "\\PubConstMQHi",
+      "name": "PubConstMQHi",
+      "value_tex": "36.0753",
+      "direction": "upper",
+      "raw_value": "36.0752581663411",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.M_Q_continuity_ub",
+      "description": "Symmetric bilinear continuity constant M_Q upper bound (4 decimals, ceiling)"
+    },
+    "PubConstMQEightHi": {
+      "macro": "\\PubConstMQEightHi",
+      "name": "PubConstMQEightHi",
+      "value_tex": "36.07525817",
+      "direction": "upper",
+      "raw_value": "36.0752581663411",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.M_Q_continuity_ub",
+      "description": "Symmetric bilinear continuity constant M_Q upper bound (8 decimals, ceiling)"
+    },
+    "PubConstMGradHi": {
+      "macro": "\\PubConstMGradHi",
+      "name": "PubConstMGradHi",
+      "value_tex": "4.5568",
+      "direction": "upper",
+      "raw_value": "4.556754833762596",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.M_grad_ub",
+      "description": "Gradient continuity factor M_grad upper bound (ceiling)"
+    },
+    "PubConstMinGershGapAllLo": {
+      "macro": "\\PubConstMinGershGapAllLo",
+      "name": "PubConstMinGershGapAllLo",
+      "value_tex": "0.99999998",
+      "direction": "lower",
+      "raw_value": "0.9999999855215042",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.min_gershgorin_gap_all_blocks",
+      "description": "Minimum FE_UPWARD Gershgorin diagonal gap across all 8 D_4h blocks (floor)"
+    },
+    "PubConstThinBlockDim": {
+      "macro": "\\PubConstThinBlockDim",
+      "name": "PubConstThinBlockDim",
+      "value_tex": "5{,}472",
+      "direction": "exact",
+      "raw_value": "5472",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.blocks.++-;+.dim",
+      "description": "Block dimension of translation-active symmetry sector (++-;+)"
+    },
+    "PubConstThinBlockGershGapLo": {
+      "macro": "\\PubConstThinBlockGershGapLo",
+      "name": "PubConstThinBlockGershGapLo",
+      "value_tex": "0.99999999",
+      "direction": "lower",
+      "raw_value": "0.999999998314478",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.blocks.++-;+.gershgorin_min_gap",
+      "description": "Certified Gershgorin diagonal gap lower bound in block (++-;+) (8 decimals, floor)"
+    },
+    "PubConstThinBlockGershGapTenLo": {
+      "macro": "\\PubConstThinBlockGershGapTenLo",
+      "name": "PubConstThinBlockGershGapTenLo",
+      "value_tex": "0.9999999983",
+      "direction": "lower",
+      "raw_value": "0.999999998314478",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.blocks.++-;+.gershgorin_min_gap",
+      "description": "Certified Gershgorin diagonal gap lower bound in block (++-;+) (10 decimals, floor)"
+    },
+    "PubConstThinBlockMaxRadSciHi": {
+      "macro": "\\PubConstThinBlockMaxRadSciHi",
+      "name": "PubConstThinBlockMaxRadSciHi",
+      "value_tex": "1.61 \\times 10^{-9}",
+      "direction": "upper",
+      "raw_value": "1.60699959147821E-9",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.blocks.++-;+.gershgorin_max_rad",
+      "description": "Maximum FE_UPWARD Gershgorin off-diagonal row radius upper bound in block (++-;+)"
+    },
+    "PubConstThinBlockLamHHi": {
+      "macro": "\\PubConstThinBlockLamHHi",
+      "name": "PubConstThinBlockLamHHi",
+      "value_tex": "2.0016291183",
+      "direction": "upper",
+      "raw_value": "2.0016291182173513",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.blocks.++-;+.lam_h_tested",
+      "description": "Discrete Crouzeix-Raviart eigenvalue threshold lambda_h tested in block (++-;+)"
+    },
+    "PubConstThinBlockFpEigTwoDiag": {
+      "macro": "\\PubConstThinBlockFpEigTwoDiag",
+      "name": "PubConstThinBlockFpEigTwoDiag",
+      "value_tex": "5.201 \\times 10^{-5}",
+      "direction": "diagnostic",
+      "raw_value": "0.00005200814703145431",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "stability_certification.blocks.++-;+.evals_fp_lowest4[1]",
+      "description": "Diagnostic floating-point 2nd eigenvalue of A_mid in block (++-;+)"
+    },
+    "PubConstCCR": {
+      "macro": "\\PubConstCCR",
+      "name": "PubConstCCR",
+      "value_tex": "0.1893",
+      "direction": "upper",
+      "raw_value": "0.1893",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "Liu (2015) Crouzeix-Raviart constant C_CR <= 0.1893",
+      "description": "Crouzeix-Raviart triangle L^2 interpolation constant upper bound (Liu 2015)"
+    },
+    "PubConstAlphaRemMinLo": {
+      "macro": "\\PubConstAlphaRemMinLo",
+      "name": "PubConstAlphaRemMinLo",
+      "value_tex": "0.397270",
+      "direction": "lower",
+      "raw_value": "0.39727016291040745",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "mesh_and_hardy.alpha_rem_min_lb",
+      "description": "Minimum remaining element gradient weight alpha_{rem,min} lower bound across all 61,440 triangles"
+    },
+    "PubConstKappaMaxSciHi": {
+      "macro": "\\PubConstKappaMaxSciHi",
+      "name": "PubConstKappaMaxSciHi",
+      "value_tex": "4.0695 \\times 10^{-4}",
+      "direction": "upper",
+      "raw_value": "0.0004069480710796887",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "mesh_and_hardy.kappa_max_ub",
+      "description": "Maximum element CR interpolation-to-remainder ratio kappa_max upper bound"
+    },
+    "PubConstEtaCapMaxHi": {
+      "macro": "\\PubConstEtaCapMaxHi",
+      "name": "PubConstEtaCapMaxHi",
+      "value_tex": "0.2179",
+      "direction": "upper",
+      "raw_value": "0.2178994611119571",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "max(mesh_and_hardy.hardy_caps.*.eta_grad_ub)",
+      "description": "Maximum dual-Hardy corner-cap gradient absorption fraction eta_{cap}^{max} upper bound"
+    },
+    "PubConstMuPenExact": {
+      "macro": "\\PubConstMuPenExact",
+      "name": "PubConstMuPenExact",
+      "value_tex": "24",
+      "direction": "exact",
+      "raw_value": "24",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "mu_pen = 24",
+      "description": "Exact volume-penalty parameter mu_pen"
+    },
+    "PubConstTauVolExact": {
+      "macro": "\\PubConstTauVolExact",
+      "name": "PubConstTauVolExact",
+      "value_tex": "0.90",
+      "direction": "exact",
+      "raw_value": "0.90",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "tau_v = 0.90",
+      "description": "Exact Young splitting parameter tau_v in volume-penalty defect"
+    },
+    "PubConstPenGradFracMaxHi": {
+      "macro": "\\PubConstPenGradFracMaxHi",
+      "name": "PubConstPenGradFracMaxHi",
+      "value_tex": "0.040234",
+      "direction": "upper",
+      "raw_value": "0.04023381815855609",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "max(stability_certification.blocks.*.pen_grad_frac_ub)",
+      "description": "Maximum volume-penalty gradient drain fraction eta_{pen,B} upper bound across all 8 blocks"
+    },
+    "PubConstKappaEffMaxSciHi": {
+      "macro": "\\PubConstKappaEffMaxSciHi",
+      "name": "PubConstKappaEffMaxSciHi",
+      "value_tex": "4.2401 \\times 10^{-4}",
+      "direction": "upper",
+      "raw_value": "0.00042400751222438641130296244593595144076918606294280614132193421605262741017740906",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "kappa_max_ub / (1 - max_pen_grad_frac_ub)",
+      "description": "Maximum effective CR spectral denominator constant kappa_{eff,B} upper bound"
+    },
+    "PubConstDeltaMassMaxHi": {
+      "macro": "\\PubConstDeltaMassMaxHi",
+      "name": "PubConstDeltaMassMaxHi",
+      "value_tex": "0.197839",
+      "direction": "upper",
+      "raw_value": "0.19783873956634954",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "max(stability_certification.blocks.*.mass_shift_ub)",
+      "description": "Maximum volume-penalty Jacobian mass shift Delta_{mass,B} upper bound across all 8 blocks"
+    },
+    "PubConstHMinFOneLo": {
+      "macro": "\\PubConstHMinFOneLo",
+      "name": "PubConstHMinFOneLo",
+      "value_tex": "0.291000",
+      "direction": "lower",
+      "raw_value": "0.29100001024908584",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F1.h_min_lb",
+      "description": "Star-shaped support-function lower bound h_min on F1"
+    },
+    "PubConstRMaxFOneHi": {
+      "macro": "\\PubConstRMaxFOneHi",
+      "name": "PubConstRMaxFOneHi",
+      "value_tex": "0.447116",
+      "direction": "upper",
+      "raw_value": "0.44711537077113245",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F1.r_max_ub",
+      "description": "Star-shaped outer radius upper bound r_max on F1"
+    },
+    "PubConstCHatZeroFOneHi": {
+      "macro": "\\PubConstCHatZeroFOneHi",
+      "name": "PubConstCHatZeroFOneHi",
+      "value_tex": "6.913",
+      "direction": "upper",
+      "raw_value": "6.912541841624789",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F1.c0_hat_ub",
+      "description": "Trace L^2 coefficient c0_hat upper bound on F1"
+    },
+    "PubConstCHatOneFOneHi": {
+      "macro": "\\PubConstCHatOneFOneHi",
+      "name": "PubConstCHatOneFOneHi",
+      "value_tex": "1.550",
+      "direction": "upper",
+      "raw_value": "1.5498026759914947",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F1.c1_hat_ub",
+      "description": "Trace mixed L^2-H^1 coefficient c1_hat upper bound on F1"
+    },
+    "PubConstHMinFTwoLo": {
+      "macro": "\\PubConstHMinFTwoLo",
+      "name": "PubConstHMinFTwoLo",
+      "value_tex": "0.235985",
+      "direction": "lower",
+      "raw_value": "0.23598524854915492",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F2.h_min_lb",
+      "description": "Star-shaped support-function lower bound h_min on F2"
+    },
+    "PubConstRMaxFTwoHi": {
+      "macro": "\\PubConstRMaxFTwoHi",
+      "name": "PubConstRMaxFTwoHi",
+      "value_tex": "0.385355",
+      "direction": "upper",
+      "raw_value": "0.38535464556217086",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F2.r_max_ub",
+      "description": "Star-shaped outer radius upper bound r_max on F2"
+    },
+    "PubConstCHatZeroFTwoHi": {
+      "macro": "\\PubConstCHatZeroFTwoHi",
+      "name": "PubConstCHatZeroFTwoHi",
+      "value_tex": "8.600",
+      "direction": "upper",
+      "raw_value": "8.599085198105582",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F2.c0_hat_ub",
+      "description": "Trace L^2 coefficient c0_hat upper bound on F2"
+    },
+    "PubConstCHatOneFTwoHi": {
+      "macro": "\\PubConstCHatOneFTwoHi",
+      "name": "PubConstCHatOneFTwoHi",
+      "value_tex": "1.669",
+      "direction": "upper",
+      "raw_value": "1.66891835917756",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F2.c1_hat_ub",
+      "description": "Trace mixed L^2-H^1 coefficient c1_hat upper bound on F2"
+    },
+    "PubConstHMinFThreeLo": {
+      "macro": "\\PubConstHMinFThreeLo",
+      "name": "PubConstHMinFThreeLo",
+      "value_tex": "0.327804",
+      "direction": "lower",
+      "raw_value": "0.3278048218348046",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F3.h_min_lb",
+      "description": "Star-shaped support-function lower bound h_min on F3"
+    },
+    "PubConstRMaxFThreeHi": {
+      "macro": "\\PubConstRMaxFThreeHi",
+      "name": "PubConstRMaxFThreeHi",
+      "value_tex": "0.511331",
+      "direction": "upper",
+      "raw_value": "0.5113304692667161",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F3.r_max_ub",
+      "description": "Star-shaped outer radius upper bound r_max on F3"
+    },
+    "PubConstCHatZeroFThreeHi": {
+      "macro": "\\PubConstCHatZeroFThreeHi",
+      "name": "PubConstCHatZeroFThreeHi",
+      "value_tex": "6.102",
+      "direction": "upper",
+      "raw_value": "6.101191522459938",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F3.c0_hat_ub",
+      "description": "Trace L^2 coefficient c0_hat upper bound on F3"
+    },
+    "PubConstCHatOneFThreeHi": {
+      "macro": "\\PubConstCHatOneFThreeHi",
+      "name": "PubConstCHatOneFThreeHi",
+      "value_tex": "1.560",
+      "direction": "upper",
+      "raw_value": "1.5598625621327746",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "s8_h1_coercivity_and_continuity.per_face_star_shaped_trace.F3.c1_hat_ub",
+      "description": "Trace mixed L^2-H^1 coefficient c1_hat upper bound on F3"
+    },
+    "PubConstBetaLo": {
+      "macro": "\\PubConstBetaLo",
+      "name": "PubConstBetaLo",
+      "value_tex": "0.6442677715360019",
+      "direction": "lower",
+      "raw_value": "0.6442677715360019",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B1_planar_corner_angles.beta_lb",
+      "description": "Leading K_4 conical Holder exponent beta = pi / arccos(-1/3) - 1 lower bound"
+    },
+    "PubConstBetaHi": {
+      "macro": "\\PubConstBetaHi",
+      "name": "PubConstBetaHi",
+      "value_tex": "0.6442677715360020",
+      "direction": "upper",
+      "raw_value": "0.644267771536002",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B1_planar_corner_angles.beta_ub",
+      "description": "Leading K_4 conical Holder exponent beta = pi / arccos(-1/3) - 1 upper bound"
+    },
+    "PubConstBetaShortLo": {
+      "macro": "\\PubConstBetaShortLo",
+      "name": "PubConstBetaShortLo",
+      "value_tex": "0.644267",
+      "direction": "lower",
+      "raw_value": "0.6442677715360019",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B1_planar_corner_angles.beta_lb",
+      "description": "Leading K_4 conical Holder exponent beta lower bound (6 decimals)"
+    },
+    "PubConstMinOmegaDegLo": {
+      "macro": "\\PubConstMinOmegaDegLo",
+      "name": "PubConstMinOmegaDegLo",
+      "value_tex": "108.68",
+      "direction": "lower",
+      "raw_value": "108.6817931956028",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "min(B1_planar_corner_angles.corners.*.omega_deg_lo)",
+      "description": "Minimum projected planar interior corner angle lower bound (degrees, floor)"
+    },
+    "PubConstMaxOmegaDegTwoHi": {
+      "macro": "\\PubConstMaxOmegaDegTwoHi",
+      "name": "PubConstMaxOmegaDegTwoHi",
+      "value_tex": "109.61",
+      "direction": "upper",
+      "raw_value": "109.60172879170182",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B1_planar_corner_angles.max_omega_deg_ub",
+      "description": "Maximum projected planar interior corner angle upper bound (2 decimals, degrees, ceiling)"
+    },
+    "PubConstMaxOmegaDegHi": {
+      "macro": "\\PubConstMaxOmegaDegHi",
+      "name": "PubConstMaxOmegaDegHi",
+      "value_tex": "109.601729",
+      "direction": "upper",
+      "raw_value": "109.60172879170182",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B1_planar_corner_angles.max_omega_deg_ub",
+      "description": "Maximum projected planar interior corner angle upper bound (degrees, ceiling)"
+    },
+    "PubConstMaxOmegaRadHi": {
+      "macro": "\\PubConstMaxOmegaRadHi",
+      "name": "PubConstMaxOmegaRadHi",
+      "value_tex": "1.91291104",
+      "direction": "upper",
+      "raw_value": "1.912911033293063",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B1_planar_corner_angles.corners.F1_c1_16i.omega_rad_hi",
+      "description": "Maximum projected planar interior corner angle upper bound (radians, ceiling)"
+    },
+    "PubConstAlphaMaxLo": {
+      "macro": "\\PubConstAlphaMaxLo",
+      "name": "PubConstAlphaMaxLo",
+      "value_tex": "0.64230986",
+      "direction": "lower",
+      "raw_value": "0.6423098612074831",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B1_planar_corner_angles.alpha_max_cert_lb",
+      "description": "Certified admissible Holder exponent ceiling alpha_max lower bound (floor)"
+    },
+    "PubConstCEdgeLo": {
+      "macro": "\\PubConstCEdgeLo",
+      "name": "PubConstCEdgeLo",
+      "value_tex": "0.93602386",
+      "direction": "lower",
+      "raw_value": "0.9360238646534909",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B2_edge_chord_transversality.c_edge_lb",
+      "description": "Certified triple-edge tangent-chord inner product lower bound c_edge (floor)"
+    },
+    "PubConstCDetLo": {
+      "macro": "\\PubConstCDetLo",
+      "name": "PubConstCDetLo",
+      "value_tex": "0.81062044",
+      "direction": "lower",
+      "raw_value": "0.8106204453384102",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B2_edge_chord_transversality.c_det_lb",
+      "description": "Certified triple-edge normal-chord matrix determinant lower bound c_det (floor)"
+    },
+    "PubConstRZeroExact": {
+      "macro": "\\PubConstRZeroExact",
+      "name": "PubConstRZeroExact",
+      "value_tex": "0.015",
+      "direction": "exact",
+      "raw_value": "0.015",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.r0_certified",
+      "description": "Certified K_4 vertex cutoff radius r_0 = 0.015"
+    },
+    "PubConstTwoRZeroExact": {
+      "macro": "\\PubConstTwoRZeroExact",
+      "name": "PubConstTwoRZeroExact",
+      "value_tex": "0.030",
+      "direction": "exact",
+      "raw_value": "0.030",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "2 * B3_vertex_gram_positivity.r0_certified",
+      "description": "Outer annular kernel support radius 2 r_0 = 0.030"
+    },
+    "PubConstFourRZeroExact": {
+      "macro": "\\PubConstFourRZeroExact",
+      "name": "PubConstFourRZeroExact",
+      "value_tex": "0.060",
+      "direction": "exact",
+      "raw_value": "0.060",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "4 * B3_vertex_gram_positivity.r0_certified",
+      "description": "Disjoint vertex isolation threshold 4 r_0 = 0.060"
+    },
+    "PubConstDMinVertLo": {
+      "macro": "\\PubConstDMinVertLo",
+      "name": "PubConstDMinVertLo",
+      "value_tex": "0.31854329",
+      "direction": "lower",
+      "raw_value": "0.3185432920004149",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.d_min_Sigma_T_star_lb",
+      "description": "Minimum pairwise Euclidean distance between the 46 K_4 vertices on T^3 (floor)"
+    },
+    "PubConstDVfNonincLo": {
+      "macro": "\\PubConstDVfNonincLo",
+      "name": "PubConstDVfNonincLo",
+      "value_tex": "0.278825",
+      "direction": "lower",
+      "raw_value": "0.2788258491583843",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.d_vf_noninc_global_lb",
+      "description": "Minimum distance from any K_4 vertex to any non-incident closed face on T^3 (6 decimals, floor)"
+    },
+    "PubConstDVfNonincEightLo": {
+      "macro": "\\PubConstDVfNonincEightLo",
+      "name": "PubConstDVfNonincEightLo",
+      "value_tex": "0.27882584",
+      "direction": "lower",
+      "raw_value": "0.2788258491583843",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.d_vf_noninc_global_lb",
+      "description": "Minimum distance from any K_4 vertex to any non-incident closed face on T^3 (8 decimals, floor)"
+    },
+    "PubConstDVeNonincLo": {
+      "macro": "\\PubConstDVeNonincLo",
+      "name": "PubConstDVeNonincLo",
+      "value_tex": "0.318541",
+      "direction": "lower",
+      "raw_value": "0.31854160043345875",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.d_ve_noninc_global_lb",
+      "description": "Minimum planar distance from any face corner to any non-incident boundary edge (6 decimals, floor)"
+    },
+    "PubConstDVeNonincEightLo": {
+      "macro": "\\PubConstDVeNonincEightLo",
+      "name": "PubConstDVeNonincEightLo",
+      "value_tex": "0.31854160",
+      "direction": "lower",
+      "raw_value": "0.31854160043345875",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.d_ve_noninc_global_lb",
+      "description": "Minimum planar distance from any face corner to any non-incident boundary edge (8 decimals, floor)"
+    },
+    "PubConstDiamZTwelveHi": {
+      "macro": "\\PubConstDiamZTwelveHi",
+      "name": "PubConstDiamZTwelveHi",
+      "value_tex": "1.533038",
+      "direction": "upper",
+      "raw_value": "1.5330379459071666",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.diam_Z12_lifted_ub",
+      "description": "Certified Euclidean diameter upper bound for lifted Z_12 chamber in R^3 (ceiling)"
+    },
+    "PubConstDiamZFourteenHi": {
+      "macro": "\\PubConstDiamZFourteenHi",
+      "name": "PubConstDiamZFourteenHi",
+      "value_tex": "1.513528",
+      "direction": "upper",
+      "raw_value": "1.5135270731780648",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.diam_Z14_lifted_ub",
+      "description": "Certified Euclidean diameter upper bound for lifted Z_14 chamber in R^3 (ceiling)"
+    },
+    "PubConstCAPrimeHi": {
+      "macro": "\\PubConstCAPrimeHi",
+      "name": "PubConstCAPrimeHi",
+      "value_tex": "0.42272524",
+      "direction": "upper",
+      "raw_value": "0.42272523702250975",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.C_A_prime_normal_holder_ub",
+      "description": "Certified normal Holder deviation coefficient C_A' upper bound on (0, 2 r_0]"
+    },
+    "PubConstGZeroFlatLo": {
+      "macro": "\\PubConstGZeroFlatLo",
+      "name": "PubConstGZeroFlatLo",
+      "value_tex": "3.821266",
+      "direction": "lower",
+      "raw_value": "3.8212664724980367",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.G0_flat_limit_2theta0_lb",
+      "description": "Flat K_4 annular Gram limit 2 theta_0 lower bound"
+    },
+    "PubConstLambdaGUnivLo": {
+      "macro": "\\PubConstLambdaGUnivLo",
+      "name": "PubConstLambdaGUnivLo",
+      "value_tex": "1.854746",
+      "direction": "lower",
+      "raw_value": "1.854746577070269",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.lambda_G_min_universal_lb",
+      "description": "Universal (any non-negative bump eta) annular Gram minimum eigenvalue lower bound"
+    },
+    "PubConstLambdaGConcLo": {
+      "macro": "\\PubConstLambdaGConcLo",
+      "name": "PubConstLambdaGConcLo",
+      "value_tex": "2.146864",
+      "direction": "lower",
+      "raw_value": "2.1468648266466137",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B3_vertex_gram_positivity.lambda_G_min_concrete_lb",
+      "description": "Concrete bump annular Gram minimum eigenvalue lower bound"
+    },
+    "PubConstMaxSlopeHi": {
+      "macro": "\\PubConstMaxSlopeHi",
+      "name": "PubConstMaxSlopeHi",
+      "value_tex": "0.17159106",
+      "direction": "upper",
+      "raw_value": "0.17159105673740052",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B4_face_slope_T1u_mass_and_flux_basis.face_graph_slope_ub.max_all_54_faces",
+      "description": "Maximum face graph gradient norm ||nabla u_f^*||_{L^infty} across all 54 faces (ceiling)"
+    },
+    "PubConstSlopeFOneHi": {
+      "macro": "\\PubConstSlopeFOneHi",
+      "name": "PubConstSlopeFOneHi",
+      "value_tex": "0.107495",
+      "direction": "upper",
+      "raw_value": "0.10749402403366175",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B4_face_slope_T1u_mass_and_flux_basis.face_graph_slope_ub.F1",
+      "description": "Face graph slope upper bound on F_1"
+    },
+    "PubConstSlopeFTwoHi": {
+      "macro": "\\PubConstSlopeFTwoHi",
+      "name": "PubConstSlopeFTwoHi",
+      "value_tex": "0.171592",
+      "direction": "upper",
+      "raw_value": "0.17159105673740052",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B4_face_slope_T1u_mass_and_flux_basis.face_graph_slope_ub.F2",
+      "description": "Face graph slope upper bound on F_2"
+    },
+    "PubConstMToneuLo": {
+      "macro": "\\PubConstMToneuLo",
+      "name": "PubConstMToneuLo",
+      "value_tex": "7.05111732",
+      "direction": "lower",
+      "raw_value": "7.0511173225803265",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B4_face_slope_T1u_mass_and_flux_basis.T1u_mass_matrix_diag_lb",
+      "description": "Translation mass matrix eigenvalue A(Sigma^*)/3 lower bound (floor)"
+    },
+    "PubConstFiedlerLambdaTwo": {
+      "macro": "\\PubConstFiedlerLambdaTwo",
+      "name": "PubConstFiedlerLambdaTwo",
+      "value_tex": "12",
+      "direction": "exact",
+      "raw_value": "12",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "gate_s22_b_interval_geometry_true_sigma_star.B4_face_slope_T1u_mass_and_flux_basis.cell_adjacency_graph.laplacian_fiedler_lambda2_exact",
+      "description": "Exact Fiedler algebraic connectivity eigenvalue of the 8-cell 54-face adjacency Laplacian on T^3"
+    },
+    "PubConstMaxZetaHOneHi": {
+      "macro": "\\PubConstMaxZetaHOneHi",
+      "name": "PubConstMaxZetaHOneHi",
+      "value_tex": "1.340568",
+      "direction": "upper",
+      "raw_value": "1.3405676169483092",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B4_face_slope_T1u_mass_and_flux_basis.smooth_interior_flux_basis_7d.max_zeta_H1_norm_ub",
+      "description": "Maximum H^1(Sigma^*) norm of the 7 smooth face-interior volume-flux basis functions (ceiling)"
+    },
+    "PubConstFluxSigmaMinLo": {
+      "macro": "\\PubConstFluxSigmaMinLo",
+      "name": "PubConstFluxSigmaMinLo",
+      "value_tex": "0.01783494",
+      "direction": "lower",
+      "raw_value": "0.017834940506855673",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B4_face_slope_T1u_mass_and_flux_basis.smooth_interior_flux_basis_7d.flux_7x7_min_singular_value_lb",
+      "description": "Minimum singular value of the 7x7 smooth interior volume-flux Gram matrix (floor)"
+    },
+    "PubConstFluxCondHi": {
+      "macro": "\\PubConstFluxCondHi",
+      "name": "PubConstFluxCondHi",
+      "value_tex": "3.2240",
+      "direction": "upper",
+      "raw_value": "3.2239003052684088",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B4_face_slope_T1u_mass_and_flux_basis.smooth_interior_flux_basis_7d.flux_7x7_condition_number_ub",
+      "description": "Condition number upper bound of the 7x7 smooth volume-flux operator (ceiling)"
+    },
+    "PubConstVolRightInvHi": {
+      "macro": "\\PubConstVolRightInvHi",
+      "name": "PubConstVolRightInvHi",
+      "value_tex": "198.8686",
+      "direction": "upper",
+      "raw_value": "198.86853722603362",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "B4_face_slope_T1u_mass_and_flux_basis.smooth_interior_flux_basis_7d.volume_right_inverse_H1_norm_ub",
+      "description": "Operator norm upper bound ||R_vol||_{l^2 -> H^1} of the 7D volume-flux right inverse (ceiling)"
+    },
+    "PubConstCubicSlopeMinLo": {
+      "macro": "\\PubConstCubicSlopeMinLo",
+      "name": "PubConstCubicSlopeMinLo",
+      "value_tex": "2.989",
+      "direction": "lower",
+      "raw_value": "2.9896599968348734",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "min(gate_s22_d_intact_T3_nonlinear_crosscheck.families.*.cubic_remainder_log_slope)",
+      "description": "Minimum fitted cubic Taylor remainder log-log slope across 10 intact-T^3 families (floor)"
+    },
+    "PubConstCubicSlopeMaxHi": {
+      "macro": "\\PubConstCubicSlopeMaxHi",
+      "name": "PubConstCubicSlopeMaxHi",
+      "value_tex": "3.094",
+      "direction": "upper",
+      "raw_value": "3.0931245121758217",
+      "source_certificate": "S22_stage1_certificate.json",
+      "json_path": "max(gate_s22_d_intact_T3_nonlinear_crosscheck.families.*.cubic_remainder_log_slope)",
+      "description": "Maximum fitted cubic Taylor remainder log-log slope across 10 intact-T^3 families (ceiling)"
+    },
+    "PubConstDXTrueSciHi": {
+      "macro": "\\PubConstDXTrueSciHi",
+      "name": "PubConstDXTrueSciHi",
+      "value_tex": "1.066870 \\times 10^{-7}",
+      "direction": "upper",
+      "raw_value": "1.0668697570486609E-7",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "true_vs_surrogate_bridge_bounds.dX_true_3d_ub",
+      "description": "True-vs-surrogate 3D position displacement upper bound Delta X_true (ceiling)"
+    },
+    "PubConstDNuTrueSciHi": {
+      "macro": "\\PubConstDNuTrueSciHi",
+      "name": "PubConstDNuTrueSciHi",
+      "value_tex": "9.208029 \\times 10^{-6}",
+      "direction": "upper",
+      "raw_value": "0.000009208028817304084",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "true_vs_surrogate_bridge_bounds.dnu_true_3d_ub",
+      "description": "True-vs-surrogate 3D unit-normal displacement upper bound Delta nu_true (ceiling)"
+    },
+    "PubConstSigmaStarLo": {
+      "macro": "\\PubConstSigmaStarLo",
+      "name": "PubConstSigmaStarLo",
+      "value_tex": "0.39121346",
+      "direction": "lower",
+      "raw_value": "0.39121346481383723",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.sigma_star_cert_lb",
+      "description": "Global chamber radial star-shapedness margin sigma_star lower bound across all 8 chambers (floor)"
+    },
+    "PubConstSigmaStarZTwelveLo": {
+      "macro": "\\PubConstSigmaStarZTwelveLo",
+      "name": "PubConstSigmaStarZTwelveLo",
+      "value_tex": "0.42608699",
+      "direction": "lower",
+      "raw_value": "0.4260869968602312",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z12.sigma_star_lb",
+      "description": "Certified Z_12 chamber radial star-shapedness margin lower bound across 12 F_1 faces (floor)"
+    },
+    "PubConstSigmaStarZFourteenLo": {
+      "macro": "\\PubConstSigmaStarZFourteenLo",
+      "name": "PubConstSigmaStarZFourteenLo",
+      "value_tex": "0.39121346",
+      "direction": "lower",
+      "raw_value": "0.39121346481383723",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.sigma_star_conservative_lb",
+      "description": "Certified Z_14 chamber radial star-shapedness margin lower bound across 14 faces (floor)"
+    },
+    "PubConstSigmaStarZFourteenFOneLo": {
+      "macro": "\\PubConstSigmaStarZFourteenFOneLo",
+      "name": "PubConstSigmaStarZFourteenFOneLo",
+      "value_tex": "0.39121346",
+      "direction": "lower",
+      "raw_value": "0.39121346481383723",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F1_4faces.sigma_lb",
+      "description": "Certified Z_14 radial star-shapedness margin lower bound on 4 F_1 faces (floor)"
+    },
+    "PubConstSigmaStarFTwoPlusLo": {
+      "macro": "\\PubConstSigmaStarFTwoPlusLo",
+      "name": "PubConstSigmaStarFTwoPlusLo",
+      "value_tex": "0.53957727",
+      "direction": "lower",
+      "raw_value": "0.5395772738291005",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F2_plus_half_8faces.sigma_lb",
+      "description": "Certified Z_14 radial star-shapedness margin lower bound on F_2^+ half-faces (floor)"
+    },
+    "PubConstSigmaStarFTwoMinusLo": {
+      "macro": "\\PubConstSigmaStarFTwoMinusLo",
+      "name": "PubConstSigmaStarFTwoMinusLo",
+      "value_tex": "0.53241421",
+      "direction": "lower",
+      "raw_value": "0.5324142169140574",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F2_minus_C2_antisymmetric_half_8faces.sigma_lb",
+      "description": "Certified Z_14 radial star-shapedness margin lower bound on C_2'-antisymmetric F_2^- half-faces (floor)"
+    },
+    "PubConstSigmaStarFThreeGenLo": {
+      "macro": "\\PubConstSigmaStarFThreeGenLo",
+      "name": "PubConstSigmaStarFThreeGenLo",
+      "value_tex": "0.49999334",
+      "direction": "lower",
+      "raw_value": "0.4999933459828948",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F3_planar_mirror_2faces.sigma_generic_pert_lb",
+      "description": "Certified Z_14 generic-perturbation star-shapedness margin lower bound on 2 planar F_3 faces (floor)"
+    },
+    "PubConstRChamberMinLo": {
+      "macro": "\\PubConstRChamberMinLo",
+      "name": "PubConstRChamberMinLo",
+      "value_tex": "0.49999989",
+      "direction": "lower",
+      "raw_value": "0.49999989331302425",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.R_min_cert_lb",
+      "description": "Certified minimum Euclidean chamber radius R_min lower bound across all 8 chambers (floor)"
+    },
+    "PubConstRChamberMaxHi": {
+      "macro": "\\PubConstRChamberMaxHi",
+      "name": "PubConstRChamberMaxHi",
+      "value_tex": "0.72504415",
+      "direction": "upper",
+      "raw_value": "0.7250441445938498",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.R_max_cert_ub",
+      "description": "Certified maximum Euclidean chamber radius R_max upper bound across all 8 chambers (ceiling)"
+    },
+    "PubConstRMinZTwelveLo": {
+      "macro": "\\PubConstRMinZTwelveLo",
+      "name": "PubConstRMinZTwelveLo",
+      "value_tex": "0.56667550",
+      "direction": "lower",
+      "raw_value": "0.5666755044769237",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z12.R_min_lb",
+      "description": "Certified Z_12 chamber minimum Euclidean radius lower bound (floor)"
+    },
+    "PubConstRMaxZTwelveHi": {
+      "macro": "\\PubConstRMaxZTwelveHi",
+      "name": "PubConstRMaxZTwelveHi",
+      "value_tex": "0.70706979",
+      "direction": "upper",
+      "raw_value": "0.7070697832413226",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z12.R_max_ub",
+      "description": "Certified Z_12 chamber maximum Euclidean radius upper bound (ceiling)"
+    },
+    "PubConstRMinZFourteenFOneLo": {
+      "macro": "\\PubConstRMinZFourteenFOneLo",
+      "name": "PubConstRMinZFourteenFOneLo",
+      "value_tex": "0.54787003",
+      "direction": "lower",
+      "raw_value": "0.5478700391629203",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F1_4faces.R_min_lb",
+      "description": "Certified Z_14 minimum Euclidean radius lower bound on 4 F_1 faces (floor)"
+    },
+    "PubConstRMaxZFourteenFOneHi": {
+      "macro": "\\PubConstRMaxZFourteenFOneHi",
+      "name": "PubConstRMaxZFourteenFOneHi",
+      "value_tex": "0.72504415",
+      "direction": "upper",
+      "raw_value": "0.7250441445938498",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F1_4faces.R_max_ub",
+      "description": "Certified Z_14 maximum Euclidean radius upper bound on 4 F_1 faces (ceiling)"
+    },
+    "PubConstRMinFTwoPlusLo": {
+      "macro": "\\PubConstRMinFTwoPlusLo",
+      "name": "PubConstRMinFTwoPlusLo",
+      "value_tex": "0.61085682",
+      "direction": "lower",
+      "raw_value": "0.6108568205942285",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F2_plus_half_8faces.R_min_lb",
+      "description": "Certified Z_14 minimum Euclidean radius lower bound on F_2^+ half-faces (floor)"
+    },
+    "PubConstRMaxFTwoPlusHi": {
+      "macro": "\\PubConstRMaxFTwoPlusHi",
+      "name": "PubConstRMaxFTwoPlusHi",
+      "value_tex": "0.72493733",
+      "direction": "upper",
+      "raw_value": "0.7249373240135141",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F2_plus_half_8faces.R_max_ub",
+      "description": "Certified Z_14 maximum Euclidean radius upper bound on F_2^+ half-faces (ceiling)"
+    },
+    "PubConstRMinFTwoMinusLo": {
+      "macro": "\\PubConstRMinFTwoMinusLo",
+      "name": "PubConstRMinFTwoMinusLo",
+      "value_tex": "0.61234239",
+      "direction": "lower",
+      "raw_value": "0.6123423988065492",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F2_minus_C2_antisymmetric_half_8faces.R_min_lb",
+      "description": "Certified Z_14 minimum Euclidean radius lower bound on F_2^- half-faces (floor)"
+    },
+    "PubConstRMaxFTwoMinusHi": {
+      "macro": "\\PubConstRMaxFTwoMinusHi",
+      "name": "PubConstRMaxFTwoMinusHi",
+      "value_tex": "0.72495430",
+      "direction": "upper",
+      "raw_value": "0.7249542994683748",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F2_minus_C2_antisymmetric_half_8faces.R_max_ub",
+      "description": "Certified Z_14 maximum Euclidean radius upper bound on F_2^- half-faces (ceiling)"
+    },
+    "PubConstRMinZFourteenFThreeLo": {
+      "macro": "\\PubConstRMinZFourteenFThreeLo",
+      "name": "PubConstRMinZFourteenFThreeLo",
+      "value_tex": "0.49999989",
+      "direction": "lower",
+      "raw_value": "0.49999989331302425",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F3_planar_mirror_2faces.R_min_lb",
+      "description": "Certified Z_14 minimum Euclidean radius lower bound on 2 planar F_3 faces (floor)"
+    },
+    "PubConstRMaxZFourteenFThreeHi": {
+      "macro": "\\PubConstRMaxZFourteenFThreeHi",
+      "name": "PubConstRMaxZFourteenFThreeHi",
+      "value_tex": "0.71104590",
+      "direction": "upper",
+      "raw_value": "0.711045897199218",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g1_chamber_star_shapedness_and_radius.per_orbit_true_bounds.Z14.per_face_branch.F3_planar_mirror_2faces.R_max_ub",
+      "description": "Certified Z_14 maximum Euclidean radius upper bound on 2 planar F_3 faces (ceiling)"
+    },
+    "PubConstLiftedBoxRadMaxHi": {
+      "macro": "\\PubConstLiftedBoxRadMaxHi",
+      "name": "PubConstLiftedBoxRadMaxHi",
+      "value_tex": "0.72819",
+      "direction": "upper",
+      "raw_value": "0.728180726382354",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "max(check_g1_chamber_star_shapedness_and_radius.all_8_lifted_chambers_stamped.*.lifted_box_radius_hi)",
+      "description": "Coarser 3D Cartesian sub-box hull chamber radius upper bound across all 8 chambers (ceiling)"
+    },
+    "PubConstRhoVolExact": {
+      "macro": "\\PubConstRhoVolExact",
+      "name": "PubConstRhoVolExact",
+      "value_tex": "0.05",
+      "direction": "exact",
+      "raw_value": "0.05",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g2_dual_spanning_tree_volume_fixing_families.rho_vol_exact_rational",
+      "description": "Exact Almgren volume-fixing ball radius rho_vol = 1/20 = 0.05"
+    },
+    "PubConstRVfExact": {
+      "macro": "\\PubConstRVfExact",
+      "name": "PubConstRVfExact",
+      "value_tex": "0.10",
+      "direction": "exact",
+      "raw_value": "0.10",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g2_dual_spanning_tree_volume_fixing_families.r_vf_exact_rational",
+      "description": "Exact untouched ball radius threshold r_vf = 2 rho_vol = 1/10 = 0.10"
+    },
+    "PubConstFourRhoVolExact": {
+      "macro": "\\PubConstFourRhoVolExact",
+      "name": "PubConstFourRhoVolExact",
+      "value_tex": "0.20",
+      "direction": "exact",
+      "raw_value": "0.20",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g2_dual_spanning_tree_volume_fixing_families.four_rho_vol_exact_rational",
+      "description": "Exact cross-family ball separation threshold 4 rho_vol = 1/5 = 0.20"
+    },
+    "PubConstDeltaSingLo": {
+      "macro": "\\PubConstDeltaSingLo",
+      "name": "PubConstDeltaSingLo",
+      "value_tex": "0.21123008",
+      "direction": "lower",
+      "raw_value": "0.21123008392736264",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g2_dual_spanning_tree_volume_fixing_families.min_ball_clearance_to_singular_strata_lb",
+      "description": "Minimum 27-shift ball clearance to Sigma_Y^* U Sigma_T^* across all 14 volume-fixing balls (floor)"
+    },
+    "PubConstDeltaNonincLo": {
+      "macro": "\\PubConstDeltaNonincLo",
+      "name": "PubConstDeltaNonincLo",
+      "value_tex": "0.20133933",
+      "direction": "lower",
+      "raw_value": "0.20133933016126399",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g2_dual_spanning_tree_volume_fixing_families.min_ball_clearance_to_nonincident_faces_lb",
+      "description": "Minimum 27-shift ball clearance to all 53 non-incident faces and 26 self-shifts (floor)"
+    },
+    "PubConstDeltaIntraLo": {
+      "macro": "\\PubConstDeltaIntraLo",
+      "name": "PubConstDeltaIntraLo",
+      "value_tex": "0.51237208",
+      "direction": "lower",
+      "raw_value": "0.5123720872576033",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g2_dual_spanning_tree_volume_fixing_families.min_intra_family_ball_gap_lb",
+      "description": "Minimum 27-shift intra-family ball-to-ball gap within T_1 and T_2 (floor)"
+    },
+    "PubConstDeltaCrossLo": {
+      "macro": "\\PubConstDeltaCrossLo",
+      "name": "PubConstDeltaCrossLo",
+      "value_tex": "0.60710647",
+      "direction": "lower",
+      "raw_value": "0.6071064794302116",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g2_dual_spanning_tree_volume_fixing_families.min_cross_family_ball_separation_lb",
+      "description": "Minimum 27-shift cross-family ball-to-ball separation between T_1 and T_2 (floor)"
+    },
+    "PubConstTreeOneInvFrobSqExact": {
+      "macro": "\\PubConstTreeOneInvFrobSqExact",
+      "name": "PubConstTreeOneInvFrobSqExact",
+      "value_tex": "15",
+      "direction": "exact",
+      "raw_value": "15",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g2_dual_spanning_tree_volume_fixing_families.family_1_spanning_tree.inv_frobenius_norm_sq_exact_int",
+      "description": "Exact integer squared Frobenius norm ||(B_red^{(1)})^{-1}||_F^2 = 15"
+    },
+    "PubConstTreeTwoInvFrobSqExact": {
+      "macro": "\\PubConstTreeTwoInvFrobSqExact",
+      "name": "PubConstTreeTwoInvFrobSqExact",
+      "value_tex": "22",
+      "direction": "exact",
+      "raw_value": "22",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g2_dual_spanning_tree_volume_fixing_families.family_2_spanning_tree.inv_frobenius_norm_sq_exact_int",
+      "description": "Exact integer squared Frobenius norm ||(B_red^{(2)})^{-1}||_F^2 = 22"
+    },
+    "PubConstTreeOneSigmaMinLo": {
+      "macro": "\\PubConstTreeOneSigmaMinLo",
+      "name": "PubConstTreeOneSigmaMinLo",
+      "value_tex": "0.25819888",
+      "direction": "lower",
+      "raw_value": "0.2581988897471611",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g2_dual_spanning_tree_volume_fixing_families.family_1_spanning_tree.sigma_min_certified_from_exact_inv_lb",
+      "description": "Certified singular-value lower bound 1/sqrt(15) for reduced incidence matrix B_red^{(1)} (floor)"
+    },
+    "PubConstTreeTwoSigmaMinLo": {
+      "macro": "\\PubConstTreeTwoSigmaMinLo",
+      "name": "PubConstTreeTwoSigmaMinLo",
+      "value_tex": "0.21320071",
+      "direction": "lower",
+      "raw_value": "0.21320071635561041",
+      "source_certificate": "S23_stage2_3_certificate.json",
+      "json_path": "check_g2_dual_spanning_tree_volume_fixing_families.family_2_spanning_tree.sigma_min_certified_from_exact_inv_lb",
+      "description": "Certified singular-value lower bound 1/sqrt(22) for reduced incidence matrix B_red^{(2)} (floor)"
+    },
+    "PubConstDGradTotSciHi": {
+      "macro": "\\PubConstDGradTotSciHi",
+      "name": "PubConstDGradTotSciHi",
+      "value_tex": "2.87 \\times 10^{-7}",
+      "direction": "upper",
+      "raw_value": "2.866333674536554E-7",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.dgrad_tot_ub",
+      "description": "True-vs-surrogate total gradient perturbation tolerance dgrad_tot (ceil)"
+    },
+    "PubConstDTwoWAgmonSciHi": {
+      "macro": "\\PubConstDTwoWAgmonSciHi",
+      "name": "PubConstDTwoWAgmonSciHi",
+      "value_tex": "5.97 \\times 10^{-4}",
+      "direction": "upper",
+      "raw_value": "0.0005961130149734737",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.d2w_agmon_r_ge_R0_ub",
+      "description": "True-vs-surrogate weighted Agmon Hessian perturbation tolerance d2w_agmon (ceil)"
+    },
+    "PubConstEpsGSciHi": {
+      "macro": "\\PubConstEpsGSciHi",
+      "name": "PubConstEpsGSciHi",
+      "value_tex": "1.34 \\times 10^{-5}",
+      "direction": "upper",
+      "raw_value": "0.000013327386901290223",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.eps_G_ub",
+      "description": "True-vs-surrogate pullback Dirichlet tensor perturbation tolerance eps_G (ceil)"
+    },
+    "PubConstEpsJSciHi": {
+      "macro": "\\PubConstEpsJSciHi",
+      "name": "PubConstEpsJSciHi",
+      "value_tex": "5.27 \\times 10^{-6}",
+      "direction": "upper",
+      "raw_value": "0.000005260646767516662",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.eps_J_ub",
+      "description": "True-vs-surrogate pullback area element perturbation tolerance eps_J (ceil)"
+    },
+    "PubConstEpsAGlobalSciHi": {
+      "macro": "\\PubConstEpsAGlobalSciHi",
+      "name": "PubConstEpsAGlobalSciHi",
+      "value_tex": "7.00 \\times 10^{-4}",
+      "direction": "upper",
+      "raw_value": "0.0006995745158186969",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.eps_A_global_r_ge_1e4_ub",
+      "description": "True-vs-surrogate |A|^2 perturbation tolerance for r >= 1e-4 (ceil)"
+    },
+    "PubConstEpsKappaGlobalSciHi": {
+      "macro": "\\PubConstEpsKappaGlobalSciHi",
+      "name": "PubConstEpsKappaGlobalSciHi",
+      "value_tex": "6.03 \\times 10^{-4}",
+      "direction": "upper",
+      "raw_value": "0.0006022541346865173",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.eps_kappa_global_r_ge_1e4_ub",
+      "description": "True-vs-surrogate conormal curvature perturbation tolerance eps_kappa for r >= 1e-4 (ceil)"
+    },
+    "PubConstEpsHZeroPSciHi": {
+      "macro": "\\PubConstEpsHZeroPSciHi",
+      "name": "PubConstEpsHZeroPSciHi",
+      "value_tex": "4.61 \\times 10^{-6}",
+      "direction": "upper",
+      "raw_value": "0.000004603993211800957",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.eps_h0p_ub",
+      "description": "True-vs-surrogate edge-speed derivative perturbation tolerance eps_h0p (ceil)"
+    },
+    "PubConstDCqCapAllSciHi": {
+      "macro": "\\PubConstDCqCapAllSciHi",
+      "name": "PubConstDCqCapAllSciHi",
+      "value_tex": "3.85 \\times 10^{-7}",
+      "direction": "upper",
+      "raw_value": "3.8497312004262124E-7",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.dCq_cap_all_r_ub",
+      "description": "All-r corner-cap Robin singular coefficient perturbation tolerance dCq_cap_all (ceil)"
+    },
+    "PubConstDCLeadCapSciHi": {
+      "macro": "\\PubConstDCLeadCapSciHi",
+      "name": "PubConstDCLeadCapSciHi",
+      "value_tex": "1.06 \\times 10^{-7}",
+      "direction": "upper",
+      "raw_value": "1.0503807765396163E-7",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.dc_lead_cap_exact_ub",
+      "description": "All-r corner-cap leading Robin coefficient perturbation tolerance dc_lead_cap_exact (ceil)"
+    },
+    "PubConstDCqCapNuThreeSciHi": {
+      "macro": "\\PubConstDCqCapNuThreeSciHi",
+      "name": "PubConstDCqCapNuThreeSciHi",
+      "value_tex": "7.58 \\times 10^{-8}",
+      "direction": "upper",
+      "raw_value": "7.570314173267866E-8",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.dCq_cap_nu3_ub",
+      "description": "All-r corner-cap nu3 Robin perturbation tolerance dCq_cap_nu3 (ceil)"
+    },
+    "PubConstEpsQCapConstSciHi": {
+      "macro": "\\PubConstEpsQCapConstSciHi",
+      "name": "PubConstEpsQCapConstSciHi",
+      "value_tex": "6.92 \\times 10^{-4}",
+      "direction": "upper",
+      "raw_value": "0.0006918587631108621",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.eps_q_cap_const_ub",
+      "description": "All-r corner-cap constant Robin perturbation tolerance eps_q_cap_const (ceil)"
+    },
+    "PubConstEpsQSixteenICapSciHi": {
+      "macro": "\\PubConstEpsQSixteenICapSciHi",
+      "name": "PubConstEpsQSixteenICapSciHi",
+      "value_tex": "7.33 \\times 10^{-4}",
+      "direction": "upper",
+      "raw_value": "0.0007329173506749002",
+      "source_certificate": "S21_gate20a2c_theorem20a_certificate.json",
+      "json_path": "theorem_20a_observables.surrogate_bridge_tolerances.eps_q_16i_cap_all_r_ub",
+      "description": "All-r 16i corner-cap Robin perturbation tolerance eps_q_16i_cap_all (ceil)"
+    },
+    "PubConstMuCertSlackInactiveLo": {
+      "macro": "\\PubConstMuCertSlackInactiveLo",
+      "name": "PubConstMuCertSlackInactiveLo",
+      "value_tex": "3.65 \\times 10^{-16}",
+      "direction": "lower",
+      "raw_value": "3.6515961455174428929385411605236161882497921992376137704326506648186571964171443E-16",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "derived from stability_certification.blocks[*].{lam_h_tested,pen_grad_frac_ub,mass_shift_ub,kappa_max_ub}",
+      "description": "Exact rational lower bound on mu_cert,B - 2 across the five volume-inactive D4h blocks (floor)"
+    },
+    "PubConstMuCertSlackActiveLo": {
+      "macro": "\\PubConstMuCertSlackActiveLo",
+      "name": "PubConstMuCertSlackActiveLo",
+      "value_tex": "6.60 \\times 10^{-17}",
+      "direction": "lower",
+      "raw_value": "6.6038106287672717713728931240243989300889485615488192039514266942264093239981333E-17",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "derived from stability_certification.blocks[*].{lam_h_tested,pen_grad_frac_ub,mass_shift_ub,kappa_max_ub}",
+      "description": "Exact rational lower bound on mu_cert,B - 2 across the three volume-active D4h blocks (floor)"
+    },
+    "PubConstMuCertSlackActiveHi": {
+      "macro": "\\PubConstMuCertSlackActiveHi",
+      "name": "PubConstMuCertSlackActiveHi",
+      "value_tex": "3.35 \\times 10^{-16}",
+      "direction": "upper",
+      "raw_value": "3.3470136708804934599312690780686220848541209027169603116030897435550628192372696E-16",
+      "source_certificate": "S21_gate20b_theorem20b_certificate.json",
+      "json_path": "derived from stability_certification.blocks[*].{lam_h_tested,pen_grad_frac_ub,mass_shift_ub,kappa_max_ub}",
+      "description": "Exact rational upper bound on mu_cert,B - 2 across the three volume-active D4h blocks (ceil)"
+    },
+    "PubConstAOneSubCoeffCount": {
+      "macro": "\\PubConstAOneSubCoeffCount",
+      "name": "PubConstAOneSubCoeffCount",
+      "value_tex": "42",
+      "direction": "exact",
+      "raw_value": "42",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "exact_subthreshold_basis_cert.replacement.n_subthreshold_coefficients_replaced",
+      "description": "Number of sub-threshold (nu <= 2.75) corner coefficients replaced by exact algebraic enclosures"
+    },
+    "PubConstAOneJsonDiffSciHi": {
+      "macro": "\\PubConstAOneJsonDiffSciHi",
+      "name": "PubConstAOneJsonDiffSciHi",
+      "value_tex": "4.18 \\times 10^{-52}",
+      "direction": "upper",
+      "raw_value": "4.176194859519056E-52",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "exact_subthreshold_basis_cert.replacement.max_abs_json_minus_exact_ub",
+      "description": "Upper bound on |archived dyadic coefficient - exact algebraic coefficient| over all sub-threshold terms (cross-check only)"
+    },
+    "PubConstAOneEnclRadSciHi": {
+      "macro": "\\PubConstAOneEnclRadSciHi",
+      "name": "PubConstAOneEnclRadSciHi",
+      "value_tex": "3.35 \\times 10^{-52}",
+      "direction": "upper",
+      "raw_value": "3.3409558876152446E-52",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "exact_subthreshold_basis_cert.replacement.max_exact_enclosure_radius_ub",
+      "description": "Upper bound on the radius of the 169-bit enclosures of the exact sub-threshold coefficients"
+    },
+    "PubConstAOneSubResCount": {
+      "macro": "\\PubConstAOneSubResCount",
+      "name": "PubConstAOneSubResCount",
+      "value_tex": "133",
+      "direction": "exact",
+      "raw_value": "133",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "sum(exact_subthreshold_basis_cert.subthreshold_residual_checks_G3.n_checked.*)",
+      "description": "Number of sub-threshold residual coefficient enclosures asserted to contain zero (interior + incidence + angle)"
+    },
+    "PubConstAOneSubResSciHi": {
+      "macro": "\\PubConstAOneSubResSciHi",
+      "name": "PubConstAOneSubResSciHi",
+      "value_tex": "6.42 \\times 10^{-50}",
+      "direction": "upper",
+      "raw_value": "6.41463530422127E-50",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "max(exact_subthreshold_basis_cert.subthreshold_residual_checks_G3.max_abs_ub.*)",
+      "description": "Upper bound on the magnitude of every sub-threshold residual coefficient enclosure (each contains zero)"
+    },
+    "PubConstAOneKappaLo": {
+      "macro": "\\PubConstAOneKappaLo",
+      "name": "PubConstAOneKappaLo",
+      "value_tex": "1.053580",
+      "direction": "lower",
+      "raw_value": "1.053580746224875626280558237913105393116",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "exact_subthreshold_basis_cert.kappa_enclosure.lo",
+      "description": "Lower bound (6 decimals, floor) on kappa = nu2 (3 nu2 - 2) / (2 (2 nu2 - 1)), the phi_quad amplitude"
+    },
+    "PubConstAOneWitnessResSci": {
+      "macro": "\\PubConstAOneWitnessResSci",
+      "name": "PubConstAOneWitnessResSci",
+      "value_tex": "-3.4484 \\times 10^{-68}",
+      "direction": "diagnostic",
+      "raw_value": "-3.448400185867742600787427736131872328011e-68",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "exact_subthreshold_basis_cert.G1_witness.raw_16i_e8_nu3_incidence_residual",
+      "description": "Pre-fix witness: order-nu3 incidence residual of the archived dyadic coefficients on the 16i C3 ray e8 (exactly nonzero in exact rational arithmetic; nearest-rounded decimal display)"
+    },
+    "PubConstAOneExactIdentIncCount": {
+      "macro": "\\PubConstAOneExactIdentIncCount",
+      "name": "PubConstAOneExactIdentIncCount",
+      "value_tex": "29",
+      "direction": "exact",
+      "raw_value": "29",
+      "source_certificate": "S20v2_A1_exact_expansion_identity.json",
+      "json_path": "statement_A_identical_vanishing.total_coefficients_identically_zero.inc",
+      "description": "Number of sheet-incidence coefficients of order <= 2.75 of the certifier's residual model on the exact sub-threshold basis that are identically zero in K(t)[c2, c3, dp] (all three orbits, all four rays / six sectors)"
+    },
+    "PubConstAOneExactIdentAngCount": {
+      "macro": "\\PubConstAOneExactIdentAngCount",
+      "name": "PubConstAOneExactIdentAngCount",
+      "value_tex": "126",
+      "direction": "exact",
+      "raw_value": "126",
+      "source_certificate": "S20v2_A1_exact_expansion_identity.json",
+      "json_path": "statement_A_identical_vanishing.total_coefficients_identically_zero.ang",
+      "description": "Number of angle-sum coefficients (Cartesian components) of order <= 1.75 of the certifier's residual model on the exact sub-threshold basis that are identically zero in K(t)[c2, c3, dp] (all three orbits, all four rays / six sectors)"
+    },
+    "PubConstAOneExactIdentPdeCount": {
+      "macro": "\\PubConstAOneExactIdentPdeCount",
+      "name": "PubConstAOneExactIdentPdeCount",
+      "value_tex": "54",
+      "direction": "exact",
+      "raw_value": "54",
+      "source_certificate": "S20v2_A1_exact_expansion_identity.json",
+      "json_path": "statement_A_identical_vanishing.total_coefficients_identically_zero.pde",
+      "description": "Number of interior coefficients of order <= 0.75 of the certifier's residual model on the exact sub-threshold basis that are identically zero in K(t)[c2, c3, dp] (all three orbits, all four rays / six sectors)"
+    },
+    "PubConstRayShiftRayCount": {
+      "macro": "\\PubConstRayShiftRayCount",
+      "name": "PubConstRayShiftRayCount",
+      "value_tex": "6",
+      "direction": "exact",
+      "raw_value": "6",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "len(corner_cap_proof_mpiv.ray_shift_cert.rays)",
+      "description": "Number of active triple rays treated by the series-coefficient corner-cap certifier"
+    },
+    "PubConstRayShiftEpsSciHi": {
+      "macro": "\\PubConstRayShiftEpsSciHi",
+      "name": "PubConstRayShiftEpsSciHi",
+      "value_tex": "7.10 \\times 10^{-5}",
+      "direction": "upper",
+      "raw_value": "0.00007099173218382046",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "max(corner_cap_proof_mpiv.ray_shift_cert.rays.*.eps_s_ub)",
+      "description": "Upper bound on the Lipschitz constant of the ray-shift map (and on the arclength distortion) on the corner caps"
+    },
+    "PubConstRayShiftDisplCoeffHi": {
+      "macro": "\\PubConstRayShiftDisplCoeffHi",
+      "name": "PubConstRayShiftDisplCoeffHi",
+      "value_tex": "0.022",
+      "direction": "upper",
+      "raw_value": "0.02194816022111797",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "max(corner_cap_proof_mpiv.ray_shift_cert.rays.*.curve_displacement_coeff_r4p5_ub)",
+      "description": "Upper bound on the coefficient of r^4.5 in |D_true - D_trunc| (true triple curve versus explicit truncated ray shift)"
+    },
+    "PubConstRayShiftTailTermCount": {
+      "macro": "\\PubConstRayShiftTailTermCount",
+      "name": "PubConstRayShiftTailTermCount",
+      "value_tex": "21{,}452",
+      "direction": "exact",
+      "raw_value": "21452",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "sum(corner_cap_proof_mpiv.ray_shift_cert.rays.*.n_tail_terms.*)",
+      "description": "Number of majorant terms carrying the discarded parts of the truncated ray series into the certified tails"
+    },
+    "PubConstRayShiftSymEnclCount": {
+      "macro": "\\PubConstRayShiftSymEnclCount",
+      "name": "PubConstRayShiftSymEnclCount",
+      "value_tex": "2{,}628",
+      "direction": "exact",
+      "raw_value": "2628",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "corner_cap_proof_mpiv.ray_shift_cert.site_symmetry_exact.n_enclosures_identical_to_image",
+      "description": "Number of image-sector coefficient enclosures asserted endpoint-identical to the site-symmetry image of the active sector"
+    },
+    "PubConstRayShiftSymDyadDiffSciHi": {
+      "macro": "\\PubConstRayShiftSymDyadDiffSciHi",
+      "name": "PubConstRayShiftSymDyadDiffSciHi",
+      "value_tex": "6.72 \\times 10^{-65}",
+      "direction": "upper",
+      "raw_value": "6.715517735819576E-65",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "corner_cap_proof_mpiv.ray_shift_cert.site_symmetry_exact.diagnostic_max_abs_dyadic_difference_ub",
+      "description": "Upper bound on |archived image-sector dyadic coefficient - exact site-symmetry image| (diagnostic)"
+    },
+    "PubConstRayEnclPremisePerRayCount": {
+      "macro": "\\PubConstRayEnclPremisePerRayCount",
+      "name": "PubConstRayEnclPremisePerRayCount",
+      "value_tex": "19\\text{--}20",
+      "direction": "exact",
+      "raw_value": "19-20",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "corner_cap_proof_mpiv.ray_enclosure_cert.n_premises_per_ray",
+      "description": "Number of executable interval premises checked on each active ray of the shifted-ray enclosure"
+    },
+    "PubConstRayEnclPremiseCount": {
+      "macro": "\\PubConstRayEnclPremiseCount",
+      "name": "PubConstRayEnclPremiseCount",
+      "value_tex": "117",
+      "direction": "exact",
+      "raw_value": "117",
+      "source_certificate": "S20v2_gate20a2a_surrogate_certificate.json",
+      "json_path": "corner_cap_proof_mpiv.ray_enclosure_cert.n_premises",
+      "description": "Total number of executable interval premises of the shifted-ray enclosure (all active rays)"
+    },
+    "PubConstRayEnclExactItemCount": {
+      "macro": "\\PubConstRayEnclExactItemCount",
+      "name": "PubConstRayEnclExactItemCount",
+      "value_tex": "108",
+      "direction": "exact",
+      "raw_value": "108",
+      "source_certificate": "S20v2_A1_exact_expansion_identity.json",
+      "json_path": "ray_fourth_order_check.exact.statistics.n_items",
+      "description": "Number of (orbit, ray, sheet, function) items of the exact fourth-order Taylor verification of the ray path"
+    },
+    "PubConstRayEnclRemRatioHi": {
+      "macro": "\\PubConstRayEnclRemRatioHi",
+      "name": "PubConstRayEnclRemRatioHi",
+      "value_tex": "0.18",
+      "direction": "upper",
+      "raw_value": "0.17902197443328077",
+      "source_certificate": "S20v2_A1_exact_expansion_identity.json",
+      "json_path": "max(ray_fourth_order_check.remainder_sample_tests.max_ratio_remainder_over_bound.*)",
+      "description": "Upper bound on the largest sampled ratio (actual order-5 Taylor remainder) / (certifier bound) on the ray path (ceil)"
+    },
+    "PubConstKThreeTopBulkHi": {
+      "macro": "\\PubConstKThreeTopBulkHi",
+      "name": "PubConstKThreeTopBulkHi",
+      "value_tex": "8.1817",
+      "direction": "upper",
+      "raw_value": "8.181689771830607",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "inverse_and_garding.K3_pure_analytic.graded_hom_breakdown.M3_top_hom",
+      "description": "Upper bound (4 decimals, ceil) on the top-order Fermi-collar H^3 recovery constant in K_{3,hom,top}"
+    },
+    "PubConstKThreeTopAinvOuterHi": {
+      "macro": "\\PubConstKThreeTopAinvOuterHi",
+      "name": "PubConstKThreeTopAinvOuterHi",
+      "value_tex": "0.1227",
+      "direction": "upper",
+      "raw_value": "0.12264953264752824",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "inverse_and_garding.K3_pure_analytic.graded_hom_breakdown.dW_Ainv_top",
+      "description": "Upper bound (4 decimals, ceil) on the A^{-1} outer transfer added to the bulk channel of K_{3,hom,top}"
+    },
+    "PubConstKThreeTopCornerHi": {
+      "macro": "\\PubConstKThreeTopCornerHi",
+      "name": "PubConstKThreeTopCornerHi",
+      "value_tex": "9.3768",
+      "direction": "upper",
+      "raw_value": "9.376768963842878",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "inverse_and_garding.K3_pure_analytic.graded_hom_breakdown.V3_top_hom",
+      "description": "Upper bound (4 decimals, ceil) on the top-order corner Mellin-Plancherel channel of K_{3,hom,top} (including the A^{-1} inner transfer)"
+    },
+    "PubConstKThreeTopAinvInnerHi": {
+      "macro": "\\PubConstKThreeTopAinvInnerHi",
+      "name": "PubConstKThreeTopAinvInnerHi",
+      "value_tex": "0.1744",
+      "direction": "upper",
+      "raw_value": "0.17437488496735692",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "inverse_and_garding.K3_pure_analytic.graded_hom_breakdown.dV_Ainv_top",
+      "description": "Upper bound (4 decimals, ceil) on the A^{-1} inner transfer contained in the corner channel of K_{3,hom,top}"
+    },
+    "PubConstKThreeTopScalHi": {
+      "macro": "\\PubConstKThreeTopScalHi",
+      "name": "PubConstKThreeTopScalHi",
+      "value_tex": "0.8648",
+      "direction": "upper",
+      "raw_value": "0.8647361057544657",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "inverse_and_garding.K3_pure_analytic.graded_hom_breakdown.scal_top_hom_ub",
+      "description": "Upper bound (4 decimals, ceil) on the Wronskian/dual-cone scalar-extraction channel of K_{3,hom,top}"
+    },
+    "PubConstKThreeConjFacHi": {
+      "macro": "\\PubConstKThreeConjFacHi",
+      "name": "PubConstKThreeConjFacHi",
+      "value_tex": "1.002577",
+      "direction": "upper",
+      "raw_value": "1.0025763221861086",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "inverse_and_garding.K3_pure_analytic.conj_fac_3_ub",
+      "description": "Upper bound (6 decimals, ceil) on the smooth-frame conjugacy Neumann factor ((1 - e_3)(1 - theta_res,3))^{-1}"
+    },
+    "PubConstKThreeHomTopFourHi": {
+      "macro": "\\PubConstKThreeHomTopFourHi",
+      "name": "PubConstKThreeHomTopFourHi",
+      "value_tex": "12.5876",
+      "direction": "upper",
+      "raw_value": "12.587568957716494",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "inverse_and_garding.K3_pure_analytic.K3_hom_top_ub",
+      "description": "Upper bound (4 decimals, ceil) on the certified K_{3,hom,top} (four decimals)"
+    },
+    "PubConstKThreeTopQuadFourHi": {
+      "macro": "\\PubConstKThreeTopQuadFourHi",
+      "name": "PubConstKThreeTopQuadFourHi",
+      "value_tex": "12.5877",
+      "direction": "upper",
+      "raw_value": "12.587645367856065349812263745706572482614938166884289665088422006881900762143453",
+      "source_certificate": "S21_gate20a2b_inverse_certificate.json",
+      "json_path": "inverse_and_garding.K3_pure_analytic (graded_hom_breakdown.*, conj_fac_3_ub)",
+      "description": "L^2 quadrature of the displayed four-decimal components of K_{3,hom,top} times the displayed conjugacy factor (ceil)"
+    }
+  }
+}
