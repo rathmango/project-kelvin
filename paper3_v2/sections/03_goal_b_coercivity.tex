@@ -1,0 +1,907 @@
+\section{Goal B: Unrestricted Second-Variation Coercivity and Full-Ball Uniqueness}\label{sec:goal_b}
+
+We take the zero $u^*\in\Xcal$ of Theorem~\ref{thm:goal_a_existence} as given.
+The argument has two distinct uses of symmetry. We decompose the
+\emph{entire} space of normal fields to prove Theorem~\ref{thm:goal_b}.
+We then use just the invariant sector to prove injectivity in the
+material coordinates of Section~\ref{sec:goal_a}. In particular the
+spectral argument requires no prior uniqueness at the zero.
+
+\subsection{Orientation, pressure and the coupled form}
+
+Fix the exact Goal~A pressure difference $\Delta p^*$ and put
+\[
+ p_0=p_1=\Delta p^*,\qquad p_2=\cdots=p_7=0,\qquad
+ \Lcal(\Ecal)=P(\Ecal)-\sum_{b=0}^7p_b\Lm(C_b).
+\]
+The first two chambers have twelve faces. A common pressure shift adds
+a constant to $\Lcal$. On a face $f$ orient $n=\nu_{bc}$ from $C_b^*$
+to $C_c^*$. Thus
+\[
+ \divg_f n=p_{bc}=p_b-p_c,\qquad A=-D_f n,\qquad h=\tr A=-p_{bc}.
+\]
+At each edge orient the three normals cyclically around the chambers,
+changing signs of the normal fields accordingly. Number indices modulo
+three. The outward unit conormals $\eta_i$ determine one common
+$\sigma\in\{1,-1\}$ by the first of the following identities,
+\begin{equation}\label{eq:b_conventions}
+ \eta_i=\frac{\sigma}{\sqrt3}(n_{i+1}-n_{i-1}),\qquad
+ \kappa_i=A_i(\eta_i,\eta_i),\qquad
+ q_i=\frac{\sigma}{\sqrt3}(\kappa_{i+1}-\kappa_{i-1}).
+\end{equation}
+For $\Hcoup(\Sigma^*)$ we take one $H^1$ function per face with
+$\sum_i v_i=0$ in $H^{1/2}$ on each cyclic edge. Write $E_*(v)$ and
+$M_*(v)$ for the sums of squared surface gradient and $L^2$ norms,
+so $\|v\|_{H^1}^2=E_*+M_*$. Write $\Ccal_{*,b}v$ for the sum of
+integrals of $v$ over the faces of chamber $b$, signed outward from $b$.
+Then $\Vcal_0=\ker\Ccal_*$ has codimension $\PubConstActiveVolConstraints$.
+Indeed, bumps interior to individual faces realize the incidence
+vectors of a connected chamber graph. Our bilinear form is
+\begin{equation}\label{eq:b_form}
+ Q_*(u,v)=\sum_f\int_f(\nabla_f u\cdot\nabla_f v-|A|^2uv)\,d\Hm^2
+       +\sum_e\int_e\sum_{i=1}^3 q_i u_i v_i\,d\Hm^1 .
+\end{equation}
+Thus $Q_*=Q_{\Sigma^*}$ and we write $Q_*(v)$ for $Q_*(v,v)$.
+The coefficient enters with a
+\emph{plus} sign. With the same cycle, the inward-conormal convention
+and subtracted boundary weight of
+Hutchings, Morgan, Ritor\'e and Ros~\cite[Proposition~3.3 and (3.5)]{hmrr2002}
+give $q_i^{\mathrm{HMRR}}=-q_i$.
+
+\subsection{Variations through the vertices}
+
+Here and below we only need the regularity supplied by the material
+norm. On a curved face write $X=X_0+V$ in the welded planar domain
+$\Omega$, with $X_0$ the center. For $W=D^2V$ the weighted bounds on
+$d^{-1/2}W$ and $d^{1/2}DW$ in $L^2$ give $|W|^2\in W^{1,1}$ by the
+product rule and Cauchy--Schwarz. The planar Sobolev and trace
+inequalities below give $D^2X\in L^4(\Omega)$ with trace in
+$L^2(\partial\Omega)$. Hence $X\in W^{2,4}\subset C^{1,1/2}$,
+$A\in L^4$ and $q_i\in L^2(ds)$. Use Cartesian coordinates on the
+physical flat faces. All terms of~\eqref{eq:b_form} are integrable by
+the face and edge $L^4$ embeddings of $H^1$. Away from vertices the
+weight is locally bounded above and below, giving $H^3$ charts up to
+open edges. On compact subarcs the second derivative traces are in
+$H^{1/2}$. Smooth approximation locally in $H^3$ preserves rank by
+$C^1$ convergence, passes products of second derivatives in $L^2$ and
+passes their linear traces in $L^2$. This justifies Gauss, Codazzi and
+the divergence identities used below in weak form. We impose the CMC
+and angle equations after passage to the limit.
+
+For all $\PubConstNumVerts$ tips together, let $S_s$ be the incident
+shells at distances between $s/2$ and $s$ from their vertices. Their
+total area is $O(s^2)$ by the bi-Lipschitz charts. Coarea bounds the
+average absolute flux of $Fv$ through the cutting circles by
+\begin{equation}\label{eq:b_shell}
+ \frac2s\int_{S_s}|Fv|
+ \le C s^{1/6}\|F\|_{L^4(S_s)}\|v\|_{L^6(S_s)} .
+\end{equation}
+For bounded $v$ the power is $1/2$, and for two bounded factors it
+is $1$. Thus dyadic averaging gives common excisions with vanishing
+flux for each finite family of terms. Equivalently apply radial
+cutoffs to the already differentiated identities. The original edge
+integrals converge absolutely. In particular the deformation itself
+is never cut off at a moving vertex.
+
+\begin{proposition}[Lipschitz stationarity]\label{prop:lipschitz_stationarity}
+For every $\psi\in W^{1,\infty}(\T^3;\R^3)$ the first derivative of
+$\Lcal((\Id+t\psi)\Ecal^*)$ at zero vanishes.
+\end{proposition}
+\begin{proof}
+For $|t|\operatorname{Lip}(\psi)<1$ the periodic lift has an inverse
+by contraction. Differentiate both Jacobians under the integral,
+using the tangential differential of the \emph{restriction} of $\psi$
+on each face, since ambient differentiability almost everywhere need
+not imply surface almost everywhere differentiability. Chamber
+Gauss--Green and $\psi=\phi n+\xi$, $\xi$ tangential, leave the density
+$\divg_f\psi-p_{bc}\phi=\divg_f\xi$. The tip terms vanish by
+\eqref{eq:b_shell}. The remaining integrals sum to zero because
+$\sum_i\eta_i=0$ on every junction.
+\end{proof}
+
+\begin{theorem}[Uncut second variation]\label{thm:uncut_second_var}
+If $\psi\in C^2(\T^3;\R^3)$, the field $\phi_f=\psi\cdot n_f$
+belongs to $\Hcoup(\Sigma^*)$ and
+\[
+ \left.\frac{d^2}{dt^2}\right|_{0}\Lcal((\Id+t\psi)\Ecal^*)=Q_*(\phi).
+\]
+The flow generated by $\psi$ gives the same second derivative.
+\end{theorem}
+\begin{proof}
+We have $\nabla_f\phi=((D\psi)^T n)^\top-A\xi\in L^4$, and the
+cyclic traces sum to zero. Set $B=\nabla_f\xi-\phi A$ and
+$b=\nabla_f\phi+A\xi$. In an orthonormal tangent frame the deformed
+Gram matrix is $(I+tB)^T(I+tB)+t^2bb^T$. Thus
+$J''=(\tr B)^2-\tr(B^2)+|b|^2$. The second volume derivative is the
+integral of the divergence of $(\divg\psi)\psi-D\psi\,\psi$,
+whose normal flux is $\phi\tr B-b\cdot\xi$. Put
+\[
+ W=(\divg_f\xi)\xi-\nabla_\xi\xi-h\phi\xi+2\phi A\xi .
+\]
+The divergence of the first two terms is
+$(\divg_f\xi)^2-\tr((\nabla_f\xi)^2)-\operatorname{Ric}(\xi,\xi)$.
+Using $\divg_f A=\nabla_f h=0$ and the Gauss equation gives
+\begin{align*}
+ J''-p_{bc}(\phi\tr B-b\cdot\xi)-\divg_f W
+ &=|\nabla_f\phi|^2-|A|^2\phi^2
+   +\langle(A^2-hA+\det(A)I)\xi,\xi\rangle .
+\end{align*}
+The last matrix vanishes in dimension two. The tip flux vanishes
+by $|W|\le C_\psi(1+|A|)$ and~\eqref{eq:b_shell}.
+
+Along an edge with unit tangent $\tau$ write
+$\xi_i=\alpha\tau+\beta_i\eta_i$, $k=D_\tau\tau$ and
+$\omega=D_\tau n_i\cdot\eta_i=-A_i(\tau,\eta_i)$.
+The transverse frames rotate at the same rate $\omega$ by the fixed
+angles. Resolving the derivative in this frame gives
+\[
+ W_i\cdot\eta_i=\beta_i\alpha'-\alpha\beta_i'
+ -\alpha^2 k\cdot\eta_i-\beta_i k\cdot(\psi-\alpha\tau)
+ +\phi_i\beta_i\kappa_i-2\alpha\phi_i\omega .
+\]
+Since $\sum_i\beta_i=\sum_i\phi_i=0$ and $\sum_i\eta_i=0$, only
+$\sum_i\kappa_i\phi_i\beta_i$ remains. Substitution of
+$\beta_i=\sigma(\phi_{i+1}-\phi_{i-1})/\sqrt3$ and
+$\phi_i(\phi_{i+1}-\phi_{i-1})=\phi_{i-1}^2-\phi_{i+1}^2$
+yields $+\sum_i q_i\phi_i^2$. Finally the flow adds just the first
+variation in the Lipschitz acceleration $D\psi\,\psi$, zero by
+Proposition~\ref{prop:lipschitz_stationarity}.
+\end{proof}
+
+\begin{proposition}[Translation Ward identity]\label{prop:ward_identity}
+For $a\in\R^3$, $u^{(a)}=a\cdot n$ belongs to $\Vcal_0$ and
+$Q_*(u^{(a)},v)=0$ for every $v\in\Hcoup(\Sigma^*)$.
+These fields span the three-dimensional space $\Toneu(\Sigma^*)$.
+\end{proposition}
+\begin{proof}
+Constant vectors have zero chamber flux. Codazzi gives
+$(\Delta_f+|A|^2)u^{(a)}=0$. Writing $u=u^{(a)}$,
+$\partial_{\eta_i}u_i=-\kappa_i\beta_i+\omega(a\cdot\tau)$,
+where $\beta_i=a\cdot\eta_i$. For cyclic zero-sum $u,v$,
+\[
+ (u_{i+1}-u_{i-1})v_i
+ =u_{i-1}v_{i-1}-u_{i+1}v_{i+1}+u_2v_1-u_1v_2 .
+\]
+The common last difference drops out after weighting by $\kappa_i$
+since $\sum_i\kappa_i=\sum_i(h_i-k\cdot n_i)=0$ by the pressure
+cycle. Thus $\sum_i(\partial_{\eta_i}u_i+q_i u_i)v_i=0$.
+Green's formula now applies by~\eqref{eq:b_shell} with $F=\nabla_f u$
+and $v\in L^6$. The flat faces realize all three coordinate normal
+directions, proving independence.
+\end{proof}
+
+\subsection{Comparison with the welded center}
+
+Let $\Sigma_0$ denote the joined center at $\tilde u$. Use the same
+form~\eqref{eq:b_form} there with each sheet's own metric and second
+form, the common welded arclength and the cycle sign of the nearby
+exact foam. This defines $Q_0$ even without stationarity of the center.
+Write $E_0,M_0,\Ccal_0$ for the corresponding energies and fluxes.
+We identify scalars by composition with the material maps. A common
+bi-Lipschitz edge parameter preserves the trace kernel. The volume
+kernel will be handled separately.
+
+\begin{proposition}[Material $W^{1,1}$ comparison]\label{prop:w11_bridge}
+On the full coupled space we have
+\begin{align*}
+ |Q_*(v)-Q_0(v)|&\le\varepsilon_{\rm grad} E_0(v)+\varepsilon_{\rm mass} M_0(v),\\
+ \|(\Ccal_*-\Ccal_0)v\|_2&\le\varepsilon_{\rm vol}\sqrt{M_0(v)},\\
+ \varepsilon_{\rm grad}&\le\PubConstEpsGradUp,\qquad
+ \varepsilon_{\rm mass}\le\PubConstEpsMassUp,\qquad
+ \varepsilon_{\rm vol}\le\PubConstEpsVolUp .
+\end{align*}
+With the cap estimate of Proposition~\ref{prop:dual_hardy_caps} below
+the resulting global G\aa rding and continuity bounds are
+\begin{equation}\label{eq:b_garding}
+ \begin{aligned}
+ Q_*(v)&\ge\alpha_G E_*(v)-C_GM_*(v),&
+ |Q_*(u,v)|&\le M_Q\|u\|_{H^1}\|v\|_{H^1},\\
+ \alpha_G&=\PubConstAlphaG,& C_G=M_Q&=\PubConstCG .
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof of the comparison]
+Put $r=\PubConstRExistUpper$, $R_0=0.14$, $z=1.02$ and
+$d=\min(R_0,\dist(y,\mathcal V))$ for the projected tip set $\mathcal V$.
+On a projected welded pentagon use $X_0=O+Ey+N_0\tilde h(y)$,
+$X_*=X_0+V$ including all trace lifts and affine jets. The bounds from
+Section~\ref{sec:goal_a} give
+\[
+ \|V\|_\infty\le2.8r,\quad \|DV\|_\infty\le e:=2r,\quad
+ |D\tilde h|\le0.175,\quad J_0\le z,\quad |D^2X_0|\le0.23d^{-0.36}.
+\]
+Here $J$ denotes area density. The last estimate includes the weld
+through order two, using the vanishing positive powers in the endpoint
+bounds. No pointwise curvature bound at an unknown tip is used.
+
+\emph{The moving hexagon.}
+In $x=0$ take centered coordinates $(y,1-z_{\rm spatial})$.
+Let $Y(s)$ parametrize the welded boundary by arclength and
+$U=(V_y,-V_z)$ be the common boundary displacement from the incident
+curved face, extended by symmetry. Then $|U|\le2.8r$, $|U'|\le2r$.
+The mirror branches in Appendix~\ref{app:goal_b} give
+$Y\cdot n_{\rm out}>0.18$ and $|Y|\le0.66$. Indeed the $24$ branch
+has coordinate bounds $(0.5,0.416)$ and the $12$ branch
+$(0.30,0.456)$ by the length and slope bounds. Use
+\[
+ X_{*3}(\rho Y(s))=\rho(Y(s)+U(s)),\quad 0\le\rho\le1,\qquad
+ D(X_{*3}-\Id)=[U,U'][Y,Y']^{-1}\quad\text{a.e.}
+\]
+The inverse matrix has row norms $|Y'|/|\det(Y,Y')|$ and
+$|Y|/|\det(Y,Y')|$. Thus the displacement derivative has norm at
+most $D_0=(2.8+2(0.66))r/0.18$.
+The disk of radius $0.18$ is in the star kernel. From two points
+contract toward this disk until the two resulting disks first meet.
+At contraction fraction $t$ their radii are $0.18t$ and their centers
+are $1-t$ times the original points. Joining through the contact point
+bounds intrinsic distance by $(0.66+0.18)/0.18$ times chord distance.
+Consequently the displacement has Lipschitz constant below one.
+The map is bi-Lipschitz onto the filled true hexagon by its boundary
+values and orientation. Only first derivatives enter transport.
+Physically $A_3=0$, whereas reflection gives $q_3=-2q_{\rm curved}$
+and $ds_*=|Y'+U'|\,ds_0$. Both the neighbor and the speed vary.
+
+\emph{Metric and volume.}
+Relative length factors are in $[1-D_0,1+D_0]$ on every face.
+The product and ratio of the two singular values control $J$ and
+$G=Jg^{-1}$, where $g$ is the metric. Thus with
+$j=2D_0+D_0^2$ and $g_d=2D_0/(1-D_0)$,
+\[
+ |J_*/J_0-1|\le j,\qquad |M_*-M_0|\le jM_0,\qquad
+ |E_*-E_0|\le g_d E_0 .
+\]
+In particular $D_0<1.031\times10^{-6}$ and
+$\max(j,g_d)<2.062\times10^{-6}$.
+Each chamber meets at most fourteen faces, each of area below $0.56$.
+Cauchy--Schwarz and double counting give
+$\varepsilon_{\rm vol}=j\sqrt{2\cdot14\cdot0.56}$.
+
+\emph{Hessian and test function bounds.}
+Set $H_1=\|d^{-1/2}W\|_2$, $H_2=\|d^{1/2}DW\|_2$ for $W=D^2V$.
+Then $H_1^2+H_2^2\le r^2$,
+$\int|W|^2\le R_0H_1^2$ and $\|\nabla|W|^2\|_1\le2H_1H_2$.
+Average the fundamental theorem of calculus inward along the disjoint
+Goal~A strips of depth $0.70d_e$ with Jacobian at least $0.98$ and
+$d\le1.30d_e$, where $d_e$ is the clipped edge distance to the ends.
+This yields
+\[
+ \int_{\partial\Omega}|W|^2
+ \le\frac{(1.30/0.70)H_1^2+2H_1H_2}{0.98}
+ \le T_2 r^2,\qquad T_2=\frac{1.30/0.70+1}{0.98}.
+\]
+For a zero extension $F$, integrating the two opposite-direction
+line bounds in each coordinate and then mollifying gives
+$4\|F\|_2^2\le |D_1F|(\R^2)|D_2F|(\R^2)\le |DF|(\R^2)^2/2$.
+The extension adds the absolute boundary trace to total variation.
+Applied to $|W|^2$ this gives
+\[
+ \|W\|_4\le C_4r,\quad \|\tr_{\partial\Omega} W\|_2\le C_{\rm tr}r,
+ \qquad C_4=\sqrt{0.354(1+T_2)},\quad C_{\rm tr}=\sqrt{T_2}.
+\]
+On each receiving planar domain put $a_0=2/0.18$, $b_0=0.66/0.18$
+and $P_t=\int(|\nabla v|^2+t^2 v^2)$. Divergence of the centered
+position times $|v|^p$ bounds the boundary integral by
+$a_0\int |v|^p+p b_0\int |v|^{p-1}|\nabla v|$.
+Applying the extension estimate to $v^2,|v|^3$, then the boundary
+bound with $p=4$, gives by Cauchy--Schwarz
+\begin{align*}
+ \|v\|_4^2&\le B_4P_t,& B_4&=0.354(a_0/t^2+(1+b_0)/t),\\
+ \|v\|_6^3&\le B_6P_t^{3/2},& B_6&=0.354B_4(a_0/t+3(1+b_0)),\\
+ \|\tr_{\partial\Omega}v\|_4^2&\le B_\partial P_t,&
+ B_\partial&=(a_0B_4^2+4b_0B_6)^{1/2}.
+\end{align*}
+
+\emph{Curvature and edge measures.}
+Upper bounds for $\|D^2X_0\|_4$ and $\|D^2X_0\|_{L^2(\partial\Omega)}$
+in planar measure are respectively
+\begin{align*}
+ H&=0.23(0.45R_0^{-1.44}+10R_0^{0.56}/0.56)^{1/4},\\
+ T&=0.23(3R_0^{-0.72}+10(1.05)R_0^{0.28}/0.28)^{1/2}.
+\end{align*}
+These integrate the clipped bound using area below $0.45$, perimeter
+below $3$, five sectors of opening at most $2$ and ten arms with
+planar arclength derivative at most $1.05$ per unit radius.
+Along $X_0+tV$, set $q=(1-e)^{-1}$. Then
+$\|g^{-1/2}\|\le q$, $|\dot n|\le qe$ and
+$\|g^{-1/2}\dot g g^{-1/2}\|\le2qe$. Transport a material orthonormal
+frame $B$ by $\dot B=-g^{-1}\dot g B/2$, so $\|\dot B\|\le q^2e$.
+The unit material conormal $b$, obtained by applying $g^{-1}$ to the
+planar conormal and normalizing in $g$, satisfies
+$\dot b=-(I-bb^Tg/2)g^{-1}\dot g b$, hence $|\dot b|\le2q^2e$.
+Vary the frame against $D^2X_0$ and add $W$ in the final frame.
+For $n\cdot D^2X[B,B]$ and $n\cdot D^2X[b,b]$ the respective
+$L^4$ and boundary $L^2$ differences are bounded by
+\[
+ d_A=q^2 C_4r+3q^3eH,\qquad
+ d_\kappa=q^2 C_{\rm tr}r+5q^3eT .
+\]
+Thus the bulk and edge coefficient differences, including densities,
+have planar $L^2$ bounds
+\begin{align*}
+ L_b&=z[(1+e)^2d_A(2H+d_A)+(2e+e^2)H^2],\\
+ L_e&=z\sqrt8[(1+e)d_\kappa+eT].
+\end{align*}
+Indeed $S_i=ds_0/d\ell_i\in[1,z]$ for planar arclength $\ell_i$,
+$S_i^2d\ell_i=S_iS_jd\ell_j$ and $|ds_*/ds_0-1|\le e$.
+The cyclic factor $2/\sqrt3$ and at most six edges give $\sqrt8$.
+The remaining factors are the receiving face energies, summed once.
+Taking $t=12$, $P_t\le zE_0+t^2M_0$ and
+$L_bB_4+L_eB_\partial=L_{\rm loss}$ gives
+\[
+ \varepsilon_{\rm grad}=g_d+zL_{\rm loss},\qquad
+ \varepsilon_{\rm mass}=t^2L_{\rm loss}.
+\]
+Rational upper roots by integer bisection to absolute error $10^{-24}$
+give the asserted bounds. We finish~\eqref{eq:b_garding} after
+estimating $Q_0$.
+\end{proof}
+
+\subsection{Disk estimates at the tips}
+
+\begin{proposition}[Dual Hardy bounds]\label{prop:dual_hardy_caps}
+In the plane of a receiving face of $\Sigma_0$, let $s$ be distance
+to a tip and $B_a$ the part of the face over $s<a$. For $0<a<b\le0.14$,
+\begin{equation}\label{eq:b_cap}
+ \int_{B_a}|A_0|^2v^2\,d\Hm^2+
+ \int_{\partial f\cap\{s<a\}}|q_i|v^2\,ds_0
+ \le\eta_c E_0(v;B_b)+V_c M_0(v;B_b\setminus B_a).
+\end{equation}
+The coefficients below allow either sign throughout every cap.
+For the mesh take $b=0.085$, $\delta=0.35$ and the inner radii
+of Appendix~\ref{app:goal_b}.
+\end{proposition}
+
+\begin{proof}
+On a curved side the tangent deviates from its chord by less than
+$0.05$ radians. Since a radial direction averages tangents, planar
+arclength per unit radius is at most $\sec(0.10)<1.01$.
+The projected curvature bound of Goal~A gives total turn at most
+$1.01(0.108)(0.14)^{0.64}/0.64<0.049$. In polar coordinates the
+two arms therefore satisfy $|s\theta_\pm'(s)|<0.05$. The openings
+exceed $1.85$ and have maximum to minimum ratio below $1.032$.
+Interpolate linearly in angle from the minimum opening. In orthonormal
+polar frames the diagonal entries are $1$ and a number in $[1,1.032]$,
+with shear bounded by $0.05$. The combined area and energy distortion
+is at most $1.032(1.032+0.05)^2<1.25$.
+For each boundary trace use a separate strip of fixed angular width
+$l=0.84$ inward from its moving arm, with unit angular Jacobian.
+
+On $F_3$ the two mirror projection inverses have condition numbers
+$\sqrt5,\sqrt6$. Thus total turn is bounded by
+$2.45(1.01)(0.073)(0.14)^{0.64}/0.64<0.085$, the shear by $0.086$,
+and the opening below by $1.91-2(0.085)>2l$. Only the strips are
+needed, with cost $(1+0.086)^2<1.25$. On every face $ds_0/ds<1.03$.
+The same strips fit at symmetry cuts by taking the corresponding
+half sector. The projected chord and nonincident arc clearances on
+the pentagons exceed $0.31$ and $0.25$, respectively. On the hexagon
+the $24k$ sites have $0.292<|y|<0.30$, $|1-z_{\rm spatial}|>0.32$,
+and the $6d$ sites have $|y|=0.5$, $1-z_{\rm spatial}=0$.
+The $12$ arms stay beyond $0.32$ in absolute second coordinate and
+the $24$ arms stay in their own quadrants with $|y|>0.292$.
+These bounds keep nonincident arcs outside the disks and separate
+tips by more than $0.28$ on each full face.
+
+If $s_{\min}$ is the shorter spatial arclength to an endpoint, a curved
+neighbor has clipped distance at least
+$\min(0.14,0.98\cos(0.10)s_{\min})$ by integration of its projected
+tangent. Inside a tip disk the incident end is nearer since
+$1.03(0.14)<0.318/2$. Hence even for a flat recipient
+\[
+ |q_i|\le\frac{2}{\sqrt3}\,0.23(0.97s)^{-0.36}
+ < w(s):=0.27s^{-0.36}.
+\]
+Outside disks of radius $a$ use $w(a)$ since $s_{\min}\ge a$.
+
+Set $c_g=1+1/\delta$, $c_m=2(1+\delta)$, $\delta>0$.
+Cauchy--Schwarz along a radial line gives for $s<a<R'<b$
+\[
+ |v(s)|^2\le(1+\delta)|v(R')|^2+
+ c_g\log(R'/s)\int_0^b |v_r|^2r\,dr .
+\]
+Average with density $2R'/(b^2-a^2)$ and integrate against $s^{p-1}$
+on $(0,a)$. The annular mass and disk gradient coefficients are
+$c_m I_p/(b^2-a^2)$ and $c_g L_p$, where
+\[
+ I_p=\frac{a^p}{p},\qquad
+ L_p=I_p\left(\log\frac ba+\frac1p-\frac12+
+                 \frac{a^2\log(b/a)}{b^2-a^2}\right).
+\]
+At fixed $s$ integrate the derivative of $(1-\theta/l)v^2$ across
+the strip and use Young's inequality to get
+\[
+ w|v(s,0)|^2\le
+ (w/l+sw^2/\eta)\int_0^l v^2\,d\theta+
+ (\eta/s)\int_0^l |v_\theta|^2\,d\theta \qquad(\eta>0).
+\]
+Put $F(I)=0.27I_{0.64}/l+0.27^2 I_{1.28}/\eta$, likewise for $L$.
+The strips have disjoint interiors. Radial and angular energies in
+strip coordinates enter with the larger of their two coefficients,
+so the edge terms cost
+\[
+ g_e=1.03\max\{c_gF(L),\eta\},\qquad
+ m_e=1.03c_mF(I)/(b^2-a^2).
+\]
+The bulk weight has radial density bounded by
+$0.23^2 z s^{0.28}$. Applying the distortions above and converting
+the planar energies gives~\eqref{eq:b_cap} with
+\begin{align*}
+ \eta_c&=1.25 z^2(g_e+0.23^2 z c_g L_{1.28}),\\
+ V_c&=1.25(m_e+0.23^2 z c_m I_{1.28}/(b^2-a^2)).
+\end{align*}
+On $F_3$ take $z=1$ and omit the bulk summands. The mesh uses
+$z=\sqrt{1+0.175^2}$ on curved faces. Density extends the estimate
+from smooth tests to $H^1$.
+
+For the mesh the unified verifier checks every lower distance on
+all $1{,}200$ closed parameter cells, including reflected tips.
+The minimum distance from a corner cell to any other tip is at least
+$\PubConstTipSepLo>2b=0.17$. Thus distinct outer disks on a face
+are disjoint. Moreover at most one disk per cell is active, meaning
+its lower distance is at most $b$. Charge $\eta_c$ on every such
+cell and $V_c$ there except on the designated corner cell, which
+lies entirely in its own inner disk. Regular charges on additional
+parts of an inner disk may overestimate the negative contribution.
+Positive terms are credited only once, on intervals certified
+separately. No cap sign is extrapolated.
+\end{proof}
+
+\begin{proof}[Completion of Proposition~\ref{prop:w11_bridge}]
+For a mesh-independent estimate take $a=0.004$, $b=0.12$,
+$\delta=1$, $\eta=0.18$, $z=1.02$ uniformly. Using
+$\log30<3.402$ and dropping the nonpositive last two terms together
+in the parentheses for $L_p$ gives $\eta_c<0.241504$, $V_c<5.359$.
+On the complement use $Q_m=w(a)$ and the full star trace bound
+\[
+ \int_{\partial f}v^2\,ds_0\le
+ (2z/0.18)M_0+2(z^{3/2}0.66/0.18)\sqrt{E_0M_0}
+\]
+on each face, from the planar divergence estimate above.
+Young's inequality with $\sigma_0=0.37$ gives
+$|Q_0-E_0|\le(1-\alpha)E_0+CM_0$, where
+\begin{align*}
+ \alpha&=1-\eta_c-\sigma_0>0.388496,\\
+ C&=0.23^2a^{-0.72}+V_c+2zQ_m/0.18+
+     (z^{3/2}0.66 Q_m/0.18)^2/\sigma_0<180.269 .
+\end{align*}
+Writing $e_g=\varepsilon_{\rm grad}$, $e_m=\varepsilon_{\rm mass}$,
+the unrounded bounds satisfy
+\[
+ \frac{\alpha-e_g}{1+g_d}\ge\PubConstAlphaG,\qquad
+ \max\left\{\frac{C+e_m}{1-j},\frac{2-\alpha+e_g}{1-g_d}\right\}
+ \le\PubConstCG .
+\]
+Polarization on unit vectors gives~\eqref{eq:b_garding}. The trace
+and volume kernels are closed. After a mass shift the form is
+coercive, and compact embedding on the finite family of charts
+gives the min--max principle on $\Vcal_0$.
+\end{proof}
+
+\subsection{A lower comparison on straight parameter triangles}
+
+Pull back to the Coons squares of Appendix~\ref{app:goal_b}.
+On each triangle $K$ denote by $J_-\le J_0\le J_+$ bounds for the
+total welded area density in these coordinates. For the gradient
+tensor $G=J_0 g_0^{-1}$ the enclosure there gives a constant
+$G_c=LL^T$ and $\ell>0$ with
+$B-\ell I\succ0$, $B=L^{-1}GL^{-T}$. Write
+$h_K=\operatorname{diam}(L^{-1}K)$.
+
+\begin{proposition}[Crouzeix--Raviart comparison and exact volume transfer]
+\label{prop:cr_volume_transfer}
+Let $\Pi u$ be the piecewise affine interpolant of the three
+\emph{parameter-side means} per triangle. In a symmetry sector let
+$K_h,M_h,c_p$ be the stiffness, mass and normalized flux rows defined
+below. Set
+\[
+ P=\PubConstPenaltyP,\qquad \tau=0.90,\qquad \lambda=\PubConstLambdaTest .
+\]
+If $K_h+P\sum_p c_p^2-\lambda M_h$ has negative index at most $b$,
+then on a subspace of codimension at most $b$ in that sector of the
+exact volume kernel,
+\begin{equation}\label{eq:b_mu}
+ Q_*(u)\ge\mu_B M_*(u),\qquad
+ \mu_B=\frac{(1-e_g/\alpha)m-e_m-e_g C/\alpha}{1+j},\qquad
+ m=\frac{\lambda}{1+\lambda k/(1-f)}-d .
+\end{equation}
+Here $k$ is the interpolation defect, $f<1$ the fraction of remainder
+energy spent on the penalty and $d$ the mass loss.
+\end{proposition}
+
+\begin{proof}
+Put $v=\Pi u$, $e_K=u-v$. Each edge parameter agrees up to affine
+reversal, so the means agree at seams and sum cyclically to zero at
+junctions. Since each side mean of $e_K$ is zero, divergence gives
+$\int_K\nabla e_K=0$. First minorize $G$ by $\ell G_c$. The constant
+tensor then splits the gradient energy orthogonally, with remainder
+$\mathcal D_K=\ell\int_K\nabla e_K^T G_c\nabla e_K$.
+
+For the Crouzeix--Raviart method~\cite{liuoishi2013,carstensengedicke2014,liu2015}
+we use the triangle bound stated by Xie, Xie and Liu
+\cite[Lemma~1, Eq.~(17)]{xiexieliu2018}. If $e\in H^1(T)$ has
+zero integral on \emph{each of the three sides} of $T$, then
+\[
+ \|e\|_2\le C_{\rm CR}\operatorname{diam}(T)\|\nabla e\|_2,\qquad
+ C_{\rm CR}=0.1893 .
+\]
+Apply it to $T=L^{-1}K$. The gradient transforms by $L^T$ and
+the determinant cancels. For a side opposite $x_o$, integrate
+$\divg((x-x_o)e^2)$ on $T$. Only that side contributes, with
+altitude times its length equal to $2|T|$. Bounding the cross term
+by $2h_K\|e\|_2\|\nabla e\|_2$ and using affine invariance of side
+averages gives
+\begin{align*}
+ J_+\int_K e_K^2&\le c_K\mathcal D_K,&
+ c_K&=J_+C_{\rm CR}^2 h_K^2/\ell,\\
+ \operatorname{avg}_{i} e_K^2&\le t_K\mathcal D_K,&
+ t_K&=C_{\rm CR}(1+C_{\rm CR})h_K^2/(|K|\ell).
+\end{align*}
+
+Use $w_K=1-\eta_c$ on active cells and $1$ elsewhere.
+Let $V_K$ include the annular charge above and, on curved
+noncorner cells, $0.23^2\min(0.14,d_-)^{-0.72}$, with $d_-$ the
+minimum lower tip distance. Take $V_K=0$ on designated corner cells.
+For regular boundary segment $i$ of parameter length $\Delta_i$
+with lower signed coefficient $\underline q_i$ and common speed
+bounds $s_-,s_+$ put
+\[
+ R_{-,i}=\Delta_i(-\underline q_i)_+s_+,\qquad
+ R_{+,i}=\Delta_i(\underline q_i)_+s_- .
+\]
+Use zero for both on the tip intervals, axis and nonphysical sides.
+Write $v_i$ for the midpoint values. The basis $1-2\lambda_i$ in
+barycentric coordinates gives diagonal mass, and the two endpoint
+values on side $i$ are $v_i\pm(v_j-v_k)$. Thus
+\begin{align*}
+ m_K(v)&=|K|J_+\sum_i v_i^2/3,\\
+ k_K(v)&=w_K\ell|K|\nabla v^TG_c\nabla v-(1+\epsilon_v)V_Km_K(v)\\
+ &\quad+\sum_i\left[R_{+,i}v_i^2-(1+\epsilon_r)R_{-,i}
+             \left(v_i^2+(v_j-v_k)^2/3\right)\right],\\
+ a_K&=w_K-(1+\epsilon_v^{-1})V_K c_K
+           -(1+\epsilon_r^{-1})t_K\sum_i R_{-,i}.
+\end{align*}
+Indeed Jensen bounds a positive term using the actual mean of $u$.
+For the two negative terms apply Young's inequality to $v+e_K$ with
+\[
+ \epsilon_v=\max\{0.02,V_Kc_K/(0.20w_K)\},\qquad
+ \epsilon_r=\max\{0.08,t_K\sum_iR_{-,i}/(0.35w_K)\}.
+\]
+Rational assembly gives $a_K>\PubConstCRAMinLo$ throughout and
+$k=\max_K c_K/a_K\le\PubConstCRKUp$. With
+$K_h=\sum_K k_K$, $M_h=\sum_K m_K$ and
+$\mathcal R=\sum_K a_K\mathcal D_K$ we obtain
+\begin{equation}\label{eq:b_remainder}
+ \begin{aligned}
+ Q_0(u)&\ge K_h(v)+\mathcal R,\qquad
+ \sum_K J_+\int_K e_K^2\le k\mathcal R,\\
+ \sqrt{M_0(u)}&\le\sqrt{M_h(v)}+\sqrt{k\mathcal R}.
+ \end{aligned}
+\end{equation}
+
+\emph{Subtracting the true flux.}
+For each independent zero-sum chamber vector $p$ in the sector
+let $w=p_b-p_c$ on a face directed from $b$ to $c$.
+Here $p$ is a test vector. Set $J_m=(J_++J_-)/2$ and
+$d_J=(J_+-J_-)/2$. Define
+\begin{align*}
+ A_p&=\sum_K |K|w^2J_->0,&
+ c_p(v)&=A_p^{-1/2}\sum_K wJ_m\int_K v,\\
+ (\Gamma,D_v)&=\sum_p A_p^{-1}\sum_K
+ \frac{|K|w^2}{J_-}(J_m^2,d_J^2).
+\end{align*}
+For $u\in\ker\Ccal_*$ subtract $\sum_K w\int_K J_*u=0$
+in the numerator. On each triangle the resulting integrand is
+\[
+ w\big[J_m(v-u)+(J_m-J_0)u+(J_0-J_*)u\big] .
+\]
+Inside the brackets the last two coefficients together have modulus at most
+$(1+j)d_J+jJ_m$. Cauchy--Schwarz with $J_-$ followed by the triangle
+inequality over the rows yields
+\[
+ \|(c_p(v))_p\|_2\le\sqrt{\Gamma k\mathcal R}
+       +B_v\sqrt{M_0(u)},\qquad B_v=(1+j)\sqrt{D_v}+j\sqrt{\Gamma}.
+\]
+This includes the moved hexagons. The empty sums are zero. Applying
+Young's inequality to the penalty gives
+\begin{align*}
+ f&=P(1+\tau)k\Gamma<1,\qquad d=P(1+1/\tau)B_v^2,\\
+ Q_0(u)+dM_0(u)&\ge K_h(v)+P\sum_p c_p(v)^2+(1-f)\mathcal R .
+\end{align*}
+The bounds for $f,d$ are in Appendix~\ref{app:goal_b}.
+Requiring $v$ to belong to the nonnegative subspace costs at most $b$
+linear conditions on $u$, even when $\Pi$ has a kernel.
+Weighted Cauchy--Schwarz in~\eqref{eq:b_remainder} then gives
+$Q_0(u)\ge m M_0(u)$. Use $E_0\le(Q_0+CM_0)/\alpha$ in
+Proposition~\ref{prop:w11_bridge} and $M_*\le(1+j)M_0$.
+The numerator is positive in every sector, yielding~\eqref{eq:b_mu}.
+\end{proof}
+
+\subsection{All symmetry sectors and the integer inertia bound}
+
+\begin{theorem}[Unrestricted coercivity]\label{thm:goal_b_coercivity_proof}
+On $\Vcal_0$ the only modes below $\mu_{\rm cert}$ are the three
+translations, with eigenvalue zero. In particular
+\[
+ \lambda_4(\Sigma^*,\T^3)\ge\mu_{\rm cert}=\PubConstMuCertFull .
+\]
+For $v\in\Vcal_0\cap\Toneu(\Sigma^*)^{\perp_{L^2}}$,
+\[
+ Q_*(v)\ge c_0\|v\|_{H^1}^2,\qquad
+ c_0=\frac{22504312145028272534}{5703537889582548065625}
+ \ge\PubConstCZeroLo>0 .
+\]
+\end{theorem}
+
+\begin{proof}
+On the torus each signed coordinate permutation acts with translation
+$(1,1,1)$ for odd permutations and zero otherwise. The three commuting
+coordinate reflections and the translated swap of $x,y$ generate
+$D_{4h}$ of order $16$. Decompose first by reflection signs
+$(s_x,s_y,s_z)$. A cyclic permutation takes each triple to one with
+$s_x=s_y$, where the swap preserves the sector and splits it by a
+fourth sign. The two other cyclic images of the split pair are needed
+when $s_z\ne s_x$. These are conjugate sectors. Both forms and
+physical mass are invariant, so different reflection sectors, and
+the two swap eigenspaces within each representative, are orthogonal
+for the forms. The common parameter interpolation intertwines these
+actions.
+
+The $\PubConstNumPatches$ ordered patches use $N=20$ intervals per
+side and $\PubConstNumTriangles$ triangles in all. Each patch has
+$3N^2-2N$ interior sides. Symbolic incidence modulo two gives $72$
+seams and $112$ triple sides before subdivision. Thus the dimension is
+\[
+ \PubConstNumPatches(3N^2-2N)+72N+2(112)N=\PubConstNumCoupledDofs .
+\]
+Patches are distinguished by ordered corners even if the same chamber
+pair occurs twice. Sort pairs to orient normals. For chambers $a<b<c$
+the plane $v_{ab}-v_{ac}+v_{bc}=0$ has generators $(1,1,0),(0,1,1)$.
+Sum signed images of these and the ordinary side generators over the
+group with character weights. Divide out integer content and keep
+independent columns by nonzero minors at one representative per orbit.
+The dimension check averages the character times the action trace
+over the group. Each fixed patch or seam contributes its orientation
+sign per fixed coordinate, and a fixed triple with chamber permutation
+$\pi$ contributes $\operatorname{sgn}(\pi)(\#\operatorname{Fix}(\pi)-1)$
+per segment. No fixed side reverses its endpoints. On chamber data
+use the fixed chamber count minus one. These checks certify completeness
+of the columns and the ranks in the table. The local positive masses
+give positive definite $M_h$.
+
+In chamber order $0,1,x^+,x^-,y^+,y^-,z^+,z^-$ the nonempty lists of
+test vectors are
+\[
+\begin{array}{cl}
+ \texttt{++++}&(3,3,-1,-1,-1,-1,-1,-1),\quad(0,0,1,1,1,1,-2,-2),\\
+ \texttt{+++-}&(1,-1,0,0,0,0,0,0),\quad(0,0,1,1,-1,-1,0,0),\\
+ \texttt{++--}&(0,0,0,0,0,0,1,-1).
+\end{array}
+\]
+The translated swap exchanges the two twelve-faced chambers,
+interchanges the $x$ and $y$ pairs with signs reversed, and swaps
+the $z$ labels. This gives odd swap parity for the last volume
+difference and even parity for translation in the $z$ direction.
+In each block let $W$ have columns $\sqrt{A_p}\,c_p^T$.
+Each field and chamber difference transforms with the same signs,
+so orbit sums of their products use the exact multiplicities.
+The rational matrix is
+\[
+ \Acal=\begin{pmatrix}K_h-\lambda M_h&W\\
+                W^T&-\operatorname{diag}(A_p/P)\end{pmatrix}.
+\]
+The bottom block adds exactly $r$ negatives to the index of the
+penalized pencil, by its Schur complement, where $r$ is the number of
+volume rows. For the permutation $S$ and dyadic factors $L,D$ of
+Appendix~\ref{app:goal_b}, exact integer residual sums give
+\[
+ H=S\Acal S^T-LDL^T,\qquad
+ \min_i\Big(H_{ii}-\sum_{j\ne i}|H_{ij}|\Big)\ge\PubConstMinGershLo>0 .
+\]
+Thus $H\succ0$ by Gershgorin and
+$n_-(\Acal)\le n_-(D)$ by monotonicity and congruence. This is a
+one-sided bound on $\Acal$. Only the pivot count for $D$ is used as
+an exact count.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Block & Dimension & Copies & $r$ & $b$ & $n_-(D)$ &
+ $10^7$ margin & $\mu_B$ lower bound\\
+\midrule
+\texttt{++++} & 7320 & 1 & 2 & 0 & 2 & 2.38354455 & $\PubConstMuCertFull$\\
+\texttt{+++-} & 7340 & 1 & 2 & 0 & 2 & 2.38417763 & $\PubConstMuCertFull$\\
+\texttt{++-+} & 8520 & 3 & 0 & 1 & 1 & 2.38417722 & 1.9428346274709584\\
+\texttt{++--} & 8500 & 3 & 1 & 0 & 1 & 2.38417427 & 1.9059320192731743\\
+\texttt{--++} & 9640 & 3 & 0 & 0 & 0 & 2.38417902 & 1.9428346274709584\\
+\texttt{--+-} & 9660 & 3 & 0 & 0 & 0 & 2.38417844 & 1.9428346274709584\\
+\texttt{---+} &10760 & 1 & 0 & 0 & 0 & 2.38417806 & 1.9428346274709584\\
+\texttt{----} &10740 & 1 & 0 & 0 & 0 & 2.38417699 & 1.9428346274709584\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two columns are rounded down. Counting copies gives dimension
+$\PubConstNumCoupledDofs$, rank $\PubConstActiveVolConstraints$ and
+total codimension at most $\PubConstTotalNegPivots$ from
+$b=n_-(D)-r$. Only \texttt{++-+} contributes to this last sum.
+Proposition~\ref{prop:cr_volume_transfer} and min--max give the
+fourth eigenvalue bound. Proposition~\ref{prop:ward_identity} supplies
+three independent null fields, exhausting the entire space below the
+bound. On their physical mass orthogonal complement in $\Vcal_0$,
+combine $Q_*\ge\mu_{\rm cert}M_*$ with~\eqref{eq:b_garding} to obtain
+\[
+ E_*+M_*\le
+ \frac{\mu_{\rm cert}+C_G+\alpha_G}{\alpha_G\mu_{\rm cert}}Q_* .
+\]
+The reciprocal is the stated $c_0$. This proves Theorem~\ref{thm:goal_b}
+(see Figure~\ref{fig:goal_b_coercivity} for all eight symmetry sectors
+and the $128$ regular-arc Robin coefficient enclosures).
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_goal_b_sectors_and_robin.pdf}
+\caption{Goal~B symmetry-free second-variation coercivity from the
+frozen $\PubConstArbBits$-bit Arb and exact integer $LDL^T$ certificate.
+(a)~Certified sector lower bounds $\mu_B$ across all eight $D_{4h}$
+symmetry sectors ($\PubConstNumCoupledDofs$ coupled Crouzeix--Raviart
+degrees of freedom, $\PubConstActiveVolConstraints$ volume rows,
+$\PubConstLDLTProducts$ exact lower-triangle products): only the
+threefold sector \code{++-+} carries a continuum negative slot
+($b=1$, multiplicity $3$, exhausted by translations $\Toneu$), while
+\code{++++} has $b=0$ and yields $\ker D\Fcal(u^*)=\{0\}$.
+(b)~All $128$ certified regular-segment cyclic Robin enclosures $q_i$
+across the five curved recipients (top, highlighting the two charged
+segments on $e_{48}$ in $F_{1b}$ whose lower bounds are negative: one
+enclosure straddles zero and the other lies strictly below zero) and
+the two flat $F_3$ mirror recipients satisfying $q_3=-2q_{\rm curved}$
+(bottom).}
+\label{fig:goal_b_coercivity}
+\end{figure}
+
+\subsection{Full-ball uniqueness in the Goal A coordinates}
+
+\begin{theorem}[Kernel and two-sided inverse]\label{thm:goal_b_uniqueness}
+For the equivariant material map in the fixed gauge of
+Section~\ref{sec:goal_a},
+$\ker D\Fcal(u^*)=\{0\}$ and $D\Fcal(\tilde u)^{-1}=R$.
+The zero $u^*$ is unique in
+$\overline B_{\Xcal}(\tilde u,\PubConstUniqBall)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 2. Injectivity at the zero.}
+Set $S=D\Fcal(u^*)$ and $L=D\Fcal(\tilde u)$. From Goal~A the
+coercivity proof for the invariant \code{++++} sector needs only
+the existence of $u^*$ and the certified bounds on its geometry.
+It requires no uniqueness, even on the slice.
+We specify the three Goal~A inputs used in recovering the physical
+linearized boundary equations and eliminating tangential motion.
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em]
+\item The outgoing labeled rays at each vertex of $u^*$ form a
+regular tetrahedral star with the prescribed stabilizer action.
+\item In the split angle target, evaluation of the linearized raw
+angle residual at the ends is bounded and agrees with the angle
+differential applied to the outgoing ray variations. This uses the
+first derivative traces of the material charts and the affine jets.
+\item The fixed edge gauges remain transverse at $u^*$, with the
+positive chord and mirror margins of the material construction
+after allowing the $2r$ derivative drift, $r=\PubConstRExistUpper$.
+\end{enumerate}
+
+\emph{Recovery of the angle equations.}
+The two independent differences of three transverse rotations have
+kernel exactly the common rotation. At endpoints, the continuous
+residual rows subtract the arclength-linear interpolant of the raw
+endpoint values. Five projected coordinates of the seven equivariant
+endpoint components are retained. To see why they suffice, write
+$g_{ij}=r_i\cdot r_j$ for the Gram data of the outgoing unit rays.
+The angle between the projections of rays $j,k$ perpendicular to
+ray $i$ has cosine
+\[
+ \frac{g_{jk}-g_{ij}g_{ik}}
+ {\sqrt{(1-g_{ij}^2)(1-g_{ik}^2)}} .
+\]
+At $g_{ij}=-1/3$ the three derivatives for each triple have, up to
+scale and ordering, diagonal $1$ and off-diagonal $1/2$. This matrix
+is invertible. Thus zero angle differential forces zero Gram
+differential. Since the rays span, differentiating the Gram equations
+preserves their sole relation (its differentiated sum is orthogonal
+to every ray). The remaining variations are common infinitesimal
+rotations. In the equivariant coordinates the image ranks at
+$24k,16i,6d$ are $3,1,1$, respectively. The five endpoint axes of
+Goal~A are obtained by orthogonalizing projected columns in this
+image with a nonsingular Gram test.
+
+By (i) the actual star is a common rotation of the locked one,
+commuting with the stabilizer since both induce the same permutations
+on spanning rays. Scalar angles are invariant under this rotation.
+By (iii) the gauges still admit all equivariant transverse variations.
+The image is therefore the same five-dimensional endpoint subspace.
+By (ii), zero projected output forces the full raw endpoint
+differential to vanish. Its interpolant vanishes too, so the open
+arcs satisfy the physical linearized angle equations. The axial
+$e_8$ law follows from threefold symmetry.
+
+\emph{Green's identity.}
+A kernel element induces a common material velocity $W$ at incident
+edges and a field $\phi=W\cdot n$ on faces, zero on the flat faces
+where the motion is planar. The traces are coupled, $\phi$ is bounded
+and $\nabla_f\phi=((DW)^Tn)^\top-AW^\top\in L^4$, using the
+tangential derivative of $W$. The dodecahedron volume row and
+$2\delta V_{12}+6\delta V_{14}=0$ kill both orbit fluxes.
+Differentiating $h=-p_{bc}$ gives
+$(-\Delta_f-|A|^2)\phi=\delta p_b-\delta p_c$ since $h$ is constant.
+Along an edge the rates
+\[
+ \dot n_i\cdot\eta_i=-\partial_{\eta_i}\phi_i-\kappa_i\beta_i+
+                        \omega\alpha,\qquad
+ \alpha=W\cdot\tau,\quad\beta_i=W\cdot\eta_i
+\]
+agree by the recovered angle law. Multiplication by $\phi_i$ and
+the cyclic calculation in Theorem~\ref{thm:uncut_second_var} give
+$\sum_i(\partial_{\eta_i}\phi_i+q_i\phi_i)\phi_i=0$.
+The tip fluxes tend to zero by~\eqref{eq:b_shell} with bounded test
+$\phi$. Thus
+\[
+ Q_*(\phi)=\sum_b\delta p_b\,\Ccal_{*,b}\phi=0 .
+\]
+The equivariant field lies in \texttt{++++}, where $n_-(D)=2=r_{\rm vol}$
+and $b=0$. Hence the positive sector bound holds on its entire
+volume kernel and $\phi=0$. Equivalently, inversion fixes $\phi$
+and negates every translation field, so unitarity also gives the
+required mass orthogonality.
+
+\emph{Elimination of the gauge variables.}
+A common velocity tangent to all incident faces is parallel to their
+junction. At a vertex the distinct incident rays force it to vanish.
+After removing vertex motions the $e_8$ velocity vanishes and the
+remaining free $e_{12}$ velocity is vertical, transverse to its
+nonzero $y$ tangent component. The $e_{24},e_{48}$ free velocities
+are perpendicular to their fixed chords in the mirror and ambient
+spaces, respectively. In spatial chord units the projected tangent
+contribution exceeds $0.98^2\cos^2(0.10)$ by integrating the
+projected tangents. The missing normal product costs at most
+$0.175^2/0.97$, leaving a positive margin even after $2r$ drift.
+Thus all these velocities and their slope jets vanish. The unique
+minimum-norm planar lift of zero data is zero. The remaining graph
+velocities vanish since $N_0\cdot n\ne0$, and the $F_1$ equation
+kills the sole pressure difference. Thus $\ker S=\{0\}$.
+
+\emph{Step 3. A two-sided inverse at the center.}
+Put $E=S-L$. By Step~1, $LR=I$ and
+\[
+ \|ER\|\le\rho:=\PubConstMRRounded\cdot\PubConstLLUpper\cdot
+       (\PubConstRExistUpper)\le\PubConstUniqRhoUp<1 .
+\]
+Thus $SR=I+ER$ is invertible on $\Ycal$. For every $x\in\Xcal$,
+\[
+ S\bigl[x-R(SR)^{-1}Sx\bigr]=0 .
+\]
+Injectivity of $S$ gives $x=R(SR)^{-1}Sx$, so $R$ is onto $\Xcal$.
+Hence $RL=I$ on $\Xcal$ since $RLR=R$, and $L^{-1}=R$.
+We also have $S^{-1}=R(SR)^{-1}$ and the reverse estimate
+\[
+ \|ES^{-1}\|\le\frac{\rho}{1-\rho}\le\PubConstUniqRevUp<1 .
+\]
+Here the fraction uses the unrounded product defining $\rho$.
+
+\emph{Step 4. Uniqueness on the full material ball.}
+Let $u_1,u_2$ be zeros in $\overline B_{\Xcal}(\tilde u,\PubConstUniqBall)$
+and put $w=u_1-u_2$. Integrating $D\Fcal$ along their segment gives
+\[
+ w=R\int_0^1\bigl[L-D\Fcal(u_2+tw)\bigr]w\,dt .
+\]
+The segment stays in the ball, so the Lipschitz estimate gives
+\[
+ \|w\|_{\Xcal}\le M_R L_{\Lcal}\,\PubConstUniqBall\|w\|_{\Xcal}
+ \le\PubConstUniqFullBallUp\|w\|_{\Xcal}.
+\]
+The factor is below one, so $u_1=u_2$. This uniqueness concerns
+only Goal~A's equivariant material class with its fixed gauge.
+Goal~C proves a separate perimeter inequality for all nearby
+equal-volume finite-perimeter clusters, without symmetry or gauge
+restrictions on the competitors.
+\end{proof}

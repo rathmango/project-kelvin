@@ -1,0 +1,659 @@
+\section{Goal A Operator Enclosures, Zones 1--3 Gram Certificates, and Exact FLINT Assembly}\label{app:goal_a}
+
+We give the estimates used in Section~\ref{sec:goal_a}. All norms of
+trial operators below are from the lower data space, with the input
+metric included. We distinguish three operations. The Dirichlet
+inverse eliminates the interior equations. A one-dimensional
+regularizer handles the infinite complement of a selected input
+space. On that space, Gram inequalities control all linear combinations
+of explicit material fields. The numerical data are those of
+\code{goal\_a\_master\_cert.json} at \code{fca105b}.
+
+\subsection{Tier 1. A weighted Dirichlet inverse}
+On either projected pentagon put $p=D\tilde h$, $W_0^2=1+|p|^2$ and
+\[
+ A=W_0^{-1}I-W_0^{-3}pp^t,\qquad
+ Dv=-\divg(A\nabla v),\qquad v|_{\partial\Omega}=0 .
+\]
+A zero boundary value kills the entire affine jet since the two
+arm tangents are independent. The eigenvalues of $A$ are $W_0^{-1}$
+and $W_0^{-3}$. Thus the weak solution exists uniquely by coercivity.
+
+Here is why the strong domain in \eqref{eq:material_norm} applies.
+After the linear change given by the frozen first fundamental form,
+the corner opening is $\theta_0$. In $u=\log r$ and angular sine
+mode $j\ge1$, conjugation by $e^{-\gamma u}$ gives the divisor
+\[
+          (j\pi/\theta_0)^2-(\gamma+i\xi)^2,\qquad
+          0\le\gamma\le3/2 .
+\]
+Its real part dominates $1+j^2+\xi^2$ up to a positive constant
+since $\nu_2>3/2$. Fourier inversion thus gains two derivatives.
+Apply the same estimate to the $u$ derivative and use the equation
+for the third angular derivative. This avoids any side condition on
+the forcing. The inverses on the energy and weighted lines agree for
+localized data by the absence of intervening roots, first for compact
+data and then by approximation. Straightening the actual arms and
+freezing the coefficients on a cap of radius $s$ introduces
+$O(s^{0.64})$ errors in scaled derivatives through the orders in this
+estimate. A Neumann series on both lines absorbs them on a small cap.
+Cutoff commutators lie on regular annuli where ordinary Dirichlet
+regularity applies. This proves membership in the strong space.
+For the numerical bound we use global estimates to avoid dependence
+on the localization radius.
+
+Normalize the interior norm of $Dv$ to one. Let $U,P,H,V$ be the
+four weighted derivative norms of $v$ in increasing order. Write
+$Q=\|\Delta v/\sqrt d\|_2$ and
+$Q_1=\|\sqrt d\,\nabla\Delta v\|_2$. With $a=\inf W_0^{-3}$,
+testing by $d^{-3}v$ and completing the square gives
+\[
+ a\|\nabla(d^{-3/2}v)\|_2^2\le U+\tfrac94 U_{\rm cap}^2 .
+\]
+Only first derivatives of the clipped distance occur. The angular
+Dirichlet frequencies on the caps are at least $1.595,1.63$ on
+the respective faces, so $a\mu^2>9/4$ for each lower frequency
+$\mu$. This bounds the cap contribution using the ordinary exterior
+energy estimate (Dirichlet eigenvalue lower bounds $41,59$).
+For the higher derivatives set $b_A=\divg A$ and
+\[
+ (E,b_0,A_1,b_1)=
+ (\|I-A\|_\infty,\|db_A\|_\infty,\|d\,DA\|_\infty,
+                                      \|d^2Db_A\|_\infty).
+\]
+Here the first matrix norm may be taken Frobenius. The equation gives
+$Q\le1+EH+b_0P$ and $Q_1\le1+EV+(A_1+b_0)H+b_1P$.
+The weighted cofactor identity
+$\divg((\operatorname{cof}D^2v)\nabla v)=(\Delta v)^2-|D^2v|^2$
+gives
+\[
+ H^2\le Q^2+P(H/\sqrt2+Q/2)+
+ k_-\frac{l^3P^2/w+2l^2PH}{j_0}.
+\]
+Here $k_-=\sup d\kappa_-$ for planar boundary curvature, $w=0.70$,
+$l=1.30$ and $j_0=0.98$ bound the relative depth, distance ratio and
+lower Jacobian on disjoint normal strips. The last term follows by
+integrating the square of the gradient along each strip against
+a linearly decreasing cutoff. At third order use
+$h=(v_{11}-v_{22},2v_{12})$. The identities
+\[
+ 2|D^3v|^2=|\nabla\Delta v|^2+|Dh|^2,\qquad
+ |\nabla\Delta v|^2=|Dh|^2+2\det Dh
+\]
+reduce the remaining term to a weighted boundary determinant by
+Stokes' theorem. In the twice-rotated normal frame $h$ has components
+$\Delta v-2\kappa g,2g'$ with $g=\partial_n v$ and prime denoting
+planar arclength derivative. Integrate once by parts along the side.
+The term $\int\sqrt d\,\Delta v\,(\sqrt d\,2g')'$ is the interior
+Jacobian integral of $\sqrt d\,\Delta v$ and the extension of the
+second component times $\sqrt d$, obtained by continuing its frame
+along the strip with the same cutoff. Cauchy--Schwarz then needs only
+interior third derivatives. The remaining terms use $d\kappa$ and
+$d^2\kappa'$. The estimates pass from tip cutoffs by the strong
+membership just proved.
+
+For the lower row $C$ the rotation is, up to sign,
+$\sqrt{1+(p\cdot\tau)^2}\,g/W_0^2$ with planar unit tangent $\tau$.
+Use the whole-edge logit coordinate and divide this rotation by
+$\sqrt\rho$ to obtain $Y$. The derivative estimate controls
+$Y'+bY$ for $b=\rho_s/2=-\tfrac12\tanh(x/2)$, prime now denoting
+$x$ derivative. There is no loss on removing $bY$. Indeed for the
+extension $P_y=e^{-y\Lambda}Y$, twice the real $H^{1/2}$ cross term
+is
+\[
+ \int_{\R\times\R_+}
+ -b'(3|\partial_xP_y|^2+|\partial_yP_y|^2)
+ +(b'''-b')|P_y|^2\ge0
+\]
+by integration by parts. Combine the half-order trace energy with
+the $L^2$ estimate from the cap angular inequality and the exterior
+Rellich identity. The $F_1$ volume row contributes
+$12\int_{\Omega_1}v$. The scalar comparisons in
+\code{verify\_p3a\_bounds.py}, using the curve and bulk bounds, give
+the following ceilings in the indicated norms.
+\[
+\begin{array}{c|rrrr|rr}
+ &U&P&H&V&\|D^{-1}\|&\|CD^{-1}\|\\\hline
+ F_1&4.390&9.720&9.37&21.75&26&42.2\\
+ F_2&3.679&8.382&7.85&19.97&23.4&37.1
+\end{array}
+\]
+Since the face norms include all copies within the two pentagons
+and the direction projection is orthogonal, the joint bounds are
+$d_0=26$ and $c=42.2$.
+
+\subsection{Center estimates and the two replaced bulk bounds}
+For a unit increment, average the first-order Taylor formula for $DV$
+over the inward sector of half-angle $\delta=0.55$ and depth
+$\lambda d$, $\lambda=0.8$, aimed at the kernel disk. Such sectors
+fit because $0.45\sin\delta<0.24$. Along a ray the weight at depth
+$t$ lies between $d-t$ and $d+t$. Cauchy--Schwarz on the constant,
+linear and integral terms gives
+\[
+ \|DV\|_\infty^2\le 1+\frac{0.14}{\delta}
+ \left(\frac{(1+\lambda)^3}{\lambda^2}
+ +\frac{1+\lambda}{2}+\frac{-\lambda-\log(1-\lambda)}2\right)<4 .
+\]
+Here the first unit is the affine jet. Paths through the fan center
+give $\|V\|_\infty\le1+2(0.9)=2.8$. For $g=D^2V$ put
+$H=\|g/\sqrt d\|_2$, $K=\|\sqrt d\,Dg\|_2$.
+The strip estimate for the boundary square is
+$(lH^2/w+2HK)/j_0$. Adding this jump to the variation of $|g|^2$
+and applying the planar $BV$ inequality to its zero extension gives
+for two unit increments
+\[
+ \|\sqrt d\,|D^2V||D^2U|\|_2
+ \le\frac{\sqrt{0.14}}{2\sqrt2}
+       (1+(l/w+1)/j_0)<0.518 .
+\]
+
+For the nonlinear interior equation write $Z_0=DX$ and
+$\mathcal A=(Z_0^tZ_0)^{-1}\otimes N$. The Hessian up to sign is
+\[
+ D^2\mathcal A[DU,DV]:D^2X+
+ D\mathcal A[DU]:D^2V+D\mathcal A[DV]:D^2U .
+\]
+One spatial derivative requires only the preceding product estimate
+and the third derivative norm. In the angle equation let
+$P=(Z_0^tZ_0)^{-1}Z_0^t$, $T=Z_0\tau/|Z_0\tau|$.
+The rotation differential has coefficient
+$N\otimes P(N\times T)$, up to sign. Common frame rotation drops
+out. For its differentiated row $f$, subtracting $If$ before the
+logit transform gives, with $Y=(f-If)/\sqrt\rho$,
+\[
+ \|Y'+bY\|_2^2=\|Y'\|_2^2+\tfrac14\|Y\|_2^2
+\]
+since $b^2-b'=1/4$. The slope of $If$ removes the arclength mean
+of $f_s$. Its extension constant in strip depth costs at most
+$\sqrt{0.65}\|\sqrt\rho f_s\|_{L^2(dx)}/2$ in the gradient estimate.
+The half-order cross term above applies again. Including the five
+endpoint coordinates, \code{verify\_p4b\_guards\_and\_L.py} bounds
+the interior, direction and swept-volume Hessians respectively by
+\[
+ 118.843,\quad 1623.204,\quad 43.622,\qquad
+ \sqrt{118.843^2+1623.204^2+43.622^2}<\PubConstLLUpper .
+\]
+The pressure is linear. This proves the Lipschitz estimate on the
+Newton ball in exactly the material norm of Section~\ref{sec:goal_a}.
+
+In the bulk check C1.3 let $H_c=A:D^2\tilde h$. Two proposed bounds
+based on sampling fail at the interior point $(0.5692,0.18224)$
+of $F_2$. There $d=0.14$ and the right mirror crossing has
+$u>0.56926475$. Both weld corrections vanish locally. Directional
+series in the two axes and their sum, intersected with a bivariate
+jet enclosure, give
+\[
+ \begin{array}{c|ccc}
+ &\text{rejected ceiling}&\text{witness lower bound}&
+                         \text{certified global ceiling}\\\hline
+ d^2|DH_c|&2.202\cdot10^{-12}&3.18210\cdot10^{-12}&2\cdot10^{-10}\\
+ d^3|D^2H_c|&5.885\cdot10^{-10}&8.13954\cdot10^{-10}&8\cdot10^{-9}
+ \end{array}
+\]
+The mixed Hessian term is counted twice. The last column follows
+from the full bulk subdivision on both parity halves, with every
+possible switch formula enclosed across a crossing. It replaces
+both earlier inputs in the transport and complement estimates.
+
+For the center residual, C1.1 uses the common arclength primitives
+from the two ends. Cubic Hermite interpolation of the scaled
+direction errors controls the second-derivative error by projection
+onto linears. Polynomial Fourier moments to frequency $24$ and the
+$H^2$ remainder above that frequency enclose the full $H^{3/2}$
+norm, including the endpoint tails. C1.3 integrates the squared
+interior rows with the two weights, using Green moments of the
+enclosed cell boundaries, and evaluates the flux
+$4\int_{\Omega_1}(\tilde h_1-y\cdot D\tilde h_1)$.
+The interior, direction and volume norms are below
+$5.91921\cdot10^{-12}$, $7.14811\cdot10^{-14}$ and
+$6.735\cdot10^{-14}$, respectively. The seven raw endpoint errors
+vanish by the locked rays. Combining the unrounded squared bounds
+gives $\eta_{J_K}\le\PubConstEtaJKUpper$.
+
+\subsection{Tier 2. The one-dimensional Schur regularizer}
+For a lift $E$ of the common trace and pressure the reduced operator
+is $C(E-D^{-1}BE)$. Adding a zero-boundary vertical field to $E$
+does not change it. In constructing the trial we therefore retain the
+whole field and remove its interior error only once.
+
+\smallskip
+\noindent\emph{Cones and strips.}
+Put $m=3/2$, $\theta_0=\arccos(-1/3)$ and $z=m+ik$. At a vertex
+orient sectors by ordered ray pairs. On directed ends let $P_0$
+subtract each row mean and let $Jv_{ij}=-v_{ji}$. The compression
+$P_0J|_{\operatorname{ran}P_0}$ has eigenvalues $1,-1,-1/3$.
+Indeed on row constants the other diagonal block is minus the
+normalized adjacency of $K_4$, and $J^2=I$ pairs its $1/3$ space
+with $-1/3$. The remaining mean-free skew and symmetric arrays have
+eigenvalues $1,-1$. Restricting to the stabilizers gives channels
+$(-1,-1/3,1,1)$ at $A$, $(-1/3,1)$ at $U$ and $(-1)$ at $D$.
+For each channel $c'$ the angular equation
+$H_{\theta\theta}+z^2H=0$ gives the trace and field from prescribed
+flux by
+\[
+ v=\frac{\sin(\theta_0z)}{z(\cos(\theta_0z)-c')}\widehat Y,\qquad
+ H=\frac{\sin(z(\theta_0-\theta))I+\sin(z\theta)J}
+         {z(\cos(\theta_0z)-c')}\widehat Y .
+\]
+Here $Y$ is the scaled angle datum and the channel projection acts
+on the input. Use outgoing coordinate $u=\log r=\log L\pm x$,
+conjugating at the reversed end. For $|k|\le14$ invert on the
+continuous band, restore $r^m$ and use a falling quintic in log radius
+between $0.01$ and $0.03$. The recovered transverse velocity is
+obtained by inverting the signed projected normals on the fixed chord
+complement. The two sides use the same velocity. Boundary corrections
+can be extended from an arm by
+$(1-\theta/\theta_0)e^{-|k|\theta}v$ and its reflection.
+
+For the high band let $k=|\xi|$, $\sigma=\operatorname{sgn}\xi$,
+$\zeta=x+i\sigma y$, $h=(\log\rho)'$. On the inward strip use
+\[
+ e^{i\xi x-ky}\rho(\zeta)^m
+       \frac{k+i\sigma m h(\zeta)}{k^2+m^2}.
+\]
+This is harmonic before the cutoff over the last $0.22$ of depth
+$0.90$. Its normalized conormal symbol at zero is
+$1-3\operatorname{sech}^2(x/2)/(k^2+m^2)$.
+At both ends add the trace correction given by the difference of
+the cone trace symbol and $(|k|-i\operatorname{sgn}(k)m)^{-1}$
+in signed outgoing frequency, multiplied after synthesis by $\rho^m$
+and the cap cutoff. A clamped lift with zero matched normal derivative
+extends that correction. This accounts for transmission between arms
+even at high frequencies.
+
+The six cap charts use cubic Hermite interpolation in
+$\theta/\theta_0$ of the two residual positions and angular derivatives
+after the linear tangent map is subtracted. Their prescribed positions
+are the projected arms at $s=Lr/(L+r)$, and their angular derivatives
+are the signed projected unit conormals times $\rho$. The five
+quadratic strip charts start with $a+iv=L/(1+e^{-x-iy})$.
+To the projected foot at $a$ add $v$ times the projected inward
+conormal and the quadratic correction $v^2/(2R)$ times the depth
+average of $R(-T_s+H_cN)_{\rm planar}$, $R=a(1-a/L)$.
+The average in the logit of $a$ uses offsets $ty/4$ and normalized
+weight $(1-t^2)^4$ on $[-1,1]$. The two boundary derivatives have
+length $\rho$ and are perpendicular in the surface metric. C1.2
+encloses the pullbacks, metric coefficients and differentiated
+errors on all six caps and five full strips, including both infinite
+ends, passing all $32$ comparisons. This is where the chosen width
+and the quadratic order enter.
+
+\subsection{The decoupled Slepian projection}
+The even $e_{12}$ row has one real Fourier component. The $e_{24}$
+row and the two $e_{48}$ rows each have real and imaginary components.
+Use these seven real spaces separately. On $0\le k\le14$ the unitary
+variable is $g(k)=L_k^{3/2}\widehat Y(k)/\sqrt\pi$,
+$L_k=\sqrt{1+k^2}$, with the appropriate real component understood.
+Set
+\[
+ t=e^{-\theta_0k},\quad F_{c'}=t(\cos(\theta_0z)-c'),\quad
+ D_{c'}=zF_{c'},\quad D_\circ=z\prod_{c'}F_{c'},\quad
+ w=L_k^{-3}|D_\circ|^{-2}.
+\]
+Use the span of $\sqrt w$ times polynomials of degrees $0$ through
+$197$. The real modulus is essential for counting real constraints.
+
+For precision we describe the concentration test selecting a subspace
+of this span. Put $\Gamma_0=L_k^{-3/2}$,
+$\Gamma_{c'}=\Gamma_0/D_{c'}$ and
+$I_X=[-X+0.5,0.88]$ for $X=6,18$. Integrate the sum of squares of
+\[
+ U_{cj}(s)=\int_0^{14}k^j\Gamma_c(k)e^{sk}g(k)\,dk
+\]
+over $[-3\theta_0,0]+iI_X$ enlarged by $0.1$ on each side, and
+divide by $\pi(0.1)^2$ to get $G_X$. Use orders through two for
+$c=0$ and through three otherwise. Holomorphic disk averaging
+controls the pointwise sums on the original rectangle.
+Let $A_X$ average over $I_X\times[0,\theta_0]$ the squares of the
+corresponding Fourier integrals against $e^{iyk}g(k)$ with multipliers
+\[
+ \Gamma_0,\quad
+ \Gamma_{c'}t\sin(z(\theta_0-\theta)),\quad
+ \Gamma_{c'}t\sin(z\theta_0)(1-\theta/\theta_0)e^{-k\theta},
+\]
+including all derivatives in $(y,\theta)$ through order two for the
+first and three for the others. These are $63$ jet rows. Expanding
+the sines gives $A_X\le5000G_X$. The tested concentration is
+\[
+     G_{18}+10^{-5}A_{18}+10^7(G_6+10^{-5}A_6).
+\]
+The extra weight controls the outer cutoff region.
+
+Let $S$ be the continuous Gram of the rounded Stieltjes basis and
+$T_0$ the stored dyadic $198$ by $113$ frame. The projector uses
+the exact span of these columns. The $1216$-node Legendre enclosure
+uses the Bernstein ellipse of log radius $0.125$ after $k=7(1+x)$,
+which misses the first pole. Positive quadrature and polynomial
+exactness through degree $2431$ give the tail bound by summing the
+remaining geometric series. The verified bounds are
+\[
+ \|S-I\|<9.635\cdot10^{-44},\qquad
+ \|G_{\rm in}-I\|<3.211\cdot10^{-14}.
+\]
+Here $G_{\rm in}$ repeats $T_0^tST_0$ seven times and includes the
+identity on five endpoint scalars and one volume scalar, in the
+stored order. Projecting the $85$ proposed complement columns off
+$T_0$ in Euclidean coordinates gives $V$ with
+$\|V^tV-I\|<10^{-13}$. Test the actual complementary space
+$S^{-1}V$ by the trace of the positive compressed concentration,
+divided by its Gram lower bound and allowing for $S^{-1}-I$.
+The quotient is below $5.983\cdot10^{-15}<3\cdot10^{-14}$.
+This checks the chosen span directly, without assuming exact
+eigenvectors. The active rank is
+$7\cdot113+5+1=\PubConstGoalACols$.
+
+On the orthogonal complement of the full polynomial space,
+annihilation of the first $198$ moments against $\sqrt w$ allows
+subtraction of the polynomial approximants to the phase and
+channel multipliers. The Bernstein remainder with the modulus phase
+included gives normalized jets below $1.97456\cdot10^{-10}$.
+On the discarded polynomial space disk averaging and the two arm,
+copy and Fourier factors give $s=29\sqrt{3\cdot10^{-14}}$ and
+$b=29\sqrt{3\cdot10^{-14}/10^7}$ for the two windows.
+For example with $D_0=\sqrt{12}s$, $D_1=\sqrt6 b$, the outer
+normal, planar, interior and angle allowances are bounded by
+\[
+ (520D_0+3100D_1,\ 1300D_0+7300D_1,\
+   110s+6300D_1,\ 500(D_0+D_1)).
+\]
+These follow by the binomial product rule on the restored jets with
+cutoff derivative bounds $(1,2,6,60)$ and integration in log radius.
+On the inner end one uses the uncut harmonic multiplier, with the
+metric errors decaying as $e^{0.64u}$. On the high strip the kernel
+has exponential decay in depth and the end correction is bounded
+in trace norm by $2e(1+e)/(1-e)^2$ before copy and cutoff factors,
+$e=e^{-14\theta_0}$. Combining orthogonal inputs in squares, the
+scalar comparisons of \code{verify\_p7a\_slepian\_budget.py} with
+the C1.3 replacements give, on the whole active complement,
+\[
+ \|I-CW_h\|\le\beta_{\rm comp}\le0.1704723,\qquad
+ \|W_h\|\le b_{\rm har}\le85.68517 .
+\]
+The identity here denotes inclusion of complementary data into the
+full lower space. There is no finite-rank approximation assumption
+on the unregularized Dirichlet-to-Neumann map.
+
+\subsection{One uncut trial on the active space}
+The entries of \code{c2\_unified\_trial\_design.npz} specify exact
+dyadics and integer indices. For each real component $j=0,\ldots,6$
+the first $50$ columns occupy $50j+[0,50)$ and the remaining $63$
+occupy $356+63j+[0,63)$, using zero-based indices. The order is
+$12,\Re24,\Re48_1,\Re48_2,\Im24,\Im48_1,\Im48_2$.
+Columns $350$ through $354$ are the five orthonormal endpoint
+directions in $D,A,U$ order, obtained by projection onto the actual
+image and Gram--Schmidt. Column $355$ is volume. If $U_0$ is input
+synthesis, the active projector is
+$U_0G_{\rm in}^{-1}U_0^*$, $G_{\rm in}=U_0^*U_0$.
+
+The global part of each trial uses a regular unit-side reference
+pentagon. The vertex blend is corrected on side $i$ by the difference
+between the true projected arm and its secant, divided by $t(1-t)$
+and multiplied by a blending function equal to $t(1-t)$ on that
+side and zero on the others. Explicitly, with $d_i$ inward distance
+to side $i$ divided by $\sin(2\pi/5)$, normalize
+$d_{i+1}d_{i+2}d_{i+3}$ over cyclic $i$ to weights $W_i$, and use
+$W_i d_{i-1}$ for the multiplier. The $1450$ trace rows prescribe
+the two coordinates of $A$, the axial motion of $U$, pressure and
+transverse trigonometric and localized functions. The interior
+polynomial and polar corrections vanish on the sides. The global
+field continues all the way to the vertex. Add the matched cap
+integrals and localized zero-trace bubbles to that same field. For
+a falling cap window on $[l,h]$ in $u=\log r$ use
+\[
+ s=[(h-u)/(h-l)]_0^1,\qquad s^4(35-84s+70s^2-20s^3).
+\]
+Use $[l,h]=[-14,-3.6]$ for columns $0$ through $349$ and
+$[\log(0.01),\log(0.03)]$ for columns $356$ through $796$.
+There is no cone contribution on the six scalar columns.
+The first three derivatives match at both joins and the conormal
+derivative of this radial cutoff vanishes on the matched arms.
+The recovered cone velocity is transverse with zero affine jet.
+Thus the shared trace, including its longitudinal interpolation, is
+preserved. In particular there is no terminal truncation of the
+global field or of the input.
+
+For a column with planar and vertical components $(w,z)$,
+cancellation of the undifferentiated transport terms gives
+\[
+ \begin{aligned}
+ B(w,z,\delta p)&=-A:D^2z-b_A\cdot\nabla z-\mathbf1_{\{f=1\}}\delta p\\
+ &\quad+\sum_i\left[p_i(A:D^2w_i+b_A\cdot\nabla w_i)
+       +2(\nabla p_i)^tA\nabla w_i\right].
+ \end{aligned}
+\]
+The pressure contribution occurs on
+every $F_1$ integration piece. Material rows are the spatial jets in
+\eqref{eq:material_norm} with their weights and symmetric tensor
+multiplicities. Strong rows are the value and two first derivatives
+of $B$ weighted by $d^{-1/2}$ and $d^{1/2}$ respectively.
+
+\subsection{Continuum Gram bounds}
+For a row array $M(y)$ use $\int M^tM$ on the whole coefficient
+space. A verified quadrature form $G_0$ with spectral error $s$ and
+$G_0+sI\preceq a^2I$ gives, for an additional $L^2$ row error of
+operator norm $e$,
+\[
+              \int M^tM\preceq G_0+(s+2ae+e^2)I .
+\]
+This is Cauchy--Schwarz after applying the array to any unit vector.
+All diagonal allowances are rounded upward. In particular the
+calculation retains products between different parts of a trial.
+On analytic intervals of length $L$ with modulus bound $M_0$ on
+an ellipse of log radius $\eta$, the Gauss error of order $n$ is at
+most $4LM_0 e^{-2n\eta}/(1-e^{-\eta})$ by Chebyshev truncation
+and positivity. Tensor rules telescope in the two variables. Real
+crossing intervals enclose all active formulas at piecewise joins.
+Where floating-point contractions form intermediate rows, the
+arithmetic error is included before the integer Gram products.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Region & Range & Material norm & Strong norm\\
+\midrule
+Zone 1, bulk & $d\ge0.0310$ & $22.11$ & $0.000340$\\
+Zone 2, outer caps & $-14\le u\le\log(0.040)$ & $30.10$ & $0.000799$\\
+Zone 3, deep caps & $-32\le u\le-14$ & $22.95$ & $0.000942$\\
+Terminal caps & $u\le-32$ & $50.354$ & $0.00071553$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\emph{Zone 1.}
+Here only the global field remains. Inverse chart jets carry the
+reference polynomials and arm corrections to the physical plane.
+Differentiate the Chebyshev coefficient majorants, include the
+real switch errors and the change of measure, and contract the
+$30$ material and three strong rows separately. The preliminary
+polynomial bounds are $22.1$ and $0.00015$. The diagonal charge
+above includes transport from the auxiliary geometry to the center.
+
+\smallskip
+\noindent\emph{Zone 2.}
+Extend the matched chart to $r=0.040$. Three auxiliary charts per
+corner, split at $-7$ and $\log(0.010)$, enclose the matched and
+reference maps together and straighten the bubble boundary. The
+signed global and cap rows are added before integration, including
+pressure. From the preliminary bounds $30.04$ and $0.000621$ and
+spatial error $s$, use $a=\sqrt{a_{\rm prelim}^2+s}$ in the diagonal
+charge. The six outer rims have $d>0.0339092$, whereas $r\le0.030$
+implies $d<0.030732$. The bubbles have support in $d<0.013225$.
+By radial monotonicity and connected incident sections the union
+covers the transition. In the overlap with Zone 1 the cone and
+bubble terms vanish. Counting the same global rows twice on this
+collar adds a positive-semidefinite form.
+
+\smallskip
+\noindent\emph{Zone 3.}
+Use the six rectangles with angle $[0,\theta_0]$, multiplicities
+$1,2,2$ on each pentagon. Compare the two charts in the tangent
+sector, scaling order $j$ by $r^{j-3/2}$ against $du\,d\theta$.
+The affine subtraction uses the actual projected displacement.
+Continuous band moments include both frequency sums and differences
+under real polarization. The angular exponential integrals use the
+removable diagonal values. The metric, chart, higher-mode and
+Gaussian-tail errors are charged on the full rectangles. The joint
+bound for Zone 3, terminal material and the affine block is $52.58$.
+
+\smallskip
+\noindent\emph{Terminal caps and complete lower rows.}
+At $u\le-32$ the cone synthesis is a continuous inverse transform.
+For its normalized jets integration by parts in frequency gives
+$O(1/|u|)$, including the two band endpoints. A fixed finite sum of
+undamped exponentials would not justify the infinite integral.
+The cone upper form $G_c$ and the bound $\epsilon$ on the remaining
+global field and errors give
+\[
+       G_{Z,\rm tail}\preceq(33/32)G_c+33\epsilon^2 I
+\]
+by Young's inequality. For the directions, subtract the actual
+whole-line target on all $4143$ panels subdivided into $5553$
+analytic pieces and on both infinite ends. The integer derivative
+estimate in Parseval applies to the complete field. The restricted
+pieces enter the low-frequency correction in $L^2$, avoiding a jump
+in a fractional trace. Include the five endpoint residuals. For
+volume form the single signed row
+\[
+       12\int_{\Omega_1}(z-p\cdot w)\,dy-e_{355}^t
+\]
+before taking the norm, with $e_{355}$ the unit input vector.
+The terminal volume allowance is $4.58\cdot10^{-26}$. The two
+lower-row bounds include the input conversion
+$(1-\|G_{\rm in}-I\|)^{-1/2}$, applied to the sum of the finite
+and terminal errors for volume.
+
+The global affine block consists of $10(3+6)+1=91$ rows for
+value, derivative and pressure. It is recomputed from the unified
+trial and counted once. The finite interior verifier supplies only
+this block and the signed volume bound. Its earlier single-tile
+estimate of the remaining integrals is superseded by the three
+zones. Thus the two upstream replay exits with status $2$ have
+distinct meanings. C1.3 rejects the two sampled ceilings above.
+The finite interior check does not close with its original
+complement. The master checks deterministic replay and the proved
+subblocks separately in both cases.
+
+\subsection{Exact sums and the two closures}
+Let $M_{\rm aff},M_1,M_2,M_3,M_t$ be the signed integer material
+matrices and $N_1,N_2,N_3$ the finite strong matrices. After
+unpacking the lower triangles and restoring symmetry, the master
+uses FLINT's integer matrix type \code{fmpz\_mat} to compute
+\begin{align*}
+ M&=M_{\rm aff}+2^{16}M_2+2^{196}M_1+2^{221}M_t+2^{226}M_3,\\
+ N&=N_2+2^{180}N_1+2^{210}N_3 .
+\end{align*}
+The material upper form is $2^{-376}M+10^{-48}I$ including the
+affine quantization error. The finite strong form is $2^{-360}N$.
+For a proposed norm $a$ and form $G$ test
+$a^2(1-\delta_{\rm in})I-G$ with
+$\delta_{\rm in}\ge\|G_{\rm in}-I\|$. A Cholesky-based congruence
+of the test matrix differs from the identity in maximum absolute
+row sum by less than $10^{-8}$ in $\PubConstArbBits$-bit Arb.
+Positivity proves $G\preceq a^2G_{\rm in}$. The disjoint terminal
+strong term is added in squares. For the second closure one may
+instead take the Euclidean norm of $(22.11,30.10,52.58)$ for
+material and of the three zone bounds for finite forcing.
+
+To pass from the computed planar field $w$ to its minimum extension
+$w_0$, write $d_w=w-w_0$ and replace $z$ by $z-p\cdot d_w$.
+This preserves normal velocity, edge rotations, affine jets and
+volume. The change is tangential and vanishes on the boundary.
+Only center curvature transport remains in the interior equation.
+The product rule with the C1.3 bounds gives
+$\|p\cdot d_w\|_{\rm mat}\le c_p\|d_w\|_{\rm mat}$ and transport
+cost at most $c_{\rm tr}\|d_w\|_{\rm mat}$.
+Orthogonality of $w_0,d_w$ and the Dirichlet estimates yield
+\[
+ \begin{aligned}
+ Z'&=\sqrt{1+c_p^2}\,Z,& F'&=F+c_{\rm tr}Z,\\
+ z_*&=Z'+d_0F',& h_*&=G+cF'.
+ \end{aligned}
+\]
+Here $G^2=G_{\rm edge}^2+V_{\rm vol}^2$ and
+$F^2=F_{\rm fin}^2+F_{\rm tail}^2$. The active homogeneous response
+costs at most $z_*$ and its lower defect at most $h_*$. For orthogonal
+active and complementary \emph{inputs}, Cauchy--Schwarz gives
+\[
+ q=\sqrt{\beta_{\rm comp}^2+h_*^2},\qquad
+ T=\frac{\sqrt{b_{\rm har}^2+z_*^2}}{1-q},\qquad
+ M_R=\sqrt{(d_0+cT)^2+T^2}.
+\]
+In particular the images need not be orthogonal. The last step
+uses the full right-inverse formula of Section~\ref{sec:goal_a}.
+
+The table records the two calculations after checking all
+$\PubConstGoalAPins$ transitive SHA-256 pins. The \code{pins}
+map covers $31$ Python sources, $19$ JSON records, $17$ proof
+documents and two numerical archives. Each column is
+evaluated before display rounding. Except for the two area margins
+(lower bounds), the degree and the specified radii, the numbers are
+upper bounds. For the slice radius the common bound shown is rounded
+down. Both calculations use \eqref{eq:nk_contraction}. Neither uses
+a kernel assumption.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity & \code{closure\_direct} & \code{closure\_orthogonal\_sanity}\\
+\midrule
+$\delta_{\rm in}$ & $3.211\cdot10^{-14}$ & $3.211\cdot10^{-14}$\\
+$Z$ & $\PubConstZUpper$ & $64.4944$\\
+$F_{\rm fin}$ & $0.001185$ & $0.00128116$\\
+$F_{\rm tail}$ & $0.00071553$ & $0.00071553$\\
+$F$ & $\PubConstFUpper$ & $0.0014675$\\
+$G_{\rm edge}$ with tips & $0.0109037$ & $0.0109037$\\
+$V_{\rm vol}$ & $0.1449192$ & $0.1449192$\\
+$G$ & $\PubConstGUpper$ & $\PubConstGUpper$\\
+$c_p$ & $0.398428$ & $0.398428$\\
+$\sqrt{1+c_p^2}$ & $1.07645$ & $1.07645$\\
+$c_{\rm tr}$ & $8.0337\cdot10^{-9}$ & $8.0337\cdot10^{-9}$\\
+$(d_0,c)$ & $(26,42.2)$ & $(26,42.2)$\\
+$Z'$ & $57.1272$ & $69.4250$\\
+$F'$ & $0.0013847$ & $0.0014680$\\
+$z_*$ & $57.1633$ & $69.4631$\\
+$h_*$ & $0.203763$ & $0.207277$\\
+$\beta_{\rm comp}$ & $0.1704723$ & $0.1704723$\\
+$b_{\rm har}$ & $85.68517$ & $85.68517$\\
+\midrule
+$q$ & $\PubConstQUpper$ & $0.268374$\\
+$T$ & $\PubConstTUpper$ & $150.7660$\\
+$M_R$ & $\PubConstMRUpper$ & $6390.11$\\
+$L_{\Lcal}$ & $\PubConstLLUpper$ & $\PubConstLLUpper$\\
+$\eta_{J_K}$ & $\PubConstEtaJKUpper$ & $\PubConstEtaJKUpper$\\
+$h_{\rm NK}$ & $\PubConstHNKUpper$ & $\PubConstHNKOrthUpper$\\
+$r_{\rm exist}$ & $\PubConstRExistUpper$ & $5.1790\cdot10^{-8}$\\
+$2M_R\eta_{J_K}$ & $\PubConstTwiceMREtaUpper$ & $7.5660\cdot10^{-8}$\\
+Slice radius & $9.9999999\cdot10^{-8}$ & $9.9999999\cdot10^{-8}$\\
+Degree on $B(\PubConstEmbedBall)$ & $1$ & $1$\\
+Center area margin & $0.0179370269$ & $0.0179370269$\\
+Area drift & $\PubConstAreaDriftUpper$ & $1.56922\cdot10^{-6}$\\
+Solution area margin & $\PubConstKelvinMarginLo$ & $0.01793545$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entry $M_R$ also supplies the field \code{M\_L\_upper} in
+each record. Both records certify existence, embeddedness, the area
+comparison and uniqueness on the affine slice within radius $10^{-7}$.
+For the second column, where $6390.11\cdot1629\cdot10^{-7}>1$, let $u^*$ be
+the constructed zero and $v$ another zero on the same affine slice within
+radius $10^{-7}$. With $w=v-u^*$ one has $RLw=w$, and along the segment
+$(1-t)u^*+tv$ the distance to $\tilde u$ is at most
+$(1-t)r_{\rm exist}+t\cdot10^{-7}$. Integrating the derivative along the
+segment therefore gives
+\[
+ \|w\|_{\Xcal}\le M_R L_{\Lcal}\frac{r_{\rm exist}+10^{-7}}{2}\,\|w\|_{\Xcal}.
+\]
+In the second column the factor is at most
+$6390.11\cdot1629\cdot(5.1790\cdot10^{-8}+10^{-7})/2<0.79003<1$, so $w=0$.
+This slice argument uses $RLw=w$ on the affine slice only; full-ball
+uniqueness in $\Xcal$ uses the primary direct column together with
+Theorem~\ref{thm:goal_b_uniqueness}. Detailed step-by-step derivations of
+the weighted third-order Dirichlet constants $(26,42.2)$ and the
+infinite-dimensional complement transfer appear in the companion proofs
+\code{p3a\_sharp\_tier1\_and\_K\_budget.md} and
+\code{p7a\_decoupled\_slepian\_theorem.md}.
+The master replay checks the input hashes and the two assemblies.
+Reconstructing the upstream interval enclosures additionally requires
+the deep replay described in Section~\ref{sec:verification}.

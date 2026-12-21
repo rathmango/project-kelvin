@@ -1,0 +1,477 @@
+\section{A Posteriori Regularity and Tetrahedral Tip Asymptotics}\label{sec:regularity}
+
+We work throughout on the fixed torus of Section~\ref{sec:intro}. We first record the
+conventions relating the physical equations of Section~\ref{sec:goal_a} to the quadratic form of
+Section~\ref{sec:goal_b}. The regularity argument itself uses only the constructed equilibrium.
+
+Write $T=\T^3=\R^3/(2\Z)^3$ with the flat metric and Lebesgue measure, of mass eight. A labelled
+partition $E=(E_b)_{b=0}^7$ consists of disjoint measurable sets covering $T$ up to null sets,
+identified modulo null sets, with indicators of bounded variation. For open $U$ put
+\[
+ P(E;U)=\tfrac12\sum_b |D\mathbf1_{E_b}|(U),\qquad
+ P(E)=P(E;T),\quad K(E)=\operatorname{spt}\sum_b|D\mathbf1_{E_b}|.
+\]
+The two-phase structure theorem for finite Caccioppoli partitions~\cite{maggi2012} identifies the half-sum in
+$P(E;U)$ with area counted once on the reduced interfaces. Closed label supports mean supports
+of the volume measures. Write $\Ecal^*=(C_b^*)$, $P_*=P(\Ecal^*)$, $\Sigma^*=K(\Ecal^*)$. Equal
+volumes mean each volume is one. Use
+\[
+ d(E,F)=\tfrac12\sum_b |E_b\triangle F_b|,\qquad D(E)=\min_{a\in T}d(E,\Ecal^*+a).
+\]
+Here $d$ measures the volume of the changed labels. Compactness and continuity in $L^1$ give the
+minimum, and $D$ is 1-Lipschitz in $d$.
+
+\emph{Data from Theorem~\ref{thm:goal_a_existence}.} The eight equal-volume chambers have the
+A15 incidences and the signed permutation symmetries specified below. Their closed interface has
+$\PubConstNumFaces$ faces (24 $F_1$, 24 $F_2$, six $F_3$), $\PubConstNumEdges$ triple curves (12, 24, 48
+and eight in the orbits $e_{12}$, $e_{24}$, $e_{48}$ and $e_{8}$), and $\PubConstNumVerts$ vertices ($24k$, $6d$, $16i$
+with multiplicities 24, six, 16). Each edge has the $120^\circ$ law. The four outgoing rays at
+each vertex have mutual dot product $-1/3$. The tangent fan consists of the six shorter planar
+sectors between them. Put $l=\theta_0=\arccos(-1/3)$, $\beta=\pi/l-1$ and
+$\alpha_{\max}=\min(\beta,\min_{f,v}(\pi/\omega_{fv}-1))$ using the projected interior angles in
+the fixed frames of Section~\ref{sec:stratified}, so $\omega_{fv}$ is the angle between the projected limiting sides at vertex $v$ of face $f$.
+
+The material map of each curved representative is the welded graph plus a vector increment $V$
+with matching traces on the entire complex. With $d_0=\min(.14,\dist(\cdot,\text{center
+corners}))$ the sum over the two projected representatives of
+\[
+ \int\left(d_0^{-5}|V_{\mathrm{rem}}|^2+d_0^{-3}|DV_{\mathrm{rem}}|^2+
+ d_0^{-1}|D^2V|^2+d_0|D^3V|^2\right)
+\]
+plus squared affine tip coefficients and squared pressure increment is at most $r_A^2$,
+$r_A=\PubConstRExistRounded$. Here remainders subtract the local affine jet in each tip cap,
+derivatives of remainders are taken piecewise, and derivative arrays use Euclidean tensor norms
+including binomial multiplicities. The physical zero satisfies the pressure and balance
+equations in R1, with exact symmetry, degree one on the $\PubConstEmbedBall$ ball and cell area
+change at most $\PubConstAreaDriftUpper$. The center slope and derivative bounds below include
+the weld. The affine coefficients are the value and first derivative at each projected tip, the
+caps are the radius-$.14$ neighborhoods, and no jet is subtracted outside them.
+
+\emph{Orientation and second variation.} We number chambers from zero and use the Lagrangian
+\[
+ \Lcal(E)=P(E)-\sum_{b=0}^{7}p_b|E_b|.
+\]
+We use the true pressures of the zero. In zero-based indexing choose $p_0=p_1=\Delta p^*$ on the
+two twelve-faced cells, $p_2=\cdots=p_7=0$ on the fourteen-faced cells, where $\Delta p^*$ is
+the exact pressure unknown of Goal A. Adding a common constant changes $\Lcal$ by a constant.
+For a face oriented from $b$ to $c$ let $N=\nu_f=\nu_{bc}$ be the outward unit normal of
+$C_b^*$, $p_{bc}=p_b-p_c$, $A=-d_f N$. Thus $\divg_f N=p_{bc}$ and $\tr A=-p_{bc}$.
+
+Use $L^p,W^{k,p}$ with respect to induced measure, weak derivatives in charts and $H^k=W^{k,2}$.
+We square and sum the individual $H^1$ norms before taking the square root, with
+$\|v\|_{H^1}^2=\sum_f\int_f(|v_f|^2+|\nabla_f v_f|^2)$
+on the reference faces. Use the same convention for vector fields and $L^2$. On a curve
+$H^{1/2}$ has squared norm $\|g\|_2^2+\iint |g(x)-g(y)|^2/|x-y|^2\,ds_xds_y$ in a lift. Use the
+whole boundary in the polygon trace norm. In a cyclic ordering of the three chambers at an edge
+orient each incident normal $n_i$ from one chamber to the next, and multiply scalar traces by
+the signs carrying $\nu_{f_i}$ to $n_i$. Denote signed traces by $v_i$. Define
+\[
+ \Hcoup=\{v\in\prod_f H^1(f):\ \sum_{i=1}^3 v_i=0
+ \text{ in }H^{1/2}(e)\text{ on every edge}\},\quad
+ (\Phi_{\mathrm{vol}}v)_b=\sum_f \sigma_{bf}\int_f v_f ,
+\]
+where $\sigma_{bf}=1,-1,0$ for outgoing, incoming and nonincident faces. Thus $\Phi_{\mathrm{vol}}=\Ccal_*$ in the notation of Section~\ref{sec:goal_b}. Let
+$\Vcal_0=\ker\Phi_{\mathrm{vol}}$ in this space,
+$\Toneu=\{(a\cdot\nu_f)_f:a\in\R^3\}\subset\Vcal_0$ by balance and constant-field divergence.
+For outward conormals $\eta_i$ choose the common sign $\sigma$ so that
+\[
+ \eta_i=\sigma(n_{i+1}-n_{i-1})/\sqrt3,\quad
+ \kappa_i=A_i(\eta_i,\eta_i),\quad q_i=\sigma(\kappa_{i+1}-\kappa_{i-1})/\sqrt3 ,
+\]
+where $A_i$ uses $n_i$ and indices are cyclic. Theorem~\ref{thm:uncut_second_var} gives the
+uncut form $Q=Q_*=Q_{\Sigma^*}$, where
+\[
+ Q_{\Sigma^*}(u,v)=\sum_f\int_f(\nabla_f u_f\cdot\nabla_f v_f-|A_f|^2u_fv_f)
+   +\sum_e\int_e\sum_i q_i u_i v_i .
+\]
+The plus sign agrees with the cyclic expression $\sum_i\kappa_i
+v_i\,\sigma(v_{i+1}-v_{i-1})/\sqrt3$ since $v_i(v_{i+1}-v_{i-1})=v_{i-1}^2-v_{i+1}^2$.
+
+Proposition~\ref{prop:lipschitz_stationarity} gives zero first derivative of $\Lcal$ along
+$I+t\psi$ for every periodic Lipschitz field $\psi$. It also follows by integration of the
+tangential divergence on each face, cancelling the pressure term by R1 and the conormal terms by
+balance. The omitted tip boundaries have length $O(r)$ and vanish in the limit. For ambient
+$C^2$ fields Theorem~\ref{thm:uncut_second_var} gives the second derivative $Q(v,v)$,
+$v_f=\psi\cdot\nu_f$. Indeed the flow differs from the straight path by $t^2
+D\psi\,\psi/2+o(t^2)$ in $C^1$. Area Jacobians and volume determinants are smooth near identity,
+so their second derivatives along these paths differ by $\delta\Lcal[D\psi\,\psi]=0$. The
+quadratic Taylor coefficient in either case is $Q/2$. N5 extends this computation to the gauge
+displacement.
+
+By Proposition~\ref{prop:ward_identity} we have $Q(\Toneu,\Hcoup)=0$. Section~\ref{sec:goal_b} gives
+\[\begin{gathered}
+ \alpha_G\|\nabla v\|_2^2-C_G\|v\|_2^2\le Q(v,v)\le M_Q\|v\|_{H^1}^2,\\
+ Q(v,v)\ge\mu_{\mathrm{cert}}\|v\|_2^2\quad(v\in\Vcal_0\cap \Toneu^{\perp_{L^2}})
+\end{gathered}\]
+with the first two bounds on the entire coupled space. In particular, by
+Theorem~\ref{thm:goal_b_coercivity_proof} we may use
+\[\begin{gathered}
+ c_0=\frac{\alpha_G\mu_{\mathrm{cert}}}{\mu_{\mathrm{cert}}+C_G+\alpha_G}
+ \ge \PubConstCZeroLo,\\
+ \alpha_G=\PubConstAlphaG,\quad C_G=M_Q=\PubConstCG,\quad
+ \mu_{\mathrm{cert}}\ge\PubConstMuCert .
+\end{gathered}\]
+
+Constants in $\lesssim$ or $O(\cdot)$ may depend on the fixed reference geometry and displayed
+exponents. After cutoffs and charts are fixed they may depend on those choices. The
+second-variation identity is used in N5. Only N6 and the subsequent selections use coercivity.
+No such constant depends on an individual small displacement, shell or selection index.
+
+\subsection{R1. From the weighted zero to physical graphs}
+
+For a compatible oriented graph of height $h$ and fixed axis $n$, set $W=(1+|Dh|^2)^{1/2}$. The
+normal is $(n-Dh)/W$. The physical zero gives
+\[
+ \divg_f N=-\divg(Dh/W)=p_{bc},\qquad
+ \tr A=-p_{bc}.
+\]
+Thus the trace on a representative $F_1$ is $-\Delta p^*$, while on $F_2$ and $F_3$ it vanishes.
+Reflection makes $F_3$ flat.
+
+On a shell of radius $a$ the rescaling $V_{\mathrm{rem}}(a\,\cdot)/a$ has $H^3$ norm bounded by
+$Ca^{1/2}$ times the shell energy norm, by changing variables in all four weights on that shell.
+Alternatively $|D^2V|^2\in W^{1,1}$ by weighted Cauchy--Schwarz, hence $D^2V\in L^4$ on these
+bounded Lipschitz polygons. Morrey gives $C^{1,1/2}$, and the welded graphs themselves have the
+required initial regularity by the center derivative and arm estimates. Inverting the planar
+part preserves this class by the lower factor $1-5.75r_A$. This gives $C^{1,\gamma}$ up to
+either side for every $0<\gamma<1/2$. Only on open faces does interior uniformly elliptic graph
+regularity immediately give $C^{2,\gamma}$ and then all orders. One can first differentiate the
+divergence equation by interior difference quotients and apply the scalar divergence Schauder
+estimate. Artificial symmetry cuts are internal seams with matched values and slopes, so
+opposing weak fluxes cancel there.
+
+Indeed the $L^1$ norm of $D|D^2 V|^2$ is at most $2\|d_0^{-1/2}D^2V\|_2\|d_0^{1/2}D^3V\|_2$ and
+the function itself is integrable. The two-dimensional $W^{1,1}\to L^2$ embedding applies. For
+the center, $\|D^2h\|\le .23 d_0^{-.36}$ is fourth-power integrable and projected arm curvature
+$\le .13 d_0^{-.36}$ gives the corresponding side regularity by integration and radial
+monotonicity.
+
+The exact residual supplies the CMC equations on physical interiors and the angle law up to
+every open edge by continuity. On $e_{48}$ the two transverse conditions govern $F_1^{\mathrm{b}}$, $F_2$, $F_1^{\mathrm{a}}$ with the
+signed cyclic convention. On $e_{12}$ and $e_{24}$ the single condition plus reflection supplies the full
+triple with $F_3$ and two $F_1$ or two $F_2$ copies respectively. The $e_{24}$ motion is free in the
+transverse mirror direction. On $e_{8}$ the three $F_2$ sheets rotate about the straight axis. At the
+ends the tangent cones are the exact tetrahedra of Goal A.
+
+\subsection{R2. Boundary regularity with pressure}
+
+We first construct a linear inverse that allows tangential shifts on a fixed domain with a common boundary.
+
+\begin{lemma}[Strip Inverse Lemma]\label{lem:strip_inverse}
+
+Let $\mathcal D=(\R/8\Z)\times(0,2)$ with coordinates $(s,d)$. Let $Y\subset H^1(\mathcal
+D;\R^3)$ have zero upper trace and lower trace in $M_0=\{z:\sum z_i=0\}$. For $0<\sigma<1$ let
+$Y_\sigma=Y\cap C^{1,\sigma}(\overline{\mathcal D})$ with the latter norm. For data $F\in
+C^{0,\sigma}(\overline{\mathcal D};\R^{3\times2})$, $f\in C^{0,\sigma}(\overline{\mathcal
+D};\R^3)$ define $\ell(v)=\int(F:Dv+f\cdot v)$ on $Y$. There is a unique $z=S\ell\in Y$
+satisfying
+\[
+ \int Dz:Dv=\ell(v)\quad(v\in Y),\qquad
+ \|z\|_{1,\sigma}\le C_\sigma(\|F\|_{0,\sigma}+\|f\|_{0,\sigma}).
+\]
+The solution belongs to $Y_\sigma$. The inverse is linear and bounded on the data space
+modulo the kernel of $(F,f)\mapsto\ell$, with the quotient norm given by the infimum of
+the displayed data norms over representations of $\ell$.
+
+\end{lemma}
+
+\begin{proof} Both spaces are closed kernels of the upper trace and the sum of lower traces,
+continuous into $H^{1/2}$ and $C^{1,\sigma}$ respectively. The vertical fundamental theorem and
+zero upper trace give Poincar\'e. Lax--Milgram supplies the unique weak solution and bounds its
+$H^1$ norm by the data. Two representations of one functional give a difference with zero
+gradient by testing against that difference, hence identical solutions. The data map is
+continuous into $Y^*$ by Cauchy--Schwarz, so its kernel is closed.
+
+Rotate the three components by an orthogonal matrix with first row $(1,1,1)/\sqrt3$. The first
+component has Dirichlet data zero at both ends. The other two have upper Dirichlet data and
+lower conormal condition $(Dz_j-F_j)\cdot n=0$ in the weak sense. Each equation is $-\Delta
+z_j=f_j-\divg F_j$ in the rotated variables. Use Gilbarg--Trudinger~\cite[Theorems 8.32 and
+8.33]{gilbarg_trudinger2001} (interior and Dirichlet divergence Schauder estimates). Their local
+versions on smaller disks and Dirichlet half-disks bound $C^{1,\sigma}$ by the sup norm and
+H\"older data. Here the leading matrix is the identity. We give the conormal reduction to the
+interior estimate explicitly.
+
+On the lower half-chart write $g(s)=F_{j,d}(s,0)$. Subtract $H(s,d)=d(\zeta_d*g)(s)$, using a
+smooth compactly supported mollifier of integral one at scale $d$. This has zero trace, $H_d=g$
+on the side and $\|H\|_{1,\sigma}\le C\|g\|_{0,\sigma}$. Indeed cancellation in each
+differentiated kernel gives $|DH-(0,g(s))|\le C d^\sigma [g]_\sigma$ and $|D^2H|\le C
+d^{\sigma-1}[g]_\sigma$. Compare points closer than half their depth by integration and all
+other pairs by the boundary estimates. Now $F_j-DH$ has zero normal trace. Reflect $z_j-H$
+evenly, its new tangential flux and $f_j$ evenly, and its new normal flux oddly. All data are
+H\"older and adding the two reflected tests gives the interior weak equation without a seam
+term. Local boundedness on the smaller charts follows from the scalar local $L^2$ to sup
+estimate \cite[Theorem 8.17]{gilbarg_trudinger2001}, using the same reflection for the natural
+modes. For zero Dirichlet data odd reflection of the solution and scalar source, odd tangential
+and even normal flux suffice for that boundedness estimate with bounded data. One can apply the
+Schauder bounds first to smooth approximations of the data with uniformly bounded H\"older
+norms. The constant-coefficient solutions are smooth up to each separate boundary by tangential
+difference quotients and the equation for the second depth derivative. Energy convergence and
+passage of the uniform H\"older inequalities then give the claimed estimate for the original
+data. A finite periodic cover has no junction between boundary types.
+\end{proof}
+
+\begin{theorem}[Pressure-inclusive analyticity]\label{thm:pressure_analyticity} Every open edge
+and incident sheet up to that edge is real analytic locally. On annuli at tips the rescaled
+derivatives of each fixed order obey linear estimates in the initial rescaled deviation and
+scaled pressure.
+
+\end{theorem}
+\begin{proof}
+
+Locally there are exactly three distinct embedded multiplicity-one hypersurfaces in Euclidean
+dimension three with only a common one-dimensional boundary. It and the sheets are
+$C^{1,\gamma}$ to the side, interiors are smooth, the angle is constant and nondegenerate and
+the conormals sum to zero. The minimal equation holds for all three sheets at $e_{24}$ and $e_{8}$. It
+fails for the two $F_1$ sheets at $e_{12}$ and $e_{48}$. A common graph projection can be chosen with depth
+axis along one conormal, with other projected depths $-1/2,-1/2$ and different slopes
+$\pm\sqrt3$ on that side. Thus even a hodograph using the difference of those heights has a
+nonzero depth derivative. We prove the result directly for all four types, retaining the
+pressure terms.
+
+\emph{Flatten the unknown boundary simultaneously.} Use the edge point as origin. In this local
+construction $T$ denotes the tangent vector. Choose a frame with tangent $T$, three inward
+directions (reversing the previous conormal convention) $\eta_i$ and $n_i=T\times\eta_i$. The
+$n_i$ sum to zero and $\sum n_i\otimes n_i=(3/2)I$ transversely. In common half-disk coordinates
+$(s,d)$ put
+\[
+ L_i(u)=\eta_i\cdot\tfrac23\sum n_j u_j,\qquad
+ X_i=sT+(d+L_i(u))\eta_i+u_i n_i,\qquad \sum u_i(s,0)=0.
+\]
+To obtain the coordinates, project each small-slope sheet on its own tangent half-plane and
+flatten its projected $C^{1,\gamma}$ boundary, extending the height across by
+$3h(s,-d)-2h(s,-2d)$ in flattened coordinates on the other side. On a smaller patch solve
+$u_i=h_i(s,d+L_i(u))$ by contraction, since the extended slopes are small after dilation. The
+inverse matrix of this finite system is uniformly bounded, as are its H\"older norms by the
+product rule. At $d=0$ the actual common point solves it by the frame identity. The derivatives
+of the planar depths are $1+O(|Du|)>0$, so $d>0$ uses only physical sheets. In the interior all
+coordinate changes are smooth.
+
+With $A_0(Du)$ the sum of the three area densities, summand $i$ is
+\[
+ \sqrt{(1+\partial_d L_i)^2+u_{i,d}^2+
+ ((1+\partial_dL_i)u_{i,s}-(\partial_sL_i)u_{i,d})^2}.
+\]
+Its linear term is $\partial_dL_i$, summing to zero. Its quadratic term is $|Du_i|^2/2$. Hence
+$DA_0(0)=0$, $D^2 A_0(0)=I$. For local tests $v$ with zero sum on the side, the three velocities
+$L_i(v)\eta_i+v_i n_i$ coincide there. Integration of first variation on $d>\epsilon$, followed
+by the continuous trace limit, gives
+\[
+ \int DA_0(Du):Dv=\int b(Du)\cdot v,\qquad
+ b(Du)\cdot v=\sum p_i (X_{i,s}\times X_{i,d})\cdot(L_i(v)\eta_i+v_i n_i)
+\]
+where $p_i=a(p_b-p_c)$ in the orientation of the cross product at physical scale $a$. Thus the
+coefficients are analytic in the slopes and all fixed-order norms of $b$ on the small slope ball
+are $O(a\max |p_{bc}|)$ at scale $a$. The natural condition is projection of the depth flux onto
+the zero-sum space equal to zero. At zero slope a decaying mode $c\exp(i\xi s-|\xi|d)$ satisfies
+$\sum c_i=0$ and $|\xi|P c=0$ for the zero-sum projection $P$, hence $c=0$ for $\xi\ne0$. This
+gives uniform complementing and strong ellipticity on small patches.
+
+\smallskip\noindent\emph{Analytic dependence on tangential shifts.}\enspace
+Use the inverse of Lemma~\ref{lem:strip_inverse}.
+
+On the rescaled patch choose $0<\sigma<\gamma<1/2$. Multiply $u$ by a smooth cutoff supported
+there up to the bottom and equal to one on a smaller half-disk. Extend by zero on the strip to
+get $w\in Y_\sigma$.
+
+Let $R$ denote the weak nonlinear operator (left minus right) on this strip. Thus
+$R(z)[v]=\int(DA_0(Dz):Dv-b(Dz)\cdot v)$. Its residual $R(w)$ annihilates tests supported where
+the cutoff is one. For a smooth $\chi$ compactly supported there up to the bottom, equal to one
+nearer the point, use $F_\lambda(s,d)=(s+\lambda\chi(s,d),d)$. Pull both unknown and test
+through this change of coordinates to get $R_\lambda$. Its coefficients acquire only
+$DF_\lambda^{-1}$ evaluated at the corresponding image (the inverse matrix of $DF_\lambda$) and
+the determinant. There is no composition with unknown spatial data. More explicitly replace
+$Dz,Dv$ by $Dz(DF_\lambda)^{-1},Dv(DF_\lambda)^{-1}$ and multiply both integrands by $\det
+DF_\lambda$. In particular
+\[
+ S\{R_\lambda(w\circ F_\lambda)-R(w)\}=0
+\]
+because changing the test only changes it in the homogeneous patch. This equation in an
+independent variable $z$ replacing $w\circ F_\lambda$ is analytic from $Y_\sigma$ to itself
+by the H\"older algebra and the strip inverse. Indeed, putting
+$\mathcal A_\lambda(z)=S(R_\lambda(z)-R(w))$, we have
+\[
+ D_z\mathcal A_0(w)[h]-h
+ =S\left[v\mapsto\int\big((D^2A_0(Dw)-I)Dh:Dv-Db(Dw)[Dh]\cdot v\big)\right].
+\] Thus the derivative at $(0,w)$ differs from identity by at most
+$C(\|w\|_{1,\sigma}+a\max|p_{bc}|)$. Shrink the patch so this is below $1/2$. On a fixed small
+complex parameter disk the map $z\mapsto z-\mathcal A_\lambda(z)$ is therefore contractive
+on a fixed small ball around zero. Its value at zero is $O(\|w\|_{1,\sigma}+a\max
+|p_{bc}|)$. Shrinking the patch again makes the ball invariant. Uniform convergence of the analytic iterates on smaller parameter disks gives an analytic fixed point with this same bound. Real compositions converge in
+$C^{1,\sigma}$ since the original exponent is larger, so uniqueness identifies the branch.
+Cauchy estimates bound every $\partial_s^j u$ in $C^{1,\sigma}$ on the smaller half-disk
+linearly in the same size, with constants depending on $j$.
+
+The interior strong equations solve for $u_{dd}$ by the positive depth block, with right side
+analytic in $Du,u_{ss},u_{sd}$ and scaled pressure. This extends the second derivatives to the
+side with $C^{0,\sigma}$ bounds, then differentiation supplies every fixed order by induction.
+For analyticity, $U=(u,u_s,u_d)$ satisfies a first-order analytic system $\partial_d
+U=F(U,\partial_s U)$ with analytic initial profiles at any fixed depth by the parameter
+argument. The analytic Cauchy theorem gives joint analyticity up to the edge. To justify
+uniqueness here even among these tangentially analytic solutions, the parameter bounds give a
+common complex $s$ disk with uniform sup bounds for $U$ and $\partial_s U$, continuously
+differentiable in depth on a smaller disk by the equation. The difference from the analytic
+solution obeys $\partial_d Z=B Z+C\partial_s Z$ with bounded holomorphic coefficients. In the Ovsyannikov iteration, distribute a fixed loss of disk radius $b$ among $k$ equal steps.
+Cauchy's estimate costs $k/b$ per tangential differentiation. Since $Z(0)=0$, applying the
+integral equation $k$ times gives
+\[
+ \|Z(d)\|_{\rho-b}\le \sup_{0\le s\le d}\|Z(s)\|_{\rho}
+ \frac{\big(C'(1+k/b)|d|\big)^k}{k!}
+\]
+for the sup norms on complex disks of the indicated radii. The last factor tends to zero for
+sufficiently small depth. Thus their germs agree.
+Interior analyticity follows also by the same parameter method with both translations on a
+compactly localized disk with zero Dirichlet data. The analytic immersions recover analytic
+physical strata. Smoothness and bounds concern those strata, with no extra regularity asserted
+for arbitrary material gauges.
+
+On unit dyadic shells around an exact tip take finitely many such edge half-disks and interior
+disks of uniform relative size by separated limiting rays and initial $C^{1,1/2}$ closeness. Use
+$\gamma=2/5$ and local tangent frames, then return to tip frames. The normalized deviations,
+including the common curves, are $O(a^\gamma)$ in $C^{1,\gamma}$, and scaled pressure is $O(a)$.
+The preceding bounds are linear in this size for each order. In physical units the remainders
+are $O_c(r^{1+\gamma})$, where $O_c(r^b)$ means that every fixed number of
+$r\partial_r,\partial_\theta$ derivatives obeys the same bound on closed angular shells. This
+uniformity is needed for R3. Pointwise analyticity by itself supplies no such constants.
+
+\end{proof}
+
+\subsection{R3. Spectrum and expansion at a tetrahedral vertex}
+
+\begin{theorem}[Tetrahedral tip asymptotics]\label{thm:tip_asymptotics}
+Put $\nu_2=t=\pi/l$, $n=2t-1$, and let $d_T$ denote distance to the vertex set. On the six
+sheets at a tip, in the synchronized coordinates below, the normal heights have the expansion
+\[
+ u_f=c_v r^t\Phi_{v,f}(\theta)-p_{bc}r^2/4+O_c(r^{n-\epsilon}),
+ \qquad 0<\epsilon<n-2.
+\]
+The angular profiles are cosines with signed coefficients equal on opposite pairs. The first
+term vanishes at $16i$ and belongs to a single invariant line at $24k$ and $6d$. Each closed
+face is $C^{1,\beta}$, with
+\[
+ |A|\le C_A d_T^{\beta-1},\qquad
+ |\nabla A|\le C_{A,1}d_T^{\beta-2},\qquad A_{F_3}\equiv0.
+\]
+Whether the $\nu_2$ amplitudes at $24k$ and $6d$ are nonzero remains open.
+\end{theorem}
+\begin{proof}
+
+By Theorem~\ref{thm:pressure_analyticity} we can work on closed annuli with uniform rescaled derivative bounds. Use the exact cone, with angular length $l=\arccos(-1/3)$ on each of the six intervals. Use
+projection along each limiting ray as common radial parameter on its displaced edge. It is
+strictly increasing near zero. Extend the component of the displacement in the sector plane by
+linear interpolation of its two end values in angle, and evaluate the actual normal height $u$
+in these shifted coordinates. These maps are the identity plus $O_c(r^{1+\gamma})$ with first
+derivatives close to identity. They map the boundary rays to the projected arcs and cover a
+smaller corner by injectivity and degree. Here $O_c$ also controls traces on the moving sides by
+the shell bounds. The end displacement is transverse to the ray and determined by the three
+normal traces by the $2/3$ frame formula. In particular an improved bound on those traces
+improves the tangential extension with no loss of conormal order. Use the same masks on permuted
+sectors.
+
+Denote the limiting unit rays by $t_i$, $0\le i\le3$. In sector $ij$ orient the normal by
+$t_i\times t_j$ normalized, measure angle from $i$ and change sign at the other end to use the
+outgoing-ray-first convention. Let $M$ be the space of twelve end values with row sums zero, and
+$P$ its orthogonal projector. The value constraint is exactly $u_{\mathrm{ends}}\in M$ because
+at ray $i$ the three normals $n_{ij}=(t_i\times t_j)/|t_i\times t_j|$ sum to zero and span
+$t_i^\perp$. The same signed endpoint convention applies to derivative traces. Linearizing the
+area normal equation at a plane gives $\Delta u$, since pure in-plane shifts keep the plane
+fixed. For conormal balance the first variation of an inward unit conormal has transverse
+component $(\partial_{\mathrm{inward}}u)n_{ij}$ and a longitudinal component from rotation of
+the common tangent. The latter sums to zero by the original balance. The three transverse
+components sum to zero exactly when the signed derivatives are equal. In scaled derivative norms
+the nonlinear residual is therefore
+\[
+ \Delta u=p_f^{\mathrm{graph}}+O_c(r^{2\gamma-1}),\qquad
+ P\partial_{\mathrm{out}}u=O_c(r^{2\gamma}),\quad
+ p_f^{\mathrm{graph}}=-(p_b-p_c)
+\]
+for the chosen orientation. Indeed the interior coefficient error is $O_c(r^\gamma)$ times a
+second derivative $O_c(r^{\gamma-1})$, with any scaled pressure error of higher order. The angle
+remainder is quadratic in first derivatives. The physical outward derivative in this formula is
+the flat sector derivative $\pm r^{-1}\partial_\theta$. Pressure jumps telescope in the signed
+rows, so $p_f^{\mathrm{graph}}r^2/4$ has allowed values, zero angular flux and the required
+constant Laplacian.
+
+\emph{Link calculation.} The angular operator $L=-\partial_\theta^2$ from the closed nonnegative
+form on $H^1$ with endpoint traces in $M$ has compact resolvent, with the zero projected outward
+flux condition. For $\sin(zl)\ne0$, solving on each interval gives the signed flux map
+$z(\cos(zl)I-PJ|_M)/\sin(zl)$, where $(Jv)_{ij}=-v_{ji}$. On row constants the complementary
+compression is minus the normalized adjacency of $K_4$, with eigenvalues $-1,1/3,1/3,1/3$. From
+$J^2=I$ the off-diagonal block sends the latter three directions injectively to the $-1/3$
+eigenspace on $M$. The remaining skew and symmetric row-zero arrays have dimensions three and
+two and eigenvalues $+1$ and $-1$. Consequently, with multiplicities in parentheses,
+\[
+ \operatorname{spec}(PJ|_M)=\{+1\ (3),\ -1\ (2),\ -1/3\ (3)\}.
+\]
+Thus below $2t$, $t=\pi/l$, the nonexceptional positive roots are $1$ and $n=2t-1$. Frequency
+zero gives the skew constant triples. At $t$ write
+$u_{ij}=v_{ij}\cos(t\theta)+b_{ij}\sin(t\theta)$. Reversal gives $v_{ji}=v_{ij}$ and
+$b_{ji}=-b_{ij}$. Equal outward derivatives make $b$ constant within each row, hence zero by the
+triangle. Opposite pairs of $v$ agree, with the three resulting values summing to zero. These
+are all the modes at $t$. In particular there is no eigenfrequency 2. Simplicity of the positive
+radial roots within each angular eigendirection excludes a logarithm at $t$.
+
+\emph{Mellin--Kondratiev weight shift with estimates.} Subtract the pressure polynomial and cut
+off radially away from the tip. Put $s=\log r$. Multiply the interior equation by $r^2$ and the
+flux by $r$. Lift the remaining flux by endpoint-supported smooth angular functions with zero
+end value and prescribed signed outward derivative, multiplied by the individual projected flux
+components. This costs $O_c(r^{1+2\gamma})$ by R2. The remainder $w$ satisfies homogeneous link
+conditions and $(\partial_s^2-L)w=f$, with $f=O_c(e^{(1+2\gamma)s})$ at $-\infty$ and cutoff
+errors away from the tip.
+
+For a weight $b>0$ avoiding the frequencies solve in $e^{-bs}w\in L^2(ds\,d\theta)$ by Fourier
+transform in $s$ and link eigenfunctions with frequencies $\lambda$. The multiplier is
+$((b+i\xi)^2-\lambda^2)^{-1}$. Its absolute value times $1+\xi^2+\lambda^2$ is bounded for fixed
+$b$ by separation and the large-frequency bound. Apply it also to each $s$ derivative of the
+forcing. The equation then recovers higher ordinary angular derivatives on each closed interval
+by induction, without imposing higher boundary compatibility on $f$. Sobolev on overlapping
+bounded strips yields $O_c(r^b)$. Start at $b=1.3<1+\gamma$, where the given solution is already
+in this space, and solve also at $b'=1.75<1+2\gamma$. The difference solves the homogeneous
+equation. Each projection lies in the lower weighted space at $-\infty$ and the upper one at
+$+\infty$. Among $e^{\pm\lambda s}$ and the zero-frequency $1,s$, only $e^{ts}$ qualifies.
+Completeness thus gives the leading term with remainder $O_c(r^{1.75})$. The recovered
+tangential extensions improve to $O_c(r^t)$. Repeat with $\gamma=t-1$ and upper weight
+$n-\epsilon$ for any $0<\epsilon<n-2$. Writing $c_v\Phi_v$ for the resulting vector in the
+cosine eigenspace (zero allowed), the result in the specified coordinates is
+\[
+ u_f=c_v r^t\Phi_{v,f}(\theta)+p_f^{\mathrm{graph}}r^2/4+O_c(r^{n-\epsilon}).
+\]
+Undoing the in-plane correction changes the leading term by $O_c(r^{2t-1})$ and the polynomial
+by $O_c(r^{1+t})$, with sectorwise smooth continuation of the profiles across the slightly
+shifted sides.
+
+\smallskip\noindent\emph{R4. Symmetry and derivative estimates.}\enspace
+
+In this paragraph use the sector indices local to each orbit, with $01$ chosen as a flat sector
+when available. An isometry permuting rays acts on the symmetric end arrays by permutation times
+its determinant, because the normals were defined by cross products. At $16i$ the order-three
+stabilizer cycles the three opposite pairs, whose common invariant value must be zero. At $24k$
+the mirror swaps the last two rays. It fixes the first opposite pair as a pair and interchanges
+the other two. With its determinant sign the fixed array is proportional to $(0,-1,1,1,-1,0)$ in
+order $01,02,03,12,13,23$. At $6d$ the stabilizer preserves the partition $01|23$, generated by
+the two within-pair transpositions and a double transposition exchanging the pairs. The same
+line survives. At $24k$ the four potentially active sectors are two $F_1$ and two $F_2$, while at $6d$
+they are four $F_2$. All $F_3$ sheets are flat. At $16i$ the three $F_1$ and three $F_2$ therefore have
+bounded curvature and are $C^{2,\sigma}$ for $0<\sigma<n-2$ in graph charts. There is no
+automatic $C^3$ conclusion there.
+
+The mode is a cosine from an endpoint or a sine from the \emph{centered} angle up to sign. A
+sine from an endpoint has zero radial second derivative along that ray. In the correct
+convention a nonzero coefficient gives Hessian norm $\sqrt2|c_v v_{ij}|t(t-1)r^{t-2}$ in tangent
+coordinates. The ray traces then recover the order of the transverse curvature on incident rays.
+The analysis requires no lower bound on the singular coefficients at $24k$ or $6d$.
+
+With $\beta=t-1=0.64426777\ldots$, the shell estimates give $|D^j(u-L)|\le C r^{1+\beta-j}$
+through $j=3$ in every fixed transverse graph chart, by inversion of the uniformly transverse
+planar maps. The common curves satisfy the corresponding estimates in arclength from either end.
+Thus $|A|\le C_A d_T^{\beta-1}$, $|\nabla A|\le C_{A,1}d_T^{\beta-2}$ since $|D^2u|^2$ has the
+less singular order $r^{2\beta-2}$. Here $L$ is the tangent affine height, $d_T$ is distance to
+the actual torus tips and planar distances use the incident corners in the chosen lift. Nearby
+and remote scales are combined by compactness. On comparable shells use the derivative bound
+along uniformly short paths and on separated shells compare to the tip, giving the exact
+$C^{1,\beta}$ endpoint estimate. The normal has difference $O(r^\beta)$ from the limiting sector
+normal. Integrating $r^{p(\beta-1)}r\,dr$ gives $A,D^2u\in L^p$ for $p<2/(1-\beta)$, and $|A|^2$
+on faces and $q$ on edges for $p<1/(1-\beta)$. All constants here are qualitative. In particular
+$\nu_f$ extends with exponent $\beta$ on each closed face. Only the upper bounds will enter the
+stability proof.
+
+\end{proof}

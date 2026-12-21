@@ -1,0 +1,88 @@
+{
+  "goal_a_summary": {
+    "embedded_ball_radius": "1e-6",
+    "embedded_degree": 1,
+    "h_NK_upper": 0.6821226646129026,
+    "kelvin_solution_margin_lower": 0.017935662618361558,
+    "pins_verified": 69,
+    "q_upper": 0.26566915988359296,
+    "r_exist_upper": 4.502611335371932e-08,
+    "reverse_neumann_conservative": "10904946918939/14095053081061",
+    "rho_conservative": "10904946918939/25000000000000",
+    "uniqueness_contraction_conservative": "9687663/10000000",
+    "uniqueness_contraction_exact_upper": "0.9687575775"
+  },
+  "goal_a_transitive_pins_count": 69,
+  "goal_b_summary": {
+    "C_G": "180271/1000",
+    "M_Q": "180271/1000",
+    "alpha_G": "1214/3125",
+    "c0_decimal_lower": "0.003945675926",
+    "c0_exact": "22504312145028272534/5703537889582548065625",
+    "continuum_negative_slots": 3,
+    "dimension": 145120,
+    "max_active_outer_disks_per_cell": 1,
+    "min_gershgorin_margin_lower": "0.000000238354",
+    "mu_cert_decimal_lower": "1.8537324666415381",
+    "mu_cert_exact": "18537324666415381/10000000000000000",
+    "tip_disjointness_min_other_lower": "0.3175878552",
+    "tip_disjointness_threshold_2b": "0.17",
+    "triangles": 96000,
+    "volume_rank": 7
+  },
+  "goal_c_summary": {
+    "C_right_upper": [
+      "3439804380118531680678e-19",
+      "3439804380118531680679e-19"
+    ],
+    "P_star_interval": [
+      "2115335051494445049746e-20",
+      "2115336142973610943108e-20"
+    ],
+    "c_L_formula": "c_L(alpha) = c_0 / (16 * P_* * C_slave(alpha)^2) > 0",
+    "c_L_prefactor_c0_over_16Pstar_lower": "0.000011657946",
+    "m_T_interval": [
+      "7051116838314814464011e-21",
+      "7051120476578705512167e-21"
+    ],
+    "strict_comparisons_common": 219,
+    "strict_comparisons_gates": {
+      "C2-B1": 7,
+      "C2-B2": 46,
+      "C2-B3": 77,
+      "C2-B4": 11,
+      "C2-G1": 42,
+      "C2-G2": 13
+    },
+    "strict_comparisons_total": 415
+  },
+  "pinned_artifacts_sha256": {
+    "experiments/scripts/s19a_kelvin_exact_weierstrass_cert.py": "fd806df3984097deab15153c74dbd0fd4b0c4fa2d459412b26a9fae77ac097c5",
+    "research_v2/bc_interface_spec.md": "78fc897c2fec1634fc4439391d15039484733f8dc9c26b0e335c37d44bb08fca",
+    "research_v2/cert/goal_a_master_cert.json": "59c582ade66146af21d4ea6a1eca35ae924e2559ab93f3329c65829ce7d54f79",
+    "research_v2/cert/verify_s19a_kelvin_area.py": "df5e517ec994b79d6f55e644317ea062e1674eb40f423b13c3bd3ae3a884369a",
+    "research_v2/goal_b/b1_bridge_check.py": "a2b0064811daf203a2a4a16e32606d90de0499243d933dfff6772387ea26a3c0",
+    "research_v2/goal_b/b1_coercivity_audit_and_bridge.md": "d8b5774b9a277bf81d8372c03b4ae788f19b9cd66c0c3d569857ad9a49ee3838",
+    "research_v2/goal_b/goal_b_coercivity_cert.json": "1a70abe424ed1fc6c62d67a3ddcd033a5ab9e1552e4cf2f7859cec071e2584bc",
+    "research_v2/goal_b/goal_b_coercivity_report.md": "3283d26b52db9ca1f33b6e26bf10747945f457902afe4e2255a63c5ecdc9e271",
+    "research_v2/goal_b/goal_b_ldl_factors.npz": "93a96b7ba26f2488ff862c06b8dde923885376bd4fb159e6d0f77514f9fe1e45",
+    "research_v2/goal_b/verify_goal_b_coercivity.py": "3b2ccbef943ba2e736109fe4c1a0543ca7eaf8db93d7877e265b7bb6a50801df",
+    "research_v2/goal_c/goal_c_gates_cert.json": "340c92675e8a17471e6eb02b2dd8984261f94735734bae57a2f8be08ba70cea8",
+    "research_v2/goal_c/goal_c_standalone_proof.md": "d9f69d314a93095c9314c029b03f4d8bebb74a19ce5e8c2171bfb842ac93d301",
+    "research_v2/goal_c/verify_goal_c_gates.py": "790b8ec5e95c92390bc6d3b9594a921b1959b3d3c83393a61f941abfcda6d915"
+  },
+  "shared_lagrangian_convention": {
+    "functional": "L(E) = P(E) - sum_{b=0}^7 p_b |C_b| with exact Goal A pressures p_b",
+    "orientation": "unit normal nu_bc from C_b to C_c; div_f nu = p_b - p_c; tr A = -(p_b - p_c)",
+    "robin_sign": "+q_i = +sigma (kappa_{i+1} - kappa_{i-1}) / sqrt(3) in uncut second variation Q_*(v,v)",
+    "second_variation_equivalence": "flow and straight-line second derivatives agree under Lipschitz stationarity (delta L[D psi psi] = 0)"
+  },
+  "status": {
+    "goal_a_existence_embeddedness_kelvin": "[PROVED]",
+    "goal_a_full_ball_uniqueness_1e-7": "[PROVED] (upgraded from [CONDITIONAL] via Goal B ++++ coercivity)",
+    "goal_b_unrestricted_coercivity": "[PROVED]",
+    "goal_c_theorem_1_1_ii_unrestricted_l1": "[PROVED] (Goal B c_0 > 0 plugged in; qualitative radius & c_L(alpha_*))",
+    "goal_c_theorem_1_3_stratified_c1alpha": "[PROVED] (Goal B c_0 > 0 plugged in)"
+  },
+  "theorem_bundle": "Goals A + B + C: Existence, full-ball uniqueness in B_bar(1e-7), global embeddedness, Kelvin area beat, unrestricted second-variation coercivity modulo 3D translations, and unrestricted quantitative L1 local minimality of the Weaire-Phelan CMC Plateau foam on the fixed cubic 3-torus T^3 = (R/2Z)^3."
+}

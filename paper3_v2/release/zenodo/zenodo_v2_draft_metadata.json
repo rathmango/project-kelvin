@@ -1,0 +1,107 @@
+{
+  "zenodoclient_workflow": "NEW_VERSION_OF_10.5281/zenodo.25240201",
+  "access": {
+    "record": "public",
+    "files": "public"
+  },
+  "metadata": {
+    "resource_type": {
+      "id": "publication-preprint"
+    },
+    "title": "Existence and Quantitative Local Minimality of the Weaire\u2013Phelan Foam on a Fixed Cubic Torus",
+    "publication_date": "2026-12-21",
+    "version": "2.0.0",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Mingyu",
+          "family_name": "Jeong",
+          "name": "Jeong, Mingyu",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0009-0004-7781-2004"
+            }
+          ]
+        },
+        "affiliations": [
+          {
+            "name": "Independent Researcher, South Korea"
+          }
+        ]
+      }
+    ],
+    "description": "<p><strong>Version Replacement Notice (v2.0.0 supersedes v1.0.0):</strong> Archival release (<code>v2.0.0</code>, Version DOI <code>10.5281/zenodo.25474964</code>) for <strong>Project Kelvin &mdash; Paper 3</strong>, completely replacing and superseding <code>v1.0.0</code> (<code>10.5281/zenodo.25240201</code>, GitHub <code>v3.0.0-paper3</code>, Hexagon <code>hexagon:2612.02396v1</code>). Preprint screening of <code>v1.0.0</code> identified defects in the original existence and regularity arguments (an <em>e</em><sub>24</sub> mirror-incidence error, an omitted boundary-bound term in the harmonic corner lemma, and reliance on a minimal-surface application of Kinderlehrer&ndash;Nirenberg&ndash;Spruck without explicit pressure terms). Version <code>2.0.0</code> rebuilds the entire existence, coercivity, uniqueness, and geometric verification proofs from scratch over 224-bit Arb ball arithmetic and exact FLINT integer/rational algebra, removing the C99 floating-point stability kernel. Version <code>1.0.0</code> remains preserved in this Zenodo concept record for scientific transparency.</p><p><strong>Mathematical Results:</strong> On the fixed cubic three-torus <strong>T</strong><sup>3</sup> = (<strong>R</strong>/2<strong>Z</strong>)<sup>3</sup>, we give a computer-assisted proof of the existence and quantitative local minimality of the curved Weaire&ndash;Phelan Plateau foam. The equilibrium <em>E</em>* partitions <strong>T</strong><sup>3</sup> into 8 equal unit-volume chambers with <em>Pm</em>-3<em>n</em> symmetry, is globally embedded (deg = 1 on <em>B</em>(10<sup>&minus;6</sup>)), and has specific interfacial area strictly below the curved Kelvin benchmark (<em>S</em><sub>Kelvin</sub> &minus; <em>S</em><sub>cell</sub>(<em>E</em>*) &ge; 0.01793566 &gt; 0). For every sufficiently close equal-volume labelled finite-perimeter partition <em>E</em> of <strong>T</strong><sup>3</sup>, the perimeter deficit satisfies <em>P</em>(<em>E</em>) &minus; <em>P</em>(<em>E</em>*) &ge; <em>c</em><sub>*</sub><em>D</em>(<em>E</em>)<sup>2</sup> with respect to the <em>L</em><sup>1</sup>(<strong>T</strong><sup>3</sup>) distance <em>D</em>(<em>E</em>) to the translation orbit of <em>E</em>*, allowing arbitrary symmetry breaking and topology changes, with equality if and only if <em>E</em> is a torus translate of <em>E</em>*.</p><p><strong>Verification Architecture &amp; Cross-Platform Replay:</strong> Goal A constructs <em>E</em>* within radius 4.502612&times;10<sup>&minus;8</sup> of an exact-incidence welded center via right-inverse Newton&ndash;Kantorovich contraction (<em>h</em><sub>NK</sub> &le; 0.682123 &lt; 1, 797 trial columns, 69 SHA-256 pins). Goal B proves symmetry-free coupled-<em>H</em><sup>1</sup> coercivity modulo translations (&lambda;<sub>4</sub> &ge; 1.8537324666415381, <em>c</em><sub>0</sub> &gt; 0.00394567) via an exact <em>W</em><sup>1,1</sup> perturbation bridge, pairwise disjoint dual Hardy tip caps (96,000 Crouzeix&ndash;Raviart triangles, 145,120 coupled DOFs, 128 signed regular-arc Robin enclosures), and exact 128-bit integer verification of 32,776,692 <em>LDL</em><sup><em>T</em></sup> products across all eight <em>D</em><sub>4<em>h</em></sub> sectors; coercivity of the invariant <code>++++</code> sector forces ker <em>DF</em>(<em>u</em>*) = {0}, non-circularly upgrading existence to local uniqueness in closed ball <em>B</em>(10<sup>&minus;7</sup>) in the fixed equivariant gauge. Goal C combines pressure-inclusive triple-curve analyticity, repaired harmonic corner asymptotics, 415 strict 224-bit Arb geometric gates (22/22 negative mutations rejected), a stratified <em>C</em><sup>1,&alpha;</sup> Banach gauge slice, a global <em>C</em><sup>0,&beta;</sup> &cap; <em>W</em><sup>1,5</sup>(<strong>T</strong><sup>3</sup>) paired calibration across all 28 chamber pairs, dual Almgren volume trees, KKM simplex centering, and two variational selections using uniform Leonardi&ndash;Maggi Theorem A. The frozen mathematical baseline (commit <code>13c6db9</code>, unified certificate SHA-256 <code>675c88a2c7bc737d467692164df6d53528feb202f0aec4488e518cee326dbceb</code>) passed full replay on macOS ARM64, macOS x86-64, and a clean Docker <code>linux/amd64</code> container (<code>python:3.12-slim</code>, Debian 13, Python 3.12.16, <code>python-flint 0.9.0</code>; verbatim log preserved in <code>research_v2/verification_logs/</code>). The optional extended Goal A <code>--deep</code> replay still targets a macOS dynamic library helper in Zone 1 and was not re-run on Linux. Variable-period stability, supercell stability, explicit numerical lower bounds on <em>c</em><sub><em>L</em></sub>(&alpha;<sub>*</sub>) and &epsilon;, nonvanishing of the &nu;<sub>2</sub> corner mode, and global optimality in Kelvin&rsquo;s problem remain open.</p><p><strong>AI Assistance, Provenance, and Dual License:</strong> Mingyu Jeong selected the problem and objectives, designed the research framework and verification protocols, directed key decisions, supervised the AI agents, inspected machine-verified outputs and cross-platform reproduction logs, and made the release decision. Large language model agents developed mathematical proofs, performed derivations, implemented verification and figure software, drafted the manuscript, and conducted separate-session adversarial checks. The author does not claim to have personally re-derived every proof or audited every line of code. <strong>Preprint; not peer reviewed</strong> (internal and external AI reviews are not human peer review). Manuscript, figures, and Markdown documentation: <strong>CC BY 4.0</strong>. Verification software, scripts, and JSON/NPZ certificates: <strong>Apache-2.0</strong>.</p>",
+    "rights": [
+      {"id": "cc-by-4.0"},
+      {"id": "apache-2.0"}
+    ],
+    "subjects": [
+      {"subject": "Kelvin problem"},
+      {"subject": "Weaire-Phelan foam"},
+      {"subject": "A15 structure"},
+      {"subject": "soap bubble clusters"},
+      {"subject": "constant mean curvature"},
+      {"subject": "tetrahedral singularities"},
+      {"subject": "second variation coercivity"},
+      {"subject": "quantitative L1 local minimality"},
+      {"subject": "paired calibrations"},
+      {"subject": "finite-perimeter clusters"},
+      {"subject": "computer-assisted proof"},
+      {"subject": "interval arithmetic"},
+      {"subject": "MSC 2020 49Q05"},
+      {"subject": "MSC 2020 49Q20"},
+      {"subject": "MSC 2020 53A10"},
+      {"subject": "MSC 2020 35J25"},
+      {"subject": "MSC 2020 52C17"},
+      {"subject": "MSC 2020 65G20"}
+    ],
+    "languages": [
+      {"id": "eng"}
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "10.5281/zenodo.25240201",
+        "scheme": "doi",
+        "relation_type": {"id": "isnewversionof"},
+        "resource_type": {"id": "publication-preprint"}
+      },
+      {
+        "identifier": "10.5281/zenodo.24756007",
+        "scheme": "doi",
+        "relation_type": {"id": "continues"},
+        "resource_type": {"id": "publication-preprint"}
+      },
+      {
+        "identifier": "10.5281/zenodo.24779921",
+        "scheme": "doi",
+        "relation_type": {"id": "continues"},
+        "resource_type": {"id": "publication-preprint"}
+      },
+      {
+        "identifier": "https://github.com/rathmango/project-kelvin",
+        "scheme": "url",
+        "relation_type": {"id": "issupplementedby"},
+        "resource_type": {"id": "software"}
+      },
+      {
+        "identifier": "https://github.com/rathmango/project-kelvin/releases/tag/v3.1.0-paper3",
+        "scheme": "url",
+        "relation_type": {"id": "issupplementedby"},
+        "resource_type": {"id": "software"}
+      }
+    ]
+  },
+  "files": {
+    "enabled": true,
+    "default_preview": "Paper3_WeairePhelan_LocalMinimality_v2.0.0.pdf",
+    "entries": {
+      "Paper3_WeairePhelan_LocalMinimality_v2.0.0.pdf": {"key": "Paper3_WeairePhelan_LocalMinimality_v2.0.0.pdf"},
+      "Paper3_LaTeX_Source_v2.0.0.tar.gz": {"key": "Paper3_LaTeX_Source_v2.0.0.tar.gz"},
+      "Paper3_Verification_Certificates_v2.0.0.tar.gz": {"key": "Paper3_Verification_Certificates_v2.0.0.tar.gz"},
+      "SHA256SUMS_v2.0.0.md": {"key": "SHA256SUMS_v2.0.0.md"}
+    }
+  },
+  "notes_for_ui": "Preprint (v2.0.0), not peer reviewed. Upload as a New Version of Zenodo record 10.5281/zenodo.25240201 (v1.0.0, superseded). Continues Project Kelvin Paper 1 (10.5281/zenodo.24756007) and Paper 2 (10.5281/zenodo.24779921). Dual-licensed: CC BY 4.0 for manuscript, figures, and documentation; Apache-2.0 for verification software and JSON/NPZ certificates."
+}

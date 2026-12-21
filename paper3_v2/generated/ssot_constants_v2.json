@@ -1,0 +1,352 @@
+{
+  "PubConstActiveVolConstraints": {
+    "description": "Independent zero-sum cell-volume constraints",
+    "kind": "exact",
+    "value": "7"
+  },
+  "PubConstAlphaG": {
+    "description": "Goal B global Garding constant alpha_G",
+    "kind": "lower",
+    "value": "0.38848"
+  },
+  "PubConstArbBits": {
+    "description": "Arb working precision bits",
+    "kind": "exact",
+    "value": "224"
+  },
+  "PubConstAreaDriftUpper": {
+    "description": "Goal A cell-area drift upper bound",
+    "kind": "upper",
+    "value": "1.36430 \\times 10^{-6}"
+  },
+  "PubConstCDetLo": {
+    "description": "Goal C gated triple-edge determinant lower bound",
+    "kind": "lower",
+    "value": "0.81286"
+  },
+  "PubConstCEdgeLo": {
+    "description": "Goal C gated edge chord cosine lower bound",
+    "kind": "lower",
+    "value": "0.93861"
+  },
+  "PubConstCG": {
+    "description": "Goal B global Garding/continuity constant C_G = M_Q",
+    "kind": "upper",
+    "value": "180.271"
+  },
+  "PubConstCLPrefactorLo": {
+    "description": "Unified c_0 / (16 P_*) lower bound",
+    "kind": "lower",
+    "value": "1.16579 \\times 10^{-5}"
+  },
+  "PubConstCRAMinLo": {
+    "description": "Goal B CR local coercivity minimum a_K",
+    "kind": "lower",
+    "value": "0.3346"
+  },
+  "PubConstCRKUp": {
+    "description": "Goal B CR mass defect k upper bound",
+    "kind": "upper",
+    "value": "0.0002551096"
+  },
+  "PubConstCRightUp": {
+    "description": "Goal C flux right-inverse norm C_right upper bound",
+    "kind": "upper",
+    "value": "343.99"
+  },
+  "PubConstCZeroLo": {
+    "description": "Goal B certified coupled-H^1 coercivity c_0",
+    "kind": "lower",
+    "value": "0.00394567"
+  },
+  "PubConstCZeroSciLo": {
+    "description": "Goal B certified c_0 in scientific notation",
+    "kind": "lower",
+    "value": "3.94567 \\times 10^{-3}"
+  },
+  "PubConstEmbedBall": {
+    "description": "Goal A certified degree-1 embeddedness ball",
+    "kind": "exact",
+    "value": "10^{-6}"
+  },
+  "PubConstEpsGradUp": {
+    "description": "Goal B W^{1,1} bridge gradient error",
+    "kind": "upper",
+    "value": "1.0624 \\times 10^{-5}"
+  },
+  "PubConstEpsMassUp": {
+    "description": "Goal B W^{1,1} bridge mass error",
+    "kind": "upper",
+    "value": "1.209 \\times 10^{-3}"
+  },
+  "PubConstEpsVolUp": {
+    "description": "Goal B W^{1,1} bridge volume error",
+    "kind": "upper",
+    "value": "8.162 \\times 10^{-6}"
+  },
+  "PubConstEtaJKUpper": {
+    "description": "Goal A initial residual eta_JK upper bound",
+    "kind": "upper",
+    "value": "5.92003 \\times 10^{-12}"
+  },
+  "PubConstFUpper": {
+    "description": "Goal A F upper bound",
+    "kind": "upper",
+    "value": "0.0013843"
+  },
+  "PubConstFluxRadius": {
+    "description": "Goal C flux bump disk radius R_d",
+    "kind": "exact",
+    "value": "0.14"
+  },
+  "PubConstGUpper": {
+    "description": "Goal A G upper bound",
+    "kind": "upper",
+    "value": "0.145329"
+  },
+  "PubConstGoalACols": {
+    "description": "Right-inverse Newton-Kantorovich trial columns",
+    "kind": "exact",
+    "value": "797"
+  },
+  "PubConstGoalAPins": {
+    "description": "Transitive SHA-256-pinned Goal A inputs",
+    "kind": "exact",
+    "value": "69"
+  },
+  "PubConstGoalCGatesCommon": {
+    "description": "Common strict comparisons in Goal C verifier",
+    "kind": "exact",
+    "value": "219"
+  },
+  "PubConstGoalCGatesSpecific": {
+    "description": "Gate-specific strict comparisons in Goal C verifier",
+    "kind": "exact",
+    "value": "196"
+  },
+  "PubConstGoalCGatesTotal": {
+    "description": "Strict 224-bit Arb comparisons in Goal C verifier",
+    "kind": "exact",
+    "value": "415"
+  },
+  "PubConstGoalCNegTests": {
+    "description": "Adversarial mutation tests rejected by Goal C verifier",
+    "kind": "exact",
+    "value": "22"
+  },
+  "PubConstHNKOrthUpper": {
+    "description": "Goal A orthogonal sanity h_NK < 1",
+    "kind": "upper",
+    "value": "0.787572"
+  },
+  "PubConstHNKUpper": {
+    "description": "Goal A Newton-Kantorovich h_NK < 1",
+    "kind": "upper",
+    "value": "0.682123"
+  },
+  "PubConstKappaFluxUp": {
+    "description": "Goal C flux condition number kappa upper bound",
+    "kind": "upper",
+    "value": "3.4397"
+  },
+  "PubConstKelvinMarginLo": {
+    "description": "Certified S_Kelvin - S_cell^* lower bound",
+    "kind": "lower",
+    "value": "0.01793566"
+  },
+  "PubConstLDLTProducts": {
+    "description": "Exact lower-triangle products checked in integer LDL^T",
+    "kind": "exact",
+    "value": "32{,}776{,}692"
+  },
+  "PubConstLLUpper": {
+    "description": "Goal A Lipschitz constant L_L upper bound",
+    "kind": "upper",
+    "value": "1629"
+  },
+  "PubConstLambdaMinKFourLo": {
+    "description": "Goal C gated curved-K4 annular operator lower bound",
+    "kind": "lower",
+    "value": "2.85395"
+  },
+  "PubConstLambdaTest": {
+    "description": "Goal B certified spectral test shift 39/20",
+    "kind": "exact",
+    "value": "1.95"
+  },
+  "PubConstMRRounded": {
+    "description": "Goal A conservative integer M_R ceiling",
+    "kind": "upper",
+    "value": "5947"
+  },
+  "PubConstMRUpper": {
+    "description": "Goal A right-inverse norm M_R upper bound",
+    "kind": "upper",
+    "value": "5946.95"
+  },
+  "PubConstMTHi": {
+    "description": "Goal C translation Gram coefficient m_T = P_*/3 upper",
+    "kind": "upper",
+    "value": "7.051121"
+  },
+  "PubConstMTLo": {
+    "description": "Goal C translation Gram coefficient m_T = P_*/3 lower",
+    "kind": "lower",
+    "value": "7.051116"
+  },
+  "PubConstMinGershLo": {
+    "description": "Goal B smallest exact LDL^T Gershgorin row margin",
+    "kind": "lower",
+    "value": "2.3835 \\times 10^{-7}"
+  },
+  "PubConstMuCert": {
+    "description": "Goal B certified fourth eigenvalue mu_cert",
+    "kind": "lower",
+    "value": "1.8537324666"
+  },
+  "PubConstMuCertFull": {
+    "description": "Goal B exact decimal mu_cert",
+    "kind": "exact",
+    "value": "1.8537324666415381"
+  },
+  "PubConstNumCells": {
+    "description": "Equal-volume chambers on T^3",
+    "kind": "exact",
+    "value": "8"
+  },
+  "PubConstNumCoupledDofs": {
+    "description": "Total coupled Crouzeix-Raviart DOFs on T^3",
+    "kind": "exact",
+    "value": "145{,}120"
+  },
+  "PubConstNumEdges": {
+    "description": "Open 120-degree triple-junction curves on T^3",
+    "kind": "exact",
+    "value": "92"
+  },
+  "PubConstNumFaces": {
+    "description": "Open CMC faces on T^3 (24 F1 + 24 F2 + 6 F3)",
+    "kind": "exact",
+    "value": "54"
+  },
+  "PubConstNumPatches": {
+    "description": "Fundamental Coons patches stamped onto T^3",
+    "kind": "exact",
+    "value": "120"
+  },
+  "PubConstNumTriangles": {
+    "description": "Total finite-element triangles on T^3 (N=20)",
+    "kind": "exact",
+    "value": "96{,}000"
+  },
+  "PubConstNumVerts": {
+    "description": "Tetrahedral K_4 vertices on T^3 (24k + 16i + 6d)",
+    "kind": "exact",
+    "value": "46"
+  },
+  "PubConstPStarHi": {
+    "description": "Total torus perimeter P_* = 4 S_cell^* upper bound",
+    "kind": "upper",
+    "value": "21.15336143"
+  },
+  "PubConstPStarLo": {
+    "description": "Total torus perimeter P_* = 4 S_cell^* lower bound",
+    "kind": "lower",
+    "value": "21.15335051"
+  },
+  "PubConstPenaltyP": {
+    "description": "Goal B volume penalty parameter P",
+    "kind": "exact",
+    "value": "24"
+  },
+  "PubConstQUpper": {
+    "description": "Goal A Neumann contraction q < 1",
+    "kind": "upper",
+    "value": "0.265670"
+  },
+  "PubConstRExistRounded": {
+    "description": "Goal A rounded existence radius ceiling",
+    "kind": "upper",
+    "value": "4.5027 \\times 10^{-8}"
+  },
+  "PubConstRExistUpper": {
+    "description": "Goal A existence radius r_exist",
+    "kind": "upper",
+    "value": "4.502612 \\times 10^{-8}"
+  },
+  "PubConstSKelvinHi": {
+    "description": "Curved Kelvin specific cell area upper bound",
+    "kind": "upper",
+    "value": "5.3062760201"
+  },
+  "PubConstSKelvinLo": {
+    "description": "Curved Kelvin specific cell area lower bound",
+    "kind": "lower",
+    "value": "5.3062760200"
+  },
+  "PubConstScellHi": {
+    "description": "Weaire-Phelan specific cell area upper bound",
+    "kind": "upper",
+    "value": "5.2883403575"
+  },
+  "PubConstScellLo": {
+    "description": "Weaire-Phelan specific cell area lower bound",
+    "kind": "lower",
+    "value": "5.2883376287"
+  },
+  "PubConstSigmaMinLo": {
+    "description": "Goal C flux right-inverse sigma_min lower bound",
+    "kind": "lower",
+    "value": "0.01037"
+  },
+  "PubConstTUpper": {
+    "description": "Goal A T upper bound",
+    "kind": "upper",
+    "value": "140.268"
+  },
+  "PubConstTipRadiusRZero": {
+    "description": "Goal C certified tip cutoff radius r_0",
+    "kind": "exact",
+    "value": "10^{-5}"
+  },
+  "PubConstTipSepLo": {
+    "description": "Goal B minimum corner-to-other-tip separation (> 2b=0.17)",
+    "kind": "lower",
+    "value": "0.3175"
+  },
+  "PubConstTotalNegPivots": {
+    "description": "Continuum negative slots exhausted by T_1u",
+    "kind": "exact",
+    "value": "3"
+  },
+  "PubConstTwiceMREtaUpper": {
+    "description": "Goal A 2 M_R eta_JK upper bound",
+    "kind": "upper",
+    "value": "7.04122 \\times 10^{-8}"
+  },
+  "PubConstUniqBall": {
+    "description": "Goal A certified full-ball uniqueness radius",
+    "kind": "exact",
+    "value": "10^{-7}"
+  },
+  "PubConstUniqFullBallUp": {
+    "description": "Goal B->A full-ball contraction factor < 1",
+    "kind": "upper",
+    "value": "0.9687663"
+  },
+  "PubConstUniqRevUp": {
+    "description": "Goal B->A Neumann reverse rho/(1-rho)",
+    "kind": "upper",
+    "value": "0.773672"
+  },
+  "PubConstUniqRhoUp": {
+    "description": "Goal B->A operator perturbation rho",
+    "kind": "upper",
+    "value": "0.436198"
+  },
+  "PubConstZUpper": {
+    "description": "Goal A Z upper bound",
+    "kind": "upper",
+    "value": "53.0701"
+  }
+}

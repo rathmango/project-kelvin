@@ -1,0 +1,96 @@
+cff-version: 1.2.0
+title: "Existence and Quantitative Local Minimality of the Weaire–Phelan Foam on a Fixed Cubic Torus"
+message: "If you use this manuscript, computer-assisted interval-arithmetic certificates, or verification code from Project Kelvin (Paper 3, v2.0.0), please cite the preprint below. Version 2.0.0 supersedes v1.0.0 (10.5281/zenodo.25240201). This preprint has not been peer reviewed; see README.md for AI contributions and verification limits."
+type: software
+version: "2.0.0"
+date-released: "2026-12-21"
+authors:
+  - family-names: Jeong
+    given-names: Mingyu
+    orcid: "https://orcid.org/0009-0004-7781-2004"
+    affiliation: "Independent Researcher, South Korea"
+repository-code: "https://github.com/rathmango/project-kelvin"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+doi: "10.5281/zenodo.25474964"
+abstract: >-
+  We give a computer-assisted proof of the existence and quantitative local
+  minimality of the curved Weaire-Phelan Plateau foam on the fixed cubic
+  three-torus T^3 = (R/2Z)^3. The equilibrium E^* partitions T^3 into 8 equal
+  unit-volume chambers with Pm-3n symmetry, is globally embedded (deg = 1 on
+  B(10^-6)), and has specific interfacial area strictly below the curved Kelvin
+  benchmark (S_Kelvin - S_cell(E^*) >= 0.01793566). For every sufficiently close
+  equal-volume labelled finite-perimeter partition E of T^3, the perimeter
+  deficit satisfies P(E) - P(E^*) >= c_* D(E)^2 with respect to the L^1(T^3)
+  distance D(E) to the translation orbit of E^*, allowing arbitrary symmetry
+  breaking and topology changes, with equality iff E is a torus translate of
+  E^*. Version 2.0.0 completely replaces the existence, stability, and geometric
+  verification arguments of v1.0.0 (10.5281/zenodo.25240201) using a right-inverse
+  Newton-Kantorovich closure over 224-bit Arb and exact FLINT arithmetic,
+  symmetry-free Crouzeix-Raviart and exact integer LDL^T coercivity across all
+  eight D_4h sectors (145,120 DOFs), non-circular full-ball uniqueness in
+  B_bar(10^-7), pressure-inclusive triple-curve analyticity, repaired harmonic
+  corner asymptotics, 415 strict geometric gates, a stratified C^{1,alpha} gauge
+  slice, a global W^{1,5}(T^3) paired calibration, and two variational
+  selections via uniform Leonardi-Maggi Theorem A. Variable-period stability,
+  supercell stability, and global optimality in Kelvin's problem remain open.
+keywords:
+  - kelvin-problem
+  - weaire-phelan-foam
+  - a15-structure
+  - soap-bubble-clusters
+  - constant-mean-curvature
+  - tetrahedral-singularities
+  - second-variation-coercivity
+  - quantitative-l1-local-minimality
+  - paired-calibrations
+  - finite-perimeter-clusters
+  - computer-assisted-proof
+  - interval-arithmetic
+preferred-citation:
+  type: article
+  title: "Existence and Quantitative Local Minimality of the Weaire–Phelan Foam on a Fixed Cubic Torus"
+  authors:
+    - family-names: Jeong
+      given-names: Mingyu
+      orcid: "https://orcid.org/0009-0004-7781-2004"
+      affiliation: "Independent Researcher, South Korea"
+  journal: "Zenodo"
+  year: 2026
+  month: 12
+  version: "2.0.0"
+  doi: "10.5281/zenodo.25474964"
+  url: "https://doi.org/10.5281/zenodo.25474964"
+references:
+  - type: article
+    title: "A Computer-Assisted Proof of Existence and Quantitative Local Minimality of the Weaire–Phelan Foam with Fixed Period (Version 1.0.0, superseded by v2.0.0)"
+    authors:
+      - family-names: Jeong
+        given-names: Mingyu
+        orcid: "https://orcid.org/0009-0004-7781-2004"
+    journal: "Zenodo"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.5281/zenodo.25240201"
+    url: "https://doi.org/10.5281/zenodo.25240201"
+  - type: article
+    title: "Certified Periodic Piecewise-Linear Foam Upper Bounds, a Stress-Free Primitive 12-Cell Non-TCP Kelvin Counterexample, and Kernel-Checked Combinatorial Z_13 Halo Obstructions"
+    authors:
+      - family-names: Jeong
+        given-names: Mingyu
+        orcid: "https://orcid.org/0009-0004-7781-2004"
+    journal: "Zenodo"
+    year: 2026
+    doi: "10.5281/zenodo.24756007"
+    url: "https://doi.org/10.5281/zenodo.24756007"
+  - type: article
+    title: "Certified Multi-Cell Laguerre Local Optimality, Kernel-Checked Universal-Cover Rigidity, and Point-Defect Spectroscopy of the Weaire-Phelan (A15) Foam"
+    authors:
+      - family-names: Jeong
+        given-names: Mingyu
+        orcid: "https://orcid.org/0009-0004-7781-2004"
+    journal: "Zenodo"
+    year: 2026
+    doi: "10.5281/zenodo.24779921"
+    url: "https://doi.org/10.5281/zenodo.24779921"

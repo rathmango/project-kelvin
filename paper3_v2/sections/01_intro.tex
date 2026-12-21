@@ -1,0 +1,252 @@
+\section{Introduction, Historical Context, and Main Results}\label{sec:intro}
+
+\subsection{The comparison and the variational question}
+Kelvin's 1887 problem asks how to partition space into regions of unit
+volume with the least area per cell \cite{kelvin1887}. His proposal
+curves the faces of the body-centered cubic honeycomb to satisfy the
+laws of equilibrium. In 1994 Weaire and Phelan \cite{weaire_phelan1994}
+found a lower numerical area by relaxing a structure with two kinds of
+cells, arranged as the sites of the A15 crystal. Kusner and Sullivan
+\cite{kusner_sullivan1996} compared the polyhedral models and the
+numerically relaxed foams. This comparison leaves two distinct questions.
+Does an exact curved equilibrium exist near the computed A15 structure?
+If so, can a small rearrangement of the chambers lower its area?
+
+We answer both questions on the cubic torus of side two. The first two
+papers of Project Kelvin concern piecewise-linear competitors
+\cite{jeong2026a} and the geometry and rigidity of Laguerre partitions
+\cite{jeong2026b}. Here the films themselves are unknown surfaces and
+their common boundaries move. Even the flat hexagons change their
+domains. The construction uses the space group $Pm\bar{3}n$, while
+the variational comparison allows perturbations breaking every symmetry.
+
+The theory of constrained minimizers and the local structure of soap
+films goes back to Almgren and Taylor \cite{almgren1976,taylor1976}.
+David's regularity theory \cite{david2009,david2010} and its
+three-dimensional formulation in Leonardi--Maggi \cite{lm2017} will
+enter at the stage of selecting competitors. For the second variation
+we use the junction geometry of Hutchings, Morgan, Ritor\'e and Ros
+\cite{hmrr2002}. The passage from a positive quadratic form to a
+perimeter inequality has precedents in the smooth periodic problem of
+Acerbi, Fusco and Morini \cite{afm2013} and in the planar cluster
+theory of Cicalese, Leonardi and Maggi \cite{clm2016,clm2017}.
+The locally isoperimetric partitions of Novaga, Paolini and Tortorelli
+\cite{npt2025} give a related setting for local comparisons. Here both
+the period lattice and the volume of each label are fixed, and
+locality refers to distance in measure.
+
+\subsection{Conventions and main results}
+Write $\T^3=(\R/2\Z)^3$. A cluster $\Ecal=(E_b)_{b=0}^7$ is a labelled
+partition of $\T^3$ into sets of finite perimeter, up to null sets.
+An equal-volume cluster has $|E_b|=1$ for every $b$. Set
+\[
+ P(\Ecal;U)=\tfrac12\sum_b |D\mathbf1_{E_b}|(U),\qquad
+ P(\Ecal)=P(\Ecal;\T^3),\qquad
+ \Scell(\Ecal)=2P(\Ecal)/\PubConstNumCells .
+\]
+Thus $P$ counts each interface once \cite{maggi2012} and $\Scell$ is
+the mean boundary area per chamber. Write $\Ecal^*$ for the equilibrium
+below, $P_*=P(\Ecal^*)$ and $\Sigma^*$ for the support of its perimeter
+measure. We measure the volume that changes label by
+\[
+ d(\Ecal,\mathcal D)=\tfrac12\sum_b |E_b\triangle D_b|,\qquad
+ D(\Ecal)=\min_{a\in\T^3}d(\Ecal,\Ecal^*+a).
+\]
+Continuity of translation in $L^1$ and compactness give the minimum.
+Only translations are removed. In particular $D=0$ characterizes
+labelled translates.
+
+\begin{theorem}[Fixed-period Weaire--Phelan foam]\label{thm:main}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item There is an embedded $Pm\bar{3}n$-equivariant equal-volume A15
+cluster $\Ecal^*$ on $\T^3$ with two $Z_{12}$ and six $Z_{14}$ chambers.
+Its $\PubConstNumFaces$ constant-mean-curvature faces meet at
+$120^\circ$ along $\PubConstNumEdges$ triple curves with
+$\PubConstNumVerts$ tetrahedral vertices. Open faces and open curves
+are real analytic. In the fixed material gauge of
+Section~\ref{sec:goal_a} its solution $u^*$ satisfies
+\[
+ \|u^*-\tilde u\|_{\Xcal}\le\PubConstRExistUpper
+\]
+and is the unique zero in $\overline B_{\Xcal}(\tilde u,\PubConstUniqBall)$
+by Theorem~\ref{thm:goal_b_uniqueness}. For the curved Kelvin benchmark,
+\[
+ \PubConstScellLo\le\Scell(\Ecal^*)\le\PubConstScellHi,\qquad
+ \SKelvin-\Scell(\Ecal^*)\ge\PubConstKelvinMarginLo>0 .
+\]
+\item For the exponent $\alpha_*$ specified below and every
+$0<c_*<c_L(\alpha_*)$ there exists $\varepsilon>0$ such that every
+equal-volume cluster with $D(\Ecal)\le\varepsilon$ satisfies
+\[
+              P(\Ecal)-P_*\ge c_*D(\Ecal)^2 .
+\]
+Equality holds exactly for translates of $\Ecal^*$. No symmetry,
+connectedness, topology or further regularity is imposed.
+\end{enumerate}
+\end{theorem}
+
+Orient each face from chamber $b$ to chamber $c$ by $\nu_{bc}$ and
+write $A=-d_f\nu_{bc}$. With
+$\Lcal=P-\sum_b p_b|E_b|$ our convention is
+$\divg_f\nu_{bc}=p_b-p_c=-\tr A$. On $\Sigma^*$ let $\Hcoup$ be the
+product of the face $H^1$ spaces subject to vanishing sum of the three
+traces in $H^{1/2}$ on each edge, after orienting normals cyclically
+and changing the scalar signs accordingly. Norms are summed in squares
+over faces. Let $\Vcal_0$ impose zero outward flux on each chamber
+($\PubConstActiveVolConstraints$ independent conditions), and set
+$\Toneu=\{(a\cdot\nu_f)_f:a\in\R^3\}$. Denote by $Q$ the uncut index
+form of $\Lcal$ in Section~\ref{sec:goal_b}, including the edge terms.
+
+\begin{theorem}[Coercivity without symmetry]\label{thm:goal_b}
+The form $Q$ is continuous on $\Hcoup$, with
+$Q(\Toneu,\Hcoup)=0$. On $\Vcal_0$ its kernel is precisely $\Toneu$.
+Counting multiplicities from one, the fourth constrained $L^2$
+eigenvalue satisfies $\lambda_4\ge\mu_{\rm cert}=\PubConstMuCertFull$.
+For $v\in\Vcal_0\cap\Toneu^{\perp_{L^2}}$,
+\[
+ Q(v,v)\ge c_0\|v\|_{H^1(\Sigma^*)}^2,\qquad
+ c_0=\frac{\alpha_G\mu_{\rm cert}}{\mu_{\rm cert}+C_G+\alpha_G}
+ >\PubConstCZeroLo ,
+ \quad (\alpha_G,C_G)=(\PubConstAlphaG,\PubConstCG).
+\]
+\end{theorem}
+
+Put $\theta_0=\arccos(-1/3)$, $\nu_2=\pi/\theta_0$ and
+$\beta=\nu_2-1$. For the projected corner angles $\omega_{fv}$ of
+Section~\ref{sec:regularity} put
+\[
+ \alpha_{\max}=\min\bigl\{\beta,\min_{f,v}(\pi/\omega_{fv}-1)\bigr\}.
+\]
+Reduce the local set regularity exponent of \cite[Theorem~A]{lm2017}
+if necessary to $0<a\le\beta$ with $\alpha_*=a/6<\alpha_{\max}$.
+The stratified neighborhood in Section~\ref{sec:stratified} preserves
+incidence and, after translation, bounds the vertex shifts by $\delta$
+and the edge and face differences in piecewise $C^{1,\alpha}$ by
+$\delta$, using extensions recentered at the moving corners.
+
+\begin{theorem}[Stratified local minimality]\label{thm:stratified_c1alpha}
+For $0<\alpha<\alpha_{\max}$ there exist $\delta_0>0$ and
+$0<C_{\rm slave}(\alpha)<\infty$ such that every equal-volume cluster
+in this neighborhood with $\delta\le\delta_0$ admits, after a further
+translation of size $O(\delta)$, a gauge displacement $\Psi$ with
+$\varphi=(\Psi\cdot\nu_f)_f\perp_{L^2}\Toneu$. One has
+\begin{align*}
+ P(\Ecal)-P_*&\ge\tfrac{c_0}{4}\|\varphi\|_{H^1}^2
+ \ge\frac{c_0}{4C_{\rm slave}(\alpha)^2}\|\Psi\|_{H^1}^2,\\
+ P(\Ecal)-P_*&\ge c_L(\alpha)D(\Ecal)^2,\qquad
+ c_L(\alpha)=\frac{c_0}{16P_*C_{\rm slave}(\alpha)^2}
+ >\frac{\PubConstCLPrefactorLo}{C_{\rm slave}(\alpha)^2}.
+\end{align*}
+Zero deficit characterizes translates. The competitor need not satisfy
+an angle condition.
+\end{theorem}
+
+\begin{theorem}[Paired calibration and finite slope]\label{thm:calibration_finite_slope}
+There are fields $\xi_b\in C^{0,\beta}\cap W^{1,5}(\T^3;\R^3)$ with
+$|\xi_b-\xi_c|\le1$ everywhere for all $28$ unordered pairs and
+$\xi_b-\xi_c=\nu_{bc}$ on each corresponding reference interface.
+For every cluster, without volume constraints,
+\[
+ P(\Ecal)-P_*\ge-C_5D(\Ecal)^{4/5},\qquad
+ C_5=2^{7/5}\max_b\|\divg\xi_b\|_5 .
+\]
+For equal volumes there are $m_*<\infty$ and $\varepsilon_1>0$ such
+that $P(\Ecal)-P_*\ge-m_*D(\Ecal)$ whenever $D(\Ecal)\le\varepsilon_1$.
+\end{theorem}
+
+The fields extend the paired calibration idea of
+Lawlor and Morgan \cite{lawlor_morgan1994}. The first estimate follows
+by integration and H\"older's inequality. The second uses the
+stratified theorem and a first selection with penalty $mD$. A second
+selection, penalizing distance from a prescribed value of $D$, gives
+Theorem~\ref{thm:main}(ii). A numerical lower bound for $c_L(\alpha_*)$
+requires an upper bound for $C_{\rm slave}(\alpha_*)$. Both this
+upper bound and a positive lower bound for the neighborhood radius
+$\varepsilon$ remain qualitative. Variable periods, supercells and
+global optimality in Kelvin's problem remain open.
+
+\subsection{Four obstructions and the order of proof}
+\begin{enumerate}[leftmargin=*]
+\item At a tetrahedral point the link permits an $E$-symmetric
+mode of degree $\nu_2\in(3/2,2)$. Its invariant line survives at
+$24k$ and $6d$ and is suppressed at $16i$. Whether the amplitude
+on either allowed orbit is nonzero remains open. On a sector with
+nonzero leading coefficient, curvature has order $r^{\nu_2-2}$,
+precluding closed-face $C^{2,1}$ regularity there. This inference
+does not apply to sectors with zero coefficient. The hexagons
+$F_3$ satisfy $A_{F_3}\equiv0$. We work with movable affine jets
+and weighted remainders, and derive the corner expansion separately.
+\item A small angle error cannot repair a positional mismatch. In
+particular the entire $e_{24}$ trace must lie in the mirror. The
+weld constructs one spatial curve per edge and transfers that curve
+to every incident chart before any angle equation is tested.
+\item A symmetric solution can have nonsymmetric instabilities.
+Section~\ref{sec:goal_b} treats all character blocks, controlling
+the variation of the curvature terms by the $W^{1,1}$ estimate for
+squared second derivatives. This avoids using the later pointwise
+corner expansion to certify coercivity.
+\item A competitor close in measure may have additional components
+or a different junction pattern. Section~\ref{sec:l1_minimality}
+uses the calibration estimate to bring selected minimizers into a
+regime where local regularity recovers the stratification.
+\end{enumerate}
+
+\begin{remark}[The hypothesis in improved convergence]\label{rem:lm2017_gap}
+The improved convergence theorem of Leonardi--Maggi
+\cite[Remark~1.2 and Theorem~1.3]{lm2017} requires regularity of the
+reference cluster up to the face boundaries and an almost-minimizing
+setting. We have neither a closed-face $C^{2,1}$ estimate nor an
+a priori almost-minimality theorem for $\Ecal^*$ at the selection
+step. We instead verify the additive deformation inequality for the
+selected supports at a rescaled radius and apply their local
+Theorem~A. The uniformity at that scale is essential as the penalty
+increases.
+\end{remark}
+
+\noindent\textbf{Proof dependencies.}
+The following arrows specify which results are available at each step.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.28\linewidth}p{.67\linewidth}@{}}
+\toprule
+Input & Conclusion and location\\
+\midrule
+Weld and right inverse &
+Goal A gives a zero in $\overline B(r_{\rm exist})$ without
+assuming uniqueness (Section~\ref{sec:goal_a}, Appendix~\ref{app:goal_a}).\\
+Goal A material bounds &
+Goal B proves coercivity on the full constrained complement
+(Section~\ref{sec:goal_b}).\\
+Goal B, \code{++++} block &
+The invariant kernel vanishes. Theorem~\ref{thm:goal_b_uniqueness}
+gives uniqueness in $\overline B(\PubConstUniqBall)$.\\
+Goals A and B &
+Goal C uses regularity and the gauge estimate to prove
+Theorem~\ref{thm:stratified_c1alpha}, then Theorems~\ref{thm:calibration_finite_slope}
+and~\ref{thm:main}(ii) (Sections~\ref{sec:regularity}--\ref{sec:l1_minimality}).\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two conclusions are independent consequences of coercivity
+(visualized in Figure~\ref{fig:proof_dag_gates}(a)).
+More explicitly, Theorem~\ref{thm:main}(i) combines
+Theorem~\ref{thm:goal_a_existence}, Propositions~\ref{prop:goal_a_embeddedness}
+and~\ref{prop:goal_a_kelvin_beat}, the kernel argument and the
+open-stratum regularity of Section~\ref{sec:regularity}.
+The curved Kelvin benchmark \code{S19a} enters only the specific-area
+comparison in Proposition~\ref{prop:goal_a_kelvin_beat}. Both the
+coercivity proof and the local minimality proof are independent of it.
+Section~\ref{sec:verification} describes the computational checks.
+
+\begin{remark}[Version 2.0.0]\label{rem:v2_changes}
+This version replaces the entire existence, stability and geometric
+verification arguments of version 1.0.0. The exact mirror weld and
+the global boundary estimate in the harmonic corner argument address
+the $e_{24}$ incidence error and the boundary-bound omission in the
+harmonic corner lemma (repaired here in Lemma~\ref{lem:harmonic_corner})
+identified during preprint screening.
+The triple-curve proof now includes pressure explicitly in place of
+reliance on a minimal-surface application of \cite{kns1978}.
+Interval enclosures and integer inertia checks replace the C99
+floating-point stability kernel.
+\end{remark}

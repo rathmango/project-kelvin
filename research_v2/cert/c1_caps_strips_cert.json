@@ -1,0 +1,491 @@
+{
+  "status": "[OPEN] incomplete C1.2, reject global use",
+  "unresolved": [
+    "cap X and six scaled metrics above exp(-18)",
+    "e24 metrics and pullbacks on |x| < 96",
+    "production Grams and complete runtime"
+  ],
+  "outer": {
+    "status": "[PROVED] first-order guards only, using locked S20v2 bounds",
+    "clearance": [
+      {
+        "pair_lower": 0.41258116066748646,
+        "other_edge_lower": 0.22385014227258737
+      },
+      {
+        "pair_lower": 0.24854350435596376,
+        "other_edge_lower": 0.12427175217798188
+      }
+    ],
+    "projected_cross_lower": [
+      [
+        0.7883806233080088,
+        0.021116763994097572
+      ],
+      [
+        0.294650060116144,
+        0.6572011329301815
+      ],
+      [
+        0.7240328902036426,
+        0.20674110229731718
+      ]
+    ],
+    "far": {
+      "boxes": 16,
+      "upper": [
+        0.8413030980154873,
+        1.0176856797188523,
+        0.05947621988824171,
+        0.3895723362593801,
+        0.03882030410618514
+      ]
+    },
+    "shift": [
+      0.12384803775817356,
+      0.24941760545231287,
+      0.2140323745534598,
+      0.074222656240478,
+      0.3455672183073797,
+      4.5522483560969915,
+      63.5571958225308,
+      870.8406823138417
+    ],
+    "e24_branch": {
+      "status": "[PROVED] e24",
+      "seconds": 3.626797750010155,
+      "boxes": 355,
+      "terminal_boxes": 2,
+      "max_depth": 6,
+      "bisections": 309,
+      "matched_auxiliary_roots": 1339,
+      "D_A_grad_majorants": [
+        2.070156340686721e-05,
+        1.4446566560202118e-05
+      ],
+      "terminal_v_exact": "2^-25",
+      "terminal_v_upper": 2.980232238769532e-08,
+      "physical_chord": [
+        0.41538831193990566,
+        0.4153883119399058
+      ],
+      "length": [
+        0.4154769269141508,
+        0.4169539089932625
+      ],
+      "tangent_radians_upper": 0.04488908202620224
+    },
+    "first_order": {
+      "F1 rotated A": {
+        "P_inverse_perturbation": 0.28466328841802047,
+        "d_over_r": 1.0241839164152013,
+        "abs_det_lower": 0.5063893002800426,
+        "force": 1.164299136027694,
+        "boxes": 2048,
+        "seconds": 0.09503537509590387
+      },
+      "F1 U": {
+        "P_inverse_perturbation": 0.2864804263534437,
+        "d_over_r": 1.0243994992945464,
+        "abs_det_lower": 0.5033027873331063,
+        "force": 1.1668611578643324,
+        "boxes": 2048,
+        "seconds": 0.09824558300897479
+      },
+      "F1 A": {
+        "P_inverse_perturbation": 0.24460910104563385,
+        "d_over_r": 1.0235718696637843,
+        "abs_det_lower": 0.5551984509163256,
+        "force": 1.1297603193670513,
+        "boxes": 2048,
+        "seconds": 0.09503500000573695
+      },
+      "F2 D": {
+        "P_inverse_perturbation": 0.26837150755406536,
+        "d_over_r": 1.0187728185912228,
+        "abs_det_lower": 0.5228772409497338,
+        "force": 1.1295772865414622,
+        "boxes": 2048,
+        "seconds": 0.10675241600256413
+      },
+      "F2 A": {
+        "P_inverse_perturbation": 0.25848180681989735,
+        "d_over_r": 1.019630518779454,
+        "abs_det_lower": 0.5408919383687008,
+        "force": 1.125830238685012,
+        "boxes": 2048,
+        "seconds": 0.09921095904428512
+      },
+      "F2 U": {
+        "P_inverse_perturbation": 0.2455857573694048,
+        "d_over_r": 1.0188228248072988,
+        "abs_det_lower": 0.5606704356747662,
+        "force": 1.09490535967052,
+        "boxes": 2048,
+        "seconds": 0.09648520802147686
+      }
+    },
+    "rejected_ranges": {
+      "status": "[OPEN] insufficient global curvature bounds even before differentiation",
+      "cap_V_upper": 0.005908785554470355,
+      "strip_V_at_zero_upper": 0.007564242606462135
+    },
+    "strip": {
+      "status": "[PROVED] complete e24 first-order geometry",
+      "boxes": 18432,
+      "minimum_chord": 0.31128623414515094,
+      "minimum_det": 0.17573412512995004,
+      "max_angle_in_tip_frame": 0.941896084901182,
+      "adjacent_gap_in_tip_frame": 0.026841066446654762,
+      "opposite_48_projection_gap": 0.03711182047128834,
+      "axis_gap": 0.34606054290941785,
+      "seconds": 0.9381578339962289
+    }
+  },
+  "bits": 224,
+  "flint": "0.9.0",
+  "weld": [
+    4.614524334193366e-21,
+    3.838361341182042e-16,
+    1.4246859356766927e-13,
+    5.091343595098e-11,
+    1.8310319242666097e-08
+  ],
+  "caps": {
+    "F1 rotated A": {
+      "status": "[PROVED] local germs, uniform for any lengths above chord",
+      "boxes": 1024,
+      "seconds": 0.5041540410602465,
+      "metric": [
+        0.36877678175461787,
+        0.876756720851664,
+        0.5783559450200569,
+        1.0907314836039603,
+        4.924341201139905e-13,
+        1.2708653392148005e-08
+      ],
+      "X": 1.0044193998790198,
+      "force": 1.0014542994280893,
+      "d_over_r": 1.0000992950430587,
+      "P_inverse_perturbation": 4.964752152925539e-05,
+      "abs_det_lower": 0.9972957573790495,
+      "signed_orientation": 1,
+      "linear_bounds": [
+        0.34777678175461785,
+        0.8557567208516641,
+        0.5573559450200569,
+        1.0697314836039604,
+        0.10089141806290282,
+        0.2359498600023369,
+        0.584042093357507,
+        1.0939590194956073
+      ]
+    },
+    "F1 U": {
+      "status": "[PROVED] local germs, uniform for any lengths above chord",
+      "boxes": 128,
+      "seconds": 0.02690612501464784,
+      "metric": [
+        0.06119368707169753,
+        0.1420266044822417,
+        0.0796756547221655,
+        0.2498385237944863,
+        4.924341201139905e-13,
+        1.2708653392148005e-08
+      ],
+      "X": 1.0078432484964432,
+      "force": 1.002590837822084,
+      "d_over_r": 1.0000992950430587,
+      "P_inverse_perturbation": 4.964752152925539e-05,
+      "abs_det_lower": 0.9950359671895208,
+      "signed_orientation": 1,
+      "linear_bounds": [
+        0.04019368707169753,
+        0.12102660448224169,
+        0.0586756547221655,
+        0.22883852379448627,
+        0.007834372928171917,
+        0.017652630633960265,
+        0.04193501430788837,
+        0.1456377469906874
+      ]
+    },
+    "F1 A": {
+      "status": "[PROVED] local germs, uniform for any lengths above chord",
+      "boxes": 128,
+      "seconds": 0.03189016692340374,
+      "metric": [
+        0.22848565819958178,
+        0.5684065450760756,
+        0.35140051710981546,
+        0.7855729322078963,
+        1.5857639596206424e-07,
+        1.2623729522528115e-07
+      ],
+      "X": 1.017884187678497,
+      "force": 1.0059091298257417,
+      "d_over_r": 1.0000992950430587,
+      "P_inverse_perturbation": 4.964752152925539e-05,
+      "abs_det_lower": 0.9884819479933485,
+      "signed_orientation": 1,
+      "linear_bounds": [
+        0.20748565819958176,
+        0.5474065450760756,
+        0.33040051710981544,
+        0.7645729322078962,
+        0.05547825722049693,
+        0.1297718317526254,
+        0.3257066262603554,
+        0.662905865417263
+      ]
+    },
+    "F2 D": {
+      "status": "[PROVED] local germs, uniform for any lengths above chord",
+      "boxes": 128,
+      "seconds": 0.031526415958069265,
+      "metric": [
+        0.3027105876440392,
+        0.7465186055926,
+        0.4651592993748076,
+        0.9917114997421309,
+        3.2464742934421643e-07,
+        2.3372999130948375e-07
+      ],
+      "X": 1.0450036114037773,
+      "force": 1.0147637349420067,
+      "d_over_r": 1.0000992950430587,
+      "P_inverse_perturbation": 4.964752152925539e-05,
+      "abs_det_lower": 0.9713066582044888,
+      "signed_orientation": -1,
+      "linear_bounds": [
+        0.28171058764403917,
+        0.7255186055926,
+        0.44415929937480764,
+        0.9707114997421309,
+        0.07696690622242804,
+        0.17956819507006044,
+        0.44441478519660044,
+        0.8617774828387947
+      ]
+    },
+    "F2 A": {
+      "status": "[PROVED] local germs, uniform for any lengths above chord",
+      "boxes": 128,
+      "seconds": 0.030625500017777085,
+      "metric": [
+        0.22838711688550709,
+        0.5724685200334111,
+        0.35484896299428625,
+        0.8007306219976044,
+        1.5812431322522653e-07,
+        1.1520725840246432e-07
+      ],
+      "X": 1.017240094927505,
+      "force": 1.0056969292005642,
+      "d_over_r": 1.0000992950430587,
+      "P_inverse_perturbation": 4.964752152925539e-05,
+      "abs_det_lower": 0.9888991285780963,
+      "signed_orientation": -1,
+      "linear_bounds": [
+        0.2073871168855071,
+        0.5514685200334111,
+        0.33384896299428624,
+        0.7797306219976043,
+        0.055546700198323175,
+        0.12994450446616906,
+        0.32854424675532434,
+        0.6775433861733975
+      ]
+    },
+    "F2 U": {
+      "status": "[PROVED] local germs, uniform for any lengths above chord",
+      "boxes": 128,
+      "seconds": 0.02705416700337082,
+      "metric": [
+        0.06125433998974026,
+        0.14254932434874865,
+        0.08002334277316488,
+        0.2506698992571057,
+        1.7874895061306994e-14,
+        2.581742611952283e-09
+      ],
+      "X": 1.000820232143766,
+      "force": 1.0002567760482548,
+      "d_over_r": 1.0000992950430587,
+      "P_inverse_perturbation": 4.964752152925539e-05,
+      "abs_det_lower": 0.9996851436310824,
+      "signed_orientation": -1,
+      "linear_bounds": [
+        0.04025433998974026,
+        0.12154932434874864,
+        0.059023342773164865,
+        0.22966989925710568,
+        0.00786848833657582,
+        0.01766928237174124,
+        0.04213457751424514,
+        0.1458779976380035
+      ]
+    }
+  },
+  "tips": {
+    "status": "[PROVED] e24 terminal strips only",
+    "Xdeep": 96,
+    "y": [
+      0,
+      0.9
+    ],
+    "boxes": 2,
+    "seconds": 0.005780957988463342,
+    "parallel_lower": 0.4524923869797544,
+    "det_lower": 0.9849999999999999,
+    "metric": [
+      2.0000000000000005e-05,
+      2.0000000000000005e-05,
+      2.0000000000000005e-05,
+      2.0000000000000005e-05,
+      2.0000000000000005e-05,
+      2.0000000000000005e-05
+    ],
+    "blocks": [
+      1.0385173743968608,
+      1.0385173743968608,
+      1.4686853556321375,
+      1.0385173743968608,
+      4.185579957969351,
+      4.439477957217949,
+      1.0463949894923377
+    ],
+    "force": [
+      2.266734703847891,
+      1.0152385786802032
+    ]
+  },
+  "tile": {
+    "status": "[PROVED] representative dyadic trial Grams on the specified D square",
+    "projector": "[MEASURED] 360-point P8-A frame and 50/63 split",
+    "columns": 797,
+    "rows": 2112,
+    "rule": "8x8 Gauss, exact through bidegree (15,15)",
+    "complex_sup": [
+      0.00028255621373318723,
+      1.0526028744511818e-20
+    ],
+    "synthesis_seconds": 1.0249512089649215,
+    "threads": 12,
+    "material": {
+      "rows": 1920,
+      "unit_exponent": -209,
+      "max_input_radius": 6.077163362701668e-64,
+      "packing_seconds": 1.3061923750210553,
+      "flint_seconds": 0.5221514999866486,
+      "inflation_seconds": 0.1449887080816552,
+      "spatial_per_entry": 7.661798316412244e-46,
+      "rounding_per_entry": 2.3888304451125284e-66,
+      "gram_operator_inflation": 6.106453258180558e-43,
+      "norm_addition": 7.8143798590678695e-22,
+      "trace": [
+        1.8236751891425335e-09,
+        1.823675189142534e-09
+      ],
+      "cross_exact": "-149562307449833475602070040424556967077096566605562007000852968142097975874449948609500415069551433626005021187749",
+      "cross": [
+        -2.2094489387376143e-13,
+        -2.2094489387376138e-13
+      ]
+    },
+    "strong": {
+      "rows": 192,
+      "unit_exponent": -209,
+      "max_input_radius": 6.077163594212362e-64,
+      "packing_seconds": 0.12066449993290007,
+      "flint_seconds": 0.07423108303919435,
+      "inflation_seconds": 0.12204966705758125,
+      "spatial_per_entry": 7.661798316412244e-37,
+      "rounding_per_entry": 2.2715206164407312e-67,
+      "gram_operator_inflation": 6.106453258180557e-34,
+      "norm_addition": 2.4711238856400053e-17,
+      "trace": [
+        4.676393869866656e-10,
+        4.676393869866658e-10
+      ],
+      "cross_exact": "56618122716452853328364889021203805603641069998387284964421642248468853122343282873237891174240317594188959114166",
+      "cross": [
+        8.364062662722848e-14,
+        8.36406266272285e-14
+      ]
+    },
+    "seconds": 3.3644582090200856,
+    "peak_backend_rss_bytes": 926253056,
+    "design_seconds": 7.515303084044717,
+    "stieltjes": "409a2dc3d8b525541b5d34589361538a3d19b128cfec827afc915686c18e7da4",
+    "solver": "5fe6726b9e1996fd86d0b9f6c93bb8fb455b80f68d7e1036be22fd937d937115",
+    "dyadic_frame_sha256": "66f46e610c393a3ab395848ba074b83ef1543da5db7f52d44d45fa50833816ef"
+  },
+  "input_sha256": {
+    "s20v2_a15_rect48_y3reg_surrogate.json": "939d10af763d04fef49ff9c1b53ee2f033e8602c091069dff6e02dd1dc6375b4",
+    "s20v2_a15_rect48_y3reg_ltps.json": "125e3d00f9d538130d64cc82c8c6e0a91c853b086877540d34088dddf31aa2ee",
+    "S20v2_gate20a2a_surrogate_certificate.json": "681ac5e6bad58eac8e661856a5c62cb0e225b812190798714a24d6882c8044c8"
+  },
+  "script_sha256": "228c181f1ace4a3725605efc0d8d991f707614fe6b2b11150f62929cec05c229",
+  "pilot_sha256": "11ba482e46c2fb0e9782b515ae5c11e88a64c25c0297a53767b98e6c250bc080",
+  "driver": "3.10.21",
+  "wall_seconds": 17.934241416980512,
+  "ring_hex": {
+    "xi0": "-0x1.108cd8bc5b177p+3",
+    "dxi": "0x1.ed8d96cbf6659p+0",
+    "delta": "0x1.ed8d96cbf6659p-2",
+    "gamma_scale": "0x1.6000000000000p+1",
+    "u_mid": "0x1.6a7ef9db22d0ep-2",
+    "u_rad": "0x1.6c8b439581062p-2",
+    "v_rad": "0x1.570a3d70a3d71p-2",
+    "c0_param": "0x1.c28f5c28f5c29p-1",
+    "rot_c": [
+      "0x1.0000000000000p+0",
+      "-0x1.230d4e50444d7p-2",
+      "0x1.a3128436d9da0p-1"
+    ],
+    "rot_s": [
+      "-0x0.0p+0",
+      "0x1.eae210c4500cbp-1",
+      "0x1.26259966b30eap-1"
+    ],
+    "th_half": [
+      "0x1.0000000000000p+0",
+      "0x1.147ae147ae148p+0",
+      "0x1.147ae147ae148p+0"
+    ]
+  },
+  "F1_ring_hex": {
+    "xi0": "-0x1.108cd8bc5b177p+3",
+    "dxi": "0x1.ed8d96cbf6659p+0",
+    "delta": "0x1.ed8d96cbf6659p-2",
+    "gamma_scale": "0x1.6000000000000p+1",
+    "u_mid": "-0x1.cac083126e979p-5",
+    "u_rad": "0x1.8f5c28f5c28f6p-2",
+    "v_rad": "0x1.a8f5c28f5c28fp-2",
+    "c0_param": "0x1.ccccccccccccdp-2",
+    "rot_c": [
+      "0x1.0000000000000p+0",
+      "0x1.9f7c396117ea3p-2",
+      "-0x1.8ee41f5e17c62p-1"
+    ],
+    "rot_s": [
+      "-0x0.0p+0",
+      "0x1.d3f5e15f95eeap-1",
+      "0x1.40fb9196b0ef7p-1"
+    ],
+    "th_half": [
+      "0x1.0000000000000p+0",
+      "0x1.147ae147ae148p+0",
+      "0x1.147ae147ae148p+0"
+    ]
+  },
+  "dependency_precision": "224 bit new arithmetic, frozen S20v2 106/169 bit enclosures",
+  "timing_status": "[MEASURED] seconds, macOS backend peak RSS in bytes",
+  "cost_model": {
+    "status": "[CONDITIONAL] proxy only, excludes lower, tail and verification costs",
+    "P8A_fine_equivalent_tiles": 1223,
+    "same_kernel_minutes": 68.57887316052607,
+    "same_product_minutes": 12.156264984010098
+  }
+}

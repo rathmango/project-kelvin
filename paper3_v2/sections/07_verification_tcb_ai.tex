@@ -1,0 +1,206 @@
+\section{Computational Verification, Trusted Computing Base, Scope, and Author Responsibility}\label{sec:verification}
+
+\subsection{Dependencies and replay}
+
+The frozen mathematical baseline is commit \code{fca105b}, paired with
+cross-platform portability updates in the companion verification archive
+(in-process Goal~A surrogate loading, 224-bit containment verification
+for Goal~B, host-independent Goal~C serialization, and a standalone
+\code{S19a} Gate~19A-1 verifier). The order of the
+proof matters because the Goal~A existence certificate is deliberately
+one-sided. Its zero supplies the geometry used in both subsequent
+calculations. The invariant part of Goal~B then proves uniqueness
+for that zero. The full Goal~B bound enters the analytic conclusion
+of Goal~C. The dependency graph can be written as
+\[
+ \begin{gathered}
+ \text{Goal A existence}\longrightarrow\text{Goal B coercivity}
+          \longrightarrow\text{Goal A uniqueness},\\
+ \text{Goal A geometry}\longrightarrow\text{Goal C geometric bounds},\\
+ (\text{Goal B coercivity},\ \text{Goal C bounds and analysis})
+          \longrightarrow\text{quantitative local minimality}.
+ \end{gathered}
+\]
+The last computational step checks consistency across these branches.
+
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em]
+\item \emph{Goal A.} The master verifier checks
+$\PubConstGoalAPins$ transitive SHA-256 pins. It reconstructs the
+affine contribution on the $\PubConstGoalACols$ trial columns,
+adds the material and strong Gram matrices with exact power-of-two
+rescaling in FLINT, and uses $\PubConstArbBits$-bit Arb congruences.
+It checks the consumed bulk replacements and the affine and volume
+subblocks separately. The resulting $h_{\rm NK}\le\PubConstHNKUpper$
+gives the existence input of Section~\ref{sec:goal_b}.
+\item \emph{Goal B.} The verifier authenticates the same master and
+pins, reconstructs the welded charts and edge enclosures at
+$\PubConstArbBits$ bits and assembles the rational comparison pencil.
+It checks the $128$-bit factor data with exact integer arithmetic
+across all eight sectors, then evaluates the material transfer.
+Theorem~\ref{thm:goal_b_uniqueness} uses the invariant sector to
+discharge the kernel condition left in the Goal~A certificate.
+\item \emph{Goal C.} The geometric verifier uses the same Goal~A
+inputs. It performs $\PubConstGoalCGatesTotal$ strict
+$\PubConstArbBits$-bit Arb interval comparisons
+($\PubConstGoalCGatesCommon$ common and
+$\PubConstGoalCGatesSpecific$ specific to the six groups of tests)
+and exact FLINT checks. These certify the geometric constants in
+C2-B1--C2-B4 and C2-G1--C2-G2. They do not replace the analytic
+proofs of regularity, calibration, centering and selection in
+Sections~\ref{sec:regularity}--\ref{sec:l1_minimality}.
+The separate negative suite rejects all
+$\PubConstGoalCNegTests$ mutations, including a reversed orientation,
+a missing cap and equality at a strict threshold. The geometric
+calculation can run independently of Goal~B. The local minimality
+proof uses $c_0$ from Theorem~\ref{thm:goal_b_coercivity_proof}.
+\item \emph{Unified check.} The standard-library Python program
+\code{verify\_all\_goals\_abc.py} matches the pin tables, certificate
+and witness digests, checks disk separation and the sector counts,
+and recomputes the gap minimum, $c_0$, the inverse perturbation
+bounds and the sign of every Goal~C comparison margin. In particular
+\[
+ \frac{c_0}{16P_*}\ge\PubConstCLPrefactorLo .
+\]
+It compares the resulting summary with \code{all\_goals\_abc\_cert.json}
+byte for byte. The individual replays below are needed to recompute
+the underlying enclosures and matrix inequalities.
+\end{enumerate}
+
+\emph{Required data.}
+Use the source tree with the matching certificate data in their
+original relative locations. A lightweight Git checkout alone
+omits nine large inputs. Under \code{research\_v2/} these are
+\code{p5a\_preimage\_results.json},
+\code{goal\_b/goal\_b\_ldl\_factors.npz} and the following seven
+files in \code{cert/}.
+{\small
+\begin{verbatim}
+c2_projector_tails_cert.json      c2_trial_design.npz
+c2_unified_tails_cert.json        c2_unified_trial_design.npz
+c2_zone1_bulk_cert.json           c2_zone2_cap_outer_cert.json
+c2_zone3_cap_deep_cert.json
+\end{verbatim}
+}
+The Goal~A pin table and the Goal~B witness digest fix these bytes.
+The digest of the unified certificate is
+{\small
+\begin{verbatim}
+675c88a2c7bc737d467692164df6d53528feb202f0aec4488e518cee326dbceb
+\end{verbatim}
+}
+
+\noindent\begin{minipage}{\linewidth}
+\emph{Commands.}
+Run from the repository root with assertions enabled. The first
+command checks Goal~A and the second checks Kelvin's area. The third
+checks rational estimates and character counts. The fourth supersedes
+the exploratory thresholds of the third and proves 224-bit Arb
+containment of every stored cell, tip-disjointness and Robin bound
+and then tests the exact rational matrices at $\lambda=\PubConstLambdaTest$
+(an optional \code{--strict-resynth} flag tests byte-identical fresh
+synthesis without overwriting the certificate, and
+\code{--negative-tests} checks rejection of six adversarial mutations).
+{\small
+\begin{verbatim}
+python3 -B research_v2/cert/verify_goal_a_master.py --workers 8 --verify
+python3 -B research_v2/cert/verify_s19a_kelvin_area.py
+python3 -B research_v2/goal_b/b1_bridge_check.py
+python3 -B research_v2/goal_b/verify_goal_b_coercivity.py --verify --workers 12
+python3 -B research_v2/goal_b/verify_goal_b_coercivity.py --negative-tests
+python3 -B research_v2/goal_c/verify_goal_c_gates.py --verify
+python3 -B research_v2/goal_c/verify_goal_c_gates.py --negative-tests
+python3 -B research_v2/verify_all_goals_abc.py --verify
+python3 -B paper3_v2/scripts/generate_v2_ssot_macros.py
+\end{verbatim}
+}
+\end{minipage}
+
+To repeat all nine upstream Goal~A geometry and Gram calculations
+before master assembly, use the extended replay.
+{\small
+\begin{verbatim}
+python3 -B research_v2/cert/verify_goal_a_master.py --workers 8 --deep --verify
+\end{verbatim}
+}
+For two scripts, \code{run\_deep\_replay} requires both exit status
+$2$ and a specific replay-match message because the scripts retain
+checks of superseded bounds.
+The master uses the certified replacements for two rejected ceilings
+from \code{c1\_bulk\_residual\_and\_area.py} and only the proved
+affine and volume blocks from \code{c2\_interior\_grams\_and\_closure.py},
+whose single-tile estimate was superseded by the three zones.
+
+Separately, \code{verify\_s19a\_kelvin\_area.py} replays Gate~19A-1
+of \code{S19a} by pure \code{mpmath.iv} interval arithmetic on the
+Weierstrass--Enneper representation. Only the specific-area comparison
+in Proposition~\ref{prop:goal_a_kelvin_beat} uses this benchmark.
+Goal~B coercivity and Goal~C local minimality are independent of it.
+
+\subsection{Trusted computing base and limits of the checks}
+
+The computational argument assumes correct execution of the
+verification sources, Python~$3.10$ or later with its standard library,
+\code{python-flint 0.9.0} with FLINT and Arb, NumPy, \code{mpmath}, SymPy,
+and the underlying operating system and hardware. The replay uses
+integer and rational arithmetic and outward ball enclosures. It
+requires no C99 floating-point rounding-mode changes. SciPy sparse
+elimination can generate candidate factors. Their validity follows
+from the integer residuals of Appendix~\ref{app:goal_b}, independently
+of the floating elimination. Run the Goal~B verifier with
+\code{--verify} to preserve the supplied factors.
+
+The pins identify source and data files. The interpreter and library
+binaries remain part of the trusted environment. Use a clean source
+tree without stale bytecode. When \code{python-flint 0.9.0}, NumPy,
+\code{mpmath} and SymPy are installed, the standard replay commands
+run directly without consulting home-directory paths (the
+Goal~A \code{driver\_data()} loader runs in-process, Goal~B's
+\code{--verify} proves exact zero-tolerance 224-bit Arb containment
+of the conservatively padded stored rational certificate before
+exact integer residual verification, and
+Goal~C excludes host Python version and re-execution flags from its
+byte-compared certificate payload, reporting runtime metadata to
+\code{stderr} or an optional \code{--runtime-out} sidecar). The
+unchanged Zone~1 native helper in the optional extended Goal~A
+\code{--deep} replay still targets macOS dynamic libraries, so full
+extended Goal~A replay on Linux remains untested. The numerical checks
+establish the stated finite inequalities under the analytic reductions
+in this paper. The reductions themselves, including the triangle
+interpolation inequality used in Proposition~\ref{prop:cr_volume_transfer},
+require mathematical review.
+
+\subsection{Scope and open problems}
+
+Theorem~\ref{thm:main} concerns the fixed period and the eight
+prescribed volumes. Stability under variation of the lattice,
+stability on larger periodic supercells and global optimality in
+Kelvin's problem remain open. Since
+\[
+ c_L(\alpha_*)=\frac{c_0}{16P_* C_{\rm slave}(\alpha_*)^2},
+\]
+a numerical lower bound on $c_L(\alpha_*)$ requires, in addition to
+the certified prefactor, a numerical \emph{upper} bound on
+$C_{\rm slave}(\alpha_*)$. An explicit neighborhood for a given
+$0<c_*<c_L(\alpha_*)$ requires a positive numerical \emph{lower}
+bound on $\varepsilon$. Section~\ref{sec:l1_minimality} establishes
+both bounds only qualitatively.
+Whether the $\nu_2$ mode has nonzero amplitude at $24k$ or $6d$
+also remains open. Neither outcome is needed here.
+
+\subsection*{AI Assistance and Author Responsibility}
+
+Mingyu Jeong selected the research problem and objectives, designed
+the research framework and verification protocols, made the major
+strategic decisions and supervised the AI agents. He checked
+machine-verified outputs and reproduction results and retains
+responsibility for release and publication decisions. The agents
+developed mathematical proofs, carried out derivations, implemented
+the computations and verification code, and drafted the manuscript.
+Agents in separate sessions also conducted adversarial checks of the
+arguments and computations.
+
+The author accepts responsibility for the manuscript and its claims.
+He does not claim to have independently re-derived every proof or
+audited every line of code. The separate-session AI checks were
+internal verification and do not constitute human expert peer review.
+This manuscript is a preprint and has not been peer reviewed.

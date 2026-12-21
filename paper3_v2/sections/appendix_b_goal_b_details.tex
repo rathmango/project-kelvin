@@ -1,0 +1,244 @@
+\section{Goal B Geometric Enclosures, Cap Cost Tables, and Exact Integer Residual Arithmetic}\label{app:goal_b}
+
+\subsection{Boundary curves and degree-one Coons charts}
+
+The three parameter squares cover half of $F_1$, half of $F_2$ and
+a quarter of $F_3$, with $48,48,24$ copies. Write $a,b$ for the
+two $F_1$ traces of $e_{48}$ and $2$ for its $F_2$ trace. In the
+order bottom, left, right, top the boundary lists are
+\[
+ (\mathrm{line},a,12,-b),\quad
+ (\mathrm{line},8,24,-2),\quad
+ (\mathrm{line},\mathrm{line},\mathrm{flat}\,24,\mathrm{flat}\,12).
+\]
+A minus reverses the parameter. Let $P_{ij}$ denote the corners in
+the order $00,10,01,11$. With $A,U,D,C$ as in
+Section~\ref{sec:goal_a}, $S$ the midpoint of $e_{12}$,
+$O_2=(1/2,1/2,1/2)$ and $O_3=(0,0,1)$, the corner lists before projection
+are $(CA,S,U,A)$, $(O_2,D,U,A)$ and $(O_3,D,S,A)$, respectively.
+Here $C(x,y,z)=(z,x,y)$, and the quarter hexagon uses the reflected
+second coordinate $1-z_{\rm spatial}$. The shared knots, in thousandths through
+the midpoint, are
+\[
+ 0,\ 6,\ 18,\ 38,\ 66,\ 110,\ 166,\ 230,\ 312,\ 405,\ 500 .
+\]
+Reflect them about $1/2$ in unit coordinates. Split each cell by
+the $00$--$11$ diagonal except at zero-based indices $(0,19)$ and
+$(19,0)$, where the other diagonal is used.
+
+The $\PubConstArbBits$-bit reconstruction revisits $5{,}384$ panels
+($962,1844,1905,673$ on $12,24,48,8$). It uses the locked limb sums
+and common ramps, with $32$ Taylor coefficients on the implicit
+branches. On a knot slab it encloses all candidate regimes and
+checks the adjoining continuation tubes. Terminal positions follow
+by integration of the one-sided velocity from the tip. The axial
+projection is $(0,v_{22}t)$ with derivative $(0,v_{22})$ after
+subtracting the axial discrepancy. At $48$ the two-$F_1$ root $X$
+is moved to
+\[
+ G=X+\tfrac13\big(h_2(P_2 X)-H_2 X\big)N_{20} .
+\]
+Use the shifted feet $P_1CG,P_1G,P_2G=P_2X$ and include the full
+weld errors through second order in the jets. Exact incidence is a
+consequence of these common traces. On the plane of $F_3$ the
+$12,24$ branches in $(y,1-z_{\rm spatial})$ are respectively
+\[
+ (v_1,1-\sqrt5 u_1),\qquad
+ (1.5-\sqrt2 u_2-\sqrt3 v_2,1-\sqrt2 u_2),
+ \qquad v_1=b_k t,\quad v_2=v_{21}t .
+\]
+
+For bottom, top, left and right curves $B,T,L,R$ let
+$l_0(s)=1-s$, $l_1(s)=s$. The planar map is
+\[
+ \Phi(s,t)=(1-t)B(s)+tT(s)+(1-s)L(t)+sR(t)
+           -\sum_{i,j=0}^1 l_i(s)l_j(t)P_{ij}.
+\]
+Let $m$ be the mean of the four planar corners. For each oriented
+boundary arc $\gamma$ with oriented chord $d_\gamma$, the checks are
+$\det(\gamma-m,\gamma')>0$ and $\det(\gamma-m,d_\gamma)>0$.
+Thus the angle increases strictly in an open half-plane and gains
+less than $\pi$ on each arc. The total is a positive multiple of
+$2\pi$ below $4\pi$, hence exactly $2\pi$. The boundary is simple.
+
+Each cell is covered by $16\times16$ dyadic subboxes. For tight
+derivative bounds write $\Phi$ as the bilinear interpolant plus
+$tT_c+(1-s)L_c+sR_c$, where subscript $c$ subtracts the chord.
+Combine the mixed derivative
+$P_{11}-P_{01}-P_{10}+P_{00}+T_c'+R_c'-L_c'$ before enclosing the
+variation of either derivative column. The resulting bound is
+\[
+                 \det D\Phi>0.07259976 .
+\]
+Every interior preimage has positive local degree. The winding
+number therefore gives exactly one preimage inside and none outside.
+Openness excludes interior preimages of boundary points. The boundary
+parametrization and compactness, with the derivative and local inverse
+bounds, give a bi-Lipschitz bijection of the closed patch.
+
+\subsection{Lifting the metric and charging the disks}
+
+For each $4\times4$ group of subboxes in a curved chart enclose the
+slope at an interior anchor with $12$ Taylor coefficients. Integrate
+the bound $0.23\min(0.14,d_-)^{-0.36}$ on the Hessian along the
+image of a segment in the group, bounding speed with both columns
+of $D\Phi$. In a group touching a tip use the locked slope and
+$1.05(0.23)s^{0.64}/0.64$ from integration along a straightened
+polar ray. With lifted tangent columns $U,V$ the area density and
+tensor are
+\[
+ J=\det D\Phi\sqrt{1+|\nabla\tilde h|^2},\qquad
+ G=\operatorname{Gram}(V,-U)/J,\qquad \det G=1 .
+\]
+The planar chart uses zero slope. For each triangle take bounds
+over all covering subboxes, including the bisected ones in both
+triangles. Choose a triangular dyadic $L$ with positive diagonal
+from an anchor Cholesky factor. For $G_c=LL^T$, $B=L^{-1}GL^{-T}$
+and $D_B=1/\det G_c$, enclose
+\[
+ t^2\ge ((B_{11}-B_{22})/2)^2+B_{12}^2,\qquad t\ge0 .
+\]
+Since $\sqrt{D_B+t^2}-t$ decreases in $t$, it bounds the smaller
+eigenvalue from below. The tests
+\[
+ 0<\ell<\sqrt{D_B+t^2}-t,\qquad
+ D_B+\ell^2-2\ell\sqrt{D_B+t^2}>0
+\]
+give both positive leading minors of $B-\ell I$. The minimum
+$\ell$ exceeds $0.91197307$ (synthesis uses exact 224-bit point
+midpoints to choose the dyadic candidate $L$, exact 224-bit lower
+density bounds $\inf J$ and outward absolute upper bounds
+$\max(\sup(-X),\sup X)$ to bound $t$, and conservative outward
+dyadic padding of $2^{-28}$ on $\ell$ and Robin intervals and
+$2^{-32}$ on determinants, nonzero tip distances and densities so
+that verified containment sits comfortably inside FLINT's 30-bit
+\code{mag\_t} radius quantization across ARM64 and x86-64 builds,
+while verification checks strict zero-tolerance 224-bit containment
+and minor positivity on the stored rationals). For each of the three edge differences
+$d$ compute $d^TG_c^{-1}d$ rationally and use their maximum for
+$h_K^2$.
+
+The tip lists $\mathrm c0,\mathrm c1,\mathrm c2$ refer in turn to
+corners $(00,01,11)$ on $F_1$, $(10,11,01)$ on $F_2$ and $(10,11)$
+on $F_3$ (two entries). The inner radius equals the certified upper
+distance over its entire corner cell plus $2^{-48}$. For $b=0.085$,
+$\delta=0.35$, $l=0.84$ round the positive root of
+\[
+ \eta^2-c_g(0.27)L_{0.64}\eta/l-c_g(0.27)^2 L_{1.28}=0
+\]
+up to a dyadic and recompute both costs in
+Proposition~\ref{prop:dual_hardy_caps}. The entries below round
+upward for display. Allocation uses the original dyadics.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Tip & $a$ & $\eta$ & $\eta_c$ & $V_c$\\
+\midrule
+$F_1$ c0 & 0.006505269 & 0.285136571 & 0.379305458 & 9.872527008\\
+$F_1$ c1 & 0.003381278 & 0.220398432 & 0.292956372 & 6.444763145\\
+$F_1$ c2 & 0.002894138 & 0.206627402 & 0.274610468 & 5.827719091\\
+$F_2$ c0 & 0.005977716 & 0.276177122 & 0.367344059 & 9.339038611\\
+$F_2$ c1 & 0.003193587 & 0.215268725 & 0.286121689 & 6.210865813\\
+$F_2$ c2 & 0.002901468 & 0.206846195 & 0.274901892 & 5.837255394\\
+$F_3$ c0 & 0.004828811 & 0.254325196 & 0.327443689 & 8.101595680\\
+$F_3$ c1 & 0.002588106 & 0.197129699 & 0.253804488 & 5.412206412\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Signed regular arcs}
+
+Subdivide panels to width at most $1/2048$ and take the hull over
+every piece meeting a parameter segment. Use the Cauchy derivative
+remainder of the common curve for its speed. Apply the inverse graph
+metric to the outward planar normal, normalize in that metric and
+evaluate the welded second form. At $48$ the cycle is $(b,2,-a)$.
+At the mirror with reflection $\mathcal S$ it is
+$(n,-\mathcal S n,-\operatorname{sign}(n_x)e_x)$. The absolute dot
+product of the outward conormal with the unnormalized cyclic normal
+difference exceeds $1.7$, larger than the drift from the frame
+estimates in Proposition~\ref{prop:w11_bridge}. Reflection gives
+$q_3=-2q_{\rm curved}$, and rotation gives $q=0$ on the axis.
+
+The table gives outward hulls over regular segments. Each segment
+uses its own signed lower bound to choose between a positive Jensen
+term with lower speed and a negative charge with upper speed.
+The two exceptional regular intervals on $F_{1b}$ illustrate why
+a sign cannot be assigned from the predominant sign of an arc.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Recipient & Segments & Positive & Charged & Lower $q$ & Upper $q$\\
+\midrule
+$48$ on $F_{1a}$ & 18 & 0 & 18 & $-0.94962406$ & $-0.08067633$\\
+$48$ on $F_{1b}$ & 18 & 16 & 2 & $-0.01540050$ & $0.41277025$\\
+$48$ on $F_2$ & 18 & 18 & 0 & $0.09587112$ & $0.53700031$\\
+$12$ on $F_1$ & 19 & 19 & 0 & $0.03696605$ & $0.48064149$\\
+$24$ on $F_2$ & 18 & 18 & 0 & $0.15835916$ & $0.68827436$\\
+$12$ on $F_3$ & 19 & 0 & 19 & $-0.96128297$ & $-0.07393211$\\
+$24$ on $F_3$ & 18 & 0 & 18 & $-1.37654870$ & $-0.31671833$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Volume transfer}
+
+The exact sums $\Gamma,D_v$ have hexadecimal numerators and
+denominators in \code{goal\_b\_coercivity\_cert.json}. The first two
+numerical columns are the upper inputs to~\eqref{eq:b_mu}, the last
+two the resulting upper bounds. We use $P=\PubConstPenaltyP$,
+$\tau=0.90$ and $\lambda=39/20=\PubConstLambdaTest$.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Blocks & $\Gamma$ & $D_v$ & $f$ & $d$\\
+\midrule
+\texttt{++++}, \texttt{+++-} & 2.1135237522652420 & 0.0017579063541728 & 0.0245866162786094 & 0.0890803542436094\\
+\texttt{++--} & 1.0499871001136348 & 0.0007280088782122 & 0.0122144971876067 & 0.0368917101941282\\
+Other five & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The verifier rounds $k,\Gamma,D_v,j,e_g,e_m,C$ up and $\alpha$
+down to multiples of $10^{-16}$ from the rational estimates, using
+the welded comparison. It evaluates $m$ before rounding the displayed
+$f,d$ and rounds the resulting $\mu_B$ downward. The shorter bounds
+in the statements of the propositions are for reporting only.
+
+\subsection{Sparse integer residuals}
+
+A floating elimination at shift $2^{-22}$ proposes a simultaneous
+permutation $S$ and factors. Verification uses the unshifted rational
+$\Acal$ of Theorem~\ref{thm:goal_b_coercivity_proof}. For each block
+the archive \code{goal\_b\_ldl\_factors.npz} stores the original to
+permuted indices, compressed sparse column pointers and row indices,
+and signed $128$-bit two's-complement integers $L_{ik},D_k$ with
+the low $64$-bit limb first. In this subsection $L,D$ denote the
+integer arrays, so the factors in the theorem are $2^{-80}L$ and
+$2^{-80}D$. Replay disables pickle and checks sizes, the permutation,
+column bounds, strictly increasing indices starting at the diagonal,
+$L_{kk}=2^{80}$ and the signs of all nonzero pivots, rejecting zero.
+
+For $(S\Acal S^T)_{ij}=p/q$ with $q>0$, the residual entry is
+\[
+ H_{ij}=\frac{2^{240}p-q\sum_k L_{ik}D_k L_{jk}}{2^{240}q}.
+\]
+Use arbitrary-precision integers for products and sums. Enumerate
+every unordered pair with repetition from each column support,
+using $p/q=0/1$ at positions absent in the matrix. Include also every
+matrix entry with no product. For column sizes $s_k$ the sum of
+$s_k(s_k+1)/2$ over all columns and eight representatives is
+$\PubConstLDLTProducts$. Thus all off-pattern fill is included.
+Each off-diagonal absolute value enters the radii of both rows.
+Exact rational subtraction from the diagonal gives the lower margins
+in Section~\ref{sec:goal_b}. The archive digest identifies the
+proposal, while strict diagonal dominance with positive diagonal
+proves the required one-sided inequality.

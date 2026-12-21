@@ -1,0 +1,110 @@
+=== 1. CONTAINER ENVIRONMENT ===
+Linux 1323eba01388 6.8.0-117-generic #117-Ubuntu SMP PREEMPT_DYNAMIC Thu May  7 17:26:37 UTC 2026 x86_64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+VERSION_ID="13"
+Python 3.12.16
+ldd (Debian GLIBC 2.41-12+deb13u6) 2.41
+=== 2. INSTALL PYTHON DEPENDENCIES ===
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+platform: Linux x86_64 python: 3.12.16 flint: 0.9.0 numpy: 2.5.5 mpmath: 1.3.0 sympy: 1.14.0
+=== 3. VERIFY MOUNTED DISTRIBUTION ZIPS ===
+4ff43b3cf589c6edfb8a9289f94ed2018668f15108a3ac81720a3c8a27e3b0e4  /zips/kelvin_paper3_v2_portable_blind_review.zip
+7649e8243d30eae405050823764708074d1b50082e0ebef7544409405e6ddd0e  /zips/kelvin_paper3_v2_manuscript_and_latex.zip
+Unpacked ZIP 1 + ZIP 2 into /work
+=== 4. VERIFY MANIFESTS ===
+SHA256SUMS_BLIND.txt: ALL OK
+SHA256SUMS_MANUSCRIPT.txt: ALL OK
+=== 5. UNIFIED JOIN & SSOT MACROS ===
+[PROVED] Byte-identical unified Goals A+B+C replay: all_goals_abc_cert.json
+SHA-256: 675c88a2c7bc737d467692164df6d53528feb202f0aec4488e518cee326dbceb
+Goal A: [PROVED] existence + deg=1 embeddedness + Kelvin beat + full-ball uniqueness in B_bar(1e-7)
+Goal B: [PROVED] mu_cert >= 1.8537324666415381, c_0 >= 0.003945675926, tip_sep >= 0.3175878552 > 0.17
+Goal C: [PROVED] 415 strict gates + c_0/(16 P_*) >= 0.000011657946 > 0
+Generated 70 pure-ASCII SSOT v2 macros -> paper3_v2/generated/pub_macros_v2.tex
+pub_macros_v2.tex byte-identical: OK
+ssot_constants_v2.json byte-identical: OK
+=== 6. GOAL A MASTER & S19a KELVIN AREA ===
+VERIFIED byte-identical: goal_a_master_cert.json 59c582ade66146af21d4ea6a1eca35ae924e2559ab93f3329c65829ce7d54f79
+=== GOAL A MASTER CLOSURE ([PROVED] right-inverse existence, deg=1 embeddedness, Kelvin area beat) ===
+  FULL-BALL UNIQUENESS : [CONDITIONAL on ker DF(x_0) = 0]
+  DIRECT MATRIX SUM    : Z <= 53.07000000000001, F <= 0.001384270288236219, G <= 0.1453287166336706
+                         q <= 0.26566915988359296, T <= 140.26758327987, M_R <= 5946.946454402679
+                         h_NK = 2 M_R^2 L eta <= 0.6821226646129026 < 1
+                         r_exist <= 4.502611335371932e-08 <= 2 M_R eta <= 7.041211140025234e-08 < 1e-7
+                         deg = 1 on B(1e-6)
+                         S_K - S_cell^* >= 0.017935662618361558 > 0
+  ORTHOGONAL SANITY    : Z <= 64.49432920807845, F <= 0.0014674277600255437, q <= 0.2683731189891879, M_R <= 6390.102522467352, h_NK <= 0.7875716517966131 < 1
+VERIFIED Gate 19A-1: S_cell_iv = ['5.30627602005238312389915', '5.30627602005680429263751'], embedded_certified = True
+=== 7. GOAL C GATES & NEGATIVE TESTS ===
+{"arb_prec_bits": 224, "flint_version": "0.9.0", "python_version": "3.12.16", "reexec_used": false}
+Byte-identical replay goal_c_gates_cert.json
+224-bit Arb + exact FLINT | 69 pins | 32 chart comparisons | C2-B1 C2-B2 C2-B3 C2-B4 C2-G1 C2-G2
+Strict comparisons: 219 common + 196 gate-specific = 415
+340c92675e8a17471e6eb02b2dd8984261f94735734bae57a2f8be08ba70cea8
+{"arb_prec_bits": 224, "flint_version": "0.9.0", "python_version": "3.12.16", "reexec_used": false}
+Rejected stale master digest
+Rejected stale producer digest
+Rejected wrong master status
+Rejected wrong replacement status
+Rejected wrong original bulk status
+Rejected full ball uniqueness promoted
+Rejected untyped comparison
+Rejected swapped label order
+Rejected wrong normal orientation
+Rejected duplicate midpoint stamp
+Rejected missing cap
+Rejected missing reflected half-arm
+Rejected incomplete half-arm table
+Rejected inflated material radius
+Rejected failed strict ball gap
+Rejected equality at strict threshold
+Rejected nonfinite Arb
+Rejected T1 member replaced by T2 member
+Rejected reversed F3 flux column
+Rejected negative last bump panel upper value
+Rejected vertex jet leading limb
+Rejected changed F2 fan center
+Rejected 22/22 mutations
+=== 8. GOAL B BRIDGE, FULL --verify, --negative-tests, AND -O GUARD ===
+b1_bridge_check.py: exit 0
+[REJECTED] raised ell
+[REJECTED] lowered J_hi
+[REJECTED] raised det
+[REJECTED] tightened q_lo
+[REJECTED] positive diagonal pivot
+[REJECTED] off-pattern fill
+Goal B -O guard rejected: OK
+[PROVED] Goal A master and consumed C1 certificates match the pinned hashes
+[PROVED] ++++ N16, N20, rank, mult 4704 7320 2 1
+[PROVED] +++- N16, N20, rank, mult 4720 7340 2 1
+[PROVED] ++-+ N16, N20, rank, mult 5472 8520 0 3
+[PROVED] ++-- N16, N20, rank, mult 5456 8500 1 3
+[PROVED] --++ N16, N20, rank, mult 6176 9640 0 3
+[PROVED] --+- N16, N20, rank, mult 6192 9660 0 3
+[PROVED] ---+ N16, N20, rank, mult 6880 10760 0 1
+[PROVED] ---- N16, N20, rank, mult 6864 10740 0 1
+[PROVED] eta_cap=0.24150366405907 V_ann=5.35894601769366 Q_outer=1.97070749037347 alpha_G=0.38849633594093 C_G=180.26844046889770
+[PROVED] pos=0.00000012607314 curved_D=0.00000009005225 flat_D=0.00000103059786 normal=0.00000009005226 inv_metric=0.00000206119891 J_relative=0.00000206119678 J_absolute=0.00000210242072 G_relative=0.00000206119784 L2_lower=0.99999896940214
+[PROVED] C4=1.17731472888327 Ctr=1.70746944190628 H1_L4=2.36333098260344 H1_trace_L4=5.72577051866516
+[PROVED] Hess_L4=0.44146292851224 Hess_trace_L2=1.34075281494469 dA=0.00000017227715 dk=0.00000068057592 bulk_L2=0.00000019095265 edge_L2=0.00000231178680 eps_grad=0.00001062394510 eps_mass=0.00120885843553 eps_vol=0.00000816192283
+[PROVED] pos=0.00000012607314 curved_D=0.00000009005224 flat_D=0.00000103059786 normal=0.00000009005225 inv_metric=0.00000206119891 J_relative=0.00000206119678 J_absolute=0.00000210242072 G_relative=0.00000206119784 L2_lower=0.99999896940214
+[PROVED] C4=1.17731472888327 Ctr=1.70746944190628 H1_L4=2.36333098260344 H1_trace_L4=5.72577051866516
+[PROVED] Hess_L4=0.44146292851224 Hess_trace_L2=1.34075281494469 dA=0.00000017227414 dk=0.00000068056988 bulk_L2=0.00000019094994 edge_L2=0.00000231176933 eps_grad=0.00001062388017 eps_mass=0.00120884926883 eps_vol=0.00000816192283
+[PROVED] rho=0.43619787675756 reverse=0.77367192987671 full_ball=0.96876630000000
+[CONDITIONAL] inverse=10548.02696697673901
+Rebuilding 5384 C1 panels at 224 bits
+Rebuilding Coons cells and disk tests
+Assembling eight rational pencils and checking integer residuals
+[PROVED] 1200 cells, 2400 triangles, 128 Robin segments and exact replay
+[PROVED] Goal B and Goal A full-ball uniqueness mu >= 18537324666415381/10000000000000000 c0 = 22504312145028272534/5703537889582548065625
+certificate 1a70abe424ed1fc6c62d67a3ddcd033a5ab9e1552e4cf2f7859cec071e2584bc witness 93a96b7ba26f2488ff862c06b8dde923885376bd4fb159e6d0f77514f9fe1e45
+
+real	8m44.066s
+user	68m49.414s
+sys	0m1.711s
+=== 9. VERIFY CLEAN EMPTY HOME & UNMODIFIED ARCHIVE FILES ===
+Post-run SHA256SUMS_BLIND.txt: ALL OK
+=== ALL LINUX/AMD64 CHECKS PASSED ===

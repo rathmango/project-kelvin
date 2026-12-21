@@ -1,0 +1,119 @@
+\ifx\XeTeXversion\undefined\ifdefined\pdfoutput\pdfoutput=1\fi\fi
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+\hypersetup{
+  pdftitle={Existence and Quantitative Local Minimality of the Weaire-Phelan Foam on a Fixed Cubic Torus},
+  pdfauthor={Mingyu Jeong},
+  pdfsubject={Calculus of Variations, Geometric Measure Theory, Constant Mean Curvature Surfaces, Computer-Assisted Proof},
+  pdfkeywords={Kelvin problem, Weaire-Phelan foam, constant mean curvature, tetrahedral singularities, second variation coercivity, quantitative L1 local minimality, paired calibrations, finite-perimeter clusters, interval arithmetic}
+}
+
+\emergencystretch=2em
+\raggedbottom
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\allowbreak}
+\newcommand{\code}[1]{\textup{\texttt{#1}}}
+
+\graphicspath{{figures/}}
+
+% Unidirectional SSOT numerical macros (strict Fraction/Decimal directional rounding from commit fca105b)
+\input{generated/pub_macros_v2.tex}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+
+% Shared mathematical notation macros (aligned across all sections)
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Scell}{S_{\mathrm{cell}}}
+\newcommand{\SKelvin}{S_{\mathrm{Kelvin}}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Ycal}{\mathcal{Y}}
+\newcommand{\Hcoup}{\mathcal{H}^1_{\mathrm{coup}}}
+\newcommand{\Hm}{\mathcal{H}}
+\newcommand{\Lm}{\mathcal{L}^3}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Toneu}{T_{1u}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\divg}{\operatorname{div}}
+
+\title[Existence and Quantitative Local Minimality of the Weaire--Phelan Foam]{%
+  Existence and Quantitative Local Minimality of the\\
+  Weaire--Phelan Foam on a Fixed Cubic Torus}
+
+\author{Mingyu Jeong}
+\address{Independent Researcher, South Korea (ORCID: \href{https://orcid.org/0009-0004-7781-2004}{0009-0004-7781-2004})}
+\email{rathmango9@gmail.com}
+\date{December 2026 (Version 2.0.0)}
+
+\subjclass[2020]{Primary 49Q05, 49Q20, 53A10; Secondary 35J25, 52C17, 65G20}
+\keywords{Kelvin problem, Weaire--Phelan foam, soap bubble clusters, constant mean curvature, tetrahedral singularities, second variation coercivity, quantitative $L^1$ local minimality, paired calibrations, finite-perimeter clusters, computer-assisted proof, interval arithmetic}
+
+\begin{document}
+
+\begin{abstract}
+% pub:claim-scope-start
+We give a computer-assisted proof of the existence and quantitative local minimality of the curved Weaire--Phelan Plateau foam on the fixed cubic three-torus $\T^3 = (\R/2\Z)^3$. The equilibrium $\Ecal^*$ partitions $\T^3$ into $\PubConstNumCells$ equal unit-volume chambers with $Pm\bar{3}n$ symmetry, is globally embedded ($\deg = 1$ on $B(\PubConstEmbedBall)$), and has specific interfacial area strictly below the curved Kelvin benchmark ($\SKelvin - \Scell(\Ecal^*) \ge \PubConstKelvinMarginLo$).
+
+For every sufficiently close equal-volume labelled finite-perimeter partition $\Ecal$ of $\T^3$, the perimeter deficit satisfies the quantitative quadratic stability bound $P(\Ecal) - P(\Ecal^*) \ge c_* D(\Ecal)^2$ with respect to the $L^1(\T^3)$ distance $D(\Ecal)$ to the translation orbit of $\Ecal^*$. Competitors may break all symmetries and change topology arbitrarily, with equality if and only if $\Ecal$ is a torus translate of $\Ecal^*$.
+
+We construct $\Ecal^*$ within radius $\PubConstRExistUpper$ of a welded reference configuration satisfying exact mirror, axial, and triple-junction incidence via a right-inverse Newton--Kantorovich contraction ($h_{\mathrm{NK}} \le \PubConstHNKUpper < 1$, $\PubConstArbBits$-bit Arb ball arithmetic and exact FLINT integer matrix sums). We then prove symmetry-free coupled-$H^1$ coercivity of the uncut second variation modulo translations ($\lambda_4 \ge \PubConstMuCert$, $c_0 \ge \PubConstCZeroLo > 0$) via an exact $W^{1,1}$ perturbation bridge, disk-based dual Hardy caps, Crouzeix--Raviart comparison on $\PubConstNumTriangles$ triangles ($\PubConstNumCoupledDofs$ coupled degrees of freedom), and exact integer verification of dyadic $LDL^T$ factors across all eight $D_{4h}$ symmetry sectors. Coercivity of the invariant sector forces $\ker D\Fcal(u^*) = \{0\}$, upgrading right-inverse existence to two-sided invertibility and local uniqueness in $\overline{B}(\PubConstUniqBall)$ within the fixed equivariant gauged material coordinates. Finally, pressure-inclusive fixed-boundary analyticity along triple curves, conical tip asymptotics, an explicit stratified $C^{1,\alpha}$ Banach gauge slice, a global $C^{0,\beta} \cap W^{1,5}(\T^3)$ paired calibration across all $28$ chamber pairs, and two variational selections using uniform Leonardi--Maggi regularity and Knaster--Kuratowski--Mazurkiewicz simplex centering pass from regular perturbations to arbitrary finite-perimeter competitors. The period lattice and chamber count are fixed throughout; variable-period stability, supercell stability, and global optimality in Kelvin's problem remain open.
+% pub:claim-scope-end
+\end{abstract}
+
+\maketitle
+\enlargethispage{-3pt}
+
+\input{sections/01_intro.tex}
+\input{sections/02_goal_a_existence.tex}
+\input{sections/03_goal_b_coercivity.tex}
+\input{sections/04_goal_c_regularity.tex}
+\input{sections/05_goal_c_stratified_c1alpha.tex}
+\input{sections/06_goal_c_l1_minimality.tex}
+\input{sections/07_verification_tcb_ai.tex}
+
+\appendix
+\input{sections/appendix_a_goal_a_details.tex}
+\input{sections/appendix_b_goal_b_details.tex}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,707 @@
+\section{Global Paired Calibration and Unrestricted \texorpdfstring{$L^1(\T^3)$}{L1(T3)} Local Minimality}\label{sec:l1_minimality}
+
+We pass from the stratified class to arbitrary finite-perimeter partitions by two selections. A
+paired calibration bounds the distance of the first selected partitions by $O(m^{-5})$,
+which is small compared with the $O(m^{-3})$ volume of a comparison ball. Regularity on those balls and recovery of the labelled graph give a finite
+slope. A second selection then yields the quadratic bound.
+
+The $\PubConstGoalCGatesTotal$ strict interval comparisons in Goal~C
+certify the geometric constants in C2-B1--C2-B4 and C2-G1--C2-G2
+listed in Section~\ref{sec:stratified}. These bounds supply inputs
+to the analysis in Sections~\ref{sec:regularity}--\ref{sec:l1_minimality}.
+Regularity, calibration, centering and the two selections each require
+a separate analytic argument. Figure~\ref{fig:proof_dag_gates} displays
+the non-circular dependency structure linking Goals~A, B, and~C together
+with the certified safety margins across all $\PubConstGoalCGatesTotal$
+Goal~C comparisons.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_proof_dag_and_goal_c_gates.pdf}
+\caption{Global proof architecture and Goal~C geometric certification.
+(a)~Non-circular dependency graph showing that Goal~B coercivity uses
+only Goal~A right-inverse existence and material bounds, that full-ball
+uniqueness (Theorem~\ref{thm:goal_b_uniqueness}) is a terminal
+consequence of the invariant \code{++++} sector with no feedback to
+Goal~B or Goal~C, and that Goal~B ($c_0>0$) combines with Goal~C's
+geometric gates and analytic proofs to establish
+Theorems~\ref{thm:stratified_c1alpha} and~\ref{thm:main}(ii).
+(b)~Certified strictly positive lower safety margins across all $196$
+gate-specific $\PubConstArbBits$-bit Arb comparisons in
+C2-B1--C2-B4 and C2-G1--C2-G2 (supplemented by $219$ common geometry
+and pin checks and $22/22$ rejected adversarial mutation tests).}
+\label{fig:proof_dag_gates}
+\end{figure}
+
+\subsection{G1. Eight paired calibration fields}
+
+\begin{theorem}[Global paired calibration]\label{thm:paired_calibration}
+There are fields $\xi_b\in C^{0,\beta}\cap W^{1,5}(\T^3;\R^3)$ with $\xi_c-\xi_d=\nu_{cd}$ on
+the reference interfaces and $|\xi_c-\xi_d|\le1$ throughout $\T^3$ for all $28$ unordered pairs.
+Every labelled finite-perimeter partition, with arbitrary volumes, satisfies
+\[
+ P(E)-P_*\ge-C_5D(E)^{4/5},\qquad C_5=2^{7/5}\max_b\|\divg\xi_b\|_5 .
+\]
+\end{theorem}
+\begin{proof}
+We use the paired calibration principle of Lawlor and Morgan~\cite{lawlor_morgan1994}, allowing
+an integrable divergence error. Here $p_c$ in the next two paragraphs denotes a vector at a
+vertex, independent of the scalar pressures.
+
+Use globally fixed chamber labels and the ray $t_c$ opposite label $c$ at a T point. The four
+vectors $p_c=-\sqrt{3/8}\,t_c$ sum to zero, with $p_d-p_c=\nu_{cd}$ by the side convention. Set
+$\bar\xi_c=-p_c=\sum_{d\ne c}\nu_{cd}/4$ over the incident labels and all absent fields zero.
+Incident pairs have norm one, mixed pairs $\sqrt{3/8}$ and the rest zero. This formula is
+intrinsic at each of the $\PubConstNumVerts$ points, with no frame transported around a loop.
+
+On each of the $\PubConstNumEdges$ oriented edges let $J$ be the incident triple, $i_\pm$ the
+extra label at either end, and $\tau$ the oriented tangent. Choose disjoint arclength
+cutoffs $\psi_\pm\in[0,1]$ equal to one near their respective ends and supported in the end
+quarters. With $a=\sqrt{2/3}/4$, set
+\[\begin{aligned}
+ w_c&=\tfrac13\sum_{d\in J\setminus\{c\}}\nu_{cd},\qquad c\in J,\\
+ \bar\xi_c&=w_c-a(\psi_--\psi_+)\tau,\qquad c\in J,\\
+ \bar\xi_p&=3a(\mathbf1_{p=i_-}\psi_--\mathbf1_{p=i_+}\psi_+)\tau\ (p\notin J).
+\end{aligned}\]
+Balance gives $w_c-w_d=\nu_{cd}$, $w_c\perp\tau$, $|w_c|^2=1/3$. At the first end
+$-p_c-w_c=p_{i_-}/3=-a\tau$ and the extra field is $3a\tau$, with reversed signs at the last.
+Reversing orientation exchanges the cutoffs and the signs. The formula covers $i_-=i_+$ without
+double-counting. For the single active value $\psi$, the squared distances for two incident,
+incident and active extra, incident and inactive, active extra and inactive, or two inactive
+labels are respectively
+\[
+ 1,\quad 1/3+2\psi^2/3,\quad 1/3+\psi^2/24,\quad 3\psi^2/8,\quad 0.
+\]
+Thus periodic seams and repeated extra labels give the same traces. No global choice of a lift
+for the 1-skeleton is involved.
+
+On each face project a fixed planar basis vector to $\nu^\perp$ and normalize. Its projected
+length is at least $|\nu\cdot n_f|>0$. Complete with a cross product. Express all eight traces
+in this one orthonormal frame with first axis $\nu_{cd}$ and harmonically extend
+\emph{coefficients} on the projected disk. On the boundary the $c,d$ first components are
+$\pm1/2$ and their two remaining components agree, by the formulas above. Uniqueness gives the
+exact jump throughout. For any two labels the squared norm of the coefficient difference has
+Laplacian twice the sum of squared coefficient gradients. The maximum principle and pointwise
+orthonormality prove all 28 constraints everywhere on the disk. Extending Cartesian components
+harmonically would lose the prescribed varying normal.
+
+R4 gives edge and frame oscillation $O(r^\beta)$ from a corner, first and second derivative
+bounds $O(r^{\beta-j})$ for $j=1,2$ in arclength, with uniform rescaled constants. Repeat the N3
+barrier with $q=\beta$ after subtracting the corner value. Scaled local boundary estimates give
+$|D\bar\xi|\le C r^{\beta-1}$ up to either side, since the rescaled data have bounded
+$C^{1,\sigma}$ norm after division by $r^\beta$. The same order holds after restoring the frame.
+Integrating on comparable shells, using the value estimate on separated shells and common traces
+on the fan gives global $C^{0,\beta}$.
+
+The Goal A embedded coning construction gives unique radial boundary points
+$y=z+R(\omega)\omega$ in each site lift. Positive unit support $\sigma$ implies $R\ge\sigma$ and
+on smooth pieces $|D_{\mathbb S^2}R|\le R_{\max}^2/\sigma$ by implicit differentiation. The
+radial projection of a face has everywhere invertible differential up to each side by the same
+support. The inverse is continuous by compactness. Gluing the piecewise bounds on the sphere
+gives a Lipschitz inverse, for example by weak differentiation across the piecewise Lipschitz
+arcs and the bounded gradients. A lift of diameter below 2 projects injectively and locally
+isometrically. It need not preserve all pairwise distances.
+
+Extend \emph{every} label inside this chamber by
+$\xi_p(z+r\omega)=(r/R(\omega))\bar\xi_p(y)$, and set zero at the site. The factor is the same
+for every pair and lies in $[0,1]$. This proves all pairwise inequalities inside the eight
+chambers. On common chamber boundaries the factor is one on both sides. Lipschitz dependence of
+$R$ and the angular parametrization gives H\"older continuity by comparing first radii, then
+angles at the smaller radius. Finitely many transverse fan charts glue these estimates (one can
+split a segment in a flattened polyhedral fan into finitely many subsegments).
+
+In polar differentiation $1/r$ cancels the radial prefactor. The derivative is bounded by a
+constant times $1+\dist_{\mathbb S^2}(\omega,\Omega_T)^{\beta-1}$ for the finite set of vertex
+directions. The singularities in a chamber run along rays of codimension two. The decisive
+integral is $\int_0^1 s^{1-5(1-\beta)}ds<\infty$, since $5(1-\beta)<2$. The radial factor
+integrates against $r^2dr$. There is no inverse distance to a Y edge. Weak derivatives glue with
+no jump across edge cones and chamber faces. Equivalently excise thin tubes about the finite
+rays and balls about the sites, whose boundary areas tend to zero against the bounded fields,
+before integrating by parts. This proves the supercritical $W^{1,5}$ estimate.
+
+Periodic convolution gives smooth approximants converging uniformly and in $W^{1,5}$. Apply the
+defining BV integration formula to each labelled set, pass to the limit against its finite
+perimeter measure and the volume characteristic function, and use the two-phase decomposition of
+a finite Caccioppoli partition almost everywhere on its reduced interfaces. Each unordered pair
+contributes at most its area and exactly its area for the reference. Write $E'$ for an optimal
+translate of $E$. Then
+\[
+ P-P_*\ge\sum_b\int(\mathbf1_{E_b'}-\mathbf1_{C_b^*})\divg\xi_b
+ \ge-2^{7/5}\max_b\|\divg\xi_b\|_5 D^{4/5}=-C_5D^{4/5}.
+\]
+The last factor is $8^{1/5}2^{4/5}$. No volume assumption or Gauss--Green assertion on an
+arbitrary topological boundary is needed.
+\end{proof}
+
+\subsection{G2. Two Almgren correction families and the first selection}
+
+\begin{proposition}[Dual Almgren volume correction]\label{prop:dual_almgren}
+There are two families of seven smooth fields with a common correction estimate for partitions
+$\Fcal$ sufficiently close to $\Ecal^*$ in $d$. Each family restores any sufficiently small
+zero-sum volume defect $\Delta V$ by a diffeomorphism supported in that family, at a cost in
+perimeter increase and distance bounded by $C P(\Fcal)|\Delta V|_2$. Every closed ball of radius
+at most $.1$ misses one family.
+\end{proposition}
+\begin{proof}
+\emph{Certified supports (C2-G2).} Write $r=r_A$ in the material estimates.
+
+Take the \emph{true graph point} $p$ over the common site foot for each face. $F_2$ has zero height
+there by its symmetry, $F_3$ is its own mirror filling. Their points are the site midpoints. On $F_1$
+the height at the fixed foot differs from $\sqrt5/4$ by less than .065. Indeed the center V10
+projected coordinate is $((b_k-2a_k)/\sqrt5,0)$ and the interval between it and zero is in the
+face by the fan center at $(-.04,0)$. Its length is below .45. Add $.45(.11)$ to the height
+discrepancy at V10. For the true graph add $2.8r$ in height and $.108(2.8r)$ to return from the
+transported foot to the fixed foot inside the disk. This still leaves a strict margin. Both
+adjacent sites are therefore at axial distances exceeding .49 from $p$ in all cases.
+
+\emph{Whole-ball clearance.} In the abstract coning join the closed graph disk of radius
+$R_d=\PubConstFluxRadius$ to both sites. Its two solid cones occupy a neighborhood of $p$ by the
+Goal A homeomorphism. The frontier is swept out by the disk rim and includes the apexes. At
+fraction $t$ from a site to the rim the projected radius is $R_dt$. For $t\ge.6$ this is at
+least .084. For $t<.6$ the axial distance to $p$ is at least $.4(.49)-R_d(.172)>.084$ since the
+variation of the rim height is bounded along a disk radius. Every shifted lift of such a
+frontier is also far away, because $p$ and the frontier point are both in their common site's
+radius-.89 lift, so any nonzero period costs at least $2-1.78$. Therefore the entire open
+radius-.084 ball meets only this graph disk and the two chambers. Each closed radius-$1/20$ ball
+has clearance at least .034 to singular strata and to \emph{all} other interfaces, including
+translated copies. A smooth cutoff in its interior is positive on an open face patch, so its
+normal flux is strictly positive.
+
+Use the quarter-unit midpoint convention of the geometric estimates. The exact signed actions
+give the following lists. In T1 the first three entries are $F_1$ and the last is $F_3$. In T2 the
+first four are $F_1$. All remaining entries are $F_2$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cllrr@{}}
+\toprule
+Tree & Midpoint keys & Label pairs & $\det B$ & $\|B^{-1}\|_F^2$\\
+\midrule
+T1 & \texttt{061 270 243 312 576 165 440} & \texttt{06 05 16 24 35 27 45} & $+1$ & $15$\\
+T2 & \texttt{021 645 610 524 125 316 572} & \texttt{06 17 04 13 27 24 35} & $+1$ & $22$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The midpoint keys identify the faces. For a column of $B$ take
+$e_{\mathrm{high}}-e_{\mathrm{low}}$ and delete row 0. Direct integer elimination gives the last
+two columns of the table. Equivalently, remove a leaf other than 0 and expand along its row
+recursively, and obtain inverse rows up to sign as indicators of the components away from 0 on
+deleting each edge. The determinant gives rank seven and hence connectivity, so each family is a
+tree. No face is repeated. The full $\PubConstNumFaces$-column incidence matrix times its
+transpose has characteristic polynomial $x(x-12)(x-16)^6$.
+
+For each pair of stamps compute the componentwise shortest residues $\Delta_i$ modulo 8. A true
+center distance lower bound is
+\[
+ \tfrac14\sqrt{\sum_i\Delta_i^2}-.065(\mathbf1_{F_1,\mathrm{left}}+\mathbf1_{F_1,\mathrm{right}}).
+\]
+Subtract $.10$ for the two ball radii. The minima of these expressions over the 21 unordered
+pairs in each family exceed $.382$, and over all 49 cross pairs exceed $0.584>0.2$. Thus every
+closed test ball of radius $\le .1$ misses one whole family. Shift both families with the
+aligned reference.
+
+\smallskip\noindent\textit{Uniform volume correction.}\enspace
+Use smooth nonnegative bumps supported strictly inside each selected ball, positive near the
+center. Multiply by the fixed plane normal pointing from the higher to the lower label and
+divide by its positive outgoing flux from the higher label. Only one interface meets the ball.
+The divergence theorem therefore gives exactly the above volume columns.
+
+Call the seven resulting fields $X_j$. Let $F_t$ compose their flows for times $t_j$ in column
+order. The seven volume increments on any partition $\Fcal$ are integrals of $\det DF_t-1$ on
+its chambers. At $t=0$ their differential differs from the reference matrix in norm by at most
+$14\max_j\|\divg X_j\|_\infty d(\Fcal,\Ecal^*)$ in aligned coordinates. Second derivatives are
+uniformly bounded on a fixed parameter box by compactness and smoothness of the flows. Multiply
+by the reference inverse and shrink the proximity and parameter box so the deviation from
+identity has norm below $1/2$. Explicitly let $B$ be the reduced incidence matrix, $H(t)$ the
+seven increments, and $\Delta V$ the required seven changes. The map $t\mapsto t+B^{-1}(\Delta
+V-H(t))$ has derivative norm $<1/2$ and maps the closed ball of radius $2\|B^{-1}\|\,|\Delta V|$
+to itself for small defects. Its fixed point restores prescribed small volume defects with
+$|t|\le C|\Delta V|_2$ by contraction. The last volume follows by total volume. This verifies
+the uniform part of the Almgren argument directly, even for oscillatory finite-perimeter data.
+
+Cofactor bounds give $P(F_t\Fcal)-P(\Fcal)\le C_P P(\Fcal)|\Delta V|_2$. Integrating the
+derivative of a smooth approximation to each indicator along the inverse path $F_{st}^{-1}$,
+changing variables with bounded Jacobian and taking a strict BV limit gives
+$d(F_t\Fcal,\Fcal)\le C_D P(\Fcal)|\Delta V|_2$. No uniform perimeter upper bound follows from
+proximity alone. Fix $\varepsilon_{\mathrm{vf}}>0$ and a positive defect radius small enough for
+both families with the same bounds $C_P,C_D$.
+\end{proof}
+
+\smallskip\noindent\textit{Comparison on shrinking balls.}\enspace
+Compactness of translations and $L^1$ continuity of translations attain the infimum, and the
+triangle inequality gives $|D(E)-D(F)|\le d(E,F)$. Minimize $P+mD$ on equal volumes with
+$D\le\varepsilon_1=\varepsilon_{\mathrm{vf}}/2$. A bounded minimizing sequence is BV compact
+componentwise. The partition and volumes pass to the limit, and lower semicontinuity gives
+existence. Comparison with the reference and Theorem~\ref{thm:paired_calibration} give $P\le
+P_*$ and $D\le C_5^5m^{-5}$, including zero. Take $m$ large so $D\le\varepsilon_1/2$.
+
+For a partition $\Fcal$ differing from the minimizer $E$ compactly inside $B_r$, with smaller
+perimeter and $r\le r_m\le .1$, $d_0=d(E,\Fcal)\le4\pi r^3/3$, $|\Delta V|_2\le 2d_0$,
+$P(\Fcal)\le P_*$. Larger perimeter needs no correction for the comparison inequality. Use the
+missed tree of Proposition~\ref{prop:dual_almgren} in the aligned coordinates. Take
+$r_m=c_{\mathrm{sc}}/m$ small enough that the uncorrected replacement is in the volume box and
+$d_0(1+2 C_D P_*)<\varepsilon_1/2$. Here $c_{\mathrm{sc}}>0$ is a fixed sufficiently small
+number, also making $2d_0$ smaller than the defect radius. The corrected replacement is
+admissible. Its distance to $E$ is at most $(1+2C_D P_*)d_0$ and its perimeter increase at most
+$2C_P P_*d_0$. Subtraction of the common exterior perimeter yields
+\[
+ P(E;B_r)\le P(\Fcal;B_r)+\Lambda_m d_0,\qquad
+ \Lambda_m=2 C_P P_*+m(1+2 C_D P_*).
+\]
+Test changes compactly contained in the ball, enlarging slightly within the allowed radius if
+necessary. In units of $r_m$ the constant is $\Lambda_m r_m$ and the test radius is 1. The bound
+$\widehat\Lambda=c_{\mathrm{sc}}(2 C_P P_*+1+2 C_D P_*)$ is independent of $m$. Use periodic
+lifts, so tests at every center of the rescaled space are valid.
+
+\subsection{G3. Closed support, set comparison and scaling}
+
+Let $R\le .1$ be the comparison radius and $\Lambda$ the distance coefficient, with $\Lambda
+R\le\widehat\Lambda$. This holds for $R=r_m$ above and for the fixed-radius selection of G8. Use
+periodic lifts, scaling lengths by $1/R$, volumes by $R^{-3}$ and areas by $R^{-2}$. Thus the
+comparison coefficient in those units is $\Lambda R$.
+
+\smallskip\noindent\textit{Infiltration before set comparison.}\enspace
+In scaled units let $v(s)$ be the volume of any proper nonempty subset of labels inside a ball
+of radius $s<1$. For almost every $s$, absorb it into an outside label with the largest internal
+contact area. There are at most seven choices. This removes at least a seventh of the relative
+perimeter of the union and costs at most $v'(s)$ on the spherical seam. Test in a slightly
+larger ball. Euclidean isoperimetry on the cut union gives
+\[
+ c_3 v^{2/3}\le 7\widehat\Lambda v+8v',\qquad c_3=(36\pi)^{1/3}.
+\]
+Assume $0<\rho<1$ and $v(\rho)<\min((c_3/(14\widehat\Lambda))^3,(c_3/96)^3)\rho^3$, omitting the
+first bound for zero constant. Wherever $v>0$ below $\rho$, $(v^{1/3})'\ge c_3/48$. Consequently
+$v(\rho/2)=0$. Indeed if $v(\rho/2)>0$, integration gives $v(\rho)^{1/3}\ge c_3\rho/96$, a
+contradiction. Every interface point has at least two present labels, since otherwise a
+neighborhood is pure. Apply the estimate to any present label and its complement to get two
+lower volume fractions. The reference has uniform fractions on its closed incident sides from
+the finite transverse charts.
+
+Use the closed support $K=\operatorname{spt}|D\Ecal|$ of the sum of perimeter measures, and the
+closed label supports of $\mathbf1_{E_b}\,dx$. In an open ball off $K$ exactly one label is
+present by BV constancy. Infiltration gives two uniform positive volume fractions at every
+support point on sufficiently small balls. Relative isoperimetry gives $P(B_r)\ge c r^2$. A
+subset of $K$ null for perimeter is then $\Hm^2$-null by covering in open sets of arbitrarily
+small perimeter measure and the five-ball lemma. Thus $K$ agrees with the union of reduced
+interfaces up to $\Hm^2$-null sets, has Radon area equal to cluster perimeter locally and is
+reduced in the set-theoretic sense that every centered ball has positive area. These assertions
+lift periodically.
+
+\smallskip\noindent\textit{Passing to arbitrary Lipschitz deformations.}\enspace
+Return temporarily to physical units. Let $W=\{f\ne I\}$, $\operatorname{diam}(W\cup
+f(W))=r<R/3$ for a Lipschitz map of $\R^3$. The empty case is immediate. Around a point of $W$
+both sets are contained in the closed $r$-ball. Work in the lift. Truncate \emph{all eight}
+pieces in a good larger Euclidean ball of radius between $1/2$ and 1, denoted $B$, where the map
+is identity near the cut. Push forward their oriented volume currents. They are integral with
+integer multiplicities $n_b$, and $\sum n_b=\mathbf1_B$ by boundary commutation and constancy
+for compactly supported top-dimensional currents. Equivalently the degree of the ball is
+unchanged. Define the odd carriers $A_b=\{n_b\in 2\Z+1\}$ and assign overlaps in label order by
+$F_b=A_b\setminus\bigcup_{j<b}A_j$. They cover
+$B$ almost everywhere because the sum is odd there. They agree with the original partition
+outside $\overline B_r$.
+
+Each parity carrier has finite perimeter, with reduced boundary contained up to null sets in the
+image of the original reduced boundary by Leonardi--Maggi~\cite[Proposition A.1]{lm2017}. One
+can see this from the integer BV multiplicity, the Lipschitz parity function on integers and
+domination of the derivative by the pushforward boundary mass. Disjointification creates no new
+interfaces outside the union by the BV set operations. Inside $B_{3r}$ the new interface measure
+is thus bounded by the area of $(K\setminus W)\cup f(K\cap W)$ there. There is an unchanged
+collar, so project this local competitor, leaving the rest unchanged. Since $R\le1/6$, the
+needed chart projects isometrically. Allow overlap of the image with the fixed part and bound the penalty by $\Lambda |B_{3r}|$. More precisely,
+\[
+ \begin{aligned}
+ \Hm^2(K\cap B_{3r})
+ &\le \Hm^2((K\setminus W)\cap B_{3r})+
+       \Hm^2(f(K\cap W))+\Lambda |B_{3r}|.
+ \end{aligned}
+\]
+Since $W\subset B_{3r}$ and $|B_{3r}|=36\pi r^3$, this proves
+\[
+ \Hm^2(K\cap W)\le\Hm^2(f(K\cap W))+36\pi\Lambda r^3.
+\]
+This local proof avoids applying a theorem about finite chamber volumes globally to an infinite
+periodic lift. No upper bound on the Lipschitz constant of $f$ enters.
+
+\begin{lemma}[Uniform Theorem A Input at Scale $R$]\label{lem:uniform_theorem_a}
+
+In coordinates centered at any point of the periodic lift and divided by $R$, \emph{every}
+selected support satisfies the hypotheses of Leonardi--Maggi~\cite[Theorem A,
+(2.7)--(2.9)]{lm2017} with
+\[
+ L=36\pi\widehat\Lambda,\qquad \rho_0=1/3 .
+\]
+Here $\rho_0$ is a dimensionless test cutoff unrelated to N3. There are common positive
+$\varepsilon_0,\tilde\alpha,C_0$ and a common monotonicity coefficient $\lambda$. In a chart
+with scaled radius $t$ furnished by that theorem the physical derivative and inverse derivative
+are bounded by $C_0$ and their H\"older seminorms by $C_0 R^{-\tilde\alpha}$ in ordinary
+unweighted scaled-coordinate norm, or by $C_0(tR)^{-\tilde\alpha}$ with the chart itself
+normalized to radius one. In particular the latter weaker estimate suffices at every fixed ratio
+$t$.
+\end{lemma}
+
+\begin{proof} Closedness, Radon area and positive area on centered balls were proved above. For
+a deformation of scaled diameter $s<1/3$ conjugate by the dilation. The area error after
+division by $R^2$ is $36\pi\Lambda (sR)^3/R^2\le Ls^3$. This is exactly (2.7) for all such maps,
+uniformly in $m$. We use the three-dimensional formulation in Theorem A. Its opening quantifiers
+fix $\tilde\alpha,\varepsilon_0\in(0,1)$ and $C_0\ge1$ before the choice of set, $L$ and
+$\rho_0$. Part (a) gives $\lambda=\lambda(L,\rho_0)$ making $\Hm^2(K\cap B_s(x))/s^2+\lambda s$
+nondecreasing. Write $\theta_K(x)$ for its limit at zero, with $K$ here the scaled set. It also
+gives at each point a centered minimal cone and a radius $0<s<\rho_0/2$ satisfying (2.8) with
+equal density. For part (b), one may prescribe \emph{any} centered model $X'$ at such a radius
+if
+\[
+ \theta_{X'}\le\theta_K(x),\qquad
+ \varepsilon=\frac{\operatorname{hd}_{x,s}(K,x+X')}{s}
+      +\frac{\Hm^2(K\cap B_s(x))}{s^2}+\lambda s-\theta_K(x)
+      \le\varepsilon_0 .
+\]
+
+Here $\theta_{X'}=\Hm^2(X'\cap B_1)$, and $\operatorname{hd}_{x,s}$ is the maximum of the
+suprema of distance of points of either set inside $B_s(x)$ to the other set. Part (b) gives a
+cone $X$ of density $\theta_K(x)$ with $\operatorname{hd}_{0,1}(X,X')\le C_0\varepsilon$ and
+normalized distance from $K$ to $x+X$ at scale $t<s/C_0$ bounded by
+$C_0\varepsilon(t/s)^{\tilde\alpha}$. Thus $X$ is the tangent model. For $t\le s/C_0$, (2.9)
+supplies a $C^{1,\tilde\alpha}$ diffeomorphism $\Phi$ on $B_{2t}(0)$ with $\Phi(0)=x$,
+$B_{t/C_0}\subset\Phi^{-1}(B_t(x))$ and $B_t(x)$ covered. Inside that ball it carries the cone
+and its triple locus onto the set and its triple locus. Its norm and inverse norm are controlled
+by $C_0$.
+
+For the explicit conversion first center the scaled coordinates so $x=0$. If the physical center
+is $x_{\mathrm{ph}}$ the chart and inverse are
+\[
+ \Phi_{\mathrm{ph}}(z)=x_{\mathrm{ph}}+R\Phi(z/R),\qquad
+ \Phi_{\mathrm{ph}}^{-1}(w)=R\Phi^{-1}((w-x_{\mathrm{ph}})/R).
+\]
+The centered sup norms multiply by $R$, first derivatives are unchanged at corresponding points,
+and derivative seminorms multiply by $R^{-\tilde\alpha}$ exactly. Equivalently use
+$\widehat\Phi(z)=t^{-1}\Phi(tz)$, with seminorm multiplied by $t^{\tilde\alpha}$, and return
+with length $tR$. Restrict to $t<1$. Thus uniform estimates in a fixed fraction of the test ball
+have the claimed dependence and no hidden $m$ dependence.
+
+We use the additive formulation of \cite[Theorem A]{lm2017}, including the classification by
+planes, Y cones and tetrahedral cones in dimension three. Its monotonicity input comes from
+\cite[(3.13), Proposition 3.14]{david2010} and its decay and parametrization input from
+\cite[Theorem 12.8 and Corollary 12.25]{david2010}.
+\end{proof}
+
+\smallskip\noindent\textit{A simultaneous area and distance test.}\enspace
+\emph{Good radius.} Align translations. For $\rho$ with $2\rho<R$, coarea on $(\rho,2\rho)$
+chooses $s$ there with half the sum of spherical discrepancies at most $D/\rho$, ordinary BV
+traces and no perimeter mass on the sphere. Paste the reference inside $B_s$ and test on
+$B_{2\rho}$. Across the cut one pays exactly one unit per changed label location. Cancel the
+annulus, obtaining
+\[
+ P(E;B_\rho)\le P(E;B_s)\le P_* (B_s)+D/\rho+\Lambda D .
+\]
+Here $P_*(B_s)$ is local reference perimeter with the \emph{same center}. At $\rho=\tau R$ the
+normalized error is $O(D/\rho^3)$ since $\Lambda R$ is bounded. It is $O(\tau^{-3}m^{-2})$ for
+$r_m=c_{\mathrm{sc}}/m$, and $o(1)$ for any fixed positive $\rho$ in G8. Use $s$ in both
+denominators. Replacing it by $\rho$ in the main term would lose the density threshold.
+
+\subsection{G4. Simultaneous localization by labels}
+
+For both applications $D/R^3\to0$. Infiltration in G3 and the lower reference fractions are
+independent of the selection index.
+
+For $h=C D^{1/3}$ with $C$ sufficiently large, $h/R\to0$. A competitor label support point
+farther than $h$ from that reference closed chamber contradicts infiltration and the total
+discrepancy. Reversing the roles uses the reference lower volume fractions. An interface point
+far from the reference interface has a single reference label throughout its ball and no other
+competitor label in the half ball. Conversely a ball at a reference interface contains two
+reference labels in fractions bounded below, hence both competitor labels and an interface. This
+proves bilateral Hausdorff distance $O(h)$ and purity in reference cores. When $D=0$ use
+equality of the BV partitions directly.
+
+A stronger simultaneous localization is needed. At P, Y and T points the reference partition is
+locally bi-Lipschitz equivalent to its labelled polyhedral fan. At T use N2 on all sectors with
+synchronized radial traces. The difference from the identity has Lipschitz constant $O(r^\beta)$
+on the flat skeleton by N5. Extend it componentwise on a local ball and use the near-identity
+inverse. The resulting map takes the whole skeleton onto the local one on a smaller ball by the
+sector charts, and maps the complementary wedges by a core sample. At Y use common arclength and
+smooth transverse directions, at P the graph. Thus for any incident subset $J$,
+\[
+ \dist(x,\bigcap_{j\in J}\overline C_j^*)
+ \le C\max_{j\in J}\dist(x,\overline C_j^*)
+\]
+whenever the right side is sufficiently small. In a flat fan this is the linear inequality error
+bound for intersections of finitely many polyhedral cones. Indeed project on their intersection,
+decompose the projection residual into a nonnegative combination of linearly independent active
+unit normals by eliminating dependencies, and take its inner product with itself. The
+coefficients are bounded by a fixed multiple of the residual norm since there are finitely many
+independent subsets. This proves the bound. Compactness and smaller charts transfer it to the
+reference. Empty intersections have positive minimum maximal distance. No sharp $\sqrt{3/2}$
+constant is required.
+
+Each pair intersection is a union of closed faces. At a common tip or edge exactly one local
+sector has that pair. Analogously a triple determines one local ray at a tip and a four-tuple
+there determines the point. Distinct components of the same pair, triple or quadruple are
+disjoint compact sets, hence separated by positive distances. Choose tubes smaller than these
+separations for each label set. A nearest-vertex clearance does not supply them. A competitor
+point with all labels in $J$ present is now within $O(h)$ of the correct type of reference
+intersection, with a unique component whenever several are possible.
+
+\subsection{G5. Correct centers and buffered charts}
+
+\begin{proposition}[Simplex centering and uniform charts]\label{prop:kkm_centering}
+Assume $D/R^3\to0$ in G3 and align by a minimizing translation. Every reference tip and every
+reference edge point a fixed positive multiple of $R$ away from the tips has a center of the
+same type within $O(h)$. For any fixed sufficiently small derivative tolerance, all points of
+the selected support have neighborhoods of radius $cR$ in charts over the matching cones, with
+the prescribed tolerance after alignment and derivative seminorms bounded by $C
+R^{-\tilde\alpha}$. Here $c>0$ and $C$ are independent of the selection index.
+\end{proposition}
+\begin{proof}
+\emph{First identify type without a quantitative scale.} Apply parts (a) and (b) of
+Lemma~\ref{lem:uniform_theorem_a} at every support point, on a point-dependent radius. Here P
+denotes a plane, Y is the product of three $120^\circ$ rays with a line, and T denotes the
+tetrahedral fan. Their local complements have two, three, four wedges respectively, each
+carrying one label by BV constancy. Every two are adjacent across a regular sheet. Equal labels
+on adjacent wedges would make that sheet absent from the reduced support, a contradiction. Thus
+the number of distinct closed labels at a point is exactly its type. This use precedes any
+comparison with a chosen reference cone. Finding a point near a reference vertex by Hausdorff
+distance alone would not give the requisite density inequality.
+
+\emph{Existence of centers by the Knaster--Kuratowski--Mazurkiewicz simplex test.} Take $q=4$ at
+a reference tip and $q=3$ in a normal slice at a reference edge point a distance at least a
+fixed positive multiple of $R$ from the tips. In a flattening as in G4, use the centered regular
+$(q-1)$-simplex of radius $L_0h$ whose vertex directions point into the respective wedges. The
+flat chambers in this slice are the loci of maximal barycentric coordinate, since the vertices
+have equal norm and constant mutual inner product. Each facet opposite $i$ has distance at least
+$c L_0h$ from closed chamber $i$ by compact separation in the unit simplex. The same holds in
+space for the Y product. Local flattenings can be taken uniform on balls of radius comparable to
+distance from tips at the edge, by R4 and transverse limiting rays. Thus by G4 for fixed
+sufficiently large $L_0$ and eventually small $h/R$, the competitor closed supports of just
+these $q$ labels cover the simplex, and each misses its opposite facet.
+
+If there were no common point, slightly enlarged relatively open neighborhoods of the closed
+sets would still have empty total intersection and still miss the respective facets by
+compactness. A subordinate partition of unity would map the simplex to its boundary, carrying
+every face to itself. Its restriction to the boundary is homotopic to identity by straight
+interpolation, impossible for a map extending over the simplex. Thus a common point exists
+within $O(h)$, of type T or Y respectively. This gives actual centers for all
+$\PubConstNumVerts$ tips and throughout the edge region. It uses no assumption about a linking
+loop on the unknown partition. At a competitor point far from the reference singular set on the
+$R$ scale, G4 gives exactly two labels, hence type P.
+
+\emph{Enter the quantitative theorem.} For each matched center $x$ with reference center $y$,
+$|x-y|\le Ch$, use the tangent model $X'$ at $y$ translated to $x$. Choose $\rho=\tau R$ with
+$2\rho$ much smaller than the distance to higher strata in the Y and P cases. The reference
+there is a near-identity parametrization of this model with derivative error $O(\rho^\beta)$ by
+R4, also on Y patches using tangent and sheet $C^{1,\beta}$ up to their boundaries. The
+constants are uniform on smaller relative patches by transverse separation. Take $s$ here to be
+the physical good radius from G3 and use $s/R$ as theorem radius. The bilateral normalized
+distance at the good $s$ is at most $C(h/\rho+\rho^\beta)$ by G4, allowing enlarged reference
+patches. For the reference area include the center shift by enclosing the cut in a model ball of
+radius $s+O(h+s^{1+\beta})$ and use its Jacobian bound. The model densities, obtained by summing
+half the angular lengths of the sectors, in ascending order are $\pi,3\pi/2,3\arccos(-1/3)$.
+Hence G3's total smallness expression in scaled units is at most
+\[
+ C\big(h/\rho+\rho^\beta+D/\rho^3\big)+2\lambda\tau .
+\]
+The density condition holds with equality by the type argument. For fixed $R$ choose the
+physical radii small enough as well. This establishes both excess and bilateral flatness,
+independently of the reference being almost-minimizing.
+
+\emph{Direction and margin.} Fix the desired derivative error $\kappa$ sufficiently small
+compared to all reference transversality bounds. Same-type cones close at unit scale are carried
+to each other by an orthogonal map arbitrarily close to identity as the error decreases.
+Otherwise a sequence of rotations has a convergent subsequence in the compact group whose limit
+stabilizes the reference cone, and composing by its inverse gives a contradiction. If $\Phi$ is
+the chart at $x$, $A=D\Phi(0)$ maps its source cone onto the tangent cone by blowing up the
+two-sided chart and using the decay in G3. Precompose with $A^{-1}$ and the small orthogonal
+identification from $X'$. The derivative is now within $\kappa$ of identity on a ball of a fixed
+smaller fraction of $s$, by the chart and inverse bounds and H\"older continuity. All statements
+here use translated and rescaled coordinates. With the smaller fraction denoted $b>0$, ensure
+coverage of a physical ball $B_{8b\rho}(x)$, with preimages in a convex source ball and a margin
+to both chart boundaries. This is possible by reducing $b$ using the inverse bound. Choose
+$\varepsilon$ before $b$ and use the same smaller $b$ for all three types. Derivative seminorms
+in physical units are at most $C\rho^{-\tilde\alpha}$. The labels in the chart agree with the
+reference sectors by sampling each wedge strictly inside at distance comparable to $b\rho\gg h$
+from the walls and using G4. Work on connected smaller source wedges to propagate these samples.
+
+One permissible order is to fix $L,\rho_0,\lambda$, then the directional tolerance and smallness
+target below $\varepsilon_0$, then $b$. Take $\tau^{\mathrm{test}}_T\ll1/24$ meeting the gauge
+and reference smallness tests. Take a tip core radius $\tau_T R\ll b\tau^{\mathrm{test}}_T R$.
+Choose a Y test ratio much smaller than $\tau_T$ with the same tests, taking edge centers
+outside the half tip core. Choose the edge core radius $\rho_1 R$ much smaller than $b$ times
+this Y test radius. Finally take the P test ratio much smaller than $\rho_1$. All these ratios
+are fixed before sending $h/R$ to zero. Every competitor point in a tip core is in a buffered T
+chart. Outside those cores but within $\rho_1 R$ of a reference edge the nearest edge point
+admits the preceding Y center and the buffered Y chart covers the point. All other points admit
+the P test. Thus every point has a whole ambient neighborhood of radius $cR$ inside one of the
+smaller charts for a common $c>0$. Reduction of $R$ in the fixed-scale application can be done
+before these choices with the same upper bound on $\Lambda R$.
+\end{proof}
+
+\subsection{G6. Recovery of the global graph class}
+
+\begin{proposition}[Global graph recovery]\label{prop:global_graph_recovery}
+Under the hypotheses of Proposition~\ref{prop:kkm_centering}, for all sufficiently late indices
+there is exactly one matched tip, edge and Jordan graph face for each reference stratum, with
+the original labels and incidences. Vertex shifts, edge position errors and height differences
+from the shifted extensions of N1 are $O(h)$. Edge and height derivatives are bounded, with
+$a$-H\"older seminorms $O(R^{-a})$ for $a=\min(\tilde\alpha,\beta)$.
+\end{proposition}
+\begin{proof}
+\emph{Vertices and edges.} By G4 every T point is $O(h)$ from a reference T point with the same
+four labels. Each such neighborhood lies inside a G5 T chart with exactly one tip. Its outgoing
+rays are matched by the triple labels and the sample wedges. This gives a bijection and $O(h)$
+vertex shifts at all three orbits. Each Y point belongs to the tube of its unique closed
+reference triple component. Work in that edge lift, possible since the reference arc is embedded
+with a fixed thin tubular neighborhood, including end caps. The charts give a compact
+one-dimensional manifold with boundary after adjoining just the corresponding two tips in this
+tube. Locally there is one ray of this triple at each end and no branching elsewhere. There is
+no artificial tube frontier by G4.
+
+The projection on the \emph{fixed} unit chord has derivative bounded away from zero on the edge
+in every chart by C2-B2 ($c_{\mathrm{edge}}>\PubConstCEdgeLo$), the derivative tolerance and
+uniform continuity of reference directions. A circle would have an extremum of this function. A
+compact one-dimensional manifold has finitely many components by its finite connected chart
+cover, and each interval component uses two endpoints. Hence the only component is the required
+interval, and the projection is strictly monotone. If $l(s)=\gamma_e^*(s)\cdot u_e$, compose the
+inverse competitor projection with
+\[
+ l_m(s)=l_m^-+(l_m^+-l_m^-)\frac{l(s)-l(0)}{l(L)-l(0)}
+\]
+where $l_m^\pm$ are its two endpoint projections. This gives the required domain $[0,L_e^*]$.
+The difference in projection is $O(h)$ and G4 puts the point near the reference arc, so its full
+position error is $O(h)$ by the reference inverse. The inverse function formula in the buffered
+charts gives derivative seminorm $C R^{-a}$, $a=\min(\tilde\alpha,\beta)$, for nearby pairs. For
+pairs separated in parameter by at least $c'R$ use the uniform derivative bound.
+
+\emph{Faces.} For a fixed pair collect the points of simultaneous closed-label presence in the
+tube of a single reference component. G4 places them within $Ch$ of its closure. In the G5
+charts they form exactly one closed sector per chart containing the pair, possibly restricted to
+a smaller ball, because every pair of wedges is adjacent on just one sector. Its boundary is
+precisely the prescribed cycle of the already matched arcs. Each boundary point is approached by
+points from the sector interior. This gives a compact surface with corners, potentially still
+disconnected at this stage. Use a lift of this face and its small neighborhood, for example
+inside a site lift of radius less than 1 enlarged slightly as in C2-G1. Overlaps continue the
+actual physical labels, including in the periodic copies.
+
+Let $p,q$ be points of this candidate surface and $\pi_f$ its fixed plane projection. The global
+Lipschitz extension of the reference height (finite by quasiconvexity) and the two nearest
+reference points give
+\[
+ |p-q|\le C(|\pi_f p-\pi_f q|+h).
+\]
+Equal projections force both points into one buffered chart since $h=o(R)$. So do projected
+distances below $c'R$ with a suitably small fixed $c'$. In that chart pull back under the
+normalized G5 map to the \emph{same} plane, half-plane or convex closed T sector (opening
+$<\pi$). The straight segment stays in the enlarged source ball and the sector. The linear
+reference projection on its span has least singular value bounded below by transversality.
+Integration of the derivative perturbation along this segment gives a strictly positive lower
+Lipschitz bound on the perturbed projection. The reference plane used at a chart center agrees
+up to uniformly small angular error with the relevant sector direction by R4. Thus projection is
+globally injective and has uniform local inverse bounds. This argument also works on the
+boundary with vertex endpoints included.
+
+The projected cycle is consequently Jordan. Projection of the surface interior is open by local
+invertibility, bounded by compactness and relatively closed off the cycle by compactness and
+identification of its entire boundary. It misses the cycle by injectivity. It is nonempty and
+must therefore be the bounded Jordan component. This excludes extra components, bubbles,
+handles, multiply covered disks and wrong attachments. For nearby projected pairs the common
+chart and the inverse derivative formula give $[Du_m]_a\le C R^{-a}$, and for distant pairs the
+bounded slope suffices. Values differ by $O(h)$ from the shifted extension by G4, its Lipschitz
+bound and the $O(h)$ vertex shifts. In particular these statements hold on the moving domain,
+including points outside the old polygon. The argument only uses sufficiently small
+displacements of the three kinds of tips and imposes no competitor angle equations at the level
+of the initial graph class.
+
+The resulting graph data specify the whole interface. Once G7 gives small $C^{1,\alpha_*}$
+norms, N1 and the geometric part of N4--N5 give an ambient isotopy even if chamber connectivity
+has not yet been assumed. For this use take $V=h_v$ in the forward construction and extend the
+resulting small skeleton map. Reference chamber interior samples retain their labels by G4, so
+the complements match as well. This avoids using global chamber topology in order to prove it.
+In physical units $h=O(m^{-5/3})$ and $R^{-a}=O(m^a)$ in the first selection.
+\end{proof}
+
+\subsection{G7. Interpolation and finite slope}
+
+\begin{proof}[Proof of Theorem~\ref{thm:calibration_finite_slope}]
+Theorem~\ref{thm:paired_calibration} proves the first assertion. For the second we interpolate
+the bounds of Proposition~\ref{prop:global_graph_recovery} in the first penalized selection.
+For each point of a projected face one needs two line segments of length $cR$ with uniform
+positive sine between them. In a buffered G5 chart the model projected cone is a plane, a
+half-plane or a convex sector with angles bounded away from zero and $\pi$. Choose two unit
+directions strictly inside it with uniform distance from its bounding lines on the unit circle.
+From any point of the model, translation by $t$ times either direction stays inside with margin
+at least $c' t$ from those lines. In planar coordinates the actual projection is identity plus a
+map of arbitrarily small Lipschitz norm after the invertible linear part is removed. Extend this
+perturbation from the patch by McShane with small norm and invert by contraction. The inverse
+image of the desired segment differs from the model translated point by at most $C\kappa t$.
+Take $C\kappa<c'$ and shorten to remain in the buffer. This proves the segment assertion at and
+near corners, including points near two sides. A single one-sided interval of fixed length
+suffices on the edge parameter domain.
+
+Reduce the exponent of Theorem A to $0<a\le\beta$ and, if needed, smaller so
+$\alpha_*=a/6<\alpha_{\max}$. By C2-B1 one has $1+\alpha_*<3/2$. For a shifted height difference
+or edge difference $w$, N1 and G6 give $M_0=\|w\|_\infty\le C m^{-5/3}$ and $K=[Dw]_a\le C m^a$.
+Each directional derivative costs $2M_0/\ell+K\ell^a$ by integration. The uniformly invertible
+directions yield the same bound up to a constant for the full derivative. Choose
+\[\begin{gathered}
+ \ell=m^{-(5+3a)/(3(1+a))}=o(R),\qquad
+ \|Dw\|_\infty\lesssim m^{-2a/(3(1+a))},\\
+ {}[Dw]_{a/6}\le(2\|Dw\|_\infty)^{5/6}K^{1/6}
+ \lesssim m^{a(3a-7)/(18(1+a))}.
+\end{gathered}\]
+This tends to zero for \emph{every} positive such $a$. The estimate loses exponent. The
+two-stage limit does not need an effective lower bound on $a$. Constants for entry may depend on
+the symbolic threshold in N6.
+
+Choose one sufficiently large integer $m_*$. The aligned minimizer of $P+m_*D$ now has $P\ge
+P_*$ by Theorem~\ref{thm:stratified_c1alpha}. Indeed the gauge threshold is fixed at
+$\alpha_*=a/6$ and $c_0\ge\PubConstCZeroLo>0$ by Theorem~\ref{thm:goal_b_coercivity_proof}.
+Since the minimum is at most $P_*$ it equals $P_*$, and every admissible competitor satisfies
+$P-P_*\ge-m_*D$. The alternative of a strictly smaller penalized minimum for every finite slope
+has been excluded. This proves the finite slope on the closed neighborhood, which is all that
+selection requires. If a whole-space linear estimate is desired enlarge the slope to at least
+$P_*/\varepsilon_1$ using $P\ge0$ outside.
+\end{proof}
+
+\subsection{G8. Fixed-penalty selection and conclusion}
+The two selections use the penalization method of Cicalese and Leonardi in its cluster form, as
+in \cite{clm2017}. The first selection has supplied a finite slope. We now keep the penalty coefficient
+fixed, so the comparison balls have a common positive radius.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(ii)]
+With the exponent $\alpha_*=a/6$ just fixed, set $c_L=c_L(\alpha_*)$.
+Theorems~\ref{thm:goal_b_coercivity_proof} and~\ref{thm:stratified_c1alpha} give
+\[
+ c_L C_{\mathrm{slave}}(\alpha_*)^2=\frac{c_0}{16P_*}
+ \ge \frac{\PubConstCZeroLo}{16\cdot\PubConstPStarHi}
+ >\PubConstCLPrefactorLo>0.
+\]
+This bounds the prefactor $c_0/(16P_*)$ from below. To obtain a
+numerical lower bound for $c_L$ itself one would also need a numerical
+upper bound for $C_{\mathrm{slave}}(\alpha_*)$. Its finiteness suffices here.
+
+Suppose for some $0<\gamma<c_L(\alpha_*)$ there are labelled equal-volume competitors $F_k$ with
+$d_k=D(F_k)>0$ decreasing to zero and $P(F_k)<P_*+\gamma d_k^2$. Zero distance is already a
+translate by compactness. Set $M=2m_*+1$. Minimize $P+M|D-d_k|$ over the same closed
+neighborhood. G2's compactness proof applies directly. The penalty is $M$-Lipschitz in $d$. No
+square-root smoothing or derivative of the translation optimizer is needed. For a minimizer with
+$d=D(E_k)$, comparison with $F_k$ and Theorem~\ref{thm:calibration_finite_slope} imply
+\[
+ M|d-d_k|\le m_* d+\gamma d_k^2,\qquad
+ \frac{M-\gamma d_k}{M+m_*}d_k\le d\le\frac{M+\gamma d_k}{M-m_*}d_k .
+\]
+Hence eventually $d_k/2\le d\le3d_k$, with room to the neighborhood boundary and $P(E_k)\le
+P_*+1$. Use G2 with $m$ replaced by $M$ and $P_*$ by $P_*+1$ in the comparison constants. The
+penalty change is at most $M(1+2C_D(P_*+1))d_0=O(M r^3)$. This gives a fixed positive radius and
+finite constant independent of $k$. Shrink this radius once so the scaled constant fits G3's
+common upper bound before choosing chart ratios. Then $h=O(d_k^{1/3})$, $K=O(1)$ and G7 with
+$\ell=d_k^{1/(3(1+a))}$ gives norm $O(d_k^{5a/(18(1+a))})$. All graph and labelling conclusions
+hold after alignment.
+
+Applying Theorem~\ref{thm:stratified_c1alpha} to $E_k$ and comparing its penalized value with
+that of $F_k$ gives $c_Ld^2+M|d-d_k|<\gamma d_k^2$. In particular $d/d_k\ge1-\gamma d_k/M$. The
+resulting $c_L(1-\gamma d_k/M)^2<\gamma$ contradicts $\gamma<c_L$ in the limit. Thus, writing
+$c_*=\gamma$, some $\delta_*>0$ works for each such coefficient. Equivalently, $P(E)-P_*\ge
+c_*D(E)^2$ whenever $D(E)\le\delta_*$. If $D(E)>0$, choose a strictly larger coefficient below
+$c_L$ and shrink the neighborhood accordingly to obtain strict inequality. Distance zero
+characterizes labelled translates, which have zero deficit. This proves the assertion for
+arbitrary finite-perimeter partitions with the prescribed labelled volumes, modulo the three
+translations of the fixed torus only. Compactness gives a positive radius
+$\varepsilon$ for each $c_*$ but no numerical lower bound for it.
+\end{proof}

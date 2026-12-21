@@ -1,0 +1,533 @@
+\section{Goal A: Certified Existence, Global Embeddedness, and Area Comparison with Kelvin's Foam}\label{sec:goal_a}
+
+\subsection{The labelled complex}
+We first describe an abstract complex with compatible lifts. Embeddedness
+of its realization will follow from degree. In units of $1/4$, the sites
+in label order are
+\[
+ (000),\ (444),\ (204),\ (604),\ (420),\ (460),\ (042),\ (046).
+\]
+Here a string gives three coordinates modulo eight. In physical units
+the group consists of signed permutations modulo two, followed by
+translation by $(1,1,1)$ precisely for odd underlying permutations.
+These $48$ maps preserve the sites and give the torus action of
+$Pm\bar{3}n$. The first two sites form the $Z_{12}$ orbit.
+
+Write $A=(0,b_k,a_k)$, $U=(s_i,s_i,s_i)$, $D=(0,1/2,1)$ and
+$B=(a_k,0,b_k)$ for vertices of the center. The parameters are the
+locked vertex coordinates of the surrogate specified below. Set
+\[
+ m(x,y,z)=(x,-y,z),\quad o(x,y,z)=(1-z,1-y,1-x),\quad
+ j(x,y,z)=(x,y,2-z).
+\]
+Use the following cycles, with the first two reversed for positive
+orientation. Each frame column is to be normalized separately.
+\[
+\begin{array}{c|c|l|ccc}
+ & b,c &\text{cycle}& U_f&V_f&N_{f0}\\ \hline
+ F_1&0,2&A,U,B,mU,mA&(-2,0,1)&(0,1,0)&(1,0,2)\\
+ F_2&2,6&D,A,U,oU,oA&(-1,0,1)&(-1,-1,-1)&(-1,2,-1)\\
+ F_3&3,2&mA,A,D,jA,jmA,mD&(0,1,0)&(0,0,1)&(1,0,0)
+\end{array}
+\]
+The origins are $0$, $(1/2,1/2,1/2)$ and $(0,0,1)$, respectively.
+The site for label 3 at the last face is lifted to $(-1/2,0,1)$.
+Write $P_f,H_f$ for the planar and height coordinates in these frames.
+Since $U_f\times V_f=-N_{f0}$ for the pentagons, reversing their
+cycles gives the indicated normals.
+
+For clarity, the finite incidence check can be reproduced by acting on
+each row, reversing orientation for negative determinant, and storing
+the two site lifts with opposite boundary orders. Identify images by
+the transformed site midpoint (initial quarter-unit strings $102,123,004$)
+and edges by unordered consecutive vertices modulo periods. The three
+midpoint stabilizers have orders $2,2,8$. The vertex stabilizers at
+$A,U,D$ have orders $2,3,8$. The resulting orbits are
+\[
+\begin{array}{c|ccc|c}
+ \text{vertices}&24k\ (24)&16i\ (16)&6d\ (6)&\PubConstNumVerts\\
+ \text{faces}&F_1\ (24)&F_2\ (24)&F_3\ (6)&\PubConstNumFaces
+\end{array}
+\qquad
+\begin{array}{c|c|c}
+ \text{edge}&\text{ends}&\text{incident types}\\\hline
+ e_{48}& A,U&1,1,2\\
+ e_{12}&mA,A&1,1,3\\
+ e_{24}&D,A&2,2,3\\
+ e_8&U,oU&2,2,2
+\end{array}
+\]
+Indeed each pentagon of type 1 has four $e_{48}$ and one $e_{12}$,
+each of type 2 has two $e_{48}$, two $e_{24}$ and one $e_8$,
+and each hexagon has two $e_{12}$ and four $e_{24}$. Division by the
+indicated incidences gives the subscripts and hence $\PubConstNumEdges$
+edges. At each vertex the six face corners give all six pairs of four
+edge germs, with link $K_4$. For each site the stored cycles are
+connected by edge adjacency, with each edge occurring twice in opposite
+orders. The trivalent boundaries have $(V,E,F)=(20,30,12)$ or
+$(24,36,14)$, so each is an oriented sphere. Coning the spheres and
+pairing their faces produces a closed oriented three-manifold with
+$\PubConstNumCells$ chambers. In particular the alternating cell
+count is $\PubConstNumVerts-\PubConstNumEdges+\PubConstNumFaces
+-\PubConstNumCells=0$. Figure~\ref{fig:wp_geometry} displays the two
+curved chamber types and the three fundamental Coons domains used in
+the stability proof.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_wp_geometry_and_coons_atlas.pdf}
+\caption{Geometry of the welded Weaire--Phelan reference complex on
+$\T^3=(\R/2\Z)^3$. Top: lifted three-dimensional $Z_{12}$ and $Z_{14}$
+chambers showing the curved $F_1$ pentagons (blue), curved minimal $F_2$
+pentagons (teal), planar $F_3$ hexagons (gold), curved $120^\circ$
+triple edges, and tetrahedral $K_4$ vertices ($24k,16i,6d$). Bottom: the
+three fundamental Coons domains ($F_1^+,F_2^+,F_3^q$) carrying the
+graded $N=20$ triangulation ($\PubConstNumTriangles$ triangles on
+$\T^3$), certified inner tip caps $B_{a_i}$ (crimson), and pairwise
+disjoint outer dual Hardy disks $B_b$ ($b=0.085$, minimum tip separation
+$\ge\PubConstTipSepLo>2b=0.17$).}
+\label{fig:wp_geometry}
+\end{figure}
+
+\subsection{A center with exact incidence}
+We specify the real functions represented by the input data of
+\code{exact\_smooth\_center.py}. Read the four limbs in the pinned
+\code{S20v2} graph and corner tables as sums of dyadics, with the
+low modes reconstructed algebraically from the locked tetrahedral
+jets. The base heights $h_1,h_2$ use the rectangular polynomial basis,
+the local powers and logarithms in the tangent frames, and ring
+corrections on the positive halves. At each common overlap $[a,b]$
+in log radius blend the two formulas using
+\[
+ S(t)=t^5(126-420t+540t^2-315t^3+70t^4),\quad
+ t=(\log r-a)/(b-a).
+\]
+The common real knots and $S'=630t^4(1-t)^4$ ensure matching through
+four derivatives. Extend evenly for $F_1$ and oddly for $F_2$ in the
+second planar coordinate. Denote these coordinates by $(u,v)$ locally.
+
+\smallskip
+\noindent\emph{Mirrors and axis.}
+The equation $x=0$ in the first frame is $h_1=2u$. In the second
+frame it is
+\[
+            h_2+\sqrt3\,u+\sqrt2\,v-\sqrt6/2=0 .
+\]
+Use these implicit roots for $e_{12}$ and $e_{24}$ respectively.
+In particular the $e_{24}$ foot is solved on the mirror at each
+parameter, with its other planar coordinate free to adjust. Reflection
+in $x=0$ gives the second pentagon and the same arc bounds the
+hexagon. The axial line is $u=0$, height zero, in the second frame.
+It is fixed by cyclic permutation and carries three rotated $F_2$
+sheets. We enforce height zero there by the subtraction below.
+
+\smallskip
+\noindent\emph{The free triple curve.}
+Set $C(x,y,z)=(z,x,y)$. At a prescribed chord coordinate solve for
+$X$ on the two base graphs
+$H_1X=h_1(P_1X)$ and $H_1(CX)=h_1(P_1CX)$. Put
+\[
+ g=h_2(P_2X)-H_2X,\qquad \Gamma=X+\tfrac13 gN_{20}.
+\]
+For $(f,Z)=(1,C\Gamma),(1,\Gamma),(2,\Gamma)$ write the shifted foot
+$P_fZ=(u,v_e(u))$ and form the three profiles
+$\phi_e(u)=H_fZ-h_f(u,v_e(u))$. In particular $P_2\Gamma=P_2X$
+and $\phi_2=-2g/3$. Reusing either unshifted $F_1$ foot would
+invalidate the identity.
+
+Here are the extensions used to keep the corrections compatible.
+For $[t]_0^1=\max(0,\min(1,t))$ set
+\[
+ J(t)=2772\int_0^{[t]_0^1} z^5(1-z)^5\,dz,\qquad
+ B_0(x,y)=1-(1-J(10^5|x|-1))J(((y/x)^2-16)/48)
+ \quad(x\ne0).
+\]
+Multiply $\phi_e$ by $B_0(u-a,|v|-b)$ at both endpoint feet $(a,b)$
+and extend the product $\Phi_e$ by zero outside its open $u$ interval.
+With $v_{22}$ the positive axial endpoint in the second frame, define
+\begin{align*}
+ \tilde h_1&=h_1+\Phi_{1a}+\Phi_{1b},\\
+ \tilde h_2&=h_2-(1-(u/0.08)^4)_+^6\mathbf1_{\{|v|<v_{22}\}}
+ B_0(|v|-v_{22},u)h_2(0,v)\\
+ &\hspace{13mm}+\operatorname{sgn}(v)J((|v|-0.05)/0.09)\Phi_2 .
+\end{align*}
+The entire axial product is zero for $|v|\ge v_{22}$.
+On the axis the subtraction cancels the base height exactly.
+The closed-curve enclosures in \code{c1\_curves\_cert.json} verify
+monotone first coordinates and $|dv_e/du|<4$ on the three free feet.
+Hence each endpoint factor is one there. The two $F_1$ intervals
+have disjoint interiors. On the $F_2$ free foot $v\ge v_{22}>0.159$,
+so the axial term vanishes and the last mask is one. Thus all three
+heights take exactly the required values along $\Gamma$. The mirror
+feet lie outside the open profile intervals and the axial subtraction
+vanishes on $e_{24}$. This proves all four incidences simultaneously.
+
+For the implicit branches the curve check encloses the residual of a
+panel predictor $X_0$ after applying an approximate inverse $B$ by
+$e$, verifies $\|I-BD_X f\|_\infty<1/2$ in the tube and
+$e+\|I-BD_X f\|_\infty r<r$ for the root radius $r$. Neighboring
+endpoints lie in the common uniqueness tube, including all active
+ring formulas at a switch. At distance $s\le2^{-52}$ from a parameter
+end the affine tangent is removed and the remainder divided by
+$s^{\nu_2}$ before interval enclosure down to zero. This preserves the
+locked first jets. On the full projected pentagons $\Omega_f$ the
+bulk check gives $|D^j\tilde h_f|\le C_j d^{1.64-j}$ for $j=2,3,4$
+with $(C_2,C_3,C_4)=(0.23,0.11,0.2427)$ and $d$ as below.
+Integration on radial shells gives the $C^{1,0.64}$ center
+$\tilde u$, comprising the welded graphs and the pinned pressure
+difference. Incidence is exact there, while the CMC, volume and
+direction errors still have to be corrected.
+
+\subsection{The material domain}
+Write $X_f=\tilde X_f+V_f$ in fixed material coordinates, using $V_f$
+now for a spatial displacement, and add one pressure increment
+$\delta p$. Equivariance and common traces are linear conditions.
+More explicitly, let $a=(0,\delta b_k,\delta a_k)$ and
+$b=\delta s(1,1,1)/\sqrt3$ be the displacements of $A,U$. The point
+$D$ is fixed. In the center parameters $0\le t\le1$ the common traces
+are
+\begin{align*}
+ w_{12}&=(0,t a_y,a_z)+e_z q_{12},&
+ w_{24}&=ta+F_{24}q_{24},\\
+ w_{48}&=(1-t)a+tb+F_{48}q_{48},&
+ w_8&=tb .
+\end{align*}
+Here $F_{24}$ is the unit direction of $e_x\times(A-D)$ and
+$F_{48}$ has orthonormal columns perpendicular to $U-A$. Extend
+$w_{12}$ by reflection through its midpoint with $q_{12}$ even, and
+$w_8$ from its midpoint by symmetry. The added profiles vanish at true
+endpoints. The three copies of $w_{48}$ are $Cw_{48},w_{48},w_{48}$
+in the order of the weld. Thus the moving mirror arcs stay in their
+plane and the axis may change length. Fixed transverse gauges remove
+the freedom to slide parameters along a curve.
+
+Set $d(y)=\min(0.14,\dist(y,\mathcal V_f))$ for the projected center
+vertices $\mathcal V_f$. On their disjoint radius-$0.14$ caps let
+$V_{\rm rem}=V-a_i-B_i(y-y_i)$, subtracting the value and first
+derivative at the tip. Elsewhere take $V_{\rm rem}=V$. Derivatives
+of this remainder in the integral are taken separately on the pieces.
+With Euclidean derivative tensors (multiplicity $\binom kj$ at
+order $k$ with $j$ second-coordinate indices), use
+\begin{equation}\label{eq:material_norm}
+\begin{aligned}
+ \|(V,\delta p)\|_{\Xcal}^2
+ &=|\delta p|^2+\sum_{f=1}^2\sum_{i\in\mathcal V_f}
+       (|a_i|^2+|B_i|^2)\\
+ &\quad+\sum_{f=1}^2\int_{\Omega_f}\!
+ \left(\frac{|V_{\rm rem}|^2}{d^5}+\frac{|DV_{\rm rem}|^2}{d^3}
+       +\frac{|D^2V|^2}{d}+d|D^3V|^2\right)dy .
+\end{aligned}
+\end{equation}
+Each $B_i$ takes the two planar arm tangents to their prescribed
+spatial velocity derivatives. Both full pentagons are charged. Fix
+the planar components by the minimum-norm extension of their traces,
+leaving the zero-trace vertical fields free. This defines the Hilbert
+space $\Xcal$ of increments. Indeed, on shells of radius $s$,
+$s^{-3/2}V_{\rm rem}(s\,\cdot)$ has square-summable $H^3$ norms on
+rescaled shells by \eqref{eq:material_norm}. The resulting complete
+weighted space has closed trace kernel by the ordinary strip trace
+theorem on each shell. Orthogonal projection off the planar kernel
+gives the stated linear lift. The value trace has order $5/2$ after
+rescaling, one derivative higher than the angle trace.
+
+For $g=D^2V$, weighted Cauchy--Schwarz gives
+\[
+ \|D|g|^2\|_1\le2\|d^{-1/2}g\|_2\|d^{1/2}Dg\|_2 .
+\]
+Thus $|g|^2\in W^{1,1}$, which embeds into $L^2$ on these planar
+Lipschitz domains and traces into $L^1$ on the boundary. The center
+bound $0.23d^{-0.36}$ has the same required integrability. Consequently
+\[
+ D^2X_f\in L^4(\Omega_f)\cap L^2(\partial\Omega_f),\qquad
+ X_f\in W^{2,4}(\Omega_f)\subset C^{1,1/2}(\overline\Omega_f).
+\]
+The boundary statement uses the trace from the open arms.
+No pointwise curvature bound for the corrected cluster enters here.
+
+\subsection{Equations and endpoint coordinates}
+Identify the affine chart with its increment space. The map
+$\Fcal:\Xcal\to\Ycal$ is defined locally about $\tilde u$. Its first
+component, for $f=1,2$, is
+\[
+ f_{\rm int}=-\sum_{i,j}g^{ij}N\cdot\partial_{ij}X_f
+                 -\mathbf1_{\{f=1\}}\Delta p,\qquad
+ (g^{ij})=((DX_f)^tDX_f)^{-1}.
+\]
+The sign uses the normal from the displayed site pair. Give the two
+$Z_{12}$ sites pressure $\Delta p$ and the others zero. The flat
+mirror requires no equation. The squared interior norm is the sum of
+$\int_{\Omega_f}(|f_{\rm int}|^2/d+d|Df_{\rm int}|^2)$.
+
+On the two mirrors take the signed angular deviation of the curved
+sheet from the balanced direction relative to the fixed plane.
+On $e_{48}$ use the directions of $N_{1b},N_2,-N_{1a}$ in the normal
+plane of the edge. Subtract three directions spaced by $2\pi/3$ in
+cyclic order, continuing the angles near the center. Apply
+\[
+ \begin{pmatrix}
+ 1/\sqrt2&-1/\sqrt2&0\\
+ 1/\sqrt6&1/\sqrt6&-2/\sqrt6
+ \end{pmatrix}
+\]
+to eliminate common rotation. Threefold symmetry supplies the angle
+law on $e_8$. On each whole edge with fixed center arclength $s$
+and length $L$, put $x=\log(s/(L-s))$, $\rho=s(1-s/L)$ and
+$\Lambda=(1-\partial_x^2)^{1/2}$. For each of the four rows $g$
+charge the $L^2(\R,dx)$ norm of
+\[
+ J_K(g-Ig)=\Lambda^{3/2}\bigl(\rho^{-1/2}(g-Ig)\bigr),
+\]
+where $Ig$ interpolates both raw endpoint values linearly in $s$.
+Keep the orthogonal projection of the endpoint vector onto the
+differential image at the regular stars. The last scalar is the signed
+volume $v_{12}-1$ of one dodecahedron relative to unit volume,
+computed by outward flux. Its derivative is
+$12\int_{F_1} V\cdot N\,d\Hm^2$ by cancellation of opposite edge
+terms. These lower components with Euclidean scalar norms and the
+interior components form the Hilbert direct sum $\Ycal$, restricted
+to the indicated symmetries.
+
+To justify the endpoint projection, write $g_{ij}=r_i\cdot r_j$
+for the four unit outgoing rays. The cosine on ray $i$ between the
+other two projected rays $j,k$ is
+\[
+ C_{i;jk}=\frac{g_{jk}-g_{ij}g_{ik}}
+ {\sqrt{(1-g_{ij}^2)(1-g_{ik}^2)}} .
+\]
+At the regular star its differential is
+$\tfrac98(dg_{jk}+(dg_{ij}+dg_{ik})/2)$. On each triangle of
+indices this matrix is invertible. Thus zero angular derivative means
+zero Gram derivative, hence a common infinitesimal rotation since the
+rays span $\R^3$. At $A,U,D$ the equivariant ray directions have
+dimensions $4,2,1$ respectively (a mirror fixes two rays, a cycle
+fixes one, and the dihedral action is transitive). The commuting
+rotations have dimensions $1,1,0$, giving ranks $3,1,1$ and five
+retained coordinates. On a slice transverse to rotations the projected
+map is locally invertible, and rotations of the regular star have
+exactly zero raw error.
+
+For an explicit smallness check put $m_0=\max_{i<j}|g_{ij}+1/3|$.
+The first-jet estimate below gives $m_0\le8\cdot\PubConstUniqBall$ on the
+Newton ball. The sum of the six Gram increments is
+$|\sum_i r_i|^2/2\le128m_0^2$ for the following reason. The first
+three rays have Gram eigenvalues above $1/4$ and each pairs with
+$\sum_i r_i$ to magnitude at most $3m_0$. Removing the mean increment
+therefore changes each component by at most $22m_0^2$ and leaves an
+equivariant Gram tangent (the full rank is $8-3=5$ and one may
+average over the stabilizer). On $|g_{ij}+1/3|\le10^{-4}$ the formula
+for $C$ gives first and second partial derivatives of $\arccos C$
+bounded by $4$ and $40$, respectively. Thus the raw direction
+coordinates differ from an image vector by at most $10^4m_0^2$ in
+Euclidean norm, by Taylor's formula on three entries per angle and
+orthogonal mean subtraction. If the projection vanishes, all angle
+gaps differ from $2\pi/3$ by at most $2\cdot10^4m_0^2$.
+Inverting the triangle differential above (inverse row sum in
+absolute value below $3$) and bounding the cosine remainder gives
+$m_0\le 10^5m_0^2$. Hence $m_0=0$. Restoring the interpolant now
+recovers the entire angle law.
+
+\subsection{A right inverse and a zero}
+The passage from existence to full-ball uniqueness has four steps.
+We give the first here and Steps~2--4 in
+Theorem~\ref{thm:goal_b_uniqueness}, after proving coercivity.
+
+\emph{Step 1. Existence and uniqueness on a slice.}
+Write $L=D\Fcal(\tilde u)$. Denote its interior
+and lower rows by $B,C$ and the vertical zero-trace restriction of
+$B$ by $D$. We view $D^{-1}$ as taking values in $\Xcal$ with zero
+pressure. If $W$ lifts lower data to trial material fields, define
+\[
+ W_h=W-D^{-1}BW,\qquad
+ R(f,g)=D^{-1}f+W_h(CW_h)^{-1}(g-CD^{-1}f).
+\]
+Here $W$ uses the $\PubConstGoalACols$ exact input columns and the
+complementary strip and cone solutions of Appendix~\ref{app:goal_a}.
+This is an operator on all data, including the infinite-dimensional
+complement.
+
+\begin{theorem}[Right-inverse existence]\label{thm:goal_a_existence}
+The operator $R$ satisfies $LR=\Id$ and
+$\|R\|\le M_R\le\PubConstMRUpper$. There is a zero
+$u^*\in\tilde u+R(\Ycal)$ with
+\[
+ \|u^*-\tilde u\|_{\Xcal}\le r_{\rm exist}\le\PubConstRExistUpper
+ <\PubConstUniqBall .
+\]
+It is unique on this affine slice within
+$\overline B_{\Xcal}(\tilde u,\PubConstUniqBall)$.
+\end{theorem}
+
+\begin{proof}
+The $\PubConstArbBits$-bit Arb enclosures and exact FLINT sums of
+Appendix~\ref{app:goal_a} give the trial material, interior error and
+lower error bounds and the resulting estimates
+\[
+ \begin{gathered}
+ Z\le\PubConstZUpper,\quad F\le\PubConstFUpper,\quad G\le\PubConstGUpper,\\
+ \|\Id-CW_h\|\le q\le\PubConstQUpper<1,\qquad
+ \|W_h(CW_h)^{-1}\|\le T\le\PubConstTUpper .
+ \end{gathered}
+\]
+Since $BW_h=0$, the only defect of the lift $W_h$ for lower data
+is $\Id-CW_h$. The Neumann series corrects this approximate right
+inverse to $W_h(CW_h)^{-1}$, so substitution gives $LR=\Id$.
+We assume neither $RL=\Id$ nor that $L$ is Fredholm of index zero.
+The two Dirichlet bounds give
+$M_R=((26+42.2T)^2+T^2)^{1/2}$ by Cauchy--Schwarz. Throughout we use
+the unrounded enclosures before displaying outward bounds. On the
+Newton ball the same appendix gives
+\[
+ \|D\Fcal(u)-D\Fcal(v)\|\le L_{\Lcal}\|u-v\|_{\Xcal},\qquad
+ L_{\Lcal}\le\PubConstLLUpper,\qquad
+ \|\Fcal(\tilde u)\|\le\eta_{J_K}\le\PubConstEtaJKUpper .
+\]
+Put $h_{\rm NK}=2M_R^2L_{\Lcal}\eta_{J_K}$. To solve
+$G(y)=\Fcal(\tilde u+Ry)=0$ in $\Ycal$, set
+$\mathcal N(y)=y-G(y)$. Then
+\begin{equation}\label{eq:nk_contraction}
+ \begin{aligned}
+ h_{\rm NK}&\le\PubConstHNKUpper<1,\qquad
+ r_{\rm exist}=\frac{1-\sqrt{1-h_{\rm NK}}}{M_RL_{\Lcal}},\\
+ \|\mathcal N(y)\|&\le\eta_{J_K}+\tfrac12 M_R^2L_{\Lcal}\|y\|^2,\qquad
+ \|D\mathcal N(y)\|\le M_R^2L_{\Lcal}\|y\|.
+ \end{aligned}
+\end{equation}
+Indeed $D\mathcal N(0)=\Id-LR=0$. The closed ball of radius
+$r_{\rm exist}/M_R$ maps into itself with contraction factor at most
+$1-\sqrt{1-h_{\rm NK}}$. It stays in the chart since
+$r_{\rm exist}\le2M_R\eta_{J_K}\le\PubConstTwiceMREtaUpper$.
+The fixed point $y^*$ gives
+$u^*=\tilde u+Ry^*\in\overline B_{\Xcal}(\tilde u,r_{\rm exist})$.
+For two zeros on the stated slice in the larger ball, their difference
+$w=Rz$ satisfies
+$RLw=R(LR)z=w$. Integrating along
+the segment gives
+$\|w\|\le M_R L_{\Lcal}\cdot\PubConstUniqBall\|w\|$ with factor at most
+$\PubConstUniqFullBallUp<1$. Extending $RLw=w$ from $R(\Ycal)$
+to all of $\Xcal$ is the separate task of
+Theorem~\ref{thm:goal_b_uniqueness}.
+\end{proof}
+
+\subsection{Realization and comparison}
+\begin{proposition}[Global embeddedness]\label{prop:goal_a_embeddedness}
+For every admissible point of $B(\tilde u,\PubConstEmbedBall)$,
+coning each chamber from its site defines a degree-one homeomorphism
+onto $\T^3$. In particular $\deg(\Psi^*)=1$ for the coning map of
+the zero and $\Sigma^*$ is embedded.
+\end{proposition}
+
+\begin{proof}
+The projected boundaries wind once and have a disk of radius $0.24$
+in their star kernels about $(-0.04,0)$ and $(0.30,0)$, with radii
+below $0.45$. For an increment of norm $r$ the estimates in
+Appendix~\ref{app:goal_a} give $\|V\|_\infty\le2.8r$ and
+$\|DV\|_\infty\le2r$. Joining two points via the first contact of
+homothetic copies of the kernel disk costs at most
+$2(0.45+0.24)/0.48$ times their distance. Thus the planar lower
+Lipschitz factor is at least $1-5.75r$ and the Jacobian at least
+$(1-2r)^2$.
+
+For a face adjoining site $z_b$ take its support to be
+$(X-z_b)\cdot N_b$ with the outward unit normal. The bulk certificate
+integrates the slope bounds $0.11,0.175$ from a known height via the
+fan center and subtracts slope times planar distance to the site foot.
+The feet are $0$ and $(1/\sqrt8,0)$ for types 1 and 2 respectively,
+with normal coordinates $(0,\sqrt5/2)$ and
+$(-\sqrt{3/8},\sqrt{3/8})$. The two support lower bounds exceed
+$(0.404,0.425)$ and $(0.456,0.456)$ respectively. For $F_3$ both
+supports are $1/2$. Its boundary about $(0,0,1)$ has planar supports
+above $0.283$ on $e_{12}$ and $0.184$ on $e_{24}$ by the mirror
+equations and monotone quarter arcs. The reflected quarters wind once.
+These strict signs persist under the position and derivative bounds.
+The area vector moves by less than $3\cdot10^{-6}$, leaving all
+spatial unit supports above $0.37$.
+
+The coning map on a lifted chamber is $z_b+t(X-z_b)$,
+$0\le t\le1$. Its oriented Jacobian is $t^2$ times support times
+area density, positive for $t>0$. Pairing opposite cones and
+integrating, with $\bar A_i$ full-face area upper bounds, gives
+\[
+ 0<\deg\Psi\le
+ \frac{24[(\sqrt5/2)\bar A_1+2\sqrt{3/8}\,\bar A_2]+6\bar A_3}{24}
+ <1.122 .
+\]
+The denominator is $3|\T^3|$. For $\bar A_1,\bar A_2$ use the center
+areas below with the area-vector allowance, and bound $\bar A_3$ by
+the planar isoperimetric inequality with perimeter at most
+$4(0.30+0.60)(1+2r)$. The degree is an integer, hence one.
+
+Positive support also gives local injectivity of radial projection
+on each closed face by local $C^1$ extension. Compactness and bounded
+lifts then give finite fibers, with each cone apex a single domain
+point. At an isolated preimage choose a neighborhood with boundary
+avoiding the target. Arbitrarily close regular values in its interior
+image avoid the lower strata and have positive local degree by the
+Jacobian sign. Constancy of local degree gives the same positivity at
+the target. The total degree one forces exactly one preimage everywhere.
+Compactness proves the homeomorphism claim.
+\end{proof}
+
+At the zero, the flux row therefore gives actual volume one for both
+$Z_{12}$ chambers. The other six have equal volumes by symmetry and
+fill the remaining volume six. The interior and angle equations give
+the required Plateau equilibrium. Open-stratum analyticity is proved
+in Section~\ref{sec:regularity}.
+
+\begin{proposition}[Curved Kelvin comparison]\label{prop:goal_a_kelvin_beat}
+One has $\Scell(\Ecal^*)\in[\PubConstScellLo,\PubConstScellHi]$,
+$P_*\in[\PubConstPStarLo,\PubConstPStarHi]$ and
+$\SKelvin-\Scell(\Ecal^*)\ge\PubConstKelvinMarginLo>0$.
+\end{proposition}
+\begin{proof}
+Let $A_1,A_2$ denote full pentagon areas and $A_{3,q}$ a mirror
+quarter. The center enclosures from the two graph integrals and the
+planar Green integral are
+\[
+\begin{array}{c|cc}
+ &\text{lower}&\text{upper}\\\hline
+ A_1&0.43801317402927&0.43801317403525\\
+ A_2&0.30522875295197&0.30522875296525\\
+ A_{3,q}&0.1381479051899790&0.1381479051899791
+\end{array}
+\]
+Thus $\Scell(\tilde u)=6(A_1+A_2+A_{3,q})$ by the
+multiplicities above. The total projected pentagon area is below
+$0.77$. The mirror quarter moves only along its outer arcs in the
+normal direction, with combined length below $1.01$. Differencing
+the two cross products and integrating the swept boundary gives
+\[
+ |\Delta\Scell|\le6(0.77)(\sqrt2\,1.02\cdot2r+4r^2)
+       +6(1.01)2.8r(1+2r)<30.30r
+ \quad(0<r\le\PubConstEmbedBall).
+\]
+At $r_{\rm exist}$ this costs at most $\PubConstAreaDriftUpper$.
+This gives the first two enclosures since $P_*=4\Scell(\Ecal^*)$.
+Only the final subtraction uses the curved unit-volume Kelvin
+benchmark \code{S19a} (\nolinkurl{experiments/scripts/s19a_kelvin_exact_weierstrass_cert.py}
+and \nolinkurl{research_v2/cert/verify_s19a_kelvin_area.py}). Gate~19A-1 encloses its
+Weierstrass--Enneper area by pure \code{mpmath.iv} interval arithmetic, giving
+$\SKelvin\in[\PubConstSKelvinLo,\PubConstSKelvinHi]$.
+Outward rounding gives the asserted margin (summarized together with the
+Goal~A contraction hierarchy in Figure~\ref{fig:goal_a_closure}).
+Neither Goal~B coercivity nor Goal~C local minimality uses this benchmark.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_goal_a_nk_closure_and_kelvin.pdf}
+\caption{Goal~A existence closure and curved Kelvin benchmark comparison
+from the frozen $\PubConstArbBits$-bit Arb and exact FLINT master
+certificate. (a)~Nested material norm bounds and certified ball radii in
+$\Xcal$ together with the dimensionless contraction factors (Neumann
+$q\le\PubConstQUpper$, direct NK $h_{\rm NK}\le\PubConstHNKUpper$,
+orthogonal sanity check $h_{\rm NK}^\perp\le\PubConstHNKOrthUpper$,
+operator perturbation $\rho\le\PubConstUniqRhoUp$, reverse bound
+$\rho/(1-\rho)\le\PubConstUniqRevUp$, and full-ball contraction
+$M_RL_{\Lcal}\cdot\PubConstUniqBall<\PubConstUniqFullBallUp<1$).
+(b)~Certified specific interfacial area
+$\Scell(\Ecal^*)\in[\PubConstScellLo,\PubConstScellHi]$ versus the
+curved Kelvin benchmark \code{S19a}
+($\SKelvin-\Scell(\Ecal^*)\ge\PubConstKelvinMarginLo>0$) and the exact
+face-orbit breakdown $\Scell(\tilde u)=6(A_1+A_2+A_{3,q})$.}
+\label{fig:goal_a_closure}
+\end{figure}

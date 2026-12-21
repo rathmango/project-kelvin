@@ -1,0 +1,1083 @@
+\section{Stratified \texorpdfstring{$C^{1,\alpha}$}{C\string^\string{1,alpha\string}} Nonlinear Local Minimality}\label{sec:stratified}
+
+We construct a parametrization of a nearby cluster in which its normal displacement controls the
+full displacement. The main difficulty lies at the tips, where a point value is uncontrolled by
+a two-dimensional $H^1$ norm. Our construction recovers translations from annuli. It uses the
+derivative estimates of Theorem~\ref{thm:tip_asymptotics} and requires no angle law for the
+competitor.
+
+\subsection{Certified geometry for the nonlinear estimates}
+We use exact rational and integer arithmetic for incidence and $\PubConstArbBits$-bit outward
+enclosures for real inequalities on the equilibrium. We derive the following bounds here, with
+the annular and flux calculations in N2 and N6 and the second volume correction in
+Section~\ref{sec:l1_minimality}.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Test & Bound and use\\
+\midrule
+C2-B1 & $\alpha_{\max}>1/2$, projected corner sines $>.92$\\
+C2-B2 & $c_{\mathrm{edge}}>\PubConstCEdgeLo$, $c_{\det}>\PubConstCDetLo$\\
+C2-B3 & $r_0=\PubConstTipRadiusRZero$, $\lambda_{\min}G_v(r)>\PubConstLambdaMinKFourLo$ for $0<r\le r_0$\\
+C2-B4 & $R_d=\PubConstFluxRadius$, $C_{\mathrm{right}}<\PubConstCRightUp$,
+$\sigma_{\min}>\PubConstSigmaMinLo$\\
+C2-G1 & Unit support $>.37$, site lift radius $<.89$\\
+C2-G2 & Two trees with cross-family separation $>.584$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Reproducible integer enumeration.} Work in quarter units modulo 8, retaining an adjacent
+pair of site lifts for each representative. In label order use sites
+\[
+ (000),(444),(204),(604),(420),(460),(042),(046).
+\]
+Each triple of digits denotes its three coordinates. Start with the identity, use a last-in
+first-out stack, left-multiply by the three coordinate sign changes in order, the transposition
+of the first two coordinates followed by translation $(444)$, and then the cycle
+$(x,y,z)\mapsto(y,z,x)$. Append and push unseen actions in discovery order. The translations are
+invariant modulo 8 under signed permutations. This gives 48 distinct actions preserving the
+sites, one per signed permutation. The translation is $(444)$ exactly for odd permutation
+parity. For $F_1$, $F_2$, $F_3$ use midpoint and label representatives $(102\mid 0,2),(123\mid
+2,6),(004\mid 3,2)$ respectively, where the $F_3$ first site uses the neighboring lift. Apply the
+actions to the midpoint and both labels. Within each orbit the midpoint stabilizer preserves the
+unordered pair and the projected disk. Its respective orders are $2,2,8$, giving $24,24,6$
+distinct faces. A chamber swap reverses the normal. The midpoints distinguish all
+$\PubConstNumFaces$ faces.
+
+In Cartesian coordinates divide site digits by four. Normalize each of the following direction
+vectors separately. They give the two planar axes and the positive height axis in the
+representative order.
+\[
+\begin{array}{c|ccc}
+ &U&V&n\\\hline
+ F_1&(-2,0,1)&(0,1,0)&(1,0,2)\\
+ F_2&(-1,0,1)&(-1,-1,-1)&(-1,2,-1)\\
+ F_3&(0,1,0)&(0,0,1)&(1,0,0)
+\end{array}
+\]
+For $F_1$ take origin zero, for $F_2$ take $(1/2,1/2,1/2)$, and for $F_3$ take $(0,0,1)$. Use affine
+projections for points, linear ones for displacements. For $F_1$ and $F_2$ $U\times V=-n$ after
+normalization. Reverse coordinate order for oriented area, and account for determinant and
+chamber-order signs under transport. To see the full incidence explicitly, write
+$A=(0,b_k,a_k)$, $U_0=(s_i,s_i,s_i)$, $D=(0,1/2,1)$, $B=(a_k,0,b_k)$ for the center vertices.
+Put $m(x,y,z)=(x,-y,z)$, $o(x,y,z)=(1-z,1-y,1-x)$ and $j(x,y,z)=(x,y,2-z)$. Use the cycles
+$(A,U_0,B,mU_0,mA)$, $(D,A,U_0,oU_0,oA)$ and $(mA,A,D,jA,jmA,mD)$ respectively, reversing the
+first two to orient by $n$. Acting on their endpoints modulo periods and identifying unordered
+consecutive pairs gives the $\PubConstNumEdges$ edges. Three cycles meet at each, and the six
+sectors at each of the $\PubConstNumVerts$ vertices link the four rays in all six pairs. The
+labels in the numerical enumeration use the normal from lower to higher. Either orientation
+gives the same $Q$ when the signs above are used.
+
+\smallskip\noindent\textit{Transport from the welded center.}\enspace
+The center fan axes in planar coordinates are $(-.04,0),(.30,0)$, checked in both regular and
+terminal branches of the pinned curve producer. Radii are below $.439,.408$ and supports above
+$.3278,.2496$. The boundaries are simple with winding one. Positive support from every point in
+the radius-$.24$ kernel disk implies monotone polar argument and one intersection per ray. With
+$r=r_A$ the material estimate gives
+\[
+ \|DV\|_\infty\le 2r,\quad \|V\|_\infty\le2.8r,\quad
+ |\Delta\nu|\le6r,\quad |\Delta\tau|\le4r .
+\]
+Here and in the next estimates differences are taken at corresponding material points. To see
+the first bound, aim a sector of half-angle $\delta_c=.55$ and depth $a d_0$ with $a=.8$ at the
+kernel center. Each ray reaches the disk since $.45\sin(.55)<.24$. The far intersection is at
+least $.24$ away by concavity of $s\cos\delta_c+\sqrt{.24^2-s^2\sin^2\delta_c}$ on $[0,.45]$ and
+evaluation at the endpoints. Average the first-order Taylor formula for $DV$ backwards to the
+apex. The affine contribution is bounded by the jet norm. The squared dual weights for the
+remaining average of $DV$, the linear term and the integral of $D^3V$ are at most
+\[
+ \frac{d_0}{\delta_c}\left(\frac{(1+a)^3}{a^2},\ \frac{1+a}{2},\
+              \frac{-a-\log(1-a)}2\right)
+\]
+componentwise. Indeed at radius $t$ the weight distance is between $d_0-t$ and $d_0+t$. Use
+sector area $\delta_c a^2d_0^2$, mean squared radius $a^2d_0^2/2$ and bound the integral
+remainder by the angular mean of $\int_0^{ad_0} t|D^3V|\,dt$, with squared dual factor
+$\int_0^{ad_0} t/(d_0-t)\,dt/(2\delta_c)$. The Taylor estimate follows first inside the chart by
+local Sobolev approximation, then up to the sides by R1's weighted continuity argument,
+independent of the numerical embedding. One plus the sum is below four. A path from a vertex
+through the fan center costs at most $.90$, giving the second bound. The area vector changes by
+at most $\sqrt2(1.02)2r+4r^2<3r$. Normalization of a vector of original length at least one
+costs at most twice its change, proving the remaining two bounds.
+
+For planar points $x,y$ shrink the kernel disk toward them with radius fraction
+$b=|x-y|/(.48+|x-y|)$. The disks touch, yielding an interior path of length
+$\le2b(.45+.24)\le2.875|x-y|$. Thus planar transport has lower Lipschitz factor $1-5.75r$. The
+welded slope bounds $.107570,.171707$ give true slopes below $.108,.172$ by $(p+2r)/(1-2r)$. The
+$F_3$ filling remains planar with edge displacements inherited from its neighbors.
+
+\smallskip\noindent\textit{Site geometry and lifts (C2-G1).}\enspace
+For a site $z$ the unit support means $(x-z)\cdot N_{\mathrm{out}}(x)$. The coning estimates on the $\PubConstEmbedBall$ ball in
+Section~\ref{sec:goal_a} apply since $r_A<\PubConstEmbedBall$. The two $F_1$
+unit supports exceed $.404055,.425593$, both $F_2$ supports exceed $.456680$ and $F_3$ gives exactly
+$.5$. Thus all exceed $.37$. Cone each closed face to each incident site by $(1-t)z+tx$ for
+$0\le t\le1$, identifying lateral triangles within each chamber. This is the degree-one coning
+of Goal A. Positive support gives local radial inverses on the closed sheets by extension. Each
+fiber of the compact coning complex is finite, with an apex counted once. Interior regular
+values approaching any isolated preimage have positive signed count in its neighborhood. Thus
+each local degree is positive, and degree one gives a homeomorphism, including on seams.
+
+To test a radius upper bound directly, take the two adjacent sites in the same lift, using the
+actual frames and both signs. On center $F_1$ the common planar foot is zero and the site normal
+coordinates are $0,\sqrt5/2$. Height at the V10 vertex $(a_k,0,b_k)$ is
+$(a_k+2b_k)/\sqrt5\in(.547,.550)$. With $.63989<a_k<.63990$ and $.29294<b_k<.29295$ from the
+four-limb center coordinates, the path through the fan center and the slope bound give height in
+$[.448,.649]$ and planar distance below .49. The largest normal distance is below .68. On $F_2$ the
+planar foot is $(1/\sqrt8,0)$, the sites have normal coordinates $\pm\sqrt{3/8}$ and the center
+is odd across $v=0$. Thus $|h_2|<.079$ and planar distance is below .505. Check
+\[
+ \max\left(\sqrt{.49^2+.68^2},\sqrt{.505^2+(.079+\sqrt{3/8})^2}\right)+2.8r<.89 .
+\]
+On $F_3$ the foot is $(0,0,1)$ with normal offsets $\pm.5$. Use $|y|\le.5$, $|1-z|<.401$ at the
+center. In the bottom quarter $e_{12}$ has $|dz/dy|\le\sqrt5(.11)/(2-.11)<.131$ and runs to
+$(b_k,a_k)$ in $(y,z)$. For $e_{24}$ differentiate the $F_2$ equation $x=0$ along the arm to obtain
+$(\sqrt3+h_u)u^\prime=-(\sqrt2+h_v)$. Thus the $e_{24}$ equation gives $-1.03<du/dv<-.64$, with both
+$y,z$ decreasing from $(.5,1)$ to that endpoint. Mirror these bounds and maximize the planar
+radius on the boundary. Add $2.8r$ for the true boundary. Thus
+$\sqrt{.5^2+.5^2+.401^2}+2.8r<.89$. This proves lift diameters below 1.78. The period margin
+exceeds $.22$.
+
+The center disks about the \emph{site feet} have radii at least $.3278-.04$ on $F_1$ and
+$.2496-|1/\sqrt8-.30|$ on $F_2$ by the fan supports. For $F_3$ the bulk mirror clearance components
+exceed .28335 and .18427. The boundary homotopy keeps the feet inside by winding and moves the
+projected boundaries by at most $2.8r$. Thus every closed radius-$\PubConstFluxRadius$ disk is
+strictly interior. This test also supplies the B4 supports without moving the bump locations
+with an unknown graph parametrization.
+
+\smallskip\noindent\textit{Angles and chords (C2-B1 and C2-B2).}\enspace
+The true slopes are bounded by $(p+2r)/(1-2r)$, below $.108,.172$ for $F_1$
+and $F_2$ respectively. $F_3$ is planar. Write $p_0$ locally for a slope bound. The axial component of
+a unit tangent ray is bounded by $p_0/\sqrt{1+p_0^2}\le p_0$, by resolving the ray into planar and
+axial parts. Using the conservative bound $b\le p_0$ implemented in gate C2-B1, for two such rays of
+dot product $-1/3$, their projected cosine lies between $(-1/3-p_0^2)/(1-p_0^2)$ and $-1/3+p_0^2$.
+Projection is invertible on the convex sector. With the certified slope bound $p_0=0.172$,
+the displayed cosine bounds give $107.682^\circ<\omega_{fv}<111.962^\circ$ for all $276$
+projected angles. The verifier uses the same slope bound $p_0=0.172$ and checks the looser
+thresholds $107.599^\circ$ and $112.083^\circ$ (the sharper axial bound
+$b=p_0/\sqrt{1+p_0^2}$ yields an even narrower subinterval inside this enclosure). In
+particular $\sin\omega_{fv}>.92$ and $\alpha_{\max}>1/2$. The two reflected center pentagons in projection
+have chords in $(.31,.60)$ and disjoint chord separation above $.29$. Arm offsets are below
+$.019$. On each of $e_{12}$, $e_{24}$, $e_{48}$ and $e_{8}$, integration of the tangent projection gives
+length/chord at most $1/\cos(.06)$ in the center plane. With $M=.175/\cos(.06)$, transport of
+the tangent and both chord ends gives the following bounds for the minimum tangent-to-chord cosine $c_{\mathrm{edge}}$ and the minimum absolute determinant $c_{\det}$ formed with two incident normals and the unit chord, respectively.
+\[
+ c_{\mathrm{edge}}\ge\frac{\cos(.06)-M^2}{1+M^2}-4r-\frac{4(2.8r)}{.31}>\PubConstCEdgeLo,
+ \qquad c_{\det}\ge\sqrt3\,c_{\mathrm{edge}}/2>\PubConstCDetLo.
+\]
+
+For clarity the center projected pentagons are given by the ordered triples
+\[
+ ((b_k-2a_k)/\sqrt5,0),\ (-s_i/\sqrt5,s_i),\ (a_k/\sqrt5,b_k)
+\]
+and
+\[
+ (1/\sqrt2,0),\ (a_k/\sqrt2,(1.5-a_k-b_k)/\sqrt3),\ (0,\sqrt3(.5-s_i)),
+\]
+completed by reflecting entries three and two across the first axis. The third vertex parameter
+satisfies $.40804<s_i<.40805$. These are orthogonal projections of the center vertices. For
+disjoint chords take the larger of the two supporting-line distance bounds, using zero on a
+straddle. Deviation below $.06$ radians gives offset $\le .30\tan(.06)<.019$. Each orbit has a
+curved incident face. Normalizing the change of the endpoint difference costs $4(2.8r)/.31$,
+giving the stated tangent-to-chord bound. For two incident normals the absolute determinant with
+the unit chord is $\sqrt3/2$ times that cosine.
+
+\smallskip\noindent\textit{Isolation at $r_0=\PubConstTipRadiusRZero$ (C2-B3).}\enspace
+In the two curved projections the center .125 caps meet just their two arms by the preceding
+disjoint-chord test, since $(.29-.019)(1-5.75r)>.125$. The lower Lipschitz factor keeps the .01
+collars separated after perturbation. For $F_3$ use the preceding mirror coordinates. In the lower
+half $e_{12}$ has $|y|\le b_k$, $z$ within $.131b_k$ of $a_k$, $e_{24}$ in the right quarter has $b_k\le
+y\le.5$ and $a_k\le z\le1$, with monotone $y,z$. Reflect across $y=0$ and $z=1$. The endpoints
+are $(\pm b_k,a_k)$ and $(\pm.5,1)$ and the reflected lower endpoints. The boxes and
+monotonicity separate each tip from every nonincident arm by more than .01 after perturbation.
+The two adjacent halves on the same $e_{12}$ count as one arm through its midpoint. On the other half
+of $e_{24}$ the separation from a lower $24k$ point follows from the $z$ gap. Distinct same-face
+corners are separated as well. A perturbation bound for $F_3$ positions on its boundary comes
+directly from the adjoining $F_1$/$F_2$ material chart.
+
+To exclude unrelated torus pieces use the homeomorphic abstract coning of Goal A. Around any tip
+$v$ retain on each incident face just the patch of \emph{spatial} radius .005 about it. Its
+boundary on the surface consists of its two adjacent arms and the outer cut. In the curved
+charts single radial crossings follow from C2-B2's planar chord control on the center, the .12
+tangent-to-radius bound, the slope bound and the derivative perturbation. In $F_3$ use the
+preceding monotone boxes and the same spatial arm bounds inherited from the curved faces. For
+curved graphs radial level sets have no interior critical points there since the height
+difference divided by projected separation is below .51 and slope below .172. Monotone edge
+radii give one intersection with each side. Proper continuation from the tangent sector then
+gives one arc on each shell.
+
+Cone these patches to \emph{both} adjacent sites. The lateral triangles over the incident arms
+glue in pairs within each chamber. The tip is interior to this union in the abstract complex,
+and its only possible frontier is over the outer cuts or at the sites. For a point $x=(1-t)z+t
+b$ from a cut point $b$ to its site $z$, take the compatible lift. Write $a=|x-v|$ and use $P$
+for projection on the face plane. C2-G1's site geometry gives $|(v-z)\cdot n|>.44$,
+$|P(v-z)|<.51$ on $F_1$, $F_2$. The preceding path estimate gives $|(b-v)\cdot n|\le .51|P(b-v)|$ by
+the initial 2.875 bound, perturbed by the bi-Lipschitz factors, and true slope $<.172$. Hence
+\[
+ t|P(b-v)|\le a+.51(1-t),\qquad
+ .44(1-t)\le a+.51\big(a+.51(1-t)\big).
+\]
+Thus $1-t<9a$ and $|b-v|\le\sqrt{1+.51^2}(1+9\cdot.51)a/(1-9\cdot10^{-4})<8a$ when
+$0<a\le10^{-4}$. For $a=0$ the two inequalities force $t=1$ and $b=v$. In either case a cut
+point cannot occur when $a\le10^{-4}$ since the cut radius is $.005$. For $F_3$ the height
+difference vanishes, site offset is .5, and the same conclusion holds even with planar distance
+.65 from the site foot. Other period shifts cannot be this close since both points are inside
+the same lifted site ball of radius $<.89$ and the period is 2. Thus the whole spatial ball of
+radius $10^{-4}$ lies inside this union. Its only interfaces are the retained patches, with no
+other vertices.
+
+In particular all spatial tips are separated by more than $8r_0$ and nonincident strata by more
+than $4r_0$ from each tip. In each projected polygon different tips are more than $.02$ apart
+and unrelated arms are more than $.01$ away. For the spatial monotonicity used above, planar
+tangents and initial secants deviate from the same chord by at most $.06$ each. Their lifted dot
+product, before normalization and per unit planar lengths, is bounded below by
+$\cos(.12)-.175^2/\cos(.06)-4r(1.02)-4r^2>0$. The same calculation without the height term works
+for the transported projection. Thus the $4r_0$ planar disks isolate single corner sectors.
+
+\subsection{N1. Coordinates, reference extension and competitors}
+
+Fix $0<\alpha<\alpha_{\max}$, $q=1+\alpha$. Use
+\[
+ [g]_{\alpha,D}=\sup_{x\ne y\in D}|g(x)-g(y)|/|x-y|^\alpha,\qquad
+ \|g\|_{1,\alpha;D}=\|g\|_\infty+\|Dg\|_\infty+[Dg]_{\alpha,D}
+\]
+with interior derivatives continued to the closure. On each face use the lift containing its two
+adjacent sites in the chosen frames, with coordinates relative to the fixed origin. Write $P_f$
+for the base plane with normal $n_f$ oriented as the chosen normal at small slope, $\pi_f$ for
+projection, $x_f^*(y)=y+u_f^*(y)n_f$ over the closed projected disk $\overline{\Omega}_f$ and
+$J_0=\sqrt{1+|Du_f^*|^2}$. Vector subscripts $P,n$ denote planar and scalar height components.
+Measure face maps after composition with $x_f^*$. These charts are bi-Lipschitz by the path
+estimate and by flatness for $F_3$. A reference edge has a chosen unit-speed parametrization
+$\gamma_e^*:[0,L_e^*]\to T$, with endpoints and chord taken in its continuous lift. In a compact
+open-edge subarc use the ordinary coordinates $\gamma_e^*(s)+y_1 b_1(s)+y_2 b_2(s)$ in a smooth
+orthonormal normal frame, shrinking the radius for injectivity. On face interiors use
+$x_f^*(y)+t\nu_f(y)$ locally. At endpoints use the conical coordinates of N2, which agree on
+each common ray. No fixed width of an open-stratum normal tube at the tips is required.
+
+\smallskip\noindent\textit{Four-sample extension.}\enspace
+For each projected tip $p=\pi_f(v^*)$ subtract $L_p$, the affine Taylor polynomial of $u_f^*$
+there. On shells of radii $s\le4r_0$ the residual rescaled to unit size has $C^3$ norm $\le C
+s^{1+\beta}$ by R4. The two sides have uniformly regular rescaled charts separated on each such
+shell by transversality and compactness. In flattened coordinates $(z,d)$ with $d\ge0$ inside,
+extend the residual $H$ to $d<0$ by
+\[
+ \sum_{j=1}^4 a_j H(z,-jd),\qquad
+ \sum_{j=1}^4 a_j(-j)^k=1\quad(0\le k\le3).
+\]
+The Vandermonde matrix is invertible, giving $(a_1,a_2,a_3,a_4)=(10,-20,15,-4)$. Tangential differentiation and the four identities match
+all derivatives through order three. Use a collar thinner than a quarter of the chart depth, a
+smooth partition on the enlarged unit shell, and a dyadic radial partition with derivatives of
+order $k$ bounded by $Cs^{-k}$. Cut off the residual away from the tip, with room beyond $4r_0$
+on the outer chart, and add $L_p$ back. This gives a function $U_p$ on the plane, equal to
+$u_f^*$ on the disk portion within $4r_0$, smooth to order three off $p$, satisfying
+\[
+ |D^j(U_p-L_p)(y)|\le C |y-p|^{1+\beta-j}\quad(0\le j\le3).
+\]
+Comparison on nearby shells and through the center for distant shells gives $C^{1,\beta}$
+locally with globally bounded derivatives of order one. Extend $u_f^*$ away from the
+radius-$r_0$ disks to a compactly supported $C^3$ function $U_{\mathrm{reg}}$ by ordinary side
+charts with the same reflection. Fix disjoint smooth planar cutoffs $\chi_p$ equal to one on
+$B_{5r_0/2}(p)$ and supported in $B_{3r_0}(p)$, valued in $[0,1]$. For vertex shifts $h_v=v-v^*$
+of size $\le r_0/4$, set
+\[
+ U_{f,h}(z)=(1-\sum_p\chi_p(z))U_{\mathrm{reg}}(z)
+       +\sum_{p=\pi_f(v^*)}\chi_p(z) U_p(z-h_{v,P}).
+\]
+Then $U_{f,0}=u_f^*$ on the reference domain. The heights include the competitor's vertical
+shifts in their differences from this planar recentering.
+
+\begin{definition}[Stratified competitors]
+For $E$ to belong to $\mathcal S_\alpha(\Sigma^*,\delta)$ we impose the following conditions.
+
+Require equal volumes and a labelled isomorphism of the closed perimeter supports, preserving
+face sides, cyclic incidences, the $\PubConstNumVerts$ matched tips, $\PubConstNumEdges$ open
+triple curves and $\PubConstNumFaces$ open sheets. Here the isomorphism means a matching of
+strata and their attaching cycles. Each matched edge admits an embedded $C^{1,\alpha}$
+parametrization $\gamma_e$ on the same interval with the matched endpoints. Each closed face is
+a single normal graph in the fixed direction $n_f$ over the closure of the bounded Jordan
+component $\Omega_f(E)$ in the base plane, of height $u_f\in C^{1,\alpha}$. Its boundary is
+exactly the specified curves. The nearby lifts agree with the reference period choices along
+overlaps. For such a presentation require
+\[
+ \|E-\Ecal^*\|_{C^{1,\alpha}_{\mathrm{strat}}}:=
+ \max\left\{\max_v|h_v|,\ \max_e\|\gamma_e-\gamma_e^*\|_{1,\alpha},\
+ \max_f\|u_f-U_{f,h}\|_{1,\alpha;\overline{\Omega_f(E)}}\right\}\le\delta.
+\]
+This is the maximum norm on the difference data. Membership requires some such presentation.
+There is no constraint on angles, symmetries or sums of tangent velocities. In the alternative
+homeomorphism formulation one asks for a periodic orientation-preserving homeomorphism matching
+chambers and strata with displacement after a common translation bounded facewise in
+$\|\cdot\|_{1,\alpha}$ by $\delta$ (or $2\delta$ for an infimum). These neighborhoods agree up
+to fixed factors and translation.
+\end{definition}
+
+\smallskip\noindent\textit{Shifted-extension estimate and bridge.}\enspace
+If $w=I+b$ takes every $p$ to $p+h_{v,P}$ and $\epsilon=\|b\|_{1,\alpha}$ is small, then
+$\|U_{f,h}\circ w-u_f^*\|_{1,\alpha}\le C\epsilon$.
+Indeed on a corner plateau write $B(y)=b(y)-b(p)$ and $r=|y-p|$. Quasiconvexity gives $|B|\le
+C\epsilon r$. Thus $U_p(y+B)-U_p(y)=O(\epsilon r)$ and the derivative change before applying the
+chain rule is
+\[
+ H=\int_0^1 D^2U_p(y+tB(y))B(y)\,dt .
+\]
+It is $O(\epsilon r^\beta)$ with differences on comparable shells bounded by $C\epsilon
+r^{\beta-1}|y-z|$ by R4 and paths outside the half-radius disk. On distant scales use the size
+bound. The other term $Db^\top DU_p(y+B)$ has $C^{0,\alpha}$ norm $O(\epsilon)$ by the product
+estimate. The regular collar uses ordinary $C^3$ composition. This proves the shifted estimate
+before any fixed point argument, including for a homeomorphism whose projected displacement has
+small norm. Its projection is globally injective by the lower Lipschitz bound
+$1-C_\Omega\epsilon$, and inversion and composition preserve the asserted estimate. Edge
+restrictions use the $C^{1,\beta}$ arclength chart.
+
+For a homeomorphism apply this argument to the planar part of its face map. The difference
+between the pulled-back new and old heights is the vertical displacement. Subtract the
+just-estimated reference change and compose with $w^{-1}$ to obtain the required norm. The edge
+and vertex bounds follow by restriction. For independence of the extension choices harmonically
+continue the projected edge displacements by N3, which depends only on the reference domain. The
+resulting $w$ maps the polygon onto the new disk by the lower Lipschitz estimate and Jordan
+separation. Apply the estimate to both extensions and subtract. N5 supplies the converse
+homeomorphism.
+
+For $|a|\le r_0/8$ the translated graph of $E-a$ is $u_{f,a}(z)=u_f(z+a_P)-a_n$. Define
+$C_{\mathrm{tr,0}}$ as one plus the supremum over faces, $|h|\le r_0/8$ (maximum over tips) and
+$0<|a|\le r_0/8$ of
+\[
+ |a|^{-1}\|U_{f,h}(\cdot+a_P)-a_n-U_{f,h-a}\|_{1,\alpha}
+\]
+on the base plane. This is finite. The two tip arguments agree exactly on $B_{2r_0}(p)$, leaving
+only $-a_n$. On the overlapping regular region the mean value theorem through order two applies
+with uniform third derivatives, including derivatives of the cutoffs. A finite cover and sup
+bounds for separated points give the global estimate. Thus the translated proximity is at most
+$\delta+C_{\mathrm{tr,0}}|a|$.
+
+\subsection{N2. Synchronized annuli on the curved \texorpdfstring{$K_4$}{K4} link}
+
+\begin{proposition}[Annular estimator on the curved tetrahedral link]\label{prop:annular_k4}
+There are synchronized coordinates on the six sectors through radius $2r_0$ and a linear
+estimator $V_v[\varphi](r)$, $0<r\le r_0$, reproducing translations exactly. Its Gram matrix has
+least eigenvalue greater than $\PubConstLambdaMinKFourLo$. For $\varphi=\Psi\cdot\nu$ with
+$\Psi$ continuous and facewise $C^{1,\alpha}$,
+\[
+ |\partial_r^j(V_v[\varphi]-\Psi(v^*))|\le C r^{1+\alpha-j}\max_f\|\Psi\|_{1,\alpha;f},\qquad 0\le j\le2.
+\]
+For $\varphi\in\Hcoup$ the associated radial field $W$ satisfies $\|W\|_{H^1}\le C_W\|\varphi\|_{H^1}$.
+\end{proposition}
+\begin{proof}
+For each tip $v^*$ and physical radius $s$ let the six face sections be written in the
+corresponding tangent-sector frames. Write $u_\theta$ for a unit tangent-plane ray, $n_0$ for
+the limiting normal and $\lambda$ for latitude. We first establish the uniform bounds used to
+define coordinates. In the numerical estimates here $r_A$ is the material radius.
+
+\emph{Quantitative angular guard.} Up to spatial distance $2r_0$ from a true tip the
+corresponding center planar radius is below $10^{-4}$ by the lower Lipschitz bound. For the
+center on a projected arm integrate $.13 d_0^{-.36}$ using the tangent-to-radius bound and
+$ds/dr_{\mathrm{planar}}\le1.05$. Over a circular section of angle at most 2 and then down the
+incident arm the gradient variation is at most
+\[
+ .23(2+1.05/.64)(10^{-4})^{.64}<.0024 .
+\]
+The six projected center cap openings are each below $113^\circ$ by direct interval comparison.
+The projected-to-spatial speed ratio exceeds $.98$ and the tangent makes at most $.12$ radians
+with the secant, giving $ds/dr_{\mathrm{planar}}\le1/(.98\cos(.12))<1.05$. Each arm's radial
+direction changes from the endpoint tangent by at most $.13(1.05)(10^{-4})^{.64}/.64<.0006$.
+Lift the planar tangent via $(t,Dh\cdot t)$ and normalize. Before normalization its variation
+costs at most $1.02(.0006)+.0024$, and normalization costs at most a factor two. Include both
+endpoint and point perturbations $4r_A$ for tangents and $6r_A$ for normals. The resulting
+uniform bounds relative to the \emph{actual} limiting directions are .007 and .005 respectively.
+$F_3$ uses its constant normal and the same spatial edges. This computes first-jet oscillations
+throughout the required ball, independently of a numerical endpoint curvature constant for the
+solution.
+
+In axes of a true tangent sector write the radial direction
+$e=\cos\lambda\,u_\theta+\sin\lambda\, n_0$, with $u_\theta$ in the tangent plane. One has
+$|\sin\lambda|\le .02$ by integrating the normal deviation on paths of length $\le4s$ to the tip
+for spatial radius $s$. Such paths exist by the projected quasiconvexity and slope bounds. For
+the oscillation estimate on the path one may use the whole center cap up to $10^{-4}$, since the
+path from a point of radius $2r_0$ to the tip has length below $8r_0$ and
+$8r_0/(1-5.75r_A)<10^{-4}$. $F_3$ has $\lambda=0$. Tangent oscillation along each edge places its
+normalized secant within .014 of the corresponding ray, giving endpoint polar angle error below
+.02. The sphere is transverse to the sheet and sides. On the spherical section $\nu\cdot
+e_\lambda$ is positive, where $e_\lambda=\partial_\lambda e$. Indeed $|e_\lambda-n_0|\le .021$
+and $|\nu-n_0|\le.005$. Thus angular projection has no critical point. The single arc identified
+above cannot acquire a full extra turn, by continuous continuation from the cone with its
+endpoints restricted to those angular neighborhoods. In $(s,\theta)$ the area factor divided by
+$s$ is
+\[
+ \frac{\cos\lambda}{|\nu\cdot e_\lambda|}\in[1-.002,1+.002].
+\]
+This follows by taking the $e_\lambda$ component of the cross product. The normal projector
+perturbation in operator norm is at most .005.
+
+In particular a section has the form $v^*+s e(s,\theta)$ on a single interval
+$[\theta_-(s),\theta_+(s)]$. Use $\theta=\theta_-(s)+(\theta_+(s)-\theta_-(s))\vartheta/l$,
+$0\le\vartheta\le l$. This synchronizes endpoint radii on all incident sheets. The shell map
+after division by the scale has derivative $I+O(r^\beta)$ in tangent coordinates by R4, and
+Jacobian $1+O(r^\beta)$. For the unrescaled polar angle the additional graph and coarea factors
+are $1+O(r^{2\beta})$ since height divided by radius and slopes are $O(r^\beta)$. One may
+instead use the weaker $O(r^\beta)$ throughout. Curved evaluation of a flat piecewise-linear
+field means its synchronized pullback, or its linear expression on tangent projections with
+$O(r^{1+\beta})$ discrepancy.
+
+Choose a nonnegative $\eta\in C_c^\infty((1/2,1))$ with $\int t\eta(t)\,dt=1$. Define
+$k(t)=2\eta(t)-\eta(t/2)/4$ and $K_r(s)=r^{-2}k(s/r)$. For $0<r\le r_0$ put
+$A_r=\{r/2<|x-v^*|<2r\}\cap\Sigma^*$ and define, using the actual normal on each face,
+\[
+ R_r[\varphi]=\int_{A_r}K_r(s)\varphi\nu\,d\Hm^2,\quad
+ G_v(r)=\int_{A_r}K_r(s)\nu\otimes\nu\,d\Hm^2,\quad
+ V_v[\varphi](r)=G_v(r)^{-1}R_r[\varphi].
+\]
+Fix $0\le\chi_0\le1$ smooth, one on $[0,1/2]$, supported in $[0,1)$. For a tuple $V$ write
+$W[V](x)=\sum_v\chi_0(s_v/r_0)V_v(s_v)$ with $s_v=|x-v^*|$ in the isolated ball and zero
+summands outside. At the center use the limit when it exists.
+
+The moments of $k$ against $t,t^2$ are $2-2^2/4=1$ and $2-2^3/4=0$. Its absolute first moment is
+$2+2^2/4=3$ by disjoint supports. Six flat normal projectors sum to $2I$ by tetrahedral isotropy
+and trace, hence $G_0=2lI$ for the flat construction. Comparing each angular integral to its
+flat value costs at most $.04+.002(1.96)+.005(1.002)(1.96)$ since $l+.04<1.96$. Taking the
+operator norm after integrating gives
+\[
+ \lambda_{\min}(G_v(r'))\ge 2l-18\big(.04+.002(1.96)+.005(1.002)(1.96)\big)>\PubConstLambdaMinKFourLo>1
+ \quad(0<r'\le r_0).
+\]
+
+\emph{Two mapping estimates.} For a continuous vector field $\Psi$ on the skeleton, piecewise
+$C^{1,\alpha}$, let $\varphi=\Psi\cdot\nu$ and $h_v=\Psi(v^*)$. Then for $0\le j\le2$
+\[
+ |\partial_r^j(V_v[\varphi]-h_v)|\le C r^{q-j}\max_f\|\Psi\|_{1,\alpha;f}.
+\]
+Write $\tilde\eta=k$, $G=G_v(r)$ and $R=R_r$ locally. For a constant $h$, $R[h\cdot\nu]=Gh$
+identically, also after all radial derivatives. For a linear sector term only its flat radial
+integral vanishes, independently on each sector. For $k=0,1,2$ differentiate
+$r^{-2}\tilde\eta(s/r)$ at fixed $s$. These kernels have size $O(r^{-2-k})$ and still integrate
+to zero against $s^2ds$. For $k=2$ the numerator is $6\tilde\eta+6t\tilde\eta'+t^2\tilde\eta''$.
+The angular limits, normal and area errors cost $O(r^{1+\beta-k})$ on a degree-one field. The
+Taylor error after subtraction of $\Psi(v^*)$ and the sectorwise differential applied to the
+tangent projection costs $O(r^{1+\alpha-k})$. Similarly $|(G-G_0)^{(k)}|\le C r^{\beta-k}$.
+Differentiating $G(V-h)=R[(\Psi-h)\cdot\nu]$ proves all three weighted estimates. Radial
+differentiation in space and the two-scale comparison give a vanishing gradient at the center.
+No vertex $C^2$ assumption or relation among the four ray velocities appears.
+
+In particular $G^{-1}$ and its first two derivatives are bounded by $Cr^{-j}$ in order $j$. If
+$|\varphi(x)|\le B s_v^q$ on every $2r_0$ ball, the same conclusion with $h=0$ and right side
+$CB r^{q-j}$ follows by integrating the differentiated kernels, without derivatives of
+$\varphi$.
+
+For general coupled $H^1$ data consider the flat annulus of radii $1/2,2$. A constant on each
+sector gives antisymmetric values on the ordered pairs of four chambers. The signed sums require
+zero circulation on every triangle, hence these values are differences of four potentials (fix
+one potential to zero and use the triangles through that label). They are exactly $c\cdot n^0$
+for a common vector $c$ and the flat face normals $n^0$. Indeed the normals are the differences
+of the four vectors $-\sqrt{3/8}\,t_i$ indexed by opposite chambers, which are affinely
+independent. On the fixed connected link annulus, a normalized sequence orthogonal in the sense
+of zero flat moment with gradient tending to zero has an $L^2$ limit by Rellich. Weak trace
+convergence preserves the constraints, so it is a constant tuple killed by an operator
+reproducing that tuple, a contradiction. Apply this Poincar\'e inequality after subtracting the
+flat translation moment of the synchronized pullback. For the pulled-back datum $f$, the
+difference between the flat and curved recovered vectors is at most $Cr^\beta\|f\|_2$, since
+both moment kernels (including normal and Jacobian) and the two Gram matrices differ by
+$O(r^\beta)$ on the unit annulus, with uniformly bounded inverses. Replacing the constant normal
+by the varying normal costs the same. Rescale the $L^2$ norm by $r$ and the gradient norm by
+one. With $A_r$ the shell,
+\[
+ \|\varphi-V(r)\cdot\nu\|_{2,A_r}
+ \le C(r\|\nabla\varphi\|_{2,A_r}+r^\beta\|\varphi\|_{2,A_r}).
+\]
+Freezing $V(r)$ in the derivative of $R$ gives $V'=G^{-1}R'[\varphi-V(r)\cdot\nu]$. Hence
+$|V|\lesssim r^{-1}\|\varphi\|_2$ and $|V'|\lesssim
+r^{-1}\|\nabla\varphi\|_2+r^{\beta-2}\|\varphi\|_2$ on the shell. Integration with $r\,dr$ uses
+overlap $\log 4$ and $\|\varphi\|_{2,A_r}^2\lesssim r^{4/3}\|\varphi\|_{H^1}^2$ from $L^6$. The
+remaining exponent $2\beta-5/3>-1$ suffices. Coarea and the fixed cutoff yield the $H^1$ bound
+for $W$ including its cutoff derivative. For nonsmooth data extend across the tip by the zero
+$H^1$ capacity of a point in two dimensions, or truncate componentwise and use logarithmic
+cutoffs.
+\end{proof}
+
+\subsection{N3. Harmonic extension at corners}
+
+\begin{lemma}[Harmonic extension at a corner]\label{lem:harmonic_corner}
+Let $\Vcal_f$ denote the projected corners. Choose a common $\rho_0\le r_0/4$ so the enlarged
+sectors in the following proof contain the corresponding portions through $\rho_0$ and the disks
+are disjoint. For each reference disk let $H_f$ be harmonic extension, componentwise for
+vectors.
+\begin{enumerate}[leftmargin=*]
+
+\item For continuous boundary data $g$ of piecewise $C^{1,\alpha}$ norm at most $M$ in side
+arclength, $\|H_fg\|_{1,\alpha}\le C_{\mathrm{Sch}}M$.
+\item For continuous data alone, if $|g(z)|\le M_0\min(\rho_0^q,\dist(z,\Vcal_f)^q)$ on the
+\emph{whole boundary}, then $|H_fg(y)|\le C_{\mathrm{bar}}M_0\min(\rho_0^q,\dist(y,\Vcal_f)^q)$
+on the closed disk.
+\item For arbitrary $H^{1/2}$ boundary data the unique weak solution satisfies
+$\|H_fg\|_{H^1}\le C_H\|g\|_{H^{1/2}}$. No continuity is presumed.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof} The whole-boundary hypothesis in assertion 2 controls the circular cut. At each
+boundary point a positive exterior cone gives regularity for the Perron problem. The global
+trace right inverse on bounded Lipschitz domains, energy minimization and Poincar\'e with
+boundary trace give assertion 3, including the full cross terms. For piecewise smooth H\"older
+data continuity at the corners makes the trace globally Lipschitz by transversality. The weak
+and Perron solutions agree by approximating the data by smooth restrictions in both the trace
+norm and the uniform norm (extend Lipschitzly and mollify, use uniform Lipschitz domination in
+the double integral). For smooth restrictions solve with continuous boundary values by the
+exterior cone barriers and weak comparison. This avoids presupposing finite energy on an
+arbitrary artificial half-disk.
+
+At a projected corner of opening $\omega$ use polar coordinates $(r,\theta)$ with limiting sides
+at $0,\omega$. In assertion 1 subtract the harmonic affine function $L$ interpolating the value
+and the two incoming derivatives. Its gradient has norm at most $2M/|\sin\omega|$. Tangential
+cancellation gives $|g-L|\le CM r^q$ on the sides, and on the circular cut the global maximum
+and the affine bound cost $CM\rho_0^{-q}r^q$. For the continuous-only conclusion take $L=0$ and
+use the stipulated global maximum $M_0\rho_0^q$. With $\eta=\pi-q\omega$,
+$\gamma=q+\eta/(3\omega)$, the enlarged angle $[-\eta/(6\gamma),\omega+\eta/(6\gamma)]$ contains
+the sides for small fixed $\rho_0$. There
+\[
+ B=r^q\cos(\gamma(\theta-\omega/2))\ge r^q\sin(\eta/6),\qquad
+ \Delta B=(q^2-\gamma^2)B/r^2<0 .
+\]
+Compare every signed scalar projection. Use the nearest corner and the global maximum elsewhere.
+This proves the continuous-only assertion and the order-$q$ remainder in the first assertion.
+
+On shells rescale the remainder by $r^{-q}$. The trace has bounded $C^{1,\alpha}$ norm there,
+since its derivative vanishes at the corner with bound $CMr^\alpha$ before scaling. Local
+flattenings after recentering and rotating give uniformly elliptic divergence coefficients in
+$C^{0,\alpha}$. Extend the trace locally constant in the flattened normal direction and subtract
+it. The local Dirichlet estimate of Gilbarg--Trudinger~\cite[Theorem
+8.33]{gilbarg_trudinger2001}, with this H\"older flux and the sup estimate on a larger shell
+gives a uniform $C^{1,\alpha}$ bound on smaller shells, away from artificial circular cuts.
+Adjacent shells overlap. For separated radii the scaled-back bound $|D(H_fg-L)|\lesssim
+Mr^\alpha$ suffices. This checks both uses of the lemma without any second derivative of a
+competitor.
+\end{proof}
+
+\subsection{N4. Gauge slice and slave estimate}
+
+\begin{theorem}[Gauge slice]\label{thm:gauge_slice} For sufficiently small proximity $d_1$ the
+image determines a unique solution in the ball below, with
+\[
+ \max_f\|\Psi\|_{1,\alpha;f}\le C_{\mathrm{slice}}d_1,\qquad
+ \|\Psi\|_{H^1(\Sigma^*)}\le C_{\mathrm{slave}}(\alpha)\|\Psi\cdot\nu\|_{H^1(\Sigma^*)}.
+\]
+Its vertex and edge restrictions agree on all incident faces. The first estimate uses only the
+geometric class, and the second requires no volume correction. The centered radial unknown
+depends Lipschitz continuously on translation in the common ball.
+\end{theorem}
+\begin{proof}
+
+\smallskip\noindent\textit{Definition of the map.}\enspace
+Take $E\in\mathcal S_\alpha(\Sigma^*,\delta)$ and allow $|a|\le\rho\le r_0/8$. Use the common
+proximity $d_1=\delta+C_{\mathrm{tr,0}}\rho$ for all $E-a$. The case $a=0$ alone permits
+$d_1=\delta$. Write $h_v(a)=v-a-v^*$ and $\gamma_{e,a}=\gamma_e-a$, and use $u_{f,a}$ from N1.
+Define
+\[
+ \begin{split}
+ X_{\mathrm{gauge}}&=\{U\in\prod_{v^*} C^2((0,r_0];\R^3):\|U\|_X<\infty\},\\
+ \|U\|_X&=\max_{v^*}\sup_{0<r\le r_0}
+ (r^{-q}|U_v(r)|+r^{-\alpha}|U'_v(r)|+r^{1-\alpha}|U''_v(r)|),\\
+ B_{\mathrm{gauge}}(a,d_1)&=h(a)+\{U\in X_{\mathrm{gauge}}:\|U\|_X\le R(d_1)\},
+ \qquad R(d_1)=2C_{\mathrm{init}}d_1.
+ \end{split}
+\]
+The metric is $\|V_1-V_2\|_X$. Cauchy sequences converge in $C^2$ on every compact subinterval,
+and passage to the limit in the uniform weighted Cauchy bound gives completeness. Constants will
+be fixed using arbitrary trial radii $R$ with $\epsilon=d_1+R$ small, before specializing $R$.
+Use the following four steps.
+\begin{enumerate}[leftmargin=*]
+
+\item Extend $V=h(a)+U$ by $W=W[V]$ of N2 on the torus, with $W(v^*)=h_v(a)$. Put
+$\Psi(v^*)=h_v(a)$. Then $\|W\|_{1,\alpha}\le C_{\mathrm{emb}}\epsilon$. Indeed the gradient of
+its variable part near a center is bounded by $Rr^\alpha$, and its Hessian by $2Rr^{\alpha-1}$
+in operator norm and $(1+\sqrt2)Rr^{\alpha-1}$ in Frobenius norm. The radial part is
+$U''\otimes e_r\otimes e_r$ and the transverse part is $(U'/r)\otimes(I-e_r\otimes e_r)$, where
+the projection has rank two. Integrate on comparable shells and compare through zero at
+separated scales. The cutoff terms on the fixed outer shell are bounded by $C(r_0)\epsilon$.
+\item On each edge take the fixed unit chord $u_e=(v_+^*-v_-^*)/|v_+^*-v_-^*|$. In its lift define
+\[
+ \begin{gathered}
+ \sigma_e(t)=\gamma_{e,a}(t)\cdot u_e,\qquad
+ \tau_e(s)=\sigma_e^{-1}((\gamma_e^*(s)+W(\gamma_e^*(s)))\cdot u_e),
+ \\
+ \Psi_e(\gamma_e^*(s))=\gamma_{e,a}(\tau_e(s))-\gamma_e^*(s).
+ \end{gathered}
+\]
+\item On each face use the common projected boundary values to set
+\[
+ \begin{gathered}
+ b_f=H_f[(\Psi_e\circ x_f^*)_P] ,\quad w_f(y)=y+b_f(y),\\
+ \Psi[V,a](x_f^*(y))=b_f(y)+(u_{f,a}(w_f(y))-u_f^*(y))n_f.
+ \end{gathered}
+\]
+The bracket denotes the data assembled over every side. The lifted normal difference, in the
+oriented frame, is
+\[
+ \varphi_f[V,a]=J_0^{-1}\{u_{f,a}(w_f(y))-u_f^*(y)-Du_f^*(y)\cdot b_f(y)\}.
+\]
+Thus it is the component of the actual vector displacement in the old unit normal direction.
+\item Form $\mathcal T_a(V)_v(r)=G_v(r)^{-1}R_r[\varphi[V,a]]$ on each tip annulus. The vertex
+moment equations are $G_v(r)V_v(r)=R_r[\varphi[V,a]]$ for every $0<r\le r_0$. The chord
+equations enforce $(\Psi-W)\cdot u_e=0$, and the harmonic equations fix the remaining in-plane
+motion.
+\end{enumerate}
+
+\smallskip\noindent\textit{Forward estimate for arbitrary small trials.}\enspace
+In the following bounds each auxiliary constant can be taken as one plus the supremum of the
+stated output/input ratios over nonzero inputs in its specified range. For linear maps use the
+operator norm enlarged to at least one. We establish uniform bounds on a fixed preliminary range
+before defining the ball.
+
+Suppress $a,e$ and write $\gamma=\gamma^*+\eta$, $\sigma=\gamma\cdot u_e$, and
+$\sigma(\tau(s))=(\gamma^*(s)+W(s))\cdot u_e$ with $W$ restricted to the edge. Both derivatives
+exceed $.8$ once $(1+C_{\mathrm{emb}})\epsilon<\PubConstCEdgeLo-.8$. The speed of
+$\gamma\circ\sigma^{-1}$ is at most $(1+d_1)/.8\le2$. Endpoints match, hence $|\tau-s|\le
+C\epsilon\min(s,L-s)$ by integrating the mismatch from either end. Then
+\[
+ \tau'-1=
+ \frac{(\gamma^{*\,\prime}(s)-\gamma^{*\,\prime}(\tau)+W'-\eta'(\tau))\cdot u_e
+ }{\sigma'(\tau)} .
+\]
+R4 first gives sup norm $O(\epsilon)$ for this expression. Apply N1 in one dimension to the
+first difference using only that sup bound on $(\tau-s)'$. The integral containing
+$\gamma^{*\,\prime\prime}$ has shell Lipschitz bound $C\epsilon r^{\beta-1}$ by the third
+derivative estimate. The denominator has a uniformly H\"older inverse since $\tau$ is Lipschitz.
+Thus $\|\tau'-1\|_{0,\alpha}\le C\epsilon$, giving the required edge estimate at both ends. This
+argument would fail with just a H\"older translation modulus for the tangent.
+
+In detail the first numerator term is bounded by $C\epsilon r^\beta$ at distance $r=\min(s,L-s)$
+from the ends, by integrating the second derivative on the short segment. That segment lies at
+distance at least $r/2$ from the ends for small $\epsilon$. The resulting sup bound on $\tau'-1$
+permits the shell argument just given. The identity
+$\Psi_e=\gamma^*(\tau)-\gamma^*(s)+\eta(\tau)$ gives a $C^{1,\alpha}$ norm at most
+$C_E\epsilon$, also in each reference projected side coordinate after enlarging $C_E$ by the
+fixed chart factors.
+
+Put $C_P=C_{\mathrm{Sch}} C_E$ for this paragraph. Then $\|b_f\|_{1,\alpha}\le C_P\epsilon$. Fix
+a common reference path constant $C_\Omega\ge1$ and impose $C_\Omega C_P\epsilon\le1/4$. This
+makes $w_f$ globally lower Lipschitz with factor $3/4$, locally orientation preserving with
+determinant at least $9/16$, and at most $5/4$ Lipschitz. Its boundary homeomorphism follows
+from the strictly increasing chord matches. Jordan separation and invariance of domain give
+exactly the bounded disk as image of the interior, with a uniformly $C^{1,\alpha}$ inverse. The
+lifts reproduce the full edge displacement since the new boundary points are on the target
+graph. Thus the maps give a homeomorphism of the labelled skeleton by matching all common
+boundary values and by the incidence assumption.
+
+In the height increment split off $(u_{f,a}-U_{f,h(a)})\circ w_f$, bounded by
+$C_{\mathrm{comp}}d_1$ by the chain rule and the preceding uniform bounds. The rest is bounded
+by $C_{\mathrm{shift}}C_P\epsilon$ by N1. With
+$C_*=1+C_P+C_{\mathrm{comp}}+C_{\mathrm{shift}}C_P$
+we have $\max_f\|\Psi[V,a]\|_{1,\alpha;f}\le C_*\epsilon$. Here $C_{\mathrm{shift}}$ is the
+uniform N1 composition bound, and $C_{\mathrm{comp}}$ is for pullback by maps with the preceding
+bounds. Decrease the preliminary range as necessary for N1. None of these constants uses the
+annular update. With $C_{\mathrm{mom}}$ bounding the first N2 estimate in the summed weighted
+norm, set
+\[
+ C_{\mathrm{init}}=1+C_{\mathrm{mom}}C_*,\qquad
+ \|\mathcal T_a(h(a))-h(a)\|_X\le C_{\mathrm{init}}d_1.
+\]
+This uses the forward estimate at $R=0$. N2 also shows the update belongs to the affine space
+for each trial.
+
+\smallskip\noindent\textit{Difference estimate and fixed point.}\enspace
+For two trials at the same $a$ write $m=\|V_1-V_2\|_X$. Their edge difference vanishes off the
+cutoff balls and has norm at most $2m s^q$ inside, $s=|x-v^*|$, by the chord inverse. Let
+$C_s\ge1$ bound the ratio of spatial to projected corner distance there, finite by the graph
+path bound. Every such projected point has this corner as its nearest corner by separation.
+Hence the entire projected boundary difference satisfies assertion 2 of N3 with
+\[
+ M_0=C m\max(1,(r_0/\rho_0)^{1+\alpha}),\qquad C=2C_s^q .
+\]
+In particular $|w_1(y)-w_2(y)|\le C_D m r^q$ for $r=|y-p|\le2r_0$, where
+$C_D=C_{\mathrm{bar}}C\max(1,(r_0/\rho_0)^q)$. The assertion for $r>\rho_0$ uses the global
+maximum.
+
+Join $w_1(y)$ and $w_2(y)$ inside the target closure by transporting a reference path under
+$w_1$. Its length is at most $2C_\Omega|\Delta w|$ by the two Lipschitz bounds. Since
+$w_1(p)=p+h_{v,P}(a)$, each path point $z$ satisfies
+\[
+ |z-h_{v,P}(a)-y|\le C_\Omega C_P\epsilon r+2C_\Omega C_D m r^q
+ \le C_L\epsilon r,\quad C_L=C_\Omega(C_P+4C_D(2r_0)^\alpha).
+\]
+Fix the preliminary range further so $C_L\epsilon\le1/8$ and $d_1\le r_0/8$. Thus the path lies
+in the $5r_0/2$ plateau and its recentered points stay on comparable shells. By the Hessian
+estimate in N1,
+\[
+ \begin{split}
+ |Du_{f,a}(z)-Du_f^*(y)|&\le d_1+C_U C_L\epsilon r^\beta,\\
+ J_0\Delta\varphi_f&=\int_{w_2(y)}^{w_1(y)}(Du_{f,a}(z)-Du_f^*(y))\cdot dz .
+ \end{split}
+\]
+Here $C_U$ bounds the rescaled Hessian on the segment to each recentered point. Therefore on
+each required $2r_0$ spatial ball, $|\Delta\varphi|\le C_\Delta\epsilon m s^q$ with
+$C_\Delta=2C_\Omega C_D(1+C_U C_L(2r_0)^\beta)$. With $C_K$ the second N2 weighted bound for
+size-only data, let $C_{\mathrm{lip}}=C_K C_\Delta$. This gives
+\[
+ \|\mathcal T_a(V_1)-\mathcal T_a(V_2)\|_X\le C_{\mathrm{lip}}(d_1+R)m .
+\]
+Only the kernels and inverse Gram are differentiated in this inequality.
+
+Let $\epsilon_F>0$ be any common upper cutoff satisfying all the strict preliminary requirements
+even at its endpoint. Choose
+\[
+ \delta_1=\frac{\min(\epsilon_F,1/(4C_{\mathrm{lip}}))}{1+2C_{\mathrm{init}}},\qquad
+ R=R(d_1)=2C_{\mathrm{init}}d_1,\qquad C_{\mathrm{slice}}=C_*(1+2C_{\mathrm{init}}).
+\]
+For $d_1\le\delta_1$ the factor is $\le1/4<1/2$, and
+$\|\mathcal T_a(V)-h(a)\|_X\le R/2+R/4=3R/4$.
+Banach's theorem proves existence and uniqueness within the displayed closed ball and the slice
+bound. Only the inverse chord graph and the face image enter, so reparametrization has no
+effect. For the reference image the zero trial solves every equation.
+
+\smallskip\noindent\textit{Translation continuity.}\enspace
+Identify the affine balls by subtracting $h(a)$. For $a_j,a$ in the common closed parameter
+ball, the centered fixed points are Lipschitz in $X$. Hold $U$ fixed and compare the two trials
+$h(a_j)+U$ and $h(a)+U$. On every edge inside the $r_0/2$ plateau, the lifted points \emph{after
+adding back the translation} are identical, since $W[h(a)+U]+a$ there is independent of $a$.
+Everywhere their difference is $O(|a_j-a|)$ by the chord inverse, also at the endpoints. The
+difference of $w_j+(a_j)_P$ and $w+a_P$ is harmonic with these projected boundary differences.
+They vanish near all corners, so N3 gives a bound $C|a_j-a|r^q$ near every projected tip and the
+maximum principle gives the unweighted bound elsewhere. The original graph is Lipschitz in chord
+distance by the transported path estimate. Thus
+$|\varphi_j-\varphi+(a_j-a)\cdot\nu|\le C|a_j-a|s^q$
+on the moment supports. Exact reproduction of translations and the second N2 estimate give a
+Lipschitz bound uniform in the trial for the map $a\mapsto\mathcal T_a(h(a)+U)-h(a)$ in $X$.
+Indeed, writing $U(a)$ for the centered fixed point and using contraction gives
+\[
+ \|U(a_j)-U(a)\|_X\le\tfrac14\|U(a_j)-U(a)\|_X+C|a_j-a|,
+\]
+so the Lipschitz constant increases by at most $(1-1/4)^{-1}$. The edge, harmonic and graph formulas then give continuity
+of the lift in the uniform norm. If the proximity bound is decreased the smaller solution
+belongs to the larger ball and is the same by uniqueness.
+
+\smallskip\noindent\textit{Slave estimate including the cross-side trace.}\enspace
+For the slave estimate $\varphi=\Psi\cdot\nu$ is coupled by common traces and angle balance. It
+belongs to $H^1$ by R4. By N2, $W$ is controlled by $\|\varphi\|_{H^1}$. So is
+$z=(\Psi-W)\cdot\nu=\varphi-W\cdot\nu$ by $A\in L^3$ and $H^1\hookrightarrow L^6$. Let $\tau$
+denote the unit edge tangent in chord orientation. The matrix with rows $\nu_1,\nu_2,u_e$ has
+determinant in absolute value $\sqrt3\,(\tau\cdot u_e)/2$ before inversion, hence exceeds
+$\PubConstCDetLo$. Its inverse recovers the edge residual displacement from $(z_1,z_2,0)$ and is
+a bounded $H^{1/2}$ multiplier. Indeed by R4 and the determinant bound the inverse is
+$C^{0,\beta}$. Expanding a product difference in the trace seminorm contributes at most a
+constant times the original seminorm squared plus the squared $L^2$ norm times $\int_0^1
+t^{2\beta-2}dt<\infty$.
+
+Cross-side kernels are bounded by $C/(s+t)^2$ near a tip by transversality, with spatial radial
+variables on both sides. To bound the cross terms split the product difference and integrate
+$1/(s+t)^2$ first in the opposite parameter. This leaves Hardy integrals with weight $1/s$. For
+$\rho/2<s<\rho$ inside the plateau freeze $V_\rho=V(\rho)$. Split
+$z=(\varphi-V_\rho\cdot\nu)+(V_\rho-V(s))\cdot\nu$. Apply the side trace inequality scaled from
+the unit shell to the first summand. For the second,
+$|V_\rho-V(s)|^2\le(\log2)\int_{\rho/2}^\rho|V^\prime|^2r\,dr$. Hence
+\[
+ \int_{\rho/2}^\rho |z|^2\,ds/s\lesssim
+ \rho^{-2}\|\varphi-V_\rho\cdot\nu\|_{2,A_\rho}^2+
+ \|\nabla\varphi\|_{2,A_\rho}^2+
+ |V_\rho|^2\|A\|_{2,A_\rho}^2+
+ \int_{\rho/2}^\rho |V'|^2 r\,dr .
+\]
+Sum over $\rho=2^{-j}r_0$ for $j\ge2$. The first term uses N2, and
+$\|A\|_{2,A_\rho}^2\lesssim\rho^{2\beta}$. The zeroth-order errors are bounded by
+$C\rho^{2\beta-2/3}\|\varphi\|_{H^1}^2$, summable. Sum the gradient and radial terms by bounded
+overlap and N2. Away from the tips ordinary traces suffice. This controls the full boundary norm
+including $W$. N3 now bounds $\Psi_P$ in $H^1$. Differentiate
+$\Psi_n=J_0\varphi+Du^*\cdot\Psi_P$ and use $D^2u^*\in L^4$ and $H^1\hookrightarrow L^4$.
+Summing finitely many face norms proves the stated $C_{\mathrm{slave}}(\alpha)$ estimate.
+
+More explicitly let $C_W$ bound $W$ in N2, $C_z$ bound the product map
+$(\varphi,W)\mapsto\varphi-W\cdot\nu$ in $H^1$ with sum norm, and $C_{\partial}$ bound the
+assembled projected residual boundary norm by $\|z\|_{H^1}+\|\varphi\|_{H^1}$. The latter bound
+follows from the just-proved inverse matrix and Hardy estimates, since
+$\int_0^{r_0}(s+t)^{-2}\,dt\le1/s$. Let $C_T$ bound projected traces of $W$, and include chart
+conversions in these constants. Write $C_B=C_H[C_T C_W+C_{\partial}(1+C_z(1+C_W))]$. Then
+$\|\Psi_P\|_{H^1}\le C_B\|\varphi\|_{H^1}$. Let $C_N$ bound $(\varphi,b)\mapsto
+J_0\varphi+Du_f^*\cdot b$ from the sum of the two $H^1$ norms to $H^1$, finite by the $L^4$
+estimate above. We may take
+\[
+ C_{\mathrm{slave}}(\alpha)=\sqrt{\PubConstNumFaces}\,(1+C_B)(1+C_N).
+\]
+This choice controls the sum of the $\PubConstNumFaces$ individual norms. All constants here
+depend only on the reference, the exponent, the fixed kernel, charts and cutoffs.
+\end{proof}
+
+\subsection{N5. Centering, approximation and second order expansion}
+
+\begin{proposition}[Centering and second-order expansion]\label{prop:centering_expansion}
+For all sufficiently small $\delta$, some $|a_*|\le C_{\mathrm{cen}}\delta$ gives a gauge
+displacement of $E'=E-a_*$ with $\varphi=\Psi\cdot\nu\perp_{L^2}\Toneu$. It extends to a
+periodic ambient isotopy and satisfies
+\[
+ |\Lcal(E')-\Lcal(\Ecal^*)-\tfrac12Q(\varphi,\varphi)|
+ \le C_{\mathrm{rem}}\delta\|\Psi\|_{H^1}^2 .
+\]
+\end{proposition}
+\begin{proof}
+The matrix $\int_{\Sigma^*}\nu\otimes\nu$ commutes with every signed permutation by Goal A
+symmetry. Sign changes kill off-diagonal entries and permutations equate the diagonal entries.
+Its trace is $P_*$, so it equals $m_T I$, where $m_T=P_*/3$. Indeed, counting each interface
+once gives $P_*=4\Scell(\Ecal^*)$, so C2-B4 gives
+\[
+ \PubConstPStarLo\le P_*\le\PubConstPStarHi,\qquad
+ \PubConstMTLo<m_T<\PubConstMTHi .
+\]
+
+\smallskip\noindent\textit{Centering by degree.}\enspace
+Write $\Psi_a$ for the gauge of $E-a$ and $F(a)=\int_{\Sigma^*}(\Psi_a\cdot\nu)\nu$. N4 gives
+continuity on each common closed ball. Put $\xi=\Psi_a+a$. Then $|\xi_P|\le C_1(\delta+\rho)$
+where $C_1=1+C_{\mathrm{slice}}(1+C_{\mathrm{tr,0}})$. The identity
+$u_f^*(y)+\xi_n=u_f(y+\xi_P)$ gives, for $z=y+\xi_P$ and original shifts $h=h(0)$,
+\[
+ J_0(\Psi_a\cdot\nu+a\cdot\nu)
+ =(u_f-U_{f,h})(z)+(U_{f,h}-U_{f,0})(z)
+ +U_{f,0}(z)-U_{f,0}(y)-DU_{f,0}(y)\cdot\xi_P .
+\]
+The first term costs $\delta$. The second costs $C_2\delta$ with
+$C_2=\max_{f,p}\|DU_p\|_\infty$, by disjoint cutoffs. Bound the last three terms together by
+$C_3(\delta^{1+\beta}+\rho^{1+\beta})$, with
+$C_3=2^\beta C_1^{1+\beta}\max_f[DU_{f,0}]_\beta/(1+\beta)$.
+Set $C_4=1+C_2+C_3$ for $\delta\le1$. Integration componentwise yields
+\[
+ |F(a)+m_Ta|\le3\sqrt3\,m_T C_4(\delta+\rho^{1+\beta}).
+\]
+Put $C_{\mathrm{cen}}=12C_4+1$ and
+\[
+ \delta_2=\min\left(1,\frac{\delta_1}{1+C_{\mathrm{tr,0}}C_{\mathrm{cen}}},
+ \frac{r_0}{8C_{\mathrm{cen}}}, C_{\mathrm{cen}}^{-(1+\beta)/\beta}\right).
+\]
+For $0<\delta\le\delta_2$ take $\rho=C_{\mathrm{cen}}\delta$. Then $\rho^{1+\beta}\le\delta$ and
+on $|a|=\rho$ the error is at most $6\sqrt3\,m_T C_4\delta<m_T\rho$. The straight homotopy to
+$-m_T a$ avoids zero there. Degree $-1$ therefore gives a zero $a_*$ inside. This is precisely
+orthogonality to the three translation traces. No uniqueness of $a_*$ is needed.
+
+\emph{Order of choices.} Fix the geometry, $r_0=\PubConstTipRadiusRZero$, exponent and cutoff
+functions first, then the N3 corner radius $\rho_0$ and harmonic constants. Prove the N4
+estimates on arbitrary small trial balls and fix $C_{\mathrm{init}},C_{\mathrm{lip}}$ and
+$\delta_1$. Fix the radius \emph{function} $R(d_1)=2C_{\mathrm{init}}d_1$ and
+$C_{\mathrm{slice}}$ before the centering constants. Then fix the function
+$\rho(\delta)=C_{\mathrm{cen}}\delta$ and $\delta_2$. Take $\delta$ below this threshold and the
+further bounds in N6. Evaluate $\rho$, $d_1=\delta+C_{\mathrm{tr,0}}\rho$, then $R(d_1)$ once
+for the entire translation ball. This order does not require the fixed point to choose its own
+domain. The comparison scale $R$ and normalized comparison cutoff in
+Section~\ref{sec:l1_minimality} are independent of these gauge parameters.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.58\linewidth}@{}}
+\toprule
+Quantities fixed in order & Inputs already available\\
+\midrule
+$\rho_0,C_{\mathrm{Sch}},C_H,C_{\mathrm{bar}}$ & Geometry, $r_0$, exponent,
+Lemma~\ref{lem:harmonic_corner}\\
+$C_{\mathrm{mom}},C_K,C_W$ & Synchronized annuli and kernel of Proposition~\ref{prop:annular_k4}\\
+$C_E,C_P,C_*,C_{\mathrm{init}}$ & Extension and chord estimates, harmonic and moment bounds\\
+$C_D,C_L,C_\Delta,C_{\mathrm{lip}}$ & Path, corner and Hessian bounds on arbitrary small trials\\
+$\epsilon_F,\delta_1,R(\cdot),C_{\mathrm{slice}}$ & Preliminary inequalities and contraction bound\\
+$C_B,C_N,C_{\mathrm{slave}}$ & Trace, Hardy and product bounds of Theorem~\ref{thm:gauge_slice}\\
+$C_1,\ldots,C_4,C_{\mathrm{cen}},\rho(\cdot),\delta_2$ & Translation, slice and fixed reference estimates\\
+$\delta_0$ & Remainder, flux and coercivity estimates of N5--N6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallskip\noindent\textit{Ambient realization and approximation.}\enspace
+For the reverse bridge and moving chambers, the closed reference skeleton is locally
+quasiconvex. On a flat fan connect nearby points in a common sector by a segment and points on
+distinct sheets by a path through their intersection of length at most a fixed multiple of their
+distance (use transverse angles on the compact link, or project onto the common ray and clip at
+the tip). The synchronized tip charts of N2 give a bi-Lipschitz parametrization of the whole fan
+locally. Indeed their piecewise displacement has small derivative, hence small Lipschitz
+constant by the flat estimate. The same proof on a Y product uses smooth edge charts.
+Compactness treats separated pairs. It follows that $\Psi$ is Lipschitz on the skeleton with
+constant $O(d_1)$. Extend components by the metric McShane formula on the torus, clamping to
+their ranges. The lift of $I+t\Psi_{\mathrm{ext}}$ is bi-Lipschitz for $0\le t\le1$ by small
+Lipschitz constant and surjective by contraction. It is equivariant under periods. This maps
+even the labelled chambers correctly by continuity of their sides and the given incidence. It
+supplies the converse stratified homeomorphism and avoids any lift diameter issue.
+
+\emph{Approximation.} Let $L$ bound the Lipschitz norm just obtained. Freeze the common value in
+balls of radius $\varepsilon$ using a common cutoff out to $2\varepsilon$. The local sup error
+is $O(L\varepsilon)$ and the tangential derivative error $O(L)$ on area $O(\varepsilon^2)$ per
+tip. For fixed $\varepsilon$, take a finite cover by constant regions, short vertex-free edge
+tubes, open-face and exterior patches. In an edge normal frame take $e_i$ along the three inward
+rays and $e_i^\perp$ their common quarter turns. Write the three sheets as
+$s,u\mapsto\gamma(s)+u e_i+h_i(s,u)e_i^\perp$ with $h_i=u^2\tilde h_i$ by Taylor, extending
+smoothly across $u=0$ by R2. For $\ell_i=y\cdot e_i^\perp$, $-4\ell_{i+1}\ell_{i-1}/3$ vanishes
+on the other two lines and equals $u^2$ on line $i$. Thus the map in the normal frame is
+explicitly
+\[
+ (s,y)\mapsto \gamma(s)+y-\tfrac43\sum_i
+ \ell_{i+1}(y)\ell_{i-1}(y)\,\tilde h_i(s,y\cdot e_i)e_i^\perp .
+\]
+It has the required restrictions on $y=u e_i$ and invertible derivative on the axis. Shorten the
+tubes for injectivity. In these coordinates write $g_i(s,r)$ for the frozen field on ray $i$ and
+$g_0(s)$ for its common value. Extend as
+\[
+ g_0(s)+\sum_i b_i(\theta)(g_i(s,r)-g_0(s))
+\]
+with disjoint smooth angular cutoffs equal to one on open wedges. The polar $1/r$ is paid for by
+$|g_i-g_0|\le Cr$. This extension is Lipschitz and $C^1$ near each open sheet off the axis.
+Normal projection works on face patches. An ambient smooth partition preserves the exact trace
+of the frozen field. Periodic mollification at fixed $\varepsilon$ converges uniformly and
+tangential derivatives converge almost everywhere on the faces with a fixed integrable bound.
+Use dominated convergence and then a diagonal sequence. No uniform tube or derivative bound as
+$\varepsilon\downarrow0$ is required. The approximants preserve coupling by a common ambient
+value, without keeping each edge value fixed. Normal components converge in $H^1$ since the
+extra error is at most $\|A\|_2\|\Delta\Psi\|_\infty$. Thus continuity from Theorem~\ref{thm:goal_b} suffices even for the
+uncut $Q$.
+
+\smallskip\noindent\textit{Swept volumes and the area expansion.}\enspace
+\emph{Piola identity and swept volumes.} Orient $X_i=\partial_i x$ consistently and expand
+$N(t)=(X_1+t\Psi_1)\times(X_2+t\Psi_2)=N_0+tN_1+t^2N_2$ with subscripts on $\Psi$ denoting
+derivatives. The signed volume difference equals the integral over the swept chamber boundary of
+$\Psi\cdot N(t)$. For a smooth velocity $\psi$, the Piola identity gives $\partial_t\det
+DF_t=\divg((\operatorname{cof}DF_t)^\top\psi)$ for $F_t=I+t\psi$, whose boundary flux is
+precisely this integrand. For the Lipschitz isotopy apply Stokes to the pullback of the closed
+periodic volume form on $[0,1]\times C_b^*$ by the preceding isotopy, or approximate the
+Lipschitz map by smooth maps in the volume and use the current homotopy formula. Each oriented
+edge cylinder occurs exactly twice with opposite orientations for a chamber. Common traces give
+identical maps on it. Vertex lines have zero area. In particular if $N_0=X_1\times X_2$,
+$N_1=\Psi_1\times X_2+X_1\times\Psi_2$, $N_2=\Psi_1\times\Psi_2$, the exact integrated identity
+is
+\[
+ |E'_b|-|C_b^*|=\sum_f\sigma_{bf}\int_{\Omega_f}
+ \Psi\cdot(N_0+\tfrac12N_1+\tfrac13N_2)\,dy ,
+\]
+where $E'=E-a_*$ and the cross products are ordered to give $N_0=J_0\nu$. The identity applies
+without constraints on intermediate volumes. Equivalently it passes from smooth fields since
+$N_1$ converges in $L^2$, $N_2$ in $L^1$ and displacements uniformly.
+
+\emph{Area.} On a face from $b$ to $c$ subtract $p=p_{bc}$ times the volume flux with R1 signs.
+The first-order density is $\nu\cdot N_1-p\Psi\cdot N_0$, and the quadratic one is
+\[
+ \nu\cdot N_2+\frac{|(I-\nu\otimes\nu)N_1|^2}{2J_0}
+       -\tfrac12 p\Psi\cdot N_1 .
+\]
+Reduce the threshold so $|N_1|+|N_2|\le J_0/2$. The third derivative of the Euclidean norm is
+bounded on the relevant annulus. Since $N_1=O(|D\Psi|)$ and $N_2=O(|D\Psi|^2)$ the remaining
+area and pressure densities cost at most $C(\|D\Psi\|_\infty+\|\Psi\|_\infty)|D\Psi|^2$. No
+curvature enters. Allow dependence on $\alpha$ when converting to the proximity parameter
+through $C_{\mathrm{slice}}$. For a smooth approximant $\psi$, the flow differs from $I+t\psi$
+by $\tfrac12t^2D\psi\,\psi+o_{C^1}(t^2)$, so the difference of second derivatives is
+$\delta\Lcal[D\psi\,\psi]=0$ by Proposition~\ref{prop:lipschitz_stationarity}. Apply
+stationarity and Theorem~\ref{thm:uncut_second_var} to the first two integrated coefficients of
+the approximants and pass to the limit as above. The factor of $1/2$ multiplies the full $Q$.
+
+In particular for the centered field of sufficiently small initial proximity $\delta$ we obtain
+\[
+ \left|\Lcal(E')-\Lcal(\Ecal^*)-\tfrac12 Q(\varphi,\varphi)\right|
+ \le C_{\mathrm{rem}}\delta\|\Psi\|_{H^1}^2,\qquad \varphi=\Psi\cdot\nu .
+\]
+Here $C_{\mathrm{rem}}$ may be taken as the uniform integrated Taylor bound above times
+$C_{\mathrm{slice}}(1+C_{\mathrm{tr,0}}C_{\mathrm{cen}})$, including the fixed chart and
+pressure factors.
+\end{proof}
+
+\subsection{N6. Flux inverse and coercivity}
+
+\begin{proposition}[Interior flux right inverse, C2-B4]\label{prop:flux_right_inverse}
+The map $\Phi_{\mathrm{vol}}$ has a right inverse $\mathcal R$ on $\mathbf1^\perp\subset\R^8$
+with image in $\Hcoup\cap\Toneu^{\perp_{L^2}}$, supported away from the edges, with $\|\mathcal
+R\|_{2\to H^1}\le C_{\mathrm{right}}<\PubConstCRightUp$.
+\end{proposition}
+\begin{proof}
+
+For the graph metric $g=I+Du_f^*\otimes Du_f^*$, the slope estimates give $1\le J_0\le1.02$ and
+$J_0g^{-1}\preceq1.02I$. Use \emph{radius $R_d=\PubConstFluxRadius$ for both $F_1$ and $F_3$} on every
+selected face. Center at the common projected site feet from C2-G1. For $s$ the projected radius
+divided by $R_d$, put $b(s)=\exp[-1/(1-s^2)]$ for $s<1$, zero otherwise. On the pairs
+$(a,b)=(2,3),(4,5),(6,7)$ use the two $F_3$ faces with normals from chamber $a$ and identical
+positive scalar bumps. Opposite normals give zero translation moment. For each pair about site 0
+and the first pair about site 1 choose two inversion-related $F_1$ faces and identical outward
+bumps. The exact inversion transports area, radial coordinate and opposite normals. In the
+globally chosen scalar conventions multiply each restriction by its orientation sign. These
+seven fields are smooth and compactly supported away from seams. In the order just given one
+choice of midpoint pairs is
+$(004,404),(440,400),(040,044),(102,706),(210,670),(021,067),(364,524)$ in quarter units.
+
+In the full zero-sum Euclidean target the flux columns, before multiplying each by its positive
+one-face mass, are $2(e_a-e_b)$ and $2e_z-e_a-e_b$ with $z=0,1$ as just specified. The integer
+Gram matrix has blocks $8I_3$ and
+\[
+ G=\begin{pmatrix}
+ 6&4&4&2\\4&6&4&0\\4&4&6&0\\2&0&0&6
+ \end{pmatrix}.
+\]
+Leading minors of $10G-13I$ are $47,609,6223,48881$ and of $145I-10G$ are
+$85,5625,78125,4390625$. By Sylvester's criterion the full Gram has spectrum in $(1.3,14.5)$.
+
+Put $u=s^2$, $x=(1-u)^{-1}$. Enclose
+\[
+ I=\pi\int_0^1e^{-x}du,\quad J_b=\pi\int_0^1e^{-2x}du,\quad
+ K_b=4\pi\int_0^1 u x^4e^{-2x}du .
+\]
+
+On each of the first 255 closed panels $[u,v]$ of width $1/256$ bound $e^{-x}$ and $e^{-2x}$ by
+their endpoint values, and $u x^4e^{-2x}$ by separately bounding the increasing polynomial
+factors and decreasing exponential. On the last panel $x\ge256$ gives zero lower bounds and
+upper bounds $e^{-256},e^{-512},256^4e^{-512}$ by monotonicity. Summing these products times
+width with the indicated prefactors gives
+\[
+ .00909<m_d=R_d^2 I<.00919,\qquad
+ Z=\sqrt{2(1.02)(R_d^2 J_b+K_b)}<1.35 .
+\]
+The radial substitution $u=s^2$ gives the planar mass $m_d$, squared norm $R_d^2J_b$ and
+Dirichlet energy $K_b$. Thus each pair norm is bounded by $Z$, and its two identical masses lie
+in $[m_d,1.02m_d]$. For the resulting matrix $B:\R^7\to\mathbf1^\perp\subset\R^8$ we obtain
+using the actual panel enclosure endpoints
+\[
+ \sigma_{\min}\ge\sqrt{1.3}\inf m_d>\PubConstSigmaMinLo,\qquad
+ \kappa\le1.02\sqrt{14.5/1.3}\,\sup m_d/\inf m_d<\PubConstKappaFluxUp .
+\]
+For $y\in\mathbf1^\perp$ define $\mathcal R y$ to be the sum of these seven fields with
+coefficients $(B^\top B)^{-1}B^\top y$. The rank and cancellation calculations give
+$\Phi_{\mathrm{vol}}\mathcal R y=y$, $\mathcal R y\perp \Toneu$ and $\|\mathcal R\|_{2\to
+H^1}\le C_{\mathrm{right}}=\sqrt7\sup Z/\inf\sigma_{\min}<\PubConstCRightUp$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:stratified_c1alpha}]
+
+Apply Proposition~\ref{prop:w11_bridge} on the full coupled space $\Hcoup(\Sigma^*)$ and
+Theorem~\ref{thm:goal_b_coercivity_proof} on the volume-preserving translation-orthogonal
+complement $\Vcal_0\cap\Toneu^{\perp_{L^2}}$. The continuity bound of
+Proposition~\ref{prop:w11_bridge} gives $|Q(v,w)|\le M\|v\|_{H^1}\|w\|_{H^1}$ with
+$M=\max(C_G,M_Q)=M_Q\le\PubConstCG$. On the constrained complement
+combine the gradient lower bound of Proposition~\ref{prop:w11_bridge} with weight
+$\mu_{\mathrm{cert}}/(\mu_{\mathrm{cert}}+C_G+\alpha_G)$ and the spectral estimate of
+Theorem~\ref{thm:goal_b_coercivity_proof} with the
+remaining weight, giving $c_0=\alpha_G\mu_{\mathrm{cert}}/(\mu_{\mathrm{cert}}+C_G+\alpha_G)$.
+In particular $c_0\ge\PubConstCZeroLo>0$ and $M\le\PubConstCG$. We need no symmetry of the
+competitor.
+
+Equal volumes cancel the left side of the swept-volume identity in the proof of
+Proposition~\ref{prop:centering_expansion}. The linear term is $\Phi_{\mathrm{vol}}\varphi$ since $N_0=J_0\nu$. The remaining
+terms are bounded by a fixed multiple of $\|\Psi\|_\infty(\|D\Psi\|_1+\|D\Psi\|_2^2)$. Use the
+slice estimate including the centering factor, $\|D\Psi\|_\infty\le1$, finite area and N4 to
+obtain
+$|\Phi_{\mathrm{vol}}\varphi|\le C_{\mathrm{vol}}\delta\|\varphi\|_{H^1}$
+with $C_{\mathrm{vol}}$ the resulting product of the geometry, slice, centering and slave
+bounds. Using Proposition~\ref{prop:flux_right_inverse}, put $z=\mathcal
+R\Phi_{\mathrm{vol}}\varphi$. Then $\varphi-z$ is in the constrained complement and
+$\|z\|_{H^1}\le t\|\varphi\|_{H^1}$, $t=C_{\mathrm{right}} C_{\mathrm{vol}}\delta$. For
+$t\le1/2$ expand $Q$ at $\varphi-z$. The coefficient of $\|\varphi\|_{H^1}^2$ is bounded from
+below by
+\[
+ c_0(1-t)^2-M(2(1+t)t+t^2)
+ \ \ge\ c_0-(2c_0+7M/2)t .
+\]
+
+Reduce $\delta_0\le\delta_2$ so that N5 applies, $t\le1/2$ and
+$\tfrac12(2c_0+7M/2)t+C_{\mathrm{rem}} C_{\mathrm{slave}}^2\delta\le c_0/4$
+throughout $0<\delta\le\delta_0$. Since $E'$ has the reference volumes, the Lagrangian
+difference equals $P(E)-P_*$. It is at least $(c_0/4)\|\varphi\|_{H^1}^2\ge
+c_0\|\Psi\|_{H^1}^2/(4C_{\mathrm{slave}}^2)$. Zero deficit forces $\Psi=0$ after alignment. The
+converse holds by translation invariance. In the homeomorphism formulation restore also the
+initial translation.
+
+Changed points lie in the sweep by the ambient isotopy. Its absolute Jacobian is at most
+$2J_0|\Psi|$. Edges and vertices sweep zero volume. Thus $D(E)\le
+d(E^\prime,\Ecal^*)\le2\int_{\Sigma^*}|\Psi|$, counting each swept interface once.
+Cauchy--Schwarz gives
+\[
+ D^2\le4P_* C_{\mathrm{slave}}^2\|\varphi\|_{H^1}^2,\qquad
+ P-P_*\ge c_L(\alpha)D^2,\quad c_L(\alpha)=c_0/(16P_* C_{\mathrm{slave}}(\alpha)^2).
+\]
+Combining the bounds for the fixed equilibrium gives
+\[
+ \frac{c_0}{16P_*}\ge\frac{\PubConstCZeroLo}{16\cdot\PubConstPStarHi}
+ >\PubConstCLPrefactorLo>0 .
+\]
+This proves the claimed quantitative estimate.
+\end{proof}

@@ -1,0 +1,345 @@
+{
+  "affine": {
+    "factor_sha256": "6555d7db68082e33284de73cdc945a8998e978cdcd787fbf9de0218d40dd7c40",
+    "frobenius_upper": 6.622600819161818,
+    "gram_spectral_error_upper": "1e-48",
+    "pressure_count": 1,
+    "rows": 91,
+    "scale_exponent": -188,
+    "signed_bits": 192,
+    "status": "[PROVED]"
+  },
+  "bits": 224,
+  "closure_direct": {
+    "F_prime_upper": 0.0013846966337211278,
+    "F_upper": 0.001384270288236219,
+    "G_edge_upper": 0.010903608942446283,
+    "G_upper": 0.1453287166336706,
+    "L_L_upper": 1629,
+    "M_L_upper": 5946.946454402679,
+    "M_R_upper": 5946.946454402679,
+    "T_upper": 140.26758327987,
+    "V_upper": 0.14491910567768468,
+    "Z_prime_upper": 57.127199009349624,
+    "Z_upper": 53.07000000000001,
+    "area_drift_upper": 1.3642912346176954e-06,
+    "b_har_upper": 85.68516658816466,
+    "beta_upper": 0.17047221813674404,
+    "c_p_upper": 0.3984275360229902,
+    "c_tr_upper": 8.033643959091062e-09,
+    "embedded_ball_radius": "1e-6",
+    "embedded_degree": 1,
+    "eta_JK_upper": 5.9200223123015035e-12,
+    "h_NK_upper": 0.6821226646129026,
+    "h_star_upper": 0.2037629145767022,
+    "kelvin_center_margin_lower": 0.017937026909596174,
+    "kelvin_solution_margin_lower": 0.017935662618361558,
+    "min_lift_scale_upper": 1.0764499530685816,
+    "q_upper": 0.26566915988359296,
+    "r_exist_upper": 4.502611335371932e-08,
+    "r_uniq_slice_in_ball_lower": 9.999999999999998e-08,
+    "status": "[PROVED] right-inverse existence, embeddedness, and Kelvin area beat",
+    "twice_M_R_eta_upper": 7.041211140025234e-08,
+    "uniqueness_full_ball_status": "[CONDITIONAL on ker DF(x_0) = 0]",
+    "uniqueness_in_slice": "unique in (x_0 + R(Y)) cap B(1e-7) [PROVED]",
+    "z_star_upper": 57.16320112182637
+  },
+  "closure_orthogonal_sanity": {
+    "F_prime_upper": 0.0014679458845037816,
+    "F_upper": 0.0014674277600255437,
+    "G_edge_upper": 0.010903608942446283,
+    "G_upper": 0.1453287166336706,
+    "L_L_upper": 1629,
+    "M_L_upper": 6390.102522467352,
+    "M_R_upper": 6390.102522467352,
+    "T_upper": 150.7659647805216,
+    "V_upper": 0.14491910567768468,
+    "Z_prime_upper": 69.42491764922569,
+    "Z_upper": 64.49432920807845,
+    "area_drift_upper": 1.5692186231067641e-06,
+    "b_har_upper": 85.68516658816466,
+    "beta_upper": 0.17047221813674404,
+    "c_p_upper": 0.3984275360229902,
+    "c_tr_upper": 8.033643959091062e-09,
+    "embedded_ball_radius": "1e-6",
+    "embedded_degree": 1,
+    "eta_JK_upper": 5.9200223123015035e-12,
+    "h_NK_upper": 0.7875716517966131,
+    "h_star_upper": 0.2072760329597302,
+    "kelvin_center_margin_lower": 0.017937026909596174,
+    "kelvin_solution_margin_lower": 0.01793545769097307,
+    "min_lift_scale_upper": 1.0764499530685816,
+    "q_upper": 0.2683731189891879,
+    "r_exist_upper": 5.17893935018734e-08,
+    "r_uniq_slice_in_ball_lower": 9.999999999999998e-08,
+    "status": "[PROVED] right-inverse existence, embeddedness, and Kelvin area beat",
+    "twice_M_R_eta_upper": 7.565909902180168e-08,
+    "uniqueness_full_ball_status": "[CONDITIONAL on ker DF(x_0) = 0]",
+    "uniqueness_in_slice": "unique in (x_0 + R(Y)) cap B(1e-7) [PROVED]",
+    "z_star_upper": 69.46308424222279
+  },
+  "columns": 797,
+  "component_checks": {
+    "G_F_zone1": {
+      "congruence_distance_from_identity_upper": "1e-8",
+      "generalized": true,
+      "gershgorin_lower": ".99999999",
+      "norm_upper": 0.0003400000000000001
+    },
+    "G_F_zone2": {
+      "congruence_distance_from_identity_upper": "1e-8",
+      "generalized": true,
+      "gershgorin_lower": ".99999999",
+      "norm_upper": 0.0007990000000000001
+    },
+    "G_F_zone3": {
+      "congruence_distance_from_identity_upper": "1e-8",
+      "generalized": true,
+      "gershgorin_lower": ".99999999",
+      "norm_upper": 0.0009420000000000001
+    },
+    "G_Z_tail": {
+      "congruence_distance_from_identity_upper": "1e-8",
+      "generalized": true,
+      "gershgorin_lower": ".99999999",
+      "norm_upper": 50.354000000000006
+    },
+    "G_Z_zone1": {
+      "congruence_distance_from_identity_upper": "1e-8",
+      "generalized": true,
+      "gershgorin_lower": ".99999999",
+      "norm_upper": 22.110000000000003
+    },
+    "G_Z_zone2": {
+      "congruence_distance_from_identity_upper": "1e-8",
+      "generalized": true,
+      "gershgorin_lower": ".99999999",
+      "norm_upper": 30.100000000000005
+    },
+    "G_Z_zone3": {
+      "congruence_distance_from_identity_upper": "1e-8",
+      "generalized": true,
+      "gershgorin_lower": ".99999999",
+      "norm_upper": 22.950000000000003
+    }
+  },
+  "coverage": {
+    "Gin_defect_upper": 3.21080149876587e-14,
+    "affine_pressure_rows_counted_once": 91,
+    "cap_r030_d_max_upper": 0.030731984978836398,
+    "consumed_subblocks_verified": {
+      "c1_bulk_p7a_guard_change": [
+        "2e-10",
+        "8e-9"
+      ],
+      "c1_bulk_replacement_status": "[PROVED] C1.3 with d^2|DH|<2e-10 and d^3|D^2H|<8e-9",
+      "c2_interior_affine_status": "[PROVED]",
+      "c2_interior_obsolete_complement_unused": true,
+      "c2_interior_volume_status": "[PROVED] upper bound on the finite signed F1 row",
+      "disproved_p6a_literals_absent": true
+    },
+    "face_partitions": {
+      "F1": {
+        "by_zone": {
+          "-1": 3,
+          "0": 1488,
+          "1": 480,
+          "2": 240,
+          "3": 480,
+          "4": 480,
+          "5": 480,
+          "6": 240,
+          "7": 480,
+          "8": 2394
+        },
+        "full_cells": 13530,
+        "green_inclusion": true,
+        "half_cells": 6765,
+        "independent_planar_finite": {
+          "exponent": -180,
+          "lower": 670118911535687070822903999874905610423203373583995173,
+          "upper": 670118911536182022899316773490553009085765089604178214
+        },
+        "planar_finite": {
+          "exponent": -180,
+          "lower": 670118911535934368480582416315613742494431232172193097,
+          "upper": 670118911535934368480582423293385593529111530553177418
+        },
+        "reflected_sector_multiplicity": [
+          1,
+          2,
+          2
+        ],
+        "removed": {
+          "exponent": -180,
+          "lower": 1138784241412268774575956771,
+          "upper": 1176353556076844941047358244
+        },
+        "terminal_restrictions": 3
+      },
+      "F2": {
+        "by_zone": {
+          "-1": 3,
+          "0": 1488,
+          "1": 480,
+          "2": 240,
+          "3": 480,
+          "4": 480,
+          "5": 480,
+          "6": 240,
+          "7": 480,
+          "8": 1719
+        },
+        "full_cells": 12180,
+        "green_inclusion": true,
+        "half_cells": 6090,
+        "independent_planar_finite": {
+          "exponent": -180,
+          "lower": 466683948577211928812253140949972242888242858128368642,
+          "upper": 466683948577706880888665914565619641550804574148551683
+        },
+        "planar_finite": {
+          "exponent": -180,
+          "lower": 466683948577462948549133017006669456231482659488193770,
+          "upper": 466683948577462948549133030289654055851941711687507179
+        },
+        "reflected_sector_multiplicity": [
+          1,
+          2,
+          2
+        ],
+        "removed": {
+          "exponent": -180,
+          "lower": 1138784241412268774575956771,
+          "upper": 1176353556076844941047358244
+        },
+        "terminal_restrictions": 3
+      }
+    },
+    "overlap_collar_pure_u_global": true,
+    "status": "[PROVED]",
+    "terminal_u_upper": -32,
+    "zone1_physical_cut": 0.031000000000000003,
+    "zone2_bubble_support_max_upper": 0.01322438677285437,
+    "zone2_collar_d_min_lower": 0.026256348348894145,
+    "zone2_outer_rim_min_lower": 0.03390927003473668,
+    "zone2_u": [
+      "-14",
+      "log(.040)"
+    ],
+    "zone3_u": [
+      -32,
+      -14
+    ]
+  },
+  "direct_matrix_assembly": {
+    "material_certified": {
+      "congruence_distance_from_identity_upper": "1e-8",
+      "generalized": true,
+      "gershgorin_lower": ".99999999",
+      "norm_upper": 53.07000000000001
+    },
+    "material_common_exponent": -376,
+    "material_error_upper": "1e-48",
+    "material_raw_float64_diagnostic": 53.067423951,
+    "material_terms": [
+      "affine(-376)",
+      "zone2(-360)",
+      "zone1(-180)",
+      "tail(-155)",
+      "zone3(-150)"
+    ],
+    "strong_finite_certified": {
+      "congruence_distance_from_identity_upper": "1e-8",
+      "generalized": true,
+      "gershgorin_lower": ".99999999",
+      "norm_upper": 0.0011850000000000003
+    },
+    "strong_finite_common_exponent": -360,
+    "strong_finite_raw_float64_diagnostic": 0.001182101658,
+    "strong_finite_terms": [
+      "zone2(-360)",
+      "zone1(-180)",
+      "zone3(-150)"
+    ],
+    "strong_tail_Gin_upper": 0.0007155272397984468,
+    "strong_total_upper": 0.001384270288236219
+  },
+  "flint": "0.9.0",
+  "pins": {
+    "experiments/results/S19a_kelvin_weierstrass_cert.json": "3e09c7fa0b331d022ba3ed2b8ec903e5875434cb76140e25c36a2b3b357b4525",
+    "experiments/results/S20v2_gate20a2a_surrogate_certificate.json": "681ac5e6bad58eac8e661856a5c62cb0e225b812190798714a24d6882c8044c8",
+    "experiments/scripts/d14_p2_p3_inverse_sizing_and_trace_norms.py": "e0fa193492d478d1ef0b42d1cb7262cabc9ab98bd8f0f39578454e8df2225e3a",
+    "experiments/scripts/d16_p2_logpolar_ring_prototype.py": "835f45159e3421c7f5f46c9afad2fe7ba217aa6549db139465db8434952cfa20",
+    "experiments/scripts/d17_pB3_fwd_bulk_ring_prototype.py": "870420d43f8141ef1a5af6b5c981086064e997455dc8597717b96483ad6ada2d",
+    "experiments/scripts/s20a1_a15_locked_jet_surrogate.py": "92cfa60bd858350c41e233fe1af011d3be22328bfa4d5b49e5f080f0666d53fe",
+    "experiments/scripts/s20a1_a15_qd_surrogate.py": "5d1ca52b2ddb620997ed753efaddaea67a0c3afb195894186254c0207c3746c7",
+    "experiments/scripts/s20v2_a1_subthreshold_witness.py": "fff324ecb113203da90cc9ae20dbd908a0fa185351dfafda35ce9524a6d04b5b",
+    "experiments/scripts/s20v2_a1g_spectrum_check_on_rect48.py": "75d2d8c912699429d3c6af7fd237f1f1b37c4474b93e721ad88025a84adaeafd",
+    "experiments/scripts/s20v2_gate20a2a_certify_surrogate.py": "2ab57457a01807732a910901faed0255eb1a0a5b7458d7c84214a028697ac777",
+    "research_v2/brief_p10c1v2_mid_far_cone_repair.md": "f36bcc79b392be7989eff5c68a880be0387e5745c3727be32749bfe96213a864",
+    "research_v2/cert/c1_bulk_cert.json": "0c46e5d6aabd46614c5e718fbf1e7e2b7926b4a54f9b23042e37d78f8f444996",
+    "research_v2/cert/c1_bulk_report.md": "cbbc9d828d6afd25ff7ae06554af71eaab1bda2309d583462b11b23be144b5dc",
+    "research_v2/cert/c1_bulk_residual_and_area.py": "65373da9720349b18f6484d8ce53a8f710bbba9bcbec6b05b40f4df27ad91aa7",
+    "research_v2/cert/c1_caps_strips_and_c2_tile.py": "228c181f1ace4a3725605efc0d8d991f707614fe6b2b11150f62929cec05c229",
+    "research_v2/cert/c1_caps_strips_cert.json": "b7058e8f07c2715a41ad062470515bed9dc3f339e899eadfbaee5acaf6f0ff0e",
+    "research_v2/cert/c1_caps_strips_report.md": "2429de21c244b9aef366148b656e3c041276da178d89f1f24c128bdbe49ce95b",
+    "research_v2/cert/c1_charts_cert.json": "8485755889ab3d523411bc93ce176c3725af3aa2b1da69b591d67ca83dceb4e7",
+    "research_v2/cert/c1_charts_complete.py": "ca242da3aa807316e6ab1036a9889d6d73b7a3d53622569ca86528dd4116fdd3",
+    "research_v2/cert/c1_charts_report.md": "f59e70cedc7d2f264de45522b0513f52e83feb647e7acb4fd12bd769f6627c46",
+    "research_v2/cert/c1_curves_and_traces.py": "9c200695c939ef9a9bfee1dc48f4cadb89d9369e92cc19262854e60c134a63ff",
+    "research_v2/cert/c1_curves_cert.json": "801fb09b99a09224eefe4b2658b4423237345094bc652559a6536bf8b399b626",
+    "research_v2/cert/c1_curves_report.md": "a9d36cbd0cae3b5a7714c2752d96d34d83c3de4cad999f1795f7007d7842a210",
+    "research_v2/cert/c2_interior_closure_cert.json": "c3acc846014f112e41778c16b424abb1af83678b4310b95514a2b385402d567d",
+    "research_v2/cert/c2_interior_grams_and_closure.py": "35718375c0e8320c6756b6d84369bddda276c9538dd76ddd4f108760a37b5aa0",
+    "research_v2/cert/c2_projector_and_tails.py": "92f6bc746c75fb39e108f05ee361dc0917a838bd8a95e34c6f1242628c85a1bf",
+    "research_v2/cert/c2_projector_tails_cert.json": "fc00c68c9b3c721eea0f9cfe99fe62ee85b7ade9ba967e55daf9657618bd32db",
+    "research_v2/cert/c2_projector_tails_report.md": "55bc3e988777863dcc8a63931e57c7ad39c8b6172e78decdf25b8446241b5871",
+    "research_v2/cert/c2_trial_design.npz": "d4a97b18aa5616a05e3d64344620fc5a741b603857bd4cb35a84b94fa2905692",
+    "research_v2/cert/c2_unified_design_and_tails.py": "7f11f846a252a1c7e1a01b1e81fe6d8880d241a95272419354bb6202713326e2",
+    "research_v2/cert/c2_unified_tails_cert.json": "4cded647dfe97d5166d5491915490c3b104a2ec4fddbf61725d112815cc30a6f",
+    "research_v2/cert/c2_unified_tails_report.md": "f86b6f7955d3f57da8a4a6fedfecca8e9aee46c800338aae27f7ce4c64fdcb20",
+    "research_v2/cert/c2_unified_trial_design.npz": "428bea62ab85d82b04edb29a70899732b1e1950d5a580e920eeff62fd23e49b6",
+    "research_v2/cert/c2_zone1_bulk_cert.json": "112acaab0e6c3f37df647b90f75568110e775dcc375412a9d64f9154fc6dc481",
+    "research_v2/cert/c2_zone1_bulk_grams.py": "2115293361224eb5149054cd70036814a4063393c5eb2fe0d7a3a590e9276022",
+    "research_v2/cert/c2_zone2_cap_outer_cert.json": "f80ef1d62b27d6d87c0f907bd32e1495a4d43c9a3867866fc5f7b79157c09b6c",
+    "research_v2/cert/c2_zone2_cap_outer_grams.py": "a080d5bb3a7441d0e5c12bd53159f3d4dd0dd4e3573122aa3335184c9ac0d4d3",
+    "research_v2/cert/c2_zone3_cap_deep_cert.json": "bb9c5d47f5c47dd1cfcc9932610515c726309cb441e098e8d58d2319106cf036",
+    "research_v2/cert/c2_zone3_cap_deep_grams.py": "bb8462a2a002aad6d22bb938ce4d6ee3f67db47c3dab7b88150ce770c86dd7b7",
+    "research_v2/core_lemma_h52_dtn_audit.md": "a06a075c77dab2528b097436fa51750cc4b0b28ae11ea3d5a722ad6941fb4d6e",
+    "research_v2/exact_smooth_center.py": "53c911cf0461f54c6faede9f41835a314e9ace999297eafb3a1e6c6327e0020a",
+    "research_v2/p3a_sharp_tier1_and_K_budget.md": "67acebaf3e2d8d695555e494405e3c7a113daaa5124cfa0fef742d16949e0a5a",
+    "research_v2/p4a_explicit_Q_and_compact_K_spec.md": "279b83aba098285ed1353d66596b123bf836c50dd5409e05410d12d441783ad3",
+    "research_v2/p4a_schur_spectrum.json": "77a286ac260259afc6be10c79fa14f1e50adf77fd29f0a3fcfce9e1327748cc7",
+    "research_v2/p4b_nonlinear_lipschitz_and_guards.md": "b34425bd361a6d5172932645e6b968614d81ea5c45a6399bcf6ccd37c6046ebe",
+    "research_v2/p4c_smooth_center_and_continuum_M.md": "9e683d6dad2801dc4229a4c5d467efffcef03a712cf9dda0b64263a692cf5aff",
+    "research_v2/p5a_preimage_results.json": "bf8c9b4af51501c6355ec07d737051380ba28b4ea0538e6de58ae7af32d36c7e",
+    "research_v2/p5b_continuum_compact_K_proof.md": "fbdc2aa76f2f098f7b495a1a5743083066155db584a0b7711c524f03624e6c28",
+    "research_v2/p6a_actual_charts_audit.md": "43e4e30a76980190b486583cc1467d3e8ba3d9f744cdc5f468b3d04301fa8d36",
+    "research_v2/p6a_chart_results.json": "8aa9f1a9ce1ab38080f8ecacca0318edf5b510e60fc4e9a1fb70670370f5f575",
+    "research_v2/p7a_decoupled_slepian_theorem.md": "05c2960f773cb10881eacb2876a639d4462fa04cc11127df6a88bc18b3ef101a",
+    "research_v2/p7a_slepian_budget.json": "409a2dc3d8b525541b5d34589361538a3d19b128cfec827afc915686c18e7da4",
+    "research_v2/p8a_797_results.json": "13efba371143cfff0d13c04c0924e14c03c67bf42727b102a5ffdbebbcb51421",
+    "research_v2/p8a_exact_797_closure.md": "3203be92dd6a94eeda4c937e368efaca45d30caee4523517b6f0cff3c1ebc000",
+    "research_v2/p8b_169bit_cert_blueprint.md": "d8dfb29e348c49020aca7c4b38689ecde4a7410857eddfca16887bf1fac97e8b",
+    "research_v2/proto_conforming_center.py": "c7f12ee5e6bdde89b96116980412810e4631281d73b669054d62da0875918760",
+    "research_v2/proto_p4a_1d_schur_test.py": "4d87433bd50648016c58551bb24a8774a3be2dfc706fe74a9d20e8d5d9dbf72b",
+    "research_v2/proto_p5a_enriched_preimages.py": "7f400fe4d3ca3788c9136bee2b98905f70d5e09ed3515af5519ecd587e9030c3",
+    "research_v2/proto_p6b_hybrid_P_span.py": "b4bb667d034ebb9a9d9ed739c6a6c219f6e0b1bd6342be7261dde23feefae72d",
+    "research_v2/proto_p7b_slepian_preimages.py": "682bb4bc110f535c5cb6591dcb6943db30270f2e73fbed37c5d98c144dc6e32b",
+    "research_v2/proto_p8a_exact_797_solver.py": "5fe6726b9e1996fd86d0b9f6c93bb8fb455b80f68d7e1036be22fd937d937115",
+    "research_v2/verify_p3a_bounds.py": "4a90b67ddf7d77052d4caf9efafc70a3840f7192ab449a8ca2f16a366f31ee0c",
+    "research_v2/verify_p4b_guards_and_L.py": "a0f3265176a5503f6cca300822bd05ba467b790f49c38889df9dddf787d1696b",
+    "research_v2/verify_p5b_continuum_K.py": "22243a2959cae259e8eb45c5496e3516ba97dd16e476856510eb43f6069d3d0b",
+    "research_v2/verify_p6a_charts_and_budget.py": "5d187d2aeff6f7d67f3aa7c39cc57f27f59362a0f19e72072074b9a4a4f39a23",
+    "research_v2/verify_p7a_slepian_budget.py": "555df7913ffa7f4e2c5d27a25da0a0cebb57bab5a5f128a5abeb20a07404d133",
+    "research_v2/verify_p8b_interval_pilot.py": "11ba482e46c2fb0e9782b515ae5c11e88a64c25c0297a53767b98e6c250bc080",
+    "structures/certificates/s20v2_a15_rect48_y3reg_ltps.json": "125e3d00f9d538130d64cc82c8c6e0a91c853b086877540d34088dddf31aa2ee",
+    "structures/certificates/s20v2_a15_rect48_y3reg_surrogate.json": "939d10af763d04fef49ff9c1b53ee2f033e8602c091069dff6e02dd1dc6375b4"
+  },
+  "regularity_class": "C^infinity (real-analytic via KNS) on open faces and open triple edges; C^{1,0.64} up to the 46 vertices (24k: 24, 6d: 6, 16i: 16) with exact tetrahedral Maraldi tangent cones",
+  "source_sha256": "4b480e65d7c81e72739623909475013974fb1dafe26ceb2d6f66277c39d4f1a7",
+  "status": "[PROVED] right-inverse existence, deg=1 embeddedness, Kelvin area beat",
+  "theorem": "Goal A: Right-inverse Newton-Kantorovich existence in B_bar(r_exist) subset B(1e-7), global embeddedness (deg=1 on B(1e-6)), and curved Kelvin area beat (S_cell^* < S_K) for the 46-vertex, 92-edge, 54-face, 8-cell Pm-3n equal-volume Weaire-Phelan CMC Plateau foam on fixed T^3 = (R/2Z)^3",
+  "uniqueness_full_ball_status": "[CONDITIONAL on ker DF(x_0) = 0]"
+}
